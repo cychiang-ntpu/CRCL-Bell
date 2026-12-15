@@ -105,6 +105,14 @@
   .feats { display: grid; gap: 10px; margin: 22px 0 0; }
   .feats div { padding: 14px 16px; background: var(--accent-bg); border-radius: 12px; line-height: 1.6; }
   .feats b { display: block; font-size: 1.08rem; }
+  .use3 { list-style: none; padding: 0; margin: 14px 0 16px; display: grid; gap: 12px; counter-reset: u; }
+  .use3 li { position: relative; margin: 0; padding: 54px 10px 10px; border: 1px solid var(--line); border-radius: 14px; counter-increment: u; }
+  .use3 li::before { content: counter(u); position: absolute; left: 10px; top: 10px; width: 36px; height: 36px; border-radius: 50%;
+                     background: var(--accent); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .use3 img { display: block; width: 100%; aspect-ratio: 1200 / 760; object-fit: contain; border-radius: 8px; }
+  .use3 p { margin: 8px 4px 2px; font-size: .97rem; line-height: 1.55; }
+  .use3 b { display: block; font-size: 1.1rem; }
+  @media (min-width: 760px) { .use3 { grid-template-columns: repeat(3, 1fr); } }
   .go { display: grid; gap: 10px; }
   .tile { display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--fg); }
   .tile:hover { border-color: var(--accent); background: var(--accent-bg); }
@@ -186,6 +194,17 @@
   <div><b>不碰病友</b>不用貼任何東西，換一個人也能直接用。</div>
   <div><b>夜裡不打擾</b>用近紅外線，只看得到微弱的紅點，不照亮房間。</div>
 </div>
+
+<h2>怎麼用，三張圖看懂</h2>
+<ol class="use3">
+  <li><img src="img/scene.png" width="1200" height="760" loading="lazy" alt="病友躺在床上，感測器夾在床邊的支架上，正對著臉">
+    <p><b>架好</b>感測器夾在床邊，正對病友的臉，距離 40 到 60 公分。</p></li>
+  <li><img src="img/aim.png" width="1200" height="760" loading="lazy" alt="轉動感測器，直到螢幕的畫面裡看得到一隻眼睛">
+    <p><b>對準</b>按「對焦」，轉感測器，直到畫面裡至少有一隻眼睛。</p></li>
+  <li><img src="img/look.png" width="900" height="600" loading="lazy" alt="感測器正面：先看右邊標 1 的小燈，再看左邊標 2 的小燈">
+    <p><b>看燈叫人</b>先看右邊的小燈約 1 秒，再看左邊的約 1 秒，鈴就響。</p></li>
+</ol>
+<p><a class="btn" href="#manual">看完整的說明書</a></p>
 
 <h2>想知道什麼？</h2>
 <div class="go" id="go"></div>
