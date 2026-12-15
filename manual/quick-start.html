@@ -448,20 +448,57 @@ body.quick .help .line { min-height: 28px; }
   }
   addEventListener('hashchange', show); show();
 })();
-</script><style>@media (max-width: 520px) { #bar .count { display: none; } }</style>
+</script><style>
+/* 網站的外殼：和首頁同一份清單、同樣的字型與底色 */
+body.web { background: #fff; font-family: system-ui, "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+#bar .in { max-width: none; }
+#bar .where a { color: #fff; text-decoration: none; }
+@media (max-width: 520px) { #bar .count { display: none; } }
+#menu .sheet { display: flex; flex-direction: column; width: min(86vw, 360px); }
+#menu .sheet > * { flex: none; order: 2; }
+#menu .sheet > .mt, #menu .sheet > .s1 { order: 1; }
+#menu .sheet > .s3 { order: 3; }
+#menu .grp { font-size: .8rem; color: var(--mute); padding: 14px 8px 4px; letter-spacing: .05em; }
+#menu a { padding: 11px 8px; font-size: 1.03rem; line-height: 1.4; }
+#menu a.sub { padding: 8px 8px 8px 48px; font-size: .97rem; color: var(--accent); }
+#menu a.sub::before { content: "\21B3"; color: var(--mute); margin-right: -4px; }
+#menu a.sub.cur { background: var(--accent-soft); font-weight: 700; }
+#menu .sheet > a:not(.site) { padding: 7px 8px 7px 62px; font-size: .95rem; gap: 10px; }      /* 說明書的章節 */
+#menu .sheet > a:not(.site) .n { width: 24px; height: 24px; font-size: .8rem; background: none; color: var(--mute); border: 1px solid var(--line); }
+@media (min-width: 1000px) {
+  html { font-size: 18px; }
+  #bar button { display: none !important; }
+  #bar .in { padding-left: 20px; }
+  #menu { display: block; inset: 57px auto 0 0; width: 300px; background: none; z-index: 5; border-right: 1px solid #d5dbe2; }
+  #menu .sheet { width: 100%; }
+  #out { max-width: 760px; margin-left: calc(300px + max(24px, (100vw - 300px - 760px) / 2)); margin-right: 24px; }
+}
+@media print { #menu { display: none !important; } #out { margin: 0 auto; } }
+</style>
 <script>
-/* 網站加的：回 CRCL-Bell 網站（清單最後一項、導覽列右邊） */
 (function () {
-  var sheet = document.querySelector('#menu .sheet'), bar = document.querySelector('#bar .in');
-  if (sheet && sheet.children.length) {
-    var a = document.createElement('a'); a.href = '../'; a.className = 'home';
-    a.innerHTML = '<span class="n">\u2190</span><span>\u56de CRCL-Bell \u7db2\u7ad9</span>'; sheet.appendChild(a);
+  var PAGES = [["home", "\u9996\u9801"], ["manual", "\u600e\u9ebc\u7528\uff08\u8aaa\u660e\u66f8\uff09"], ["who", "\u600e\u9ebc\u53d6\u5f97"], ["download", "Windows \u7248\u8edf\u9ad4"], ["what", "\u9019\u662f\u4ec0\u9ebc"], ["how", "\u904b\u4f5c\u539f\u7406\u8207\u5b89\u5168"], ["team", "\u8a08\u756b\u8207\u5718\u968a"], ["status", "\u73fe\u6cc1\u8207\u8072\u660e"], ["support", "\u8d0a\u52a9\u8207\u5408\u4f5c"], ["contact", "\u806f\u7d61"]], GROUPS = {"manual": "\u4f7f\u7528", "what": "\u8a8d\u8b58 CRCL-Bell", "support": "\u652f\u6301\u8207\u806f\u7d61"}, HERE = "quick-start";
+  var menu = document.getElementById('menu'), sheet = menu.querySelector('.sheet'), btn = document.querySelector('#bar button');
+  var quick = document.body.classList.contains('quick');
+  function add(tag, cls, html, href) {
+    var e = document.createElement(tag); e.className = cls; e.innerHTML = html; if (href) e.href = href; sheet.appendChild(e); return e;
   }
-  if (bar) {
-    var b = document.createElement('a'); b.href = '../'; b.textContent = '\u7db2\u7ad9';
-    b.setAttribute('aria-label', '\u56de CRCL-Bell \u7db2\u7ad9');
-    b.style.cssText = 'flex:none;color:#fff;font-size:.85rem;text-decoration:none;padding:8px 10px;border:1px solid rgba(255,255,255,.6);border-radius:8px';
-    bar.appendChild(b);
+  var mt = sheet.querySelector('.mt') || add('div', 'mt', '');
+  mt.textContent = 'CRCL-Bell \u773c\u63a7\u53eb\u4eba\u9234';
+  var slot = 's1';
+  PAGES.forEach(function (p, i) {
+    if (GROUPS[p[0]]) add('div', 'grp ' + slot, GROUPS[p[0]]);
+    add('a', 'site ' + slot + (i ? '' : ' home'), '<span class="n">' + (i || '\u2261') + '</span><span>' + p[1] + '</span>', '../#' + p[0]);
+    if (p[0] === 'manual') {
+      add('a', 'site sub ' + slot + (HERE === 'quick-start' ? ' cur' : ''), '\u5feb\u901f\u958b\u59cb', 'quick-start.html');
+      add('a', 'site sub ' + slot + (HERE === 'user-guide' ? ' cur' : ''), '\u7c21\u6613\u4f7f\u7528\u624b\u518a', 'user-guide.html');
+      slot = 's3';          /* 說明書自己的章節（order 2）排在這裡 */
+    }
+  });
+  if (quick) {              /* 快速開始原本沒有清單：把按鈕接上 */
+    btn.style.display = '';
+    btn.addEventListener('click', function () { menu.classList.toggle('open'); });
+    menu.addEventListener('click', function (e) { if (e.target === menu || e.target.closest('a')) menu.classList.remove('open'); });
   }
 })();
 </script>
