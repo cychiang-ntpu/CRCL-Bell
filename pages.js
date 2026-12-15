@@ -29,7 +29,7 @@ const PAGES = {
 <li>The first time, the computer needs internet once: press the button in the program to install the control-box driver.</li>
 <li>When a new version exists, the program shows a notice at the top; press “Download and install”. Upgrading keeps your settings.</li></ol>`],
       ["Project and team", `<p>Supported by the 2026 project “Eye-controlled call bell for the MND Association”, a cooperation between <strong>National Taipei University</strong> (SMSPL Lab, Department of Communication Engineering) and the <strong>Taiwan Motor Neuron Disease Association</strong>. Principal investigator: Prof. Chen-Yu Chiang; the full team is listed in the Chinese version of this page.</p>`],
-      ["Contact", `<ul><li><strong>Technical and cooperation</strong>: Prof. Chen-Yu Chiang, National Taipei University — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a></li>
+      ["Contact", `<ul><li><strong>Technical and cooperation</strong>: Prof. Chen-Yu Chiang, National Taipei University — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a> · <a href="https://web.ntpu.edu.tw/~cychiang/" target="_blank" rel="noopener">web.ntpu.edu.tw/~cychiang</a></li>
 <li><strong>Patients applying for a trial</strong>: the Taiwan Motor Neuron Disease Association.</li>
 <li><strong>Software problems</strong>: e-mail the log file (callbell.log in the program folder) with the time and what happened.</li></ul>
 <p>Status: release candidate under field testing; it is an assistive call device, <strong>not a medical device</strong>, and does not replace human care and checks. Translations have not been reviewed by native speakers — please report mistakes.</p>`]
@@ -59,7 +59,7 @@ const PAGES = {
 <li>Lần đầu dùng, máy cần có internet một lần: bấm nút trong chương trình để cài driver hộp điều khiển.</li>
 <li>Khi có phiên bản mới, chương trình báo ở đầu màn hình; bấm “Tải và cài đặt”. Nâng cấp không làm mất cài đặt của bạn.</li></ol>`],
       ["Dự án và nhóm", `<p>Được hỗ trợ bởi dự án năm 2026 “Chuông gọi điều khiển bằng mắt cho Hiệp hội bệnh thần kinh vận động”, hợp tác giữa <strong>Đại học Quốc lập Đài Bắc</strong> (phòng thí nghiệm SMSPL, Khoa Kỹ thuật Truyền thông) và <strong>Hiệp hội bệnh nhân bệnh thần kinh vận động Đài Loan</strong>. Chủ nhiệm: PGS. Chen-Yu Chiang (江振宇); danh sách đầy đủ ở bản tiếng Trung của trang này.</p>`],
-      ["Liên hệ", `<ul><li><strong>Kỹ thuật và hợp tác</strong>: PGS. Chen-Yu Chiang, Đại học Quốc lập Đài Bắc — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a></li>
+      ["Liên hệ", `<ul><li><strong>Kỹ thuật và hợp tác</strong>: PGS. Chen-Yu Chiang, Đại học Quốc lập Đài Bắc — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a> · <a href="https://web.ntpu.edu.tw/~cychiang/" target="_blank" rel="noopener">web.ntpu.edu.tw/~cychiang</a></li>
 <li><strong>Người bệnh đăng ký dùng thử</strong>: Hiệp hội bệnh nhân bệnh thần kinh vận động Đài Loan.</li>
 <li><strong>Lỗi phần mềm</strong>: gửi e-mail kèm tệp nhật ký (callbell.log trong thư mục chương trình), thời điểm và tình huống xảy ra.</li></ul>
 <p>Tình trạng: bản thử nghiệm đang dùng thử thực tế; là thiết bị hỗ trợ gọi người, <strong>không phải thiết bị y tế</strong>, không thay thế việc chăm sóc và thăm khám của con người. Bản dịch chưa được người bản ngữ kiểm tra — xin báo lỗi nếu có.</p>`]
@@ -89,7 +89,7 @@ const PAGES = {
 <li>Saat pertama kali, komputer perlu internet sekali: tekan tombol di program untuk memasang driver kotak kontrol.</li>
 <li>Jika ada versi baru, program menampilkan pemberitahuan di bagian atas; tekan “Unduh dan pasang”. Pembaruan tidak menghapus pengaturan Anda.</li></ol>`],
       ["Proyek dan tim", `<p>Didukung oleh proyek 2026 “Bel panggil kendali mata untuk Asosiasi MND”, kerja sama <strong>National Taipei University</strong> (Lab SMSPL, Departemen Teknik Komunikasi) dan <strong>Asosiasi Penyakit Neuron Motorik Taiwan</strong>. Peneliti utama: Prof. Chen-Yu Chiang (江振宇); daftar tim lengkap ada di versi Mandarin halaman ini.</p>`],
-      ["Kontak", `<ul><li><strong>Teknis dan kerja sama</strong>: Prof. Chen-Yu Chiang, National Taipei University — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a></li>
+      ["Kontak", `<ul><li><strong>Teknis dan kerja sama</strong>: Prof. Chen-Yu Chiang, National Taipei University — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a> · <a href="https://web.ntpu.edu.tw/~cychiang/" target="_blank" rel="noopener">web.ntpu.edu.tw/~cychiang</a></li>
 <li><strong>Pasien yang ingin uji coba</strong>: Asosiasi Penyakit Neuron Motorik Taiwan.</li>
 <li><strong>Masalah perangkat lunak</strong>: kirim surel berisi berkas log (callbell.log di folder program), waktu, dan kejadiannya.</li></ul>
 <p>Status: versi kandidat dalam uji lapangan; alat bantu memanggil, <strong>bukan alat medis</strong>, tidak menggantikan perawatan dan pengawasan manusia. Terjemahan belum diperiksa penutur asli — mohon laporkan kesalahan.</p>`]
@@ -119,7 +119,7 @@ const PAGES = {
 <li>Kali pertama, komputer perlu internet sekali: tekan butang dalam program untuk memasang pemacu kotak kawalan.</li>
 <li>Apabila ada versi baharu, program memaparkan notis di bahagian atas; tekan “Muat turun dan pasang”. Naik taraf mengekalkan tetapan anda.</li></ol>`],
       ["Projek dan pasukan", `<p>Disokong oleh projek 2026 “Loceng panggil kawalan mata untuk Persatuan MND”, kerjasama <strong>National Taipei University</strong> (Makmal SMSPL, Jabatan Kejuruteraan Komunikasi) dan <strong>Persatuan Penyakit Neuron Motor Taiwan</strong>. Penyiasat utama: Prof. Chen-Yu Chiang (江振宇); senarai penuh pasukan ada dalam versi Cina halaman ini.</p>`],
-      ["Hubungi", `<ul><li><strong>Teknikal dan kerjasama</strong>: Prof. Chen-Yu Chiang, National Taipei University — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a></li>
+      ["Hubungi", `<ul><li><strong>Teknikal dan kerjasama</strong>: Prof. Chen-Yu Chiang, National Taipei University — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a> · <a href="https://web.ntpu.edu.tw/~cychiang/" target="_blank" rel="noopener">web.ntpu.edu.tw/~cychiang</a></li>
 <li><strong>Pesakit memohon percubaan</strong>: Persatuan Penyakit Neuron Motor Taiwan.</li>
 <li><strong>Masalah perisian</strong>: e-mel fail log (callbell.log dalam folder program) bersama masa dan apa yang berlaku.</li></ul>
 <p>Status: versi calon dalam ujian lapangan; alat bantu memanggil, <strong>bukan peranti perubatan</strong>, tidak menggantikan jagaan dan pemantauan manusia. Terjemahan belum disemak penutur asli — sila laporkan kesilapan.</p>`]
@@ -149,7 +149,7 @@ const PAGES = {
 <li>Sa unang gamit, kailangan ng internet nang isang beses: pindutin ang button sa program para i-install ang driver ng control box.</li>
 <li>Kapag may bagong bersyon, may lalabas na abiso sa itaas ng program; pindutin ang “Download and install”. Hindi mabubura ang settings mo sa pag-upgrade.</li></ol>`],
       ["Proyekto at team", `<p>Suportado ng 2026 na proyektong “Eye-controlled call bell para sa MND Association”, kooperasyon ng <strong>National Taipei University</strong> (SMSPL Lab, Department of Communication Engineering) at ng <strong>Taiwan Motor Neuron Disease Association</strong>. Principal investigator: Prof. Chen-Yu Chiang (江振宇); nasa Chinese na bersyon ng pahinang ito ang buong listahan ng team.</p>`],
-      ["Contact", `<ul><li><strong>Teknikal at kooperasyon</strong>: Prof. Chen-Yu Chiang, National Taipei University — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a></li>
+      ["Contact", `<ul><li><strong>Teknikal at kooperasyon</strong>: Prof. Chen-Yu Chiang, National Taipei University — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a> · <a href="https://web.ntpu.edu.tw/~cychiang/" target="_blank" rel="noopener">web.ntpu.edu.tw/~cychiang</a></li>
 <li><strong>Pasyenteng mag-a-apply ng trial</strong>: Taiwan Motor Neuron Disease Association.</li>
 <li><strong>Problema sa software</strong>: i-email ang log file (callbell.log sa folder ng program) kasama ang oras at nangyari.</li></ul>
 <p>Status: release candidate na sinusubukan sa aktwal na gamit; assistive na pantawag ito, <strong>hindi medical device</strong>, at hindi pamalit sa pag-aalaga at pagbabantay ng tao. Hindi pa nasusuri ng native speaker ang mga salin — pakiulat ang mga mali.</p>`]
@@ -179,7 +179,7 @@ const PAGES = {
 <li>ครั้งแรกคอมพิวเตอร์ต้องต่ออินเทอร์เน็ตหนึ่งครั้ง: กดปุ่มในโปรแกรมเพื่อติดตั้งไดรเวอร์กล่องควบคุม</li>
 <li>เมื่อมีเวอร์ชันใหม่ โปรแกรมจะแจ้งด้านบน กด “ดาวน์โหลดและติดตั้ง” การอัปเกรดไม่ลบการตั้งค่าของคุณ</li></ol>`],
       ["โครงการและทีมงาน", `<p>สนับสนุนโดยโครงการปี 2026 “กริ่งเรียกควบคุมด้วยสายตาสำหรับสมาคม MND” ความร่วมมือระหว่าง<strong>มหาวิทยาลัยแห่งชาติไทเป</strong> (ห้องปฏิบัติการ SMSPL ภาควิชาวิศวกรรมการสื่อสาร) กับ<strong>สมาคมผู้ป่วยโรคเซลล์ประสาทสั่งการแห่งไต้หวัน</strong> หัวหน้าโครงการ: ศ. Chen-Yu Chiang (江振宇) รายชื่อทีมงานทั้งหมดอยู่ในหน้าภาษาจีน</p>`],
-      ["ติดต่อ", `<ul><li><strong>ด้านเทคนิคและความร่วมมือ</strong>: ศ. Chen-Yu Chiang มหาวิทยาลัยแห่งชาติไทเป — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a></li>
+      ["ติดต่อ", `<ul><li><strong>ด้านเทคนิคและความร่วมมือ</strong>: ศ. Chen-Yu Chiang มหาวิทยาลัยแห่งชาติไทเป — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a> · <a href="https://web.ntpu.edu.tw/~cychiang/" target="_blank" rel="noopener">web.ntpu.edu.tw/~cychiang</a></li>
 <li><strong>ผู้ป่วยสมัครทดลองใช้</strong>: สมาคมผู้ป่วยโรคเซลล์ประสาทสั่งการแห่งไต้หวัน</li>
 <li><strong>ปัญหาซอฟต์แวร์</strong>: ส่งอีเมลพร้อมไฟล์บันทึก (callbell.log ในโฟลเดอร์โปรแกรม) เวลา และเหตุการณ์</li></ul>
 <p>สถานะ: เวอร์ชันทดลองที่กำลังทดสอบใช้งานจริง เป็นอุปกรณ์ช่วยเรียกคน <strong>ไม่ใช่เครื่องมือแพทย์</strong> และไม่ทดแทนการดูแลและตรวจเยี่ยมโดยคน คำแปลยังไม่ผ่านการตรวจจากเจ้าของภาษา — โปรดแจ้งข้อผิดพลาด</p>`]
@@ -209,7 +209,7 @@ const PAGES = {
 <li>លើកដំបូង កុំព្យូទ័រត្រូវមានអ៊ីនធឺណិតម្ដង៖ ចុចប៊ូតុងក្នុងកម្មវិធីដើម្បីដំឡើងកម្មវិធីបញ្ជាប្រអប់បញ្ជា។</li>
 <li>ពេលមានកំណែថ្មី កម្មវិធីបង្ហាញការជូនដំណឹងនៅខាងលើ ចុច «ទាញយក និងដំឡើង»។ ការធ្វើបច្ចុប្បន្នភាពរក្សាការកំណត់របស់អ្នក។</li></ol>`],
       ["គម្រោង និងក្រុមការងារ", `<p>គាំទ្រដោយគម្រោងឆ្នាំ 2026 «កណ្ដឹងហៅបញ្ជាដោយភ្នែកសម្រាប់សមាគម MND» ជាកិច្ចសហការរវាង<strong>សាកលវិទ្យាល័យជាតិតៃប៉ិ</strong> (មន្ទីរពិសោធន៍ SMSPL នាយកដ្ឋានវិស្វកម្មទូរគមនាគមន៍) និង<strong>សមាគមអ្នកជំងឺជំងឺណឺរ៉ូនចលនានៃតៃវ៉ាន់</strong>។ ប្រធានគម្រោង៖ សាស្ត្រាចារ្យ Chen-Yu Chiang (江振宇) បញ្ជីក្រុមការងារពេញលេញមាននៅកំណែភាសាចិននៃទំព័រនេះ។</p>`],
-      ["ទំនាក់ទំនង", `<ul><li><strong>បច្ចេកទេស និងកិច្ចសហការ</strong>៖ សាស្ត្រាចារ្យ Chen-Yu Chiang សាកលវិទ្យាល័យជាតិតៃប៉ិ — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a></li>
+      ["ទំនាក់ទំនង", `<ul><li><strong>បច្ចេកទេស និងកិច្ចសហការ</strong>៖ សាស្ត្រាចារ្យ Chen-Yu Chiang សាកលវិទ្យាល័យជាតិតៃប៉ិ — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a> · <a href="https://web.ntpu.edu.tw/~cychiang/" target="_blank" rel="noopener">web.ntpu.edu.tw/~cychiang</a></li>
 <li><strong>អ្នកជំងឺស្នើសុំសាកល្បង</strong>៖ សមាគមអ្នកជំងឺជំងឺណឺរ៉ូនចលនានៃតៃវ៉ាន់។</li>
 <li><strong>បញ្ហាកម្មវិធី</strong>៖ ផ្ញើអ៊ីមែលជាមួយឯកសារកំណត់ហេតុ (callbell.log ក្នុងថតកម្មវិធី) ពេលវេលា និងអ្វីដែលបានកើតឡើង។</li></ul>
 <p>ស្ថានភាព៖ កំណែសាកល្បងកំពុងសាកល្បងជាក់ស្ដែង ជាឧបករណ៍ជំនួយហៅមនុស្ស <strong>មិនមែនឧបករណ៍វេជ្ជសាស្ត្រ</strong> មិនជំនួសការថែទាំ និងការត្រួតពិនិត្យដោយមនុស្សទេ។ ការបកប្រែមិនទាន់ត្រូវបានពិនិត្យដោយអ្នកនិយាយភាសាកំណើត — សូមរាយការណ៍កំហុស។</p>`]
@@ -239,7 +239,7 @@ const PAGES = {
 <li>ပထမအကြိမ် ကွန်ပျူတာ အင်တာနက် တစ်ကြိမ် လိုသည်— ပရိုဂရမ်ထဲက ခလုတ်ကို နှိပ်၍ ထိန်းချုပ်သေတ္တာ ဒရိုက်ဗာ သွင်းပါ။</li>
 <li>ဗားရှင်းအသစ် ရှိလျှင် ပရိုဂရမ် ထိပ်တွင် အသိပေးသည်၊ “ဒေါင်းလုဒ်လုပ်ပြီး သွင်း” ကို နှိပ်ပါ။ အဆင့်မြှင့်ခြင်းသည် ဆက်တင်များကို မဖျက်ပါ။</li></ol>`],
       ["စီမံကိန်းနှင့် အဖွဲ့", `<p>2026 ခုနှစ် “MND အသင်းအတွက် မျက်လုံးထိန်း ခေါ်ခေါင်းလောင်း” စီမံကိန်းက ထောက်ပံ့ပြီး <strong>အမျိုးသား တိုင်ပေ တက္ကသိုလ်</strong> (SMSPL ဓာတ်ခွဲခန်း၊ ဆက်သွယ်ရေး အင်ဂျင်နီယာဌာန) နှင့် <strong>ထိုင်ဝမ် မော်တာ နယူရွန် ရောဂါ အသင်း</strong> ပူးပေါင်းဆောင်ရွက်သည်။ အဓိက သုတေသီ— ပါမောက္ခ Chen-Yu Chiang (江振宇)၊ အဖွဲ့ စာရင်းအပြည့်အစုံကို ဤစာမျက်နှာ၏ တရုတ်ဘာသာ ဗားရှင်းတွင် ကြည့်ပါ။</p>`],
-      ["ဆက်သွယ်ရန်", `<ul><li><strong>နည်းပညာနှင့် ပူးပေါင်းဆောင်ရွက်မှု</strong>— ပါမောက္ခ Chen-Yu Chiang၊ အမျိုးသား တိုင်ပေ တက္ကသိုလ် — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a></li>
+      ["ဆက်သွယ်ရန်", `<ul><li><strong>နည်းပညာနှင့် ပူးပေါင်းဆောင်ရွက်မှု</strong>— ပါမောက္ခ Chen-Yu Chiang၊ အမျိုးသား တိုင်ပေ တက္ကသိုလ် — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a> · <a href="https://web.ntpu.edu.tw/~cychiang/" target="_blank" rel="noopener">web.ntpu.edu.tw/~cychiang</a></li>
 <li><strong>စမ်းသုံးရန် လျှောက်ထားသော လူနာများ</strong>— ထိုင်ဝမ် မော်တာ နယူရွန် ရောဂါ အသင်း။</li>
 <li><strong>ဆော့ဖ်ဝဲ ပြဿနာ</strong>— မှတ်တမ်းဖိုင် (ပရိုဂရမ် ဖိုင်တွဲထဲက callbell.log)၊ အချိန်နှင့် ဖြစ်ပျက်ချက်ကို အီးမေးလ် ပို့ပါ။</li></ul>
 <p>အခြေအနေ— လက်တွေ့ စမ်းသပ်ဆဲ ဗားရှင်း၊ လူခေါ်ရန် အထောက်အကူ ကိရိယာ ဖြစ်ပြီး <strong>ဆေးဘက်ဆိုင်ရာ ကိရိယာ မဟုတ်ပါ</strong>၊ လူ၏ ပြုစုစောင့်ရှောက်မှုနှင့် စစ်ဆေးမှုကို အစားမထိုးပါ။ ဘာသာပြန်ကို မိခင်ဘာသာစကား ပြောသူများ မစစ်ဆေးရသေးပါ — အမှားများကို သတင်းပို့ပါ။</p>`]
@@ -269,7 +269,7 @@ const PAGES = {
 <li>ຄັ້ງທຳອິດ ຄອມພິວເຕີຕ້ອງຕໍ່ອິນເຕີເນັດໜຶ່ງຄັ້ງ: ກົດປຸ່ມໃນໂປຣແກຣມເພື່ອຕິດຕັ້ງໄດຣເວີກ່ອງຄວບຄຸມ.</li>
 <li>ເມື່ອມີເວີຊັນໃໝ່ ໂປຣແກຣມຈະແຈ້ງຢູ່ເທິງ ກົດ “ດາວໂຫຼດແລະຕິດຕັ້ງ”. ການອັບເກຣດບໍ່ລຶບການຕັ້ງຄ່າຂອງທ່ານ.</li></ol>`],
       ["ໂຄງການແລະທີມງານ", `<p>ສະໜັບສະໜູນໂດຍໂຄງການປີ 2026 “ກະດິ່ງເອີ້ນຄວບຄຸມດ້ວຍສາຍຕາສຳລັບສະມາຄົມ MND” ຄວາມຮ່ວມມືລະຫວ່າງ<strong>ມະຫາວິທະຍາໄລແຫ່ງຊາດໄທເປ</strong> (ຫ້ອງທົດລອງ SMSPL ພາກວິຊາວິສະວະກຳການສື່ສານ) ກັບ<strong>ສະມາຄົມພະຍາດເຊລປະສາດສັ່ງການແຫ່ງໄຕ້ຫວັນ</strong>. ຫົວໜ້າໂຄງການ: ສຈ. Chen-Yu Chiang (江振宇); ລາຍຊື່ທີມງານເຕັມຢູ່ໃນໜ້າພາສາຈີນ.</p>`],
-      ["ຕິດຕໍ່", `<ul><li><strong>ດ້ານເຕັກນິກແລະຄວາມຮ່ວມມື</strong>: ສຈ. Chen-Yu Chiang ມະຫາວິທະຍາໄລແຫ່ງຊາດໄທເປ — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a></li>
+      ["ຕິດຕໍ່", `<ul><li><strong>ດ້ານເຕັກນິກແລະຄວາມຮ່ວມມື</strong>: ສຈ. Chen-Yu Chiang ມະຫາວິທະຍາໄລແຫ່ງຊາດໄທເປ — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a> · <a href="https://web.ntpu.edu.tw/~cychiang/" target="_blank" rel="noopener">web.ntpu.edu.tw/~cychiang</a></li>
 <li><strong>ຄົນເຈັບສະໝັກທົດລອງໃຊ້</strong>: ສະມາຄົມພະຍາດເຊລປະສາດສັ່ງການແຫ່ງໄຕ້ຫວັນ.</li>
 <li><strong>ບັນຫາຊອບແວ</strong>: ສົ່ງອີເມວພ້ອມໄຟລ໌ບັນທຶກ (callbell.log ໃນໂຟລເດີໂປຣແກຣມ) ເວລາ ແລະເຫດການ.</li></ul>
 <p>ສະຖານະ: ເວີຊັນທົດລອງທີ່ກຳລັງທົດສອບໃຊ້ແທ້; ເປັນອຸປະກອນຊ່ວຍເອີ້ນຄົນ <strong>ບໍ່ແມ່ນອຸປະກອນການແພດ</strong> ແລະບໍ່ທົດແທນການດູແລແລະການກວດຂອງຄົນ. ຄຳແປຍັງບໍ່ຜ່ານການກວດຈາກເຈົ້າຂອງພາສາ — ກະລຸນາແຈ້ງຂໍ້ຜິດພາດ.</p>`]
@@ -299,7 +299,7 @@ const PAGES = {
 <li>Dala uluk, komputadór presiza internet dala ida: hanehan butaun iha programa atu instala driver kaixa kontrolu.</li>
 <li>Bainhira iha versaun foun, programa hatudu avizu iha leten; hanehan “Download and install”. Atualizasaun la hamoos ita-nia konfigurasaun.</li></ol>`],
       ["Projetu no ekipa", `<p>Apoiu husi projetu 2026 “Sino bolu ho matan ba Asosiasaun MND”, kooperasaun entre <strong>National Taipei University</strong> (Laboratóriu SMSPL, Departamentu Enjeñaria Komunikasaun) no <strong>Asosiasaun Moras Neurón Motor Taiwan</strong>. Investigadór prinsipál: Prof. Chen-Yu Chiang (江振宇); lista ekipa kompletu iha versaun Xinés pájina ne'e.</p>`],
-      ["Kontaktu", `<ul><li><strong>Tékniku no kooperasaun</strong>: Prof. Chen-Yu Chiang, National Taipei University — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a></li>
+      ["Kontaktu", `<ul><li><strong>Tékniku no kooperasaun</strong>: Prof. Chen-Yu Chiang, National Taipei University — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a> · <a href="https://web.ntpu.edu.tw/~cychiang/" target="_blank" rel="noopener">web.ntpu.edu.tw/~cychiang</a></li>
 <li><strong>Moras-na'in husu koko</strong>: Asosiasaun Moras Neurón Motor Taiwan.</li>
 <li><strong>Problema software</strong>: haruka email ho ficheiru log (callbell.log iha pasta programa), oras no saida mak akontese.</li></ul>
 <p>Estadu: versaun kandidatu iha teste terenu; ekipamentu ajuda atu bolu, <strong>la'ós ekipamentu médiku</strong>, la troka kuidadu no vizita husi ema. Tradusaun seidauk revista husi ema nativu — favór relata sala.</p>`]
@@ -329,7 +329,7 @@ const PAGES = {
 <li>Na primeira utilização o computador precisa de internet uma vez: carregue no botão do programa para instalar o controlador da caixa de controlo.</li>
 <li>Quando houver uma versão nova, o programa mostra um aviso no topo; carregue em “Transferir e instalar”. A atualização mantém as suas definições.</li></ol>`],
       ["Projeto e equipa", `<p>Apoiado pelo projeto de 2026 “Campainha de chamada por olhar para a Associação de DNM”, uma cooperação entre a <strong>Universidade Nacional de Taipei</strong> (Laboratório SMSPL, Departamento de Engenharia de Comunicações) e a <strong>Associação Taiwanesa de Doença do Neurónio Motor</strong>. Investigador principal: Prof. Chen-Yu Chiang (江振宇); a equipa completa está na versão chinesa desta página.</p>`],
-      ["Contacto", `<ul><li><strong>Técnico e cooperação</strong>: Prof. Chen-Yu Chiang, Universidade Nacional de Taipei — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a></li>
+      ["Contacto", `<ul><li><strong>Técnico e cooperação</strong>: Prof. Chen-Yu Chiang, Universidade Nacional de Taipei — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a> · <a href="https://web.ntpu.edu.tw/~cychiang/" target="_blank" rel="noopener">web.ntpu.edu.tw/~cychiang</a></li>
 <li><strong>Doentes que queiram experimentar</strong>: Associação Taiwanesa de Doença do Neurónio Motor.</li>
 <li><strong>Problemas com o software</strong>: envie por e-mail o ficheiro de registo (callbell.log na pasta do programa), a hora e o que aconteceu.</li></ul>
 <p>Estado: versão candidata em testes no terreno; é um dispositivo de apoio à chamada, <strong>não é um dispositivo médico</strong> e não substitui os cuidados e a vigilância humana. As traduções não foram revistas por falantes nativos — agradecemos que comuniquem erros.</p>`]
