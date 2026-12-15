@@ -14,3 +14,9 @@ CRCL-Bell 紅外線非接觸式眼控叫人鈴的**網站**：
 - 舊網址 `https://cychiang-ntpu.github.io/calling_bell-releases/` 會自動轉到這裡。
 
 聯絡：江振宇 副教授 cychiang@mail.ntpu.edu.tw
+
+## 維護
+
+- `index.html`：中文完整版，一次顯示一頁（上方導覽列、☰ 清單、上一頁／下一頁），和說明書網頁版同一套做法；頁面就是裡面的 `<section class="page">`，清單、首頁卡片與頁尾連結都由它們自動產生。
+- `pages.js`：其他十一種語言的精簡單頁。
+- `manual/`：說明書。更新時執行 `python tools/sync_manual.py`，它會從主 repo 的 `docs/user/` 複製網頁版與 PDF，並加上「回 CRCL-Bell 網站」的連結。

@@ -258,7 +258,7 @@ body.quick .help .line { min-height: 28px; }
 <p class="lead">給家人和照護者查閱用。第一次使用，請先看另外那一張《快速開始》，照它做 7 步就可以用了。</p>
 
 <blockquote class="note">
-<p><strong class="tag">提示</strong> 這一本不用從頭看到尾。想做什麼，翻到那一章就好。電子檔的《快速開始》在這裡：<a href="QUICK_START.html">快速開始</a>。</p>
+<p><strong class="tag">提示</strong> 這一本不用從頭看到尾。想做什麼，翻到那一章就好。電子檔的《快速開始》在這裡：<a href="quick-start.html">快速開始</a>。</p>
 </blockquote>
 <div class="toc"><div class="toc-title">目錄</div><ol><li><span class="n">1</span><a href="#認識機器">認識機器</a></li><li><span class="n">2</span><a href="#安全注意事項">安全注意事項</a></li><li><span class="n">3</span><a href="#第一次架設">第一次架設</a></li><li><span class="n">4</span><a href="#每天使用">每天使用</a></li><li><span class="n">5</span><a href="#選叫人方式">選叫人方式</a></li><li><span class="n">6</span><a href="#設定喇叭">設定喇叭</a></li><li><span class="n">7</span><a href="#其他設定">其他設定</a></li><li><span class="n">8</span><a href="#連上網路和手機">連上網路和手機</a></li><li><span class="n">9</span><a href="#平常的照顧">平常的照顧</a></li><li><span class="n">10</span><a href="#出問題的時候">出問題的時候</a></li><li><span class="n">11</span><a href="#規格">規格</a></li><li><span class="n">12</span><a href="#維修與聯絡">維修與聯絡</a></li></ol></div><h2 id="認識機器"><span class="num">1</span><span>認識機器</span></h2>
 <h3 id="盒子裡有什麼">盒子裡有什麼</h3>
@@ -1478,4 +1478,21 @@ body.quick .help .line { min-height: 28px; }
   }
   addEventListener('hashchange', show); show();
 })();
-</script></body></html>
+</script><style>@media (max-width: 520px) { #bar .count { display: none; } }</style>
+<script>
+/* 網站加的：回 CRCL-Bell 網站（清單最後一項、導覽列右邊） */
+(function () {
+  var sheet = document.querySelector('#menu .sheet'), bar = document.querySelector('#bar .in');
+  if (sheet && sheet.children.length) {
+    var a = document.createElement('a'); a.href = '../'; a.className = 'home';
+    a.innerHTML = '<span class="n">\u2190</span><span>\u56de CRCL-Bell \u7db2\u7ad9</span>'; sheet.appendChild(a);
+  }
+  if (bar) {
+    var b = document.createElement('a'); b.href = '../'; b.textContent = '\u7db2\u7ad9';
+    b.setAttribute('aria-label', '\u56de CRCL-Bell \u7db2\u7ad9');
+    b.style.cssText = 'flex:none;color:#fff;font-size:.85rem;text-decoration:none;padding:8px 10px;border:1px solid rgba(255,255,255,.6);border-radius:8px';
+    bar.appendChild(b);
+  }
+})();
+</script>
+</body></html>
