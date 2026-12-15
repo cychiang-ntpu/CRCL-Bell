@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRCL-Bell 紅外線眼控叫人鈴</title>
+<meta name="description" content="CRCL-Bell：讓無法說話、無法動手的漸凍人病友，夜裡用「看」就能叫人。近紅外線、不碰病友、架設與練習都簡單的眼控叫人鈴。漸凍人協會贊助、國立臺北大學研發。">
+<meta property="og:title" content="CRCL-Bell 紅外線眼控叫人鈴">
+<meta property="og:description" content="讓無法說話、無法動手的漸凍人病友，夜裡用「看」就能叫人。漸凍人協會贊助、國立臺北大學研發。">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    --bg: #fbfaf7; --fg: #1f2328; --muted: #59636e; --line: #e3e0d8;
+    --accent: #0b6e4f; --accent-bg: #e6f3ee; --warn-bg: #fff6e0; --warn: #9a6700;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f1114; --fg: #e6e6e3; --muted: #9aa3ad; --line: #2a2f36;
+            --accent: #5fd0a4; --accent-bg: #12271f; --warn-bg: #2a2410; --warn: #e3b341; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 17px/1.7 system-ui, "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+  main { max-width: 820px; margin: 0 auto; padding: 24px 16px 64px; }
+  header { padding: 40px 0 24px; border-bottom: 1px solid var(--line); }
+  h1 { font-size: 2rem; line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 1.35rem; margin: 40px 0 10px; }
+  h3 { font-size: 1.05rem; margin: 20px 0 6px; }
+  p, li { margin: 0 0 10px; }
+  ul, ol { padding-left: 1.4em; }
+  a { color: var(--accent); }
+  .btn { display: inline-block; padding: 12px 20px; border-radius: 8px; background: var(--accent);
+         color: #fff; text-decoration: none; font-weight: 600; }
+  .btn:hover { filter: brightness(1.08); }
+  .download { background: var(--accent-bg); border: 1px solid var(--line); border-radius: 12px;
+              padding: 18px 20px; margin: 20px 0; }
+  .download .ver { font-family: ui-monospace, Consolas, monospace; color: var(--muted); }
+  .note { background: var(--warn-bg); border-left: 4px solid var(--warn); border-radius: 8px;
+          padding: 12px 16px; margin: 14px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 18px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { width: 9em; color: var(--muted); font-weight: 600; }
+  table.log th { font-family: ui-monospace, Consolas, monospace; white-space: nowrap; }
+  .steps li { margin-bottom: 8px; }
+  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
+  .en { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .en h2 { margin-top: 0; }
+  nav a { margin-right: 14px; display: inline-block; }
+  .lead { font-size: 1.15rem; margin: 6px 0 14px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 6px; }
+  .cta .btn { flex: 1 1 200px; text-align: center; }
+  .btn.ghost { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+  .card { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 14px 0; background: var(--accent-bg); }
+  .card h3 { margin-top: 0; }
+  .langbar { margin: 0 0 10px; }
+  .langbar select { font: inherit; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+  #page-i18n h2 { margin-top: 32px; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>CRCL-Bell 紅外線非接觸式眼控叫人鈴</h1>
+  <p class="langbar"><label for="lang">Language / 語言</label> <select id="lang" aria-label="language"></select></p>
+  <nav id="nav-zh">
+    <a href="#what">這是什麼</a><a href="#manual">怎麼用</a><a href="#who">怎麼取得</a>
+    <a href="#support">贊助與合作</a><a href="#team">計畫與團隊</a><a href="#contact">聯絡</a>
+    <a href="#how">運作原理</a><a href="#download">Windows 版下載</a><a href="#changelog">版本紀錄</a>
+  </nav>
+</header>
+
+<div id="page-zh">
+<p class="lead">讓無法說話、無法動手的漸凍人病友，夜裡用「看」就能叫人。</p>
+<p>CRCL-Bell 是由<strong>漸凍人協會贊助</strong>、國立臺北大學研發的眼控叫人鈴，目前由協會配給病友試用。</p>
+<div class="cta">
+  <a class="btn" href="#manual">看怎麼用</a>
+  <a class="btn" href="#contact">我需要這個，想聯絡</a>
+  <a class="btn ghost" href="#support">贊助後續研發</a>
+</div>
+
+<h2 id="what">這是什麼</h2>
+<p>漸凍人病友的身體會逐漸不再聽從指揮，說話與按鈴一天比一天費力，眼睛卻通常還能注視。白天身邊有人，還看得出需要；到了夜裡，家人也需要睡覺，病友想翻身、不舒服、想找人，常常只能等。我們做這個叫人鈴，就是為了夜晚：病友看一看燈，鈴聲就把人叫來。燈用的是近紅外線，只看得到三個微弱的紅色小點，不會照亮房間，誰的睡眠都不受打擾；那三個小點正好也是病友要注視的目標。架設時照著畫面的指示把鏡頭對準、調清楚就好，病友只要練習幾次「先看右邊的燈、再看左邊的燈」，很快就能上手，讓病友和家人都能安心睡一覺。</p>
+<ul>
+  <li>裝置是一個小盒子，夾在床邊或桌邊，放在病友眼前 50 到 70 公分處。盒子上有三顆近紅外線小燈（只看得到微弱的紅點）與一顆攝影機。</li>
+  <li>病友<strong>依序注視</strong>小燈（預設先看右邊、再看左邊，每顆約一秒），電腦就響鈴叫人。看錯順序或只是隨便看一眼不會響。</li>
+  <li>不碰病友、不用貼任何東西，換一個人也能直接用。</li>
+  <li>一台 Windows 電腦加這個盒子就能跑。</li>
+  <li>另外有<strong>不必接電腦的獨立版</strong>（Raspberry Pi 4，插電就跑，用手機或機器上的小觸控螢幕操作），以及支援自動對焦攝影機的下一版軟體（1.1），都還在試用與測試中，尚未提供下載。</li>
+</ul>
+
+<h2 id="manual">怎麼用（說明書）</h2>
+<p>給家屬與照護者看的說明書，對象是不必接電腦的<strong>獨立版</strong>（Raspberry Pi 4 加小觸控螢幕）。用手機直接點開就能看，不用下載。</p>
+<p><a class="btn" href="manual/quick-start.html">快速開始（7 步裝好）</a></p>
+<p><a class="btn" href="manual/user-guide.html">簡易使用手冊（完整版）</a></p>
+<ul>
+  <li><strong>第一次用</strong>：只看「快速開始」就可以開始用。</li>
+  <li><strong>想查東西</strong>：「簡易使用手冊」分 12 章，按左上角的 ☰ 可以跳到任何一章（換叫人方式、接藍牙喇叭、用手機看、出問題的時候）。</li>
+  <li><strong>要印出來</strong>：<a href="manual/quick-start.pdf">快速開始 PDF</a>（A4 一張正反兩面）、<a href="manual/user-guide.pdf">簡易使用手冊 PDF</a>（A4，31 頁）。</li>
+</ul>
+<div class="note">獨立版還在試用中，說明書會跟著機器更新；內容以隨機器拿到的版本為準。</div>
+
+<h2 id="who">給誰用、怎麼取得</h2>
+<p>這套系統是為<strong>社團法人中華民國運動神經元疾病病友協會</strong>（漸凍人協會）的病友開發的，第一批成品由協會配給有需要的病友試用。</p>
+<ul>
+  <li><strong>病友與家屬</strong>：請透過協會聯繫申請試用；協會會安排裝置、教學與回饋收集。</li>
+  <li><strong>其他照護單位、有類似需要的人或研究者</strong>：歡迎來信討論（見<a href="#contact">聯絡</a>）。裝置目前只提供給協會的病友試用，尚未對外提供。</li>
+  <li><strong>Windows 版軟體</strong>：在本頁的<a href="#download">下載</a>一節，沒有裝置也可以先裝起來看介面。</li>
+</ul>
+
+<h2 id="support">贊助與合作</h2>
+<p>CRCL-Bell 能做到今天，是因為<strong>社團法人中華民國運動神經元疾病病友協會（漸凍人協會）贊助</strong>了這個研發計畫。計畫在 2026 年底告一段落，但要讓更多病友真的用得安心，還有不少事要做，我們希望找到願意一起支持的人與單位：</p>
+<ul>
+  <li><strong>安全檢測</strong>：把整機送第三方檢測單位，取得紅外線光生物安全報告。</li>
+  <li><strong>多做幾台</strong>：製作更多裝置，讓更多病友試用。</li>
+  <li><strong>繼續改進</strong>：依病友與家屬的回饋修正，例如接線更牢靠、和眼控溝通輔具一起用時互不干擾。</li>
+  <li><strong>長期維護</strong>：軟體更新、維修與教學，讓交到病友家的機器一直能用。</li>
+</ul>
+<div class="card">
+  <h3>想贊助、捐助零件或經費，或想合作</h3>
+  <p style="margin:0">請來信與計畫主持人江振宇副教授聯絡：<a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a>。企業、基金會、個人都歡迎，我們會說明目前的需要與經費的用途。</p>
+</div>
+
+<h2 id="team">計畫與團隊</h2>
+<p>CRCL-Bell 來自<strong>「漸凍人協會眼控叫人鈴研發計畫」</strong>（2026 年）：由漸凍人協會贊助、國立臺北大學執行，目標是把實驗室的雛形做成病友可以實際使用、協會日後能自行維運與再製的成品。</p>
+<table>
+  <tr><th>執行單位</th><td>國立臺北大學 通訊工程學系 SMSPL 實驗室</td></tr>
+  <tr><th>贊助與合作單位</th><td>社團法人中華民國運動神經元疾病病友協會</td></tr>
+  <tr><th>計畫主持人</th><td>江振宇 副教授</td></tr>
+  <tr><th>協同主持人</th><td>李忠益 副教授</td></tr>
+  <tr><th>主要研發人員</th><td>林恭緯、洪子軒、盧穎良、王韋智、汪澤天</td></tr>
+</table>
+<p>CRCL-Bell 這個名字與技術基礎來自林恭緯同學的碩士論文（主動照明與反光點幾何驗證、瞳孔定位），本期工作把它做成一體式硬體、一般人能安裝的軟體、多國語言介面與可再製的文件。</p>
+
+<h2 id="contact">聯絡</h2>
+<ul>
+  <li><strong>病友與家屬想申請試用</strong>：請洽漸凍人協會（社團法人中華民國運動神經元疾病病友協會）。</li>
+  <li><strong>有類似的需要、想了解能不能用</strong>：歡迎直接來信，告訴我們使用的人的狀況。</li>
+  <li><strong>贊助、技術與合作</strong>：江振宇 副教授，國立臺北大學通訊工程學系 — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a></li>
+  <li><strong>軟體問題回報</strong>：請附上程式安裝資料夾裡的紀錄檔（callbell.log）與發生的時間、情況，寄到上面的信箱。</li>
+</ul>
+
+<h2 id="how">怎麼運作</h2>
+<ol class="steps">
+  <li>盒子上三顆紅外線 LED 排成倒三角形，由控制板輪流點亮。</li>
+  <li>攝影機每秒拍數十到一百多張，相鄰兩張相減，只留下「這一張亮、上一張暗」的地方，就是三顆燈在角膜上的反光點。</li>
+  <li>三個反光點拼成一個小三角形；同時用霍夫圓偵測找出瞳孔。</li>
+  <li>瞳孔中心最靠近哪一個反光點，病友就是在看哪一顆燈。連續約一秒都看同一顆才算數。</li>
+  <li>依設定的順序（例如右→左）看完，就響鈴；幾秒內沒看完下一步會自動取消，避免誤響。</li>
+</ol>
+<p>程式是純 C 寫的原生 Windows 程式，不需要安裝其他軟體；介面有繁體中文、英文、越南文、印尼文、馬來文、菲律賓文、泰文、高棉文、緬甸文、寮文十種語言，涵蓋東南亞主要國家，照顧外籍看護的需求。</p>
+<h3>紅外線安全</h3>
+<p>裝置使用近紅外線 LED（與電視遙控器同一類的光，只看得到微弱的紅點）。團隊目前只做了<strong>依零件規格的初步估算與自行量測</strong>，結果顯示在設計的使用距離（50 到 70 公分）下，曝露量低於國際標準 IEC 62471 的限值；<strong>這還不是正式的安全認證</strong>，整機送第三方檢測單位出具光生物安全報告的工作正在規劃中，尚未完成。</p>
+<p>在正式報告出來之前，請務必遵守：裝置放在 50 到 70 公分處，不要靠得更近；不要把眼睛貼近小燈直視；每次使用的時間不要超過需要；若眼睛疲勞、乾澀、不舒服或有任何疑慮，請立刻停止使用並告知團隊。有眼疾、剛做過眼部手術或對光敏感的人，使用前請先詢問醫師。</p>
+
+<h2 id="download">Windows 版軟體下載</h2>
+<div class="download">
+  <p><strong>Windows 版軟體</strong> <span class="ver" id="ver">（讀取版本中…）</span></p>
+  <p><a class="btn" id="dl" href="https://github.com/cychiang-ntpu/calling_bell-releases/releases">下載安裝檔</a>
+     &nbsp; <a href="https://github.com/cychiang-ntpu/calling_bell-releases/releases">所有版本與發布說明</a></p>
+  <p style="margin:0;color:var(--muted)">裝好之後有新版本時，程式會自己在畫面上提示，按一下就更新。沒有裝置也可以先裝起來看介面。</p>
+</div>
+
+<h3 id="install">安裝 Windows 版</h3>
+<p>需求：Windows 10 或 11（64 位元）的筆電或桌機，兩個空的 USB 孔（攝影機與控制線各一），喇叭可以出聲。安裝不需要系統管理員密碼。</p>
+<ol class="steps">
+  <li>用上面的按鈕下載安裝檔並執行。</li>
+  <li><strong>出現藍色「Windows 已保護您的電腦」</strong>：確認發行者是「Chen-Yu Chiang」後，按「其他資訊」→「仍要執行」。新版剛發布的頭幾週可能會出現，之後就不會。</li>
+  <li>第一次使用時電腦要連上網路一次，在程式裡按一個按鈕安裝控制盒的驅動程式。</li>
+  <li>之後有新版本時，程式啟動後會在畫面最上方提示，按「下載並安裝」即可。升級不會覆蓋你調好的設定。</li>
+</ol>
+<div class="note">從 v1.0.0 起，安裝檔有數位簽章（發行者 Chen-Yu Chiang，SSL.com 核發）。如果 Windows 顯示的發行者不是這個名字，或顯示「未知的發行者」，請不要安裝。下載請認明本頁與 GitHub 的 Releases。</div>
+
+<h2 id="changelog">版本紀錄</h2>
+<p>只列使用者看得到的變化。v1.0.0 是第一個正式版；之前帶 rc 的是候選版。</p>
+<table class="log">
+  <tr><th>v1.0.0</th><td>2026-11-07 — 第一個正式版，目前提供下載的版本。安裝檔有數位簽章，Windows 11 的 Smart App Control 不再封鎖。自訂叫人順序最多 16 步；響鈴時會關掉擋住的視窗，「關閉響鈴」一定按得到；瀏覽器是緬甸文或寮文時介面自動切換。Raspberry Pi 4 版加入 3.5 吋觸控屏。已安裝 rc 版的電腦會收到更新提示。</td></tr>
+  <tr><th>v1.0.0-rc.14</th><td>2026-11-03 — 整理安裝檔，功能與先前相同。</td></tr>
+  <tr><th>v1.0.0-rc.13</th><td>2026-11-03 — 手機看畫面時不再累積落後，連線中斷會提示並自動重連；統計分開顯示判定與預覽的幀率。Raspberry Pi 版可在手機上配對藍牙喇叭，修正鈴聲太小，控制盒沒回應時會警報並自動恢復。</td></tr>
+  <tr><th>v1.0.0-rc.12</th><td>2026-11-02 — 開箱導覽改成每次開啟都顯示，可勾選「下次不要再顯示」，想重看可以按「?」。Raspberry Pi 版修正鈴聲不響的問題。</td></tr>
+  <tr><th>v1.0.0-rc.11</th><td>2026-11-02 — 新增開箱導覽：第一次開啟時一步一步帶照護者接線、對準、調清楚並試叫一次，之後可從「?」重看。Windows 新安裝預設開產品版。升級時攝影機設定會換成新的預設值（Windows 為 YUY2、曝光 -7），只換一次，調過的機器請再確認。</td></tr>
+  <tr><th>v1.0.0-rc.10</th><td>2026-11-02 — 資安修正，建議更新：擋掉別的網頁連上程式、關掉響鈴的漏洞。對焦提示改成對照護者說，只分清楚與不清楚，戴不戴眼鏡都適用，也不再遮住眼睛畫面；小通知不再蓋住大按鈕；手機與平板直立時畫面與螢幕同寬。Windows 預設改為 YUY2、曝光 -7（已安裝的機器維持原設定）。Raspberry Pi 4 版目前要從原始碼安裝，安裝檔仍只有 Windows。</td></tr>
+  <tr><th>v1.0.0-rc.9</th><td>2026-10-28 — 產品版多了「叫人設定」：畫面上常駐顯示目前的叫人方式（以病友的角度看），點它就能用圖選八種方式或自己排順序、調「幾秒內要看下一顆」、調靈敏度、一鍵依這位病友的瞳孔大小調整。瞳孔改成只在三顆燈附近找，判定更準、速度快兩到三倍。介面新增緬甸文、寮文。修正：「顯示偵測標示」啟動時勾著卻不畫。</td></tr>
+  <tr><th>v1.0.0-rc.8</th><td>2026-10-25 — 只有版本號，用來驗證自動更新整條流程。</td></tr>
+  <tr><th>v1.0.0-rc.7</th><td>2026-10-25 — 修正：rc.6 的更新提示在畫面上出不來。裝了 rc.6 的機器請手動裝這一版，之後就會自動提示。</td></tr>
+  <tr><th>v1.0.0-rc.6</th><td>2026-10-25 — 自動更新：啟動後與每天一次檢查新版本，有新版在畫面上方提示，按「下載並安裝」即可；「關於」裡可以關掉。</td></tr>
+  <tr><th>v1.0.0-rc.5</th><td>2026-10-21 — 有一點糊焦的影像也能用：瞳孔與反光點的偵測改進，開發版多了「瞳孔半徑」「敏感度」滑桿；畫面可顯示偵測標示（綠圈＝瞳孔、黃線＝三顆燈、白點＝反光點）。</td></tr>
+  <tr><th>v1.0.0-rc.4</th><td>2026-10-19 — 開發版可以錄影與逐幀重播（除錯用）；「⇄」切換病友視角；紅外線燈可持續點亮做檢測（5 分鐘自動恢復）；卡片可拖曳排版。修正：「觸發序列」的套用從未生效。</td></tr>
+  <tr><th>v1.0.0-rc.2</th><td>2026-10-14 — 看了第一顆燈後幾秒內沒看第二顆會自動取消，避免誤響；攝影機或控制盒拔掉時發出警報；監測中電腦不會自動睡眠；距離與對焦的三點校正；控制盒驅動一鍵安裝改善。</td></tr>
+  <tr><th>v1.0.0-rc.1</th><td>2026-10-04 — 第一個候選版：功能齊全，交協會實地測試。</td></tr>
+</table>
+<p style="color:var(--muted)">完整的技術說明與每一版的細目在 <a href="https://github.com/cychiang-ntpu/calling_bell-releases/releases">Releases</a>。</p>
+
+<h2>現況與聲明</h2>
+<ul>
+  <li>目前提供下載的 v1.0.0 是第一個<strong>正式版</strong>，裝置正在協會的實地測試中；驗收目標為觸發正確率高於 90%、誤響低於每小時 0.2 次，尚待以交付的成品實際驗證。</li>
+  <li>本系統是輔助溝通的叫人工具，<strong>不是醫療器材</strong>，不能取代人員的照護與巡視。</li>
+  <li>紅外線安全性目前只有團隊的初步估算與量測，<strong>尚未取得第三方檢測報告</strong>；使用時請遵守上方的距離與時間建議。</li>
+</ul>
+
+</div>
+
+<div id="page-i18n" hidden></div>
+
+<footer>國立臺北大學通訊工程學系 SMSPL 實驗室 × 社團法人中華民國運動神經元疾病病友協會 · 漸凍人協會贊助 · 安裝檔與發布說明在 <a href="https://github.com/cychiang-ntpu/calling_bell-releases/releases">GitHub</a></footer>
+</main>
+<script src="pages.js"></script>
+<script>
+/*
+ * 語言切換：zh-TW 是 index.html 裡的完整版，其餘語言從 pages.js 渲染精簡版。
+ * 預設跟瀏覽器語言；選過的記在 localStorage。
+ */
+(() => {
+  const H1 = document.querySelector('header h1');
+  const ZH_TITLE = H1.textContent;
+  const sel = document.getElementById('lang');
+  const codes = ['zh-TW'].concat(Object.keys(PAGES));
+  for (const c of codes) {
+    const o = document.createElement('option'); o.value = c;
+    o.textContent = c === 'zh-TW' ? '繁體中文' : PAGES[c].name; sel.appendChild(o);
+  }
+  function esc(t) { return t.replace(/[&<>]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[ch])); }
+  function render(code) {
+    const zh = code === 'zh-TW';
+    document.documentElement.lang = zh ? 'zh-Hant' : code;
+    document.getElementById('page-zh').hidden = !zh;
+    document.getElementById('nav-zh').hidden = !zh;
+    const box = document.getElementById('page-i18n');
+    box.hidden = zh;
+    if (zh) { H1.textContent = ZH_TITLE; return; }
+    const P = PAGES[code];
+    H1.textContent = P.title;
+    let html = `<div class="download"><p><strong>${esc(P.download)}</strong> <span class="ver" id="ver2"></span></p>
+<p><a class="btn" id="dl2" href="https://github.com/cychiang-ntpu/calling_bell-releases/releases">${esc(P.download_btn)}</a>
+ &nbsp; <a href="https://github.com/cychiang-ntpu/calling_bell-releases/releases">${esc(P.releases)}</a></p></div>`;
+    for (const [h, body] of P.sections) html += `<h2>${esc(h)}</h2>${body}`;
+    html += `<p style="color:var(--muted)"><a href="#" data-zh="1">繁體中文完整版（含版本紀錄）</a></p>`;
+    box.innerHTML = html;
+    box.querySelector('[data-zh]').onclick = (e) => { e.preventDefault(); sel.value = 'zh-TW'; apply('zh-TW'); };
+    if (window.__latest) fillLatest(window.__latest);
+  }
+  function apply(code) { render(code); try { localStorage.setItem('crcl.lang', code); } catch (e) {} }
+  sel.onchange = () => apply(sel.value);
+  // 預設語言：記住的 → 瀏覽器的 → 中文
+  let code = null;
+  try { code = localStorage.getItem('crcl.lang'); } catch (e) {}
+  if (!code || !codes.includes(code)) {
+    const nav = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+    const map = { zh: 'zh-TW', en: 'en', vi: 'vi', id: 'id', ms: 'ms', fil: 'fil', tl: 'fil', th: 'th', km: 'km', my: 'my', lo: 'lo', tet: 'tet', pt: 'pt' };
+    code = map[nav.split('-')[0]] || 'zh-TW';
+  }
+  sel.value = code; render(code);
+  window.fillLatest = (rel) => {
+    const asset = rel.assets.find(a => a.name.endsWith('.exe'));
+    const v = document.getElementById('ver2'), d = document.getElementById('dl2');
+    if (v) v.textContent = rel.tag_name + ' · ' + new Date(rel.published_at).toLocaleDateString() + ' · ' + (asset.size / 1048576).toFixed(1) + ' MB';
+    if (d) d.href = asset.browser_download_url;
+  };
+})();
+</script>
+<script>
+/* 最新版本與下載連結：直接問 GitHub 的 Releases（包含候選版）。失敗就維持指到 Releases 頁。 */
+(async () => {
+  try {
+    const r = await fetch('https://api.github.com/repos/cychiang-ntpu/calling_bell-releases/releases?per_page=10');
+    const list = await r.json();
+    const rel = list.find(x => !x.draft && x.assets.some(a => a.name.endsWith('.exe')));
+    if (!rel) return;
+    const asset = rel.assets.find(a => a.name.endsWith('.exe'));
+    document.getElementById('ver').textContent = rel.tag_name + (rel.prerelease ? '（候選版）' : '') +
+      '，' + new Date(rel.published_at).toLocaleDateString('zh-TW') + '，' + (asset.size / 1048576).toFixed(1) + ' MB';
+    const dl = document.getElementById('dl');
+    dl.href = asset.browser_download_url;
+    dl.textContent = '下載 ' + rel.tag_name + ' 安裝檔';
+    window.__latest = rel; if (window.fillLatest) window.fillLatest(rel);
+  } catch (e) {
+    document.getElementById('ver').textContent = '';
+  }
+})();
+</script>
+</body>
+</html>

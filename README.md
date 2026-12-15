@@ -1,0 +1,16 @@
+# CRCL-Bell
+
+CRCL-Bell 紅外線非接觸式眼控叫人鈴的**網站**：
+**https://cychiang-ntpu.github.io/CRCL-Bell/**
+
+讓無法說話、無法動手的漸凍人病友，夜裡用「看」就能叫人。由社團法人中華民國運動神經元疾病病友協會（漸凍人協會）贊助、國立臺北大學通訊工程學系 SMSPL 實驗室研發。
+
+這個 repo 只有網站，給開發者的說明：
+
+- **網站**：`index.html`（GitHub Pages，main 分支根目錄）。中文完整版在 `index.html`，其餘十一種語言的精簡版在 `pages.js`。
+- **說明書**：`manual/` 底下是獨立版（Raspberry Pi 4）的《快速開始》與《簡易使用手冊》，各有手機網頁版（.html，單一檔案、圖都包在裡面）與 A4 的 PDF。它們由私有 repo 的 `docs/user/` 用 `tools/report/make_pdf.py` 產生後複製過來，**不要在這裡直接改**。
+- **安裝檔不在這裡**：Windows 版的安裝檔與程式的自動更新都在 [cychiang-ntpu/calling_bell-releases](https://github.com/cychiang-ntpu/calling_bell-releases) 的 Releases；首頁的下載按鈕用 JavaScript 讀那邊的 API 顯示最新版本。那個 repo 的名字**不能改**，已安裝的程式靠它找新版。
+- **網站的「版本紀錄」是手寫的**（`index.html` 的 changelog 一節）：每版發布後補一列，只寫使用者看得到的變化。
+- 舊網址 `https://cychiang-ntpu.github.io/calling_bell-releases/` 會自動轉到這裡。
+
+聯絡：江振宇 副教授 cychiang@mail.ntpu.edu.tw
