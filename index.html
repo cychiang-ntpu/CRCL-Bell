@@ -115,6 +115,10 @@
   .fcols b { display: block; color: var(--fg); margin-bottom: 2px; }
   .fcols a { display: block; padding: 6px 0; text-decoration: none; }
   @media (min-width: 620px) { .feats, .fcols { grid-template-columns: repeat(3, 1fr); } .go { grid-template-columns: 1fr 1fr; } }
+  figure.photo { margin: 16px auto; max-width: 440px; }
+  figure.photo img { display: block; width: 100%; border-radius: 12px; border: 1px solid var(--line); }
+  figure.photo.wide { max-width: 560px; }
+  figure.photo figcaption { font-size: .9rem; line-height: 1.5; color: var(--muted); padding: 6px 2px 0; }
   .download { background: var(--accent-bg); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin: 20px 0; }
   .download .ver { font-family: ui-monospace, Consolas, monospace; color: var(--muted); font-size: .92rem; }
   .download .btn { margin: 0 8px 8px 0; }
@@ -168,8 +172,8 @@
 <p class="lead">讓無法說話、無法動手的漸凍人病友，夜裡用「看」就能叫人。</p>
 <p>CRCL-Bell 是由<strong>漸凍人協會贊助</strong>、國立臺北大學研發的眼控叫人鈴，目前由協會配給病友試用。</p>
 </div>
-<figure><img src="img/scene.png" width="1200" height="760" alt="病友躺在床上，感測器夾在床邊的支架上，正對著臉">
-<figcaption>感測器夾在床邊，正對病友的臉，距離 40 到 60 公分。</figcaption></figure>
+<figure><img src="img/windows-setup.jpg" width="1050" height="1400" alt="白色的感測器用支架夾在桌邊，兩條 USB 線接到一台筆電，筆電上開著操作畫面">
+<figcaption>實機：感測器用支架夾在床邊或桌邊。照片是接筆電的 Windows 版。</figcaption></figure>
 </div>
 <div class="cta">
   <a class="btn" href="#manual">看怎麼用</a>
@@ -258,6 +262,8 @@
 
 <section class="page" id="what" data-blurb="為什麼做它、它怎麼幫上忙" data-title="這是什麼">
 <h2>這是什麼</h2>
+<figure class="photo wide"><img src="img/scene.png" width="1200" height="760" alt="病友躺在床上，感測器夾在床邊的支架上，正對著臉">
+<figcaption>感測器夾在床邊，正對病友的臉，距離 40 到 60 公分。</figcaption></figure>
 <p>漸凍人病友的身體會逐漸不再聽從指揮，說話與按鈴一天比一天費力，眼睛卻通常還能注視。白天身邊有人，還看得出需要；到了夜裡，家人也需要睡覺，病友想翻身、不舒服、想找人，常常只能等。我們做這個叫人鈴，就是為了夜晚：病友看一看燈，鈴聲就把人叫來。燈用的是近紅外線，只看得到三個微弱的紅色小點，不會照亮房間，誰的睡眠都不受打擾；那三個小點正好也是病友要注視的目標。架設時照著畫面的指示把鏡頭對準、調清楚就好，病友只要練習幾次「先看右邊的燈、再看左邊的燈」，很快就能上手，讓病友和家人都能安心睡一覺。</p>
 <ul>
   <li>裝置是一個小盒子，夾在床邊或桌邊，放在病友眼前 40 到 60 公分處。盒子上有三顆近紅外線小燈（只看得到微弱的紅點）與一顆攝影機。</li>
