@@ -17,7 +17,7 @@ const PAGES = {
 <li>One Windows computer plus the box is all it needs.</li></ul>`],
       ["Who it is for and how to get it", `<p>It was developed for the patients of the <strong>Taiwan Motor Neuron Disease Association</strong>. The first units are lent to patients through the Association.</p>
 <ul><li><strong>Patients and families</strong>: contact the Association to apply for a trial; they arrange the device, training and feedback.</li>
-<li><strong>Other care organisations or researchers</strong>: write to us (see Contact). This is still a release candidate under field testing and is not yet generally available.</li>
+<li><strong>Other care organisations or researchers</strong>: write to us (see Contact). The device is still under field testing and is not yet generally available.</li>
 <li><strong>Software</strong>: use the download button above. It opens without the box, so you can look at the interface first.</li></ul>`],
       ["How it works", `<p>The three infrared lights flash in turn. The camera subtracts each picture from the previous one, leaving only the three reflections of the lights on the cornea; they form a small triangle. The pupil is found with a circle detector. Whichever reflection the pupil centre is closest to is the light being watched; it must be watched for about one second to count. When the lights are watched in the set order, the bell rings; if the next light is not watched within a few seconds, the attempt is cancelled to avoid false alarms.</p>
 <p>The program is a native Windows program in ten interface languages: Traditional Chinese, English, Vietnamese, Indonesian, Malay, Filipino, Thai, Khmer, Burmese and Lao.</p>`],
@@ -28,11 +28,16 @@ const PAGES = {
 <li>If a blue “Windows protected your PC” screen appears: click <strong>More info → Run anyway</strong>.</li>
 <li>The first time, the computer needs internet once: press the button in the program to install the control-box driver.</li>
 <li>When a new version exists, the program shows a notice at the top; press “Download and install”. Upgrading keeps your settings.</li></ol>`],
+      ["New in version 1.1.0 (16 December 2026)", `<ul><li>Works with a 5 MP autofocus camera: the program finds the eyes by itself, so there is no focus ring to adjust; one eye is enough to call, and it can be set up while the patient's eyes are closed.</li>
+<li>Twelve bell sounds to choose from.</li>
+<li>Fixed: the bell could not be turned off when the camera or the control box stopped responding.</li>
+<li><strong>Please note</strong>: while “Save video around each ring” is on (the default), this computer stores images of the patient — 10 seconds before and 5 seconds after each bell (the last 50), plus one photo every 5 seconds (about the last 8 hours). They stay on this computer and are never uploaded; they are used to find the cause of false alarms. You can turn this off in the settings.</li>
+<li>Computers with version 1.0.0 will show an update notice.</li></ul>`],
       ["Project and team", `<p>Supported by the 2026 project “Eye-controlled call bell for the MND Association”, a cooperation between <strong>National Taipei University</strong> (SMSPL Lab, Department of Communication Engineering) and the <strong>Taiwan Motor Neuron Disease Association</strong>. Principal investigator: Prof. Chen-Yu Chiang; the full team is listed in the Chinese version of this page.</p>`],
       ["Contact", `<ul><li><strong>Technical and cooperation</strong>: Prof. Chen-Yu Chiang, National Taipei University — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a> · <a href="https://web.ntpu.edu.tw/~cychiang/" target="_blank" rel="noopener">web.ntpu.edu.tw/~cychiang</a></li>
 <li><strong>Patients applying for a trial</strong>: the Taiwan Motor Neuron Disease Association.</li>
 <li><strong>Software problems</strong>: e-mail the log file (callbell.log in the program folder) with the time and what happened.</li></ul>
-<p>Status: release candidate under field testing; it is an assistive call device, <strong>not a medical device</strong>, and does not replace human care and checks. Translations have not been reviewed by native speakers — please report mistakes.</p>`]
+<p>Status: the software is at version 1.1.0; the device is still under field testing; it is an assistive call device, <strong>not a medical device</strong>, and does not replace human care and checks. Translations have not been reviewed by native speakers — please report mistakes.</p>`]
     ]
   },
   "vi": {
@@ -47,7 +52,7 @@ const PAGES = {
 <li>Chỉ cần một máy tính Windows và hộp này.</li></ul>`],
       ["Dành cho ai, lấy ở đâu", `<p>Hệ thống được phát triển cho người bệnh của <strong>Hiệp hội bệnh nhân bệnh thần kinh vận động Đài Loan</strong> (hiệp hội xơ cứng teo cơ). Những bộ đầu tiên được Hiệp hội cho người bệnh mượn dùng thử.</p>
 <ul><li><strong>Người bệnh và gia đình</strong>: liên hệ Hiệp hội để đăng ký dùng thử; Hiệp hội sắp xếp thiết bị, hướng dẫn và thu nhận ý kiến.</li>
-<li><strong>Cơ sở chăm sóc hoặc nhà nghiên cứu khác</strong>: viết thư cho chúng tôi (xem Liên hệ). Đây vẫn là bản thử nghiệm đang được dùng thử thực tế, chưa cung cấp rộng rãi.</li>
+<li><strong>Cơ sở chăm sóc hoặc nhà nghiên cứu khác</strong>: viết thư cho chúng tôi (xem Liên hệ). Thiết bị vẫn đang được dùng thử thực tế, chưa cung cấp rộng rãi.</li>
 <li><strong>Phần mềm</strong>: bấm nút tải ở trên. Không có hộp vẫn mở được để xem giao diện.</li></ul>`],
       ["Hoạt động thế nào", `<p>Ba đèn hồng ngoại nháy lần lượt. Camera trừ mỗi ảnh với ảnh trước, chỉ còn lại ba điểm phản chiếu của đèn trên giác mạc, tạo thành một tam giác nhỏ. Đồng tử được tìm bằng thuật toán nhận dạng hình tròn. Tâm đồng tử gần điểm phản chiếu nào thì người bệnh đang nhìn đèn đó; phải nhìn khoảng một giây mới tính. Nhìn đúng thứ tự thì chuông reo; nếu trong vài giây không nhìn đèn tiếp theo thì lần đó bị hủy để tránh reo nhầm.</p>
 <p>Chương trình chạy trực tiếp trên Windows, giao diện có mười ngôn ngữ: tiếng Trung phồn thể, Anh, Việt, Indonesia, Mã Lai, Philippines, Thái, Khmer, Miến Điện và Lào.</p>`],
@@ -58,11 +63,16 @@ const PAGES = {
 <li>Nếu hiện màn hình xanh “Windows đã bảo vệ PC của bạn”: bấm <strong>Thông tin khác → Vẫn chạy</strong>.</li>
 <li>Lần đầu dùng, máy cần có internet một lần: bấm nút trong chương trình để cài driver hộp điều khiển.</li>
 <li>Khi có phiên bản mới, chương trình báo ở đầu màn hình; bấm “Tải và cài đặt”. Nâng cấp không làm mất cài đặt của bạn.</li></ol>`],
+      ["Điểm mới trong phiên bản 1.1.0 (16/12/2026)", `<ul><li>Dùng được với camera 5 MP tự lấy nét: chương trình tự tìm mắt, không cần vặn vòng lấy nét; chỉ một mắt cũng gọi được, và có thể lắp đặt khi người bệnh đang nhắm mắt.</li>
+<li>Có mười hai kiểu chuông để chọn.</li>
+<li>Đã sửa: không tắt được chuông khi camera hoặc hộp điều khiển ngừng phản hồi.</li>
+<li><strong>Xin lưu ý</strong>: khi mục “Lưu video quanh mỗi lần chuông” đang bật (mặc định), máy tính này lưu hình ảnh của người bệnh — 10 giây trước và 5 giây sau mỗi lần chuông reo (50 lần gần nhất), cộng với mỗi 5 giây một ảnh (khoảng 8 giờ gần nhất). Hình ảnh chỉ nằm trên máy tính này, không được tải lên; dùng để tìm nguyên nhân chuông reo nhầm. Có thể tắt trong phần cài đặt.</li>
+<li>Máy tính đã cài phiên bản 1.0.0 sẽ hiện thông báo cập nhật.</li></ul>`],
       ["Dự án và nhóm", `<p>Được hỗ trợ bởi dự án năm 2026 “Chuông gọi điều khiển bằng mắt cho Hiệp hội bệnh thần kinh vận động”, hợp tác giữa <strong>Đại học Quốc lập Đài Bắc</strong> (phòng thí nghiệm SMSPL, Khoa Kỹ thuật Truyền thông) và <strong>Hiệp hội bệnh nhân bệnh thần kinh vận động Đài Loan</strong>. Chủ nhiệm: PGS. Chen-Yu Chiang (江振宇); danh sách đầy đủ ở bản tiếng Trung của trang này.</p>`],
       ["Liên hệ", `<ul><li><strong>Kỹ thuật và hợp tác</strong>: PGS. Chen-Yu Chiang, Đại học Quốc lập Đài Bắc — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a> · <a href="https://web.ntpu.edu.tw/~cychiang/" target="_blank" rel="noopener">web.ntpu.edu.tw/~cychiang</a></li>
 <li><strong>Người bệnh đăng ký dùng thử</strong>: Hiệp hội bệnh nhân bệnh thần kinh vận động Đài Loan.</li>
 <li><strong>Lỗi phần mềm</strong>: gửi e-mail kèm tệp nhật ký (callbell.log trong thư mục chương trình), thời điểm và tình huống xảy ra.</li></ul>
-<p>Tình trạng: bản thử nghiệm đang dùng thử thực tế; là thiết bị hỗ trợ gọi người, <strong>không phải thiết bị y tế</strong>, không thay thế việc chăm sóc và thăm khám của con người. Bản dịch chưa được người bản ngữ kiểm tra — xin báo lỗi nếu có.</p>`]
+<p>Tình trạng: phần mềm ở phiên bản 1.1.0; thiết bị vẫn đang dùng thử thực tế; là thiết bị hỗ trợ gọi người, <strong>không phải thiết bị y tế</strong>, không thay thế việc chăm sóc và thăm khám của con người. Bản dịch chưa được người bản ngữ kiểm tra — xin báo lỗi nếu có.</p>`]
     ]
   },
   "id": {
@@ -77,7 +87,7 @@ const PAGES = {
 <li>Cukup satu komputer Windows dan kotak ini.</li></ul>`],
       ["Untuk siapa dan cara mendapatkannya", `<p>Dikembangkan untuk pasien <strong>Asosiasi Penyakit Neuron Motorik Taiwan</strong>. Unit pertama dipinjamkan kepada pasien melalui Asosiasi.</p>
 <ul><li><strong>Pasien dan keluarga</strong>: hubungi Asosiasi untuk mendaftar uji coba; Asosiasi mengatur perangkat, pelatihan, dan masukan.</li>
-<li><strong>Lembaga perawatan atau peneliti lain</strong>: kirim surel kepada kami (lihat Kontak). Ini masih versi kandidat yang sedang diuji di lapangan, belum tersedia untuk umum.</li>
+<li><strong>Lembaga perawatan atau peneliti lain</strong>: kirim surel kepada kami (lihat Kontak). Alatnya masih diuji di lapangan dan belum tersedia untuk umum.</li>
 <li><strong>Perangkat lunak</strong>: gunakan tombol unduh di atas. Tanpa kotak pun bisa dibuka untuk melihat antarmukanya.</li></ul>`],
       ["Cara kerja", `<p>Tiga lampu inframerah berkedip bergantian. Kamera mengurangi setiap gambar dengan gambar sebelumnya sehingga tersisa tiga pantulan lampu di kornea yang membentuk segitiga kecil. Pupil ditemukan dengan pendeteksi lingkaran. Pantulan yang paling dekat dengan pusat pupil adalah lampu yang sedang dilihat; harus dilihat sekitar satu detik agar dihitung. Jika urutannya benar, bel berbunyi; jika lampu berikutnya tidak dilihat dalam beberapa detik, percobaan dibatalkan untuk menghindari bunyi palsu.</p>
 <p>Program berjalan langsung di Windows dengan sepuluh bahasa antarmuka: Mandarin tradisional, Inggris, Vietnam, Indonesia, Melayu, Filipina, Thai, Khmer, Burma, dan Lao.</p>`],
@@ -88,11 +98,16 @@ const PAGES = {
 <li>Jika muncul layar biru “Windows protected your PC”: klik <strong>More info → Run anyway</strong>.</li>
 <li>Saat pertama kali, komputer perlu internet sekali: tekan tombol di program untuk memasang driver kotak kontrol.</li>
 <li>Jika ada versi baru, program menampilkan pemberitahuan di bagian atas; tekan “Unduh dan pasang”. Pembaruan tidak menghapus pengaturan Anda.</li></ol>`],
+      ["Yang baru di versi 1.1.0 (16 Desember 2026)", `<ul><li>Mendukung kamera 5 MP fokus otomatis: program mencari mata sendiri, tidak perlu memutar cincin fokus; satu mata saja sudah bisa memanggil, dan alat bisa dipasang saat mata pasien terpejam.</li>
+<li>Ada dua belas pilihan bunyi bel.</li>
+<li>Diperbaiki: bel tidak bisa dimatikan ketika kamera atau kotak kontrol berhenti merespons.</li>
+<li><strong>Harap diperhatikan</strong>: selama “Simpan video di sekitar setiap bel” menyala (bawaan), komputer ini menyimpan gambar pasien — 10 detik sebelum dan 5 detik sesudah setiap bel (50 kali terakhir), ditambah satu foto setiap 5 detik (sekitar 8 jam terakhir). Gambar hanya ada di komputer ini dan tidak diunggah; gunanya untuk mencari penyebab bel berbunyi tanpa sengaja. Bisa dimatikan di pengaturan.</li>
+<li>Komputer dengan versi 1.0.0 akan menampilkan pemberitahuan pembaruan.</li></ul>`],
       ["Proyek dan tim", `<p>Didukung oleh proyek 2026 “Bel panggil kendali mata untuk Asosiasi MND”, kerja sama <strong>National Taipei University</strong> (Lab SMSPL, Departemen Teknik Komunikasi) dan <strong>Asosiasi Penyakit Neuron Motorik Taiwan</strong>. Peneliti utama: Prof. Chen-Yu Chiang (江振宇); daftar tim lengkap ada di versi Mandarin halaman ini.</p>`],
       ["Kontak", `<ul><li><strong>Teknis dan kerja sama</strong>: Prof. Chen-Yu Chiang, National Taipei University — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a> · <a href="https://web.ntpu.edu.tw/~cychiang/" target="_blank" rel="noopener">web.ntpu.edu.tw/~cychiang</a></li>
 <li><strong>Pasien yang ingin uji coba</strong>: Asosiasi Penyakit Neuron Motorik Taiwan.</li>
 <li><strong>Masalah perangkat lunak</strong>: kirim surel berisi berkas log (callbell.log di folder program), waktu, dan kejadiannya.</li></ul>
-<p>Status: versi kandidat dalam uji lapangan; alat bantu memanggil, <strong>bukan alat medis</strong>, tidak menggantikan perawatan dan pengawasan manusia. Terjemahan belum diperiksa penutur asli — mohon laporkan kesalahan.</p>`]
+<p>Status: perangkat lunak versi 1.1.0; alatnya masih dalam uji lapangan; alat bantu memanggil, <strong>bukan alat medis</strong>, tidak menggantikan perawatan dan pengawasan manusia. Terjemahan belum diperiksa penutur asli — mohon laporkan kesalahan.</p>`]
     ]
   },
   "ms": {
@@ -107,7 +122,7 @@ const PAGES = {
 <li>Cukup sebuah komputer Windows dan kotak ini.</li></ul>`],
       ["Untuk siapa dan cara mendapatkannya", `<p>Dibangunkan untuk pesakit <strong>Persatuan Penyakit Neuron Motor Taiwan</strong>. Unit pertama dipinjamkan kepada pesakit melalui Persatuan.</p>
 <ul><li><strong>Pesakit dan keluarga</strong>: hubungi Persatuan untuk memohon percubaan; Persatuan mengatur peranti, latihan dan maklum balas.</li>
-<li><strong>Pusat jagaan atau penyelidik lain</strong>: e-mel kami (lihat Hubungi). Ini masih versi calon yang sedang diuji di lapangan, belum disediakan untuk umum.</li>
+<li><strong>Pusat jagaan atau penyelidik lain</strong>: e-mel kami (lihat Hubungi). Alat ini masih diuji di lapangan dan belum disediakan untuk umum.</li>
 <li><strong>Perisian</strong>: gunakan butang muat turun di atas. Tanpa kotak pun boleh dibuka untuk melihat antara muka.</li></ul>`],
       ["Cara ia berfungsi", `<p>Tiga lampu inframerah berkelip bergilir. Kamera menolak setiap gambar dengan gambar sebelumnya, meninggalkan tiga pantulan lampu pada kornea yang membentuk segi tiga kecil. Anak mata dicari dengan pengesan bulatan. Pantulan yang paling hampir dengan pusat anak mata ialah lampu yang sedang dilihat; mesti dilihat kira-kira satu saat untuk dikira. Jika urutannya betul, loceng berbunyi; jika lampu seterusnya tidak dilihat dalam beberapa saat, percubaan dibatalkan untuk mengelakkan bunyi palsu.</p>
 <p>Program berjalan terus pada Windows dengan sepuluh bahasa antara muka: Cina tradisional, Inggeris, Vietnam, Indonesia, Melayu, Filipina, Thai, Khmer, Burma dan Lao.</p>`],
@@ -118,11 +133,16 @@ const PAGES = {
 <li>Jika skrin biru “Windows protected your PC” muncul: klik <strong>More info → Run anyway</strong>.</li>
 <li>Kali pertama, komputer perlu internet sekali: tekan butang dalam program untuk memasang pemacu kotak kawalan.</li>
 <li>Apabila ada versi baharu, program memaparkan notis di bahagian atas; tekan “Muat turun dan pasang”. Naik taraf mengekalkan tetapan anda.</li></ol>`],
+      ["Apa yang baharu dalam versi 1.1.0 (16 Disember 2026)", `<ul><li>Menyokong kamera 5 MP fokus automatik: program mencari mata sendiri, tidak perlu memutar gelang fokus; sebelah mata pun boleh memanggil, dan alat boleh dipasang semasa mata pesakit terpejam.</li>
+<li>Ada dua belas pilihan bunyi loceng.</li>
+<li>Dibaiki: loceng tidak dapat dimatikan apabila kamera atau kotak kawalan berhenti bertindak balas.</li>
+<li><strong>Sila ambil perhatian</strong>: selagi “Simpan video sekitar setiap loceng” dihidupkan (lalai), komputer ini menyimpan imej pesakit — 10 saat sebelum dan 5 saat selepas setiap loceng (50 kali terakhir), ditambah satu foto setiap 5 saat (kira-kira 8 jam terakhir). Imej hanya berada dalam komputer ini dan tidak dimuat naik; gunanya untuk mencari punca loceng berbunyi tanpa sengaja. Boleh dimatikan dalam tetapan.</li>
+<li>Komputer dengan versi 1.0.0 akan memaparkan notis kemas kini.</li></ul>`],
       ["Projek dan pasukan", `<p>Disokong oleh projek 2026 “Loceng panggil kawalan mata untuk Persatuan MND”, kerjasama <strong>National Taipei University</strong> (Makmal SMSPL, Jabatan Kejuruteraan Komunikasi) dan <strong>Persatuan Penyakit Neuron Motor Taiwan</strong>. Penyiasat utama: Prof. Chen-Yu Chiang (江振宇); senarai penuh pasukan ada dalam versi Cina halaman ini.</p>`],
       ["Hubungi", `<ul><li><strong>Teknikal dan kerjasama</strong>: Prof. Chen-Yu Chiang, National Taipei University — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a> · <a href="https://web.ntpu.edu.tw/~cychiang/" target="_blank" rel="noopener">web.ntpu.edu.tw/~cychiang</a></li>
 <li><strong>Pesakit memohon percubaan</strong>: Persatuan Penyakit Neuron Motor Taiwan.</li>
 <li><strong>Masalah perisian</strong>: e-mel fail log (callbell.log dalam folder program) bersama masa dan apa yang berlaku.</li></ul>
-<p>Status: versi calon dalam ujian lapangan; alat bantu memanggil, <strong>bukan peranti perubatan</strong>, tidak menggantikan jagaan dan pemantauan manusia. Terjemahan belum disemak penutur asli — sila laporkan kesilapan.</p>`]
+<p>Status: perisian versi 1.1.0; alat masih dalam ujian lapangan; alat bantu memanggil, <strong>bukan peranti perubatan</strong>, tidak menggantikan jagaan dan pemantauan manusia. Terjemahan belum disemak penutur asli — sila laporkan kesilapan.</p>`]
     ]
   },
   "fil": {
@@ -137,7 +157,7 @@ const PAGES = {
 <li>Isang Windows computer at ang kahon lang ang kailangan.</li></ul>`],
       ["Para kanino at paano makukuha", `<p>Ginawa ito para sa mga pasyente ng <strong>Taiwan Motor Neuron Disease Association</strong>. Ang mga unang unit ay ipinapahiram sa mga pasyente sa pamamagitan ng Asosasyon.</p>
 <ul><li><strong>Pasyente at pamilya</strong>: makipag-ugnayan sa Asosasyon para mag-apply ng trial; sila ang mag-aasikaso ng device, pagtuturo, at feedback.</li>
-<li><strong>Ibang care facility o mananaliksik</strong>: mag-email sa amin (tingnan ang Contact). Release candidate pa ito na sinusubukan sa aktwal na gamit at hindi pa available sa publiko.</li>
+<li><strong>Ibang care facility o mananaliksik</strong>: mag-email sa amin (tingnan ang Contact). Sinusubukan pa ang device sa aktwal na gamit at hindi pa available sa publiko.</li>
 <li><strong>Software</strong>: gamitin ang download button sa itaas. Mabubuksan ito kahit walang kahon para makita ang interface.</li></ul>`],
       ["Paano ito gumagana", `<p>Salitang kumikislap ang tatlong infrared na ilaw. Ibinabawas ng camera ang bawat larawan sa nauna, kaya natitira lang ang tatlong repleksyon ng ilaw sa cornea na bumubuo ng maliit na tatsulok. Hinahanap ang pupil gamit ang circle detector. Kung aling repleksyon ang pinakamalapit sa gitna ng pupil, iyon ang ilaw na tinitingnan; dapat tingnan nang mga isang segundo para mabilang. Kapag tama ang pagkakasunod, tutunog ang bell; kung hindi natingnan ang susunod na ilaw sa loob ng ilang segundo, kinakansela ang pagsubok para maiwasan ang maling tunog.</p>
 <p>Native Windows program ito na may sampung wika ng interface: Traditional Chinese, English, Vietnamese, Indonesian, Malay, Filipino, Thai, Khmer, Burmese, at Lao.</p>`],
@@ -148,11 +168,16 @@ const PAGES = {
 <li>Kung lumabas ang asul na “Windows protected your PC”: i-click ang <strong>More info → Run anyway</strong>.</li>
 <li>Sa unang gamit, kailangan ng internet nang isang beses: pindutin ang button sa program para i-install ang driver ng control box.</li>
 <li>Kapag may bagong bersyon, may lalabas na abiso sa itaas ng program; pindutin ang “Download and install”. Hindi mabubura ang settings mo sa pag-upgrade.</li></ol>`],
+      ["Ano ang bago sa bersyon 1.1.0 (Disyembre 16, 2026)", `<ul><li>Gumagana sa 5 MP na autofocus na kamera: ang program na mismo ang naghahanap ng mata, kaya walang focus ring na iaayos; sapat na ang isang mata para makatawag, at maaaring i-set up kahit nakapikit ang pasyente.</li>
+<li>May labindalawang tunog ng bell na mapagpipilian.</li>
+<li>Naayos: hindi mapatay ang bell kapag huminto sa pagtugon ang kamera o ang control box.</li>
+<li><strong>Pakitandaan</strong>: habang naka-on ang “I-save ang video sa paligid ng bawat tunog” (default), nagse-save ang computer na ito ng mga larawan ng pasyente — 10 segundo bago at 5 segundo pagkatapos ng bawat bell (huling 50 beses), at isang litrato bawat 5 segundo (mga huling 8 oras). Nasa computer na ito lang ang mga larawan at hindi ina-upload; ginagamit para hanapin ang dahilan ng maling pagtunog. Maaari itong i-off sa settings.</li>
+<li>Ang mga computer na may bersyon 1.0.0 ay magpapakita ng abiso ng update.</li></ul>`],
       ["Proyekto at team", `<p>Suportado ng 2026 na proyektong “Eye-controlled call bell para sa MND Association”, kooperasyon ng <strong>National Taipei University</strong> (SMSPL Lab, Department of Communication Engineering) at ng <strong>Taiwan Motor Neuron Disease Association</strong>. Principal investigator: Prof. Chen-Yu Chiang (江振宇); nasa Chinese na bersyon ng pahinang ito ang buong listahan ng team.</p>`],
       ["Contact", `<ul><li><strong>Teknikal at kooperasyon</strong>: Prof. Chen-Yu Chiang, National Taipei University — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a> · <a href="https://web.ntpu.edu.tw/~cychiang/" target="_blank" rel="noopener">web.ntpu.edu.tw/~cychiang</a></li>
 <li><strong>Pasyenteng mag-a-apply ng trial</strong>: Taiwan Motor Neuron Disease Association.</li>
 <li><strong>Problema sa software</strong>: i-email ang log file (callbell.log sa folder ng program) kasama ang oras at nangyari.</li></ul>
-<p>Status: release candidate na sinusubukan sa aktwal na gamit; assistive na pantawag ito, <strong>hindi medical device</strong>, at hindi pamalit sa pag-aalaga at pagbabantay ng tao. Hindi pa nasusuri ng native speaker ang mga salin — pakiulat ang mga mali.</p>`]
+<p>Status: nasa bersyon 1.1.0 ang software; sinusubukan pa ang device sa aktwal na gamit; assistive na pantawag ito, <strong>hindi medical device</strong>, at hindi pamalit sa pag-aalaga at pagbabantay ng tao. Hindi pa nasusuri ng native speaker ang mga salin — pakiulat ang mga mali.</p>`]
     ]
   },
   "th": {
@@ -167,7 +192,7 @@ const PAGES = {
 <li>ใช้แค่คอมพิวเตอร์ Windows หนึ่งเครื่องกับกล่องนี้</li></ul>`],
       ["สำหรับใคร และขอรับได้อย่างไร", `<p>พัฒนาขึ้นสำหรับผู้ป่วยของ<strong>สมาคมผู้ป่วยโรคเซลล์ประสาทสั่งการแห่งไต้หวัน</strong> ชุดแรกให้ผู้ป่วยยืมใช้ผ่านสมาคม</p>
 <ul><li><strong>ผู้ป่วยและครอบครัว</strong>: ติดต่อสมาคมเพื่อสมัครทดลองใช้ สมาคมจะจัดเตรียมอุปกรณ์ สอนการใช้ และรับฟังความเห็น</li>
-<li><strong>สถานดูแลหรือนักวิจัยอื่น</strong>: ส่งอีเมลถึงเรา (ดูที่ติดต่อ) ยังเป็นเวอร์ชันทดลองที่กำลังทดสอบใช้งานจริง ยังไม่เปิดให้ทั่วไป</li>
+<li><strong>สถานดูแลหรือนักวิจัยอื่น</strong>: ส่งอีเมลถึงเรา (ดูที่ติดต่อ) อุปกรณ์ยังอยู่ระหว่างทดสอบใช้งานจริง ยังไม่เปิดให้ทั่วไป</li>
 <li><strong>ซอฟต์แวร์</strong>: ใช้ปุ่มดาวน์โหลดด้านบน ไม่มีกล่องก็เปิดดูหน้าจอได้</li></ul>`],
       ["ทำงานอย่างไร", `<p>ไฟอินฟราเรด 3 ดวงกะพริบสลับกัน กล้องนำภาพแต่ละภาพลบกับภาพก่อนหน้า จึงเหลือเพียงจุดสะท้อนของไฟ 3 จุดบนกระจกตา ซึ่งประกอบเป็นสามเหลี่ยมเล็ก ๆ รูม่านตาถูกค้นหาด้วยตัวตรวจจับวงกลม จุดสะท้อนที่อยู่ใกล้ศูนย์กลางรูม่านตาที่สุดคือไฟที่กำลังมอง ต้องมองประมาณหนึ่งวินาทีจึงนับ เมื่อมองถูกลำดับ กริ่งจะดัง หากไม่มองไฟดวงถัดไปภายในไม่กี่วินาที ความพยายามครั้งนั้นจะถูกยกเลิกเพื่อป้องกันการดังผิดพลาด</p>
 <p>โปรแกรมทำงานบน Windows โดยตรง มีภาษาของหน้าจอ 10 ภาษา: จีนตัวเต็ม อังกฤษ เวียดนาม อินโดนีเซีย มาเลย์ ฟิลิปปินส์ ไทย เขมร พม่า และลาว</p>`],
@@ -178,11 +203,16 @@ const PAGES = {
 <li>หากขึ้นหน้าจอสีน้ำเงิน “Windows protected your PC”: คลิก <strong>More info → Run anyway</strong></li>
 <li>ครั้งแรกคอมพิวเตอร์ต้องต่ออินเทอร์เน็ตหนึ่งครั้ง: กดปุ่มในโปรแกรมเพื่อติดตั้งไดรเวอร์กล่องควบคุม</li>
 <li>เมื่อมีเวอร์ชันใหม่ โปรแกรมจะแจ้งด้านบน กด “ดาวน์โหลดและติดตั้ง” การอัปเกรดไม่ลบการตั้งค่าของคุณ</li></ol>`],
+      ["มีอะไรใหม่ในเวอร์ชัน 1.1.0 (16 ธันวาคม 2026)", `<ul><li>ใช้กับกล้อง 5 MP แบบโฟกัสอัตโนมัติได้: โปรแกรมหาดวงตาเอง ไม่ต้องหมุนวงแหวนโฟกัส ใช้ตาข้างเดียวก็เรียกได้ และติดตั้งได้แม้ผู้ป่วยหลับตาอยู่</li>
+<li>มีเสียงกริ่งให้เลือกสิบสองแบบ</li>
+<li>แก้ไขแล้ว: ปิดกริ่งไม่ได้เมื่อกล้องหรือกล่องควบคุมหยุดตอบสนอง</li>
+<li><strong>โปรดทราบ</strong>: เมื่อเปิด “บันทึกวิดีโอช่วงที่กริ่งดัง” ไว้ (ค่าเริ่มต้น) คอมพิวเตอร์เครื่องนี้จะเก็บภาพของผู้ป่วย — 10 วินาทีก่อนและ 5 วินาทีหลังกริ่งดังแต่ละครั้ง (50 ครั้งล่าสุด) และภาพนิ่งทุก 5 วินาที (ประมาณ 8 ชั่วโมงล่าสุด) ภาพอยู่ในคอมพิวเตอร์เครื่องนี้เท่านั้น ไม่มีการอัปโหลด ใช้สำหรับหาสาเหตุที่กริ่งดังผิดพลาด ปิดได้ในการตั้งค่า</li>
+<li>คอมพิวเตอร์ที่ติดตั้งเวอร์ชัน 1.0.0 จะมีข้อความแจ้งให้อัปเดต</li></ul>`],
       ["โครงการและทีมงาน", `<p>สนับสนุนโดยโครงการปี 2026 “กริ่งเรียกควบคุมด้วยสายตาสำหรับสมาคม MND” ความร่วมมือระหว่าง<strong>มหาวิทยาลัยแห่งชาติไทเป</strong> (ห้องปฏิบัติการ SMSPL ภาควิชาวิศวกรรมการสื่อสาร) กับ<strong>สมาคมผู้ป่วยโรคเซลล์ประสาทสั่งการแห่งไต้หวัน</strong> หัวหน้าโครงการ: ศ. Chen-Yu Chiang (江振宇) รายชื่อทีมงานทั้งหมดอยู่ในหน้าภาษาจีน</p>`],
       ["ติดต่อ", `<ul><li><strong>ด้านเทคนิคและความร่วมมือ</strong>: ศ. Chen-Yu Chiang มหาวิทยาลัยแห่งชาติไทเป — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a> · <a href="https://web.ntpu.edu.tw/~cychiang/" target="_blank" rel="noopener">web.ntpu.edu.tw/~cychiang</a></li>
 <li><strong>ผู้ป่วยสมัครทดลองใช้</strong>: สมาคมผู้ป่วยโรคเซลล์ประสาทสั่งการแห่งไต้หวัน</li>
 <li><strong>ปัญหาซอฟต์แวร์</strong>: ส่งอีเมลพร้อมไฟล์บันทึก (callbell.log ในโฟลเดอร์โปรแกรม) เวลา และเหตุการณ์</li></ul>
-<p>สถานะ: เวอร์ชันทดลองที่กำลังทดสอบใช้งานจริง เป็นอุปกรณ์ช่วยเรียกคน <strong>ไม่ใช่เครื่องมือแพทย์</strong> และไม่ทดแทนการดูแลและตรวจเยี่ยมโดยคน คำแปลยังไม่ผ่านการตรวจจากเจ้าของภาษา — โปรดแจ้งข้อผิดพลาด</p>`]
+<p>สถานะ: ซอฟต์แวร์เป็นเวอร์ชัน 1.1.0 อุปกรณ์ยังอยู่ระหว่างทดสอบใช้งานจริง เป็นอุปกรณ์ช่วยเรียกคน <strong>ไม่ใช่เครื่องมือแพทย์</strong> และไม่ทดแทนการดูแลและตรวจเยี่ยมโดยคน คำแปลยังไม่ผ่านการตรวจจากเจ้าของภาษา — โปรดแจ้งข้อผิดพลาด</p>`]
     ]
   },
   "km": {
@@ -197,7 +227,7 @@ const PAGES = {
 <li>ត្រូវការតែកុំព្យូទ័រ Windows មួយ និងប្រអប់នេះ។</li></ul>`],
       ["សម្រាប់អ្នកណា និងទទួលបានដោយរបៀបណា", `<p>ត្រូវបានអភិវឌ្ឍសម្រាប់អ្នកជំងឺនៃ<strong>សមាគមអ្នកជំងឺជំងឺណឺរ៉ូនចលនានៃតៃវ៉ាន់</strong>។ ឈុតដំបូងត្រូវបានឲ្យអ្នកជំងឺខ្ចីប្រើតាមរយៈសមាគម។</p>
 <ul><li><strong>អ្នកជំងឺ និងគ្រួសារ</strong>៖ ទាក់ទងសមាគមដើម្បីស្នើសុំសាកល្បង សមាគមរៀបចំឧបករណ៍ ការបង្រៀន និងការប្រមូលមតិ។</li>
-<li><strong>មណ្ឌលថែទាំ ឬអ្នកស្រាវជ្រាវផ្សេង</strong>៖ សរសេរអ៊ីមែលមកយើង (មើលទំនាក់ទំនង)។ នេះនៅជាកំណែសាកល្បងដែលកំពុងត្រូវបានសាកល្បងជាក់ស្ដែង មិនទាន់ផ្ដល់ជូនជាទូទៅទេ។</li>
+<li><strong>មណ្ឌលថែទាំ ឬអ្នកស្រាវជ្រាវផ្សេង</strong>៖ សរសេរអ៊ីមែលមកយើង (មើលទំនាក់ទំនង)។ ឧបករណ៍នៅកំពុងត្រូវបានសាកល្បងជាក់ស្ដែង មិនទាន់ផ្ដល់ជូនជាទូទៅទេ។</li>
 <li><strong>កម្មវិធី</strong>៖ ប្រើប៊ូតុងទាញយកខាងលើ។ គ្មានប្រអប់ក៏អាចបើកមើលចំណុចប្រទាក់បាន។</li></ul>`],
       ["ដំណើរការយ៉ាងដូចម្ដេច", `<p>ភ្លើងអ៊ីនហ្វ្រារ៉េដ ៣ ភ្លឹបភ្លែតៗឆ្លាស់គ្នា។ កាមេរ៉ាដករូបនីមួយៗចេញពីរូបមុន នៅសល់តែចំណុចឆ្លុះ ៣ នៃភ្លើងនៅលើកែវភ្នែក ដែលបង្កើតជាត្រីកោណតូចមួយ។ កូនភ្នែកត្រូវបានរកឃើញដោយឧបករណ៍រកឃើញរង្វង់។ ចំណុចឆ្លុះណាដែលនៅជិតចំណុចកណ្ដាលកូនភ្នែកបំផុត នោះជាភ្លើងដែលកំពុងមើល ត្រូវមើលប្រហែលមួយវិនាទីទើបរាប់។ បើមើលត្រូវលំដាប់ កណ្ដឹងរោទ៍ បើមិនមើលភ្លើងបន្ទាប់ក្នុងរយៈពេលពីរបីវិនាទី ការព្យាយាមនោះត្រូវបានលុបចោល ដើម្បីជៀសវាងការរោទ៍ខុស។</p>
 <p>កម្មវិធីដំណើរការផ្ទាល់លើ Windows ដោយមានភាសាចំណុចប្រទាក់ ១០៖ ចិនបុរាណ អង់គ្លេស វៀតណាម ឥណ្ឌូនេស៊ី ម៉ាឡេ ហ្វីលីពីន ថៃ ខ្មែរ ភូមា និងឡាវ។</p>`],
@@ -208,11 +238,16 @@ const PAGES = {
 <li>បើលេចអេក្រង់ពណ៌ខៀវ “Windows protected your PC”៖ ចុច <strong>More info → Run anyway</strong>។</li>
 <li>លើកដំបូង កុំព្យូទ័រត្រូវមានអ៊ីនធឺណិតម្ដង៖ ចុចប៊ូតុងក្នុងកម្មវិធីដើម្បីដំឡើងកម្មវិធីបញ្ជាប្រអប់បញ្ជា។</li>
 <li>ពេលមានកំណែថ្មី កម្មវិធីបង្ហាញការជូនដំណឹងនៅខាងលើ ចុច «ទាញយក និងដំឡើង»។ ការធ្វើបច្ចុប្បន្នភាពរក្សាការកំណត់របស់អ្នក។</li></ol>`],
+      ["អ្វីដែលថ្មីក្នុងកំណែ 1.1.0 (16 ធ្នូ 2026)", `<ul><li>ប្រើបានជាមួយកាមេរ៉ា 5 MP ដែលផ្ដោតដោយស្វ័យប្រវត្តិ៖ កម្មវិធីរកភ្នែកដោយខ្លួនឯង មិនចាំបាច់បង្វិលកងផ្ដោតទេ ភ្នែកតែមួយក៏ហៅបាន ហើយអាចដំឡើងបានទោះអ្នកជំងឺបិទភ្នែក។</li>
+<li>មានសំឡេងកណ្ដឹងដប់ពីរប្រភេទឱ្យជ្រើសរើស។</li>
+<li>បានជួសជុល៖ មិនអាចបិទកណ្ដឹងបាននៅពេលកាមេរ៉ា ឬប្រអប់បញ្ជាឈប់ឆ្លើយតប។</li>
+<li><strong>សូមចំណាំ</strong>៖ នៅពេល “រក្សាទុកវីដេអូជុំវិញពេលកណ្ដឹងរោទ៍” បើក (លំនាំដើម) កុំព្យូទ័រនេះរក្សាទុករូបភាពរបស់អ្នកជំងឺ — 10 វិនាទីមុន និង 5 វិនាទីក្រោយកណ្ដឹងរោទ៍ម្ដងៗ (50 ដងចុងក្រោយ) បូកនឹងរូបថតមួយរៀងរាល់ 5 វិនាទី (ប្រហែល 8 ម៉ោងចុងក្រោយ)។ រូបភាពនៅតែក្នុងកុំព្យូទ័រនេះ មិនត្រូវបានផ្ទុកឡើងទេ ប្រើសម្រាប់រកមូលហេតុដែលកណ្ដឹងរោទ៍ខុស។ អាចបិទបានក្នុងការកំណត់។</li>
+<li>កុំព្យូទ័រដែលមានកំណែ 1.0.0 នឹងបង្ហាញការជូនដំណឹងអំពីការអាប់ដេត។</li></ul>`],
       ["គម្រោង និងក្រុមការងារ", `<p>គាំទ្រដោយគម្រោងឆ្នាំ 2026 «កណ្ដឹងហៅបញ្ជាដោយភ្នែកសម្រាប់សមាគម MND» ជាកិច្ចសហការរវាង<strong>សាកលវិទ្យាល័យជាតិតៃប៉ិ</strong> (មន្ទីរពិសោធន៍ SMSPL នាយកដ្ឋានវិស្វកម្មទូរគមនាគមន៍) និង<strong>សមាគមអ្នកជំងឺជំងឺណឺរ៉ូនចលនានៃតៃវ៉ាន់</strong>។ ប្រធានគម្រោង៖ សាស្ត្រាចារ្យ Chen-Yu Chiang (江振宇) បញ្ជីក្រុមការងារពេញលេញមាននៅកំណែភាសាចិននៃទំព័រនេះ។</p>`],
       ["ទំនាក់ទំនង", `<ul><li><strong>បច្ចេកទេស និងកិច្ចសហការ</strong>៖ សាស្ត្រាចារ្យ Chen-Yu Chiang សាកលវិទ្យាល័យជាតិតៃប៉ិ — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a> · <a href="https://web.ntpu.edu.tw/~cychiang/" target="_blank" rel="noopener">web.ntpu.edu.tw/~cychiang</a></li>
 <li><strong>អ្នកជំងឺស្នើសុំសាកល្បង</strong>៖ សមាគមអ្នកជំងឺជំងឺណឺរ៉ូនចលនានៃតៃវ៉ាន់។</li>
 <li><strong>បញ្ហាកម្មវិធី</strong>៖ ផ្ញើអ៊ីមែលជាមួយឯកសារកំណត់ហេតុ (callbell.log ក្នុងថតកម្មវិធី) ពេលវេលា និងអ្វីដែលបានកើតឡើង។</li></ul>
-<p>ស្ថានភាព៖ កំណែសាកល្បងកំពុងសាកល្បងជាក់ស្ដែង ជាឧបករណ៍ជំនួយហៅមនុស្ស <strong>មិនមែនឧបករណ៍វេជ្ជសាស្ត្រ</strong> មិនជំនួសការថែទាំ និងការត្រួតពិនិត្យដោយមនុស្សទេ។ ការបកប្រែមិនទាន់ត្រូវបានពិនិត្យដោយអ្នកនិយាយភាសាកំណើត — សូមរាយការណ៍កំហុស។</p>`]
+<p>ស្ថានភាព៖ កម្មវិធីជាកំណែ 1.1.0 ឧបករណ៍នៅកំពុងសាកល្បងជាក់ស្ដែង ជាឧបករណ៍ជំនួយហៅមនុស្ស <strong>មិនមែនឧបករណ៍វេជ្ជសាស្ត្រ</strong> មិនជំនួសការថែទាំ និងការត្រួតពិនិត្យដោយមនុស្សទេ។ ការបកប្រែមិនទាន់ត្រូវបានពិនិត្យដោយអ្នកនិយាយភាសាកំណើត — សូមរាយការណ៍កំហុស។</p>`]
     ]
   },
   "my": {
@@ -227,7 +262,7 @@ const PAGES = {
 <li>Windows ကွန်ပျူတာတစ်လုံးနှင့် ဤသေတ္တာသာ လိုသည်။</li></ul>`],
       ["ဘယ်သူ့အတွက်လဲ၊ ဘယ်လို ရယူမလဲ", `<p><strong>ထိုင်ဝမ် မော်တာ နယူရွန် ရောဂါ အသင်း</strong> ၏ လူနာများအတွက် တီထွင်ထားသည်။ ပထမအသုတ်ကို အသင်းမှတစ်ဆင့် လူနာများအား ငှားရမ်းသည်။</p>
 <ul><li><strong>လူနာနှင့် မိသားစု</strong>— စမ်းသုံးရန် အသင်းကို ဆက်သွယ်ပါ၊ အသင်းက ကိရိယာ၊ သင်ကြားမှုနှင့် တုံ့ပြန်ချက် စုဆောင်းမှုကို စီစဉ်ပေးသည်။</li>
-<li><strong>အခြား ပြုစုစောင့်ရှောက်ရေး ဌာန သို့မဟုတ် သုတေသီ</strong>— ကျွန်ုပ်တို့ထံ အီးမေးလ် ပို့ပါ (ဆက်သွယ်ရန် ကြည့်ပါ)။ ယခုထိ လက်တွေ့ စမ်းသပ်နေဆဲ ဗားရှင်း ဖြစ်ပြီး အများပြည်သူအတွက် မပေးသေးပါ။</li>
+<li><strong>အခြား ပြုစုစောင့်ရှောက်ရေး ဌာန သို့မဟုတ် သုတေသီ</strong>— ကျွန်ုပ်တို့ထံ အီးမေးလ် ပို့ပါ (ဆက်သွယ်ရန် ကြည့်ပါ)။ ကိရိယာသည် လက်တွေ့ စမ်းသပ်နေဆဲ ဖြစ်ပြီး အများပြည်သူအတွက် မပေးသေးပါ။</li>
 <li><strong>ဆော့ဖ်ဝဲ</strong>— အပေါ်က ဒေါင်းလုဒ် ခလုတ်ကို သုံးပါ။ သေတ္တာ မရှိလည်း ဖွင့်၍ မျက်နှာပြင်ကို ကြည့်နိုင်သည်။</li></ul>`],
       ["ဘယ်လို အလုပ်လုပ်သလဲ", `<p>အနီအောက်ရောင်ခြည် မီးသုံးလုံး အလှည့်ကျ မှိတ်တုတ်သည်။ ကင်မရာက ပုံတစ်ပုံချင်းကို ယခင်ပုံနှင့် နုတ်သဖြင့် မျက်ကြည်လွှာပေါ်ရှိ မီး၏ အလင်းပြန်စက် သုံးစက်သာ ကျန်ပြီး တြိဂံငယ်တစ်ခု ဖြစ်သည်။ မျက်ဆံကို စက်ဝိုင်း ရှာဖွေစနစ်ဖြင့် ရှာသည်။ မျက်ဆံ ဗဟိုနှင့် အနီးဆုံး အလင်းပြန်စက်သည် ကြည့်နေသော မီး ဖြစ်ပြီး တစ်စက္ကန့်ခန့် ကြည့်မှ ရေတွက်သည်။ အစဉ်မှန်လျှင် ခေါင်းလောင်း မြည်သည်၊ စက္ကန့်အနည်းငယ်အတွင်း နောက်မီးကို မကြည့်လျှင် မှားမြည်ခြင်း ရှောင်ရန် ပယ်ဖျက်သည်။</p>
 <p>ပရိုဂရမ်သည် Windows ပေါ် တိုက်ရိုက် လည်ပတ်ပြီး မျက်နှာပြင် ဘာသာစကား ၁၀ မျိုး ရှိသည်— ရိုးရာတရုတ်၊ အင်္ဂလိပ်၊ ဗီယက်နမ်၊ အင်ဒိုနီးရှား၊ မလေး၊ ဖိလစ်ပိုင်၊ ထိုင်း၊ ခမာ၊ မြန်မာနှင့် လာအို။</p>`],
@@ -238,11 +273,16 @@ const PAGES = {
 <li>အပြာရောင် “Windows protected your PC” ပေါ်လျှင်— <strong>More info → Run anyway</strong> ကို နှိပ်ပါ။</li>
 <li>ပထမအကြိမ် ကွန်ပျူတာ အင်တာနက် တစ်ကြိမ် လိုသည်— ပရိုဂရမ်ထဲက ခလုတ်ကို နှိပ်၍ ထိန်းချုပ်သေတ္တာ ဒရိုက်ဗာ သွင်းပါ။</li>
 <li>ဗားရှင်းအသစ် ရှိလျှင် ပရိုဂရမ် ထိပ်တွင် အသိပေးသည်၊ “ဒေါင်းလုဒ်လုပ်ပြီး သွင်း” ကို နှိပ်ပါ။ အဆင့်မြှင့်ခြင်းသည် ဆက်တင်များကို မဖျက်ပါ။</li></ol>`],
+      ["ဗားရှင်း 1.1.0 တွင် အသစ်များ (၂၀၂၆ ဒီဇင်ဘာ ၁၆)", `<ul><li>5 MP အလိုအလျောက် ဆုံချက်ချိန် ကင်မရာနှင့် သုံးနိုင်သည်— ပရိုဂရမ်က မျက်လုံးကို ကိုယ်တိုင် ရှာသဖြင့် ဆုံချက်ကွင်း လှည့်ရန် မလိုပါ၊ မျက်လုံး တစ်ဖက်တည်းဖြင့်လည်း ခေါ်နိုင်ပြီး လူနာ မျက်စိမှိတ်ထားစဉ်လည်း တပ်ဆင်နိုင်သည်။</li>
+<li>ခေါင်းလောင်းသံ ဆယ့်နှစ်မျိုး ရွေးနိုင်သည်။</li>
+<li>ပြင်ဆင်ပြီး— ကင်မရာ သို့မဟုတ် ထိန်းချုပ်ဘူး တုံ့ပြန်မှု ရပ်သွားချိန်တွင် ခေါင်းလောင်းကို ပိတ်မရခြင်း။</li>
+<li><strong>ကျေးဇူးပြု၍ သတိပြုပါ</strong>— “ခေါင်းလောင်းမြည်ချိန် ဝန်းကျင် ဗီဒီယိုကို သိမ်းရန်” ဖွင့်ထားစဉ် (မူလ သတ်မှတ်ချက်) ဤကွန်ပျူတာသည် လူနာ၏ ပုံရိပ်များကို သိမ်းထားသည်— ခေါင်းလောင်း မြည်တိုင်း အရှေ့ ၁၀ စက္ကန့်နှင့် အနောက် ၅ စက္ကန့် (နောက်ဆုံး အကြိမ် ၅၀)၊ ထို့ပြင် ၅ စက္ကန့်လျှင် ဓာတ်ပုံ တစ်ပုံ (နောက်ဆုံး ၈ နာရီခန့်)။ ပုံရိပ်များသည် ဤကွန်ပျူတာထဲတွင်သာ ရှိပြီး အပ်လုဒ် မလုပ်ပါ၊ မှားယွင်း မြည်ရသည့် အကြောင်းရင်း ရှာရန် သုံးသည်။ ဆက်တင်တွင် ပိတ်နိုင်သည်။</li>
+<li>ဗားရှင်း 1.0.0 ရှိသော ကွန်ပျူတာများတွင် အပ်ဒိတ် အသိပေးချက် ပေါ်လာမည်။</li></ul>`],
       ["စီမံကိန်းနှင့် အဖွဲ့", `<p>2026 ခုနှစ် “MND အသင်းအတွက် မျက်လုံးထိန်း ခေါ်ခေါင်းလောင်း” စီမံကိန်းက ထောက်ပံ့ပြီး <strong>အမျိုးသား တိုင်ပေ တက္ကသိုလ်</strong> (SMSPL ဓာတ်ခွဲခန်း၊ ဆက်သွယ်ရေး အင်ဂျင်နီယာဌာန) နှင့် <strong>ထိုင်ဝမ် မော်တာ နယူရွန် ရောဂါ အသင်း</strong> ပူးပေါင်းဆောင်ရွက်သည်။ အဓိက သုတေသီ— ပါမောက္ခ Chen-Yu Chiang (江振宇)၊ အဖွဲ့ စာရင်းအပြည့်အစုံကို ဤစာမျက်နှာ၏ တရုတ်ဘာသာ ဗားရှင်းတွင် ကြည့်ပါ။</p>`],
       ["ဆက်သွယ်ရန်", `<ul><li><strong>နည်းပညာနှင့် ပူးပေါင်းဆောင်ရွက်မှု</strong>— ပါမောက္ခ Chen-Yu Chiang၊ အမျိုးသား တိုင်ပေ တက္ကသိုလ် — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a> · <a href="https://web.ntpu.edu.tw/~cychiang/" target="_blank" rel="noopener">web.ntpu.edu.tw/~cychiang</a></li>
 <li><strong>စမ်းသုံးရန် လျှောက်ထားသော လူနာများ</strong>— ထိုင်ဝမ် မော်တာ နယူရွန် ရောဂါ အသင်း။</li>
 <li><strong>ဆော့ဖ်ဝဲ ပြဿနာ</strong>— မှတ်တမ်းဖိုင် (ပရိုဂရမ် ဖိုင်တွဲထဲက callbell.log)၊ အချိန်နှင့် ဖြစ်ပျက်ချက်ကို အီးမေးလ် ပို့ပါ။</li></ul>
-<p>အခြေအနေ— လက်တွေ့ စမ်းသပ်ဆဲ ဗားရှင်း၊ လူခေါ်ရန် အထောက်အကူ ကိရိယာ ဖြစ်ပြီး <strong>ဆေးဘက်ဆိုင်ရာ ကိရိယာ မဟုတ်ပါ</strong>၊ လူ၏ ပြုစုစောင့်ရှောက်မှုနှင့် စစ်ဆေးမှုကို အစားမထိုးပါ။ ဘာသာပြန်ကို မိခင်ဘာသာစကား ပြောသူများ မစစ်ဆေးရသေးပါ — အမှားများကို သတင်းပို့ပါ။</p>`]
+<p>အခြေအနေ— ဆော့ဖ်ဝဲသည် ဗားရှင်း 1.1.0 ဖြစ်သည်၊ ကိရိယာသည် လက်တွေ့ စမ်းသပ်ဆဲ၊ လူခေါ်ရန် အထောက်အကူ ကိရိယာ ဖြစ်ပြီး <strong>ဆေးဘက်ဆိုင်ရာ ကိရိယာ မဟုတ်ပါ</strong>၊ လူ၏ ပြုစုစောင့်ရှောက်မှုနှင့် စစ်ဆေးမှုကို အစားမထိုးပါ။ ဘာသာပြန်ကို မိခင်ဘာသာစကား ပြောသူများ မစစ်ဆေးရသေးပါ — အမှားများကို သတင်းပို့ပါ။</p>`]
     ]
   },
   "lo": {
@@ -257,7 +297,7 @@ const PAGES = {
 <li>ໃຊ້ພຽງຄອມພິວເຕີ Windows ໜຶ່ງເຄື່ອງກັບກ່ອງນີ້.</li></ul>`],
       ["ສຳລັບໃຜ ແລະຂໍຮັບໄດ້ແນວໃດ", `<p>ພັດທະນາຂຶ້ນສຳລັບຄົນເຈັບຂອງ<strong>ສະມາຄົມພະຍາດເຊລປະສາດສັ່ງການແຫ່ງໄຕ້ຫວັນ</strong>. ຊຸດທຳອິດໃຫ້ຄົນເຈັບຢືມໃຊ້ຜ່ານສະມາຄົມ.</p>
 <ul><li><strong>ຄົນເຈັບແລະຄອບຄົວ</strong>: ຕິດຕໍ່ສະມາຄົມເພື່ອສະໝັກທົດລອງໃຊ້; ສະມາຄົມຈັດອຸປະກອນ ສອນການໃຊ້ ແລະຮັບຟັງຄຳເຫັນ.</li>
-<li><strong>ສະຖານດູແລຫຼືນັກຄົ້ນຄວ້າອື່ນ</strong>: ສົ່ງອີເມວຫາພວກເຮົາ (ເບິ່ງຕິດຕໍ່). ຍັງເປັນເວີຊັນທົດລອງທີ່ກຳລັງທົດສອບໃຊ້ແທ້ ຍັງບໍ່ເປີດໃຫ້ທົ່ວໄປ.</li>
+<li><strong>ສະຖານດູແລຫຼືນັກຄົ້ນຄວ້າອື່ນ</strong>: ສົ່ງອີເມວຫາພວກເຮົາ (ເບິ່ງຕິດຕໍ່). ອຸປະກອນຍັງຢູ່ລະຫວ່າງທົດສອບໃຊ້ແທ້ ຍັງບໍ່ເປີດໃຫ້ທົ່ວໄປ.</li>
 <li><strong>ຊອບແວ</strong>: ໃຊ້ປຸ່ມດາວໂຫຼດຂ້າງເທິງ. ບໍ່ມີກ່ອງກໍເປີດເບິ່ງໜ້າຈໍໄດ້.</li></ul>`],
       ["ເຮັດວຽກແນວໃດ", `<p>ໄຟອິນຟຣາເຣດ 3 ດວງກະພິບສະຫຼັບກັນ. ກ້ອງເອົາພາບແຕ່ລະພາບລົບກັບພາບກ່ອນ ຈຶ່ງເຫຼືອແຕ່ຈຸດສະທ້ອນຂອງໄຟ 3 ຈຸດເທິງກະຈົກຕາ ເປັນສາມຫຼ່ຽມນ້ອຍໆ. ຮູມ່ານຕາຖືກຊອກດ້ວຍຕົວກວດຈັບວົງມົນ. ຈຸດສະທ້ອນທີ່ໃກ້ໃຈກາງຮູມ່ານຕາທີ່ສຸດຄືໄຟທີ່ກຳລັງເບິ່ງ ຕ້ອງເບິ່ງປະມານໜຶ່ງວິນາທີຈຶ່ງນັບ. ເບິ່ງຖືກລຳດັບ ກະດິ່ງຈະດັງ; ຖ້າບໍ່ເບິ່ງໄຟດວງຕໍ່ໄປພາຍໃນສອງສາມວິນາທີ ຄັ້ງນັ້ນຈະຖືກຍົກເລີກເພື່ອປ້ອງກັນການດັງຜິດ.</p>
 <p>ໂປຣແກຣມແລ່ນເທິງ Windows ໂດຍກົງ ມີພາສາໜ້າຈໍ 10 ພາສາ: ຈີນຕົວເຕັມ ອັງກິດ ຫວຽດນາມ ອິນໂດເນເຊຍ ມາເລ ຟີລິບປິນ ໄທ ຂະເໝນ ມຽນມາ ແລະລາວ.</p>`],
@@ -268,11 +308,16 @@ const PAGES = {
 <li>ຖ້າຂຶ້ນໜ້າຈໍສີຟ້າ “Windows protected your PC”: ກົດ <strong>More info → Run anyway</strong>.</li>
 <li>ຄັ້ງທຳອິດ ຄອມພິວເຕີຕ້ອງຕໍ່ອິນເຕີເນັດໜຶ່ງຄັ້ງ: ກົດປຸ່ມໃນໂປຣແກຣມເພື່ອຕິດຕັ້ງໄດຣເວີກ່ອງຄວບຄຸມ.</li>
 <li>ເມື່ອມີເວີຊັນໃໝ່ ໂປຣແກຣມຈະແຈ້ງຢູ່ເທິງ ກົດ “ດາວໂຫຼດແລະຕິດຕັ້ງ”. ການອັບເກຣດບໍ່ລຶບການຕັ້ງຄ່າຂອງທ່ານ.</li></ol>`],
+      ["ມີຫຍັງໃໝ່ໃນເວີຊັນ 1.1.0 (16 ທັນວາ 2026)", `<ul><li>ໃຊ້ກັບກ້ອງ 5 MP ແບບໂຟກັສອັດຕະໂນມັດໄດ້: ໂປຣແກຣມຊອກຫາຕາເອງ ບໍ່ຕ້ອງໝຸນວົງແຫວນໂຟກັສ ໃຊ້ຕາຂ້າງດຽວກໍເອີ້ນໄດ້ ແລະຕິດຕັ້ງໄດ້ເຖິງວ່າຄົນເຈັບຫຼັບຕາຢູ່.</li>
+<li>ມີສຽງກະດິ່ງໃຫ້ເລືອກສິບສອງແບບ.</li>
+<li>ແກ້ໄຂແລ້ວ: ປິດກະດິ່ງບໍ່ໄດ້ເມື່ອກ້ອງຫຼືກ່ອງຄວບຄຸມຢຸດຕອບສະໜອງ.</li>
+<li><strong>ກະລຸນາຮັບຊາບ</strong>: ເມື່ອເປີດ “ບັນທຶກວິດີໂອຊ່ວງທີ່ກະດິ່ງດັງ” ໄວ້ (ຄ່າເລີ່ມຕົ້ນ) ຄອມພິວເຕີເຄື່ອງນີ້ຈະເກັບພາບຂອງຄົນເຈັບ — 10 ວິນາທີກ່ອນ ແລະ 5 ວິນາທີຫຼັງກະດິ່ງດັງແຕ່ລະຄັ້ງ (50 ຄັ້ງຫຼ້າສຸດ) ແລະຮູບຖ່າຍທຸກ 5 ວິນາທີ (ປະມານ 8 ຊົ່ວໂມງຫຼ້າສຸດ). ພາບຢູ່ໃນຄອມພິວເຕີເຄື່ອງນີ້ເທົ່ານັ້ນ ບໍ່ມີການອັບໂຫຼດ ໃຊ້ສຳລັບຊອກຫາສາເຫດທີ່ກະດິ່ງດັງຜິດພາດ. ປິດໄດ້ໃນການຕັ້ງຄ່າ.</li>
+<li>ຄອມພິວເຕີທີ່ຕິດຕັ້ງເວີຊັນ 1.0.0 ຈະມີຂໍ້ຄວາມແຈ້ງໃຫ້ອັບເດດ.</li></ul>`],
       ["ໂຄງການແລະທີມງານ", `<p>ສະໜັບສະໜູນໂດຍໂຄງການປີ 2026 “ກະດິ່ງເອີ້ນຄວບຄຸມດ້ວຍສາຍຕາສຳລັບສະມາຄົມ MND” ຄວາມຮ່ວມມືລະຫວ່າງ<strong>ມະຫາວິທະຍາໄລແຫ່ງຊາດໄທເປ</strong> (ຫ້ອງທົດລອງ SMSPL ພາກວິຊາວິສະວະກຳການສື່ສານ) ກັບ<strong>ສະມາຄົມພະຍາດເຊລປະສາດສັ່ງການແຫ່ງໄຕ້ຫວັນ</strong>. ຫົວໜ້າໂຄງການ: ສຈ. Chen-Yu Chiang (江振宇); ລາຍຊື່ທີມງານເຕັມຢູ່ໃນໜ້າພາສາຈີນ.</p>`],
       ["ຕິດຕໍ່", `<ul><li><strong>ດ້ານເຕັກນິກແລະຄວາມຮ່ວມມື</strong>: ສຈ. Chen-Yu Chiang ມະຫາວິທະຍາໄລແຫ່ງຊາດໄທເປ — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a> · <a href="https://web.ntpu.edu.tw/~cychiang/" target="_blank" rel="noopener">web.ntpu.edu.tw/~cychiang</a></li>
 <li><strong>ຄົນເຈັບສະໝັກທົດລອງໃຊ້</strong>: ສະມາຄົມພະຍາດເຊລປະສາດສັ່ງການແຫ່ງໄຕ້ຫວັນ.</li>
 <li><strong>ບັນຫາຊອບແວ</strong>: ສົ່ງອີເມວພ້ອມໄຟລ໌ບັນທຶກ (callbell.log ໃນໂຟລເດີໂປຣແກຣມ) ເວລາ ແລະເຫດການ.</li></ul>
-<p>ສະຖານະ: ເວີຊັນທົດລອງທີ່ກຳລັງທົດສອບໃຊ້ແທ້; ເປັນອຸປະກອນຊ່ວຍເອີ້ນຄົນ <strong>ບໍ່ແມ່ນອຸປະກອນການແພດ</strong> ແລະບໍ່ທົດແທນການດູແລແລະການກວດຂອງຄົນ. ຄຳແປຍັງບໍ່ຜ່ານການກວດຈາກເຈົ້າຂອງພາສາ — ກະລຸນາແຈ້ງຂໍ້ຜິດພາດ.</p>`]
+<p>ສະຖານະ: ຊອບແວເປັນເວີຊັນ 1.1.0; ອຸປະກອນຍັງຢູ່ລະຫວ່າງທົດສອບໃຊ້ແທ້; ເປັນອຸປະກອນຊ່ວຍເອີ້ນຄົນ <strong>ບໍ່ແມ່ນອຸປະກອນການແພດ</strong> ແລະບໍ່ທົດແທນການດູແລແລະການກວດຂອງຄົນ. ຄຳແປຍັງບໍ່ຜ່ານການກວດຈາກເຈົ້າຂອງພາສາ — ກະລຸນາແຈ້ງຂໍ້ຜິດພາດ.</p>`]
     ]
   },
   "tet": {
@@ -287,7 +332,7 @@ const PAGES = {
 <li>Presiza de'it komputadór Windows ida no kaixa ne'e.</li></ul>`],
       ["Ba sé no hetan oinsá", `<p>Dezenvolve ba moras-na'in sira husi <strong>Asosiasaun Moras Neurón Motor Taiwan</strong>. Unidade dahuluk sira empresta ba moras-na'in liu husi Asosiasaun.</p>
 <ul><li><strong>Moras-na'in no família</strong>: kontaktu Asosiasaun atu husu koko; sira organiza ekipamentu, treinu no feedback.</li>
-<li><strong>Sentru kuidadu ka peskizadór seluk</strong>: haruka email mai ami (haree Kontaktu). Ne'e sei versaun kandidatu ne'ebé koko hela iha terenu, seidauk disponível ba públiku.</li>
+<li><strong>Sentru kuidadu ka peskizadór seluk</strong>: haruka email mai ami (haree Kontaktu). Ekipamentu sei koko hela iha terenu, seidauk disponível ba públiku.</li>
 <li><strong>Software</strong>: uza butaun download iha leten. La ho kaixa mós bele loke atu haree interfase.</li></ul>`],
       ["Funsiona oinsá", `<p>Ahi infravermellu tolu lakan tuir malu. Kámara hasai imajen ida-idak husi imajen molok, hela de'it refleksaun tolu husi ahi iha kórnea, ne'ebé forma triángulu ki'ik ida. Pupila hetan ho detektór sírkulu. Refleksaun ne'ebé besik liu ba sentru pupila mak ahi ne'ebé haree hela; tenke haree segundu ida atu konta. Bainhira haree tuir orden loos, sino tanis; se la haree ahi tuir mai iha segundu balu, tentativa kansela atu evita tanis sala.</p>
 <p>Programa la'o diretamente iha Windows ho lian interfase sanulu: Xinés tradisionál, Inglés, Vietnamita, Indonéziu, Malaiu, Filipinu, Tailandés, Khmer, Birmanés no Lao.</p>`],
@@ -298,11 +343,16 @@ const PAGES = {
 <li>Se ekrã azul “Windows protected your PC” mosu: klik <strong>More info → Run anyway</strong>.</li>
 <li>Dala uluk, komputadór presiza internet dala ida: hanehan butaun iha programa atu instala driver kaixa kontrolu.</li>
 <li>Bainhira iha versaun foun, programa hatudu avizu iha leten; hanehan “Download and install”. Atualizasaun la hamoos ita-nia konfigurasaun.</li></ol>`],
+      ["Saida mak foun iha versaun 1.1.0 (16 Dezembru 2026)", `<ul><li>Bele uza ho kámara 5 MP ho foku automátiku: programa buka rasik matan, la presiza dulas anel foku; matan ida de'it mós bele bolu, no bele monta maski pasiente taka matan hela.</li>
+<li>Iha lian sinu sanulu-resin-rua atu hili.</li>
+<li>Hadi'a ona: labele hamate sinu bainhira kámara ka kaixa kontrolu para atu hatán.</li>
+<li><strong>Favór nota</strong>: bainhira “Save video around each ring” (programa la iha Tetun; ne'e mak naran iha Inglés) loke hela (padraun), komputadór ne'e rai imajen pasiente nian — segundu 10 molok no segundu 5 depois sinu ida-idak (dala 50 ikus), aumenta foto ida kada segundu 5 (maizumenus oras 8 ikus). Imajen sira hela de'it iha komputadór ne'e, la haruka ba fatin seluk; uza atu buka kauza bainhira sinu tanu sala. Bele hamate iha konfigurasaun.</li>
+<li>Komputadór sira ho versaun 1.0.0 sei hatudu avizu atualizasaun.</li></ul>`],
       ["Projetu no ekipa", `<p>Apoiu husi projetu 2026 “Sino bolu ho matan ba Asosiasaun MND”, kooperasaun entre <strong>National Taipei University</strong> (Laboratóriu SMSPL, Departamentu Enjeñaria Komunikasaun) no <strong>Asosiasaun Moras Neurón Motor Taiwan</strong>. Investigadór prinsipál: Prof. Chen-Yu Chiang (江振宇); lista ekipa kompletu iha versaun Xinés pájina ne'e.</p>`],
       ["Kontaktu", `<ul><li><strong>Tékniku no kooperasaun</strong>: Prof. Chen-Yu Chiang, National Taipei University — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a> · <a href="https://web.ntpu.edu.tw/~cychiang/" target="_blank" rel="noopener">web.ntpu.edu.tw/~cychiang</a></li>
 <li><strong>Moras-na'in husu koko</strong>: Asosiasaun Moras Neurón Motor Taiwan.</li>
 <li><strong>Problema software</strong>: haruka email ho ficheiru log (callbell.log iha pasta programa), oras no saida mak akontese.</li></ul>
-<p>Estadu: versaun kandidatu iha teste terenu; ekipamentu ajuda atu bolu, <strong>la'ós ekipamentu médiku</strong>, la troka kuidadu no vizita husi ema. Tradusaun seidauk revista husi ema nativu — favór relata sala.</p>`]
+<p>Estadu: software iha versaun 1.1.0; ekipamentu sei iha teste terenu; ekipamentu ajuda atu bolu, <strong>la'ós ekipamentu médiku</strong>, la troka kuidadu no vizita husi ema. Tradusaun seidauk revista husi ema nativu — favór relata sala.</p>`]
     ]
   },
   "pt": {
@@ -317,7 +367,7 @@ const PAGES = {
 <li>Basta um computador Windows e a caixa.</li></ul>`],
       ["Para quem é e como obter", `<p>Foi desenvolvida para os doentes da <strong>Associação Taiwanesa de Doença do Neurónio Motor</strong>. As primeiras unidades são emprestadas aos doentes através da Associação.</p>
 <ul><li><strong>Doentes e famílias</strong>: contactem a Associação para pedir um período de experiência; ela trata do equipamento, da formação e da recolha de opiniões.</li>
-<li><strong>Outras instituições de cuidados ou investigadores</strong>: escrevam-nos (ver Contacto). Trata-se ainda de uma versão candidata em testes no terreno, ainda não disponível ao público.</li>
+<li><strong>Outras instituições de cuidados ou investigadores</strong>: escrevam-nos (ver Contacto). O dispositivo ainda está em testes no terreno e ainda não está disponível ao público.</li>
 <li><strong>Software</strong>: use o botão de transferência acima. Abre mesmo sem a caixa, para ver a interface.</li></ul>`],
       ["Como funciona", `<p>As três luzes infravermelhas piscam à vez. A câmara subtrai cada imagem à anterior, deixando só os três reflexos das luzes na córnea, que formam um pequeno triângulo. A pupila é localizada com um detetor de círculos. O reflexo mais próximo do centro da pupila indica a luz que está a ser olhada; é preciso olhar cerca de um segundo para contar. Se a ordem estiver certa, a campainha toca; se a luz seguinte não for olhada em poucos segundos, a tentativa é cancelada para evitar falsos alarmes.</p>
 <p>O programa corre diretamente no Windows e tem dez línguas de interface: chinês tradicional, inglês, vietnamita, indonésio, malaio, filipino, tailandês, khmer, birmanês e lao.</p>`],
@@ -328,11 +378,16 @@ const PAGES = {
 <li>Se aparecer o ecrã azul “O Windows protegeu o seu PC”: clique em <strong>Mais informações → Executar mesmo assim</strong>.</li>
 <li>Na primeira utilização o computador precisa de internet uma vez: carregue no botão do programa para instalar o controlador da caixa de controlo.</li>
 <li>Quando houver uma versão nova, o programa mostra um aviso no topo; carregue em “Transferir e instalar”. A atualização mantém as suas definições.</li></ol>`],
+      ["Novidades da versão 1.1.0 (16 de dezembro de 2026)", `<ul><li>Funciona com uma câmara de 5 MP com focagem automática: o programa encontra os olhos sozinho, sem anel de focagem para ajustar; um só olho basta para chamar, e a instalação pode ser feita com o doente de olhos fechados.</li>
+<li>Doze sons de campainha à escolha.</li>
+<li>Corrigido: não era possível desligar a campainha quando a câmara ou a caixa de controlo deixavam de responder.</li>
+<li><strong>Atenção</strong>: enquanto “Save video around each ring” (o programa não tem interface em português; este é o nome em inglês) estiver ligado (predefinição), este computador guarda imagens do doente — 10 segundos antes e 5 segundos depois de cada toque (os últimos 50), mais uma fotografia a cada 5 segundos (cerca das últimas 8 horas). As imagens ficam apenas neste computador e nunca são enviadas; servem para encontrar a causa de toques indevidos. Pode desligar nas definições.</li>
+<li>Os computadores com a versão 1.0.0 mostram um aviso de atualização.</li></ul>`],
       ["Projeto e equipa", `<p>Apoiado pelo projeto de 2026 “Campainha de chamada por olhar para a Associação de DNM”, uma cooperação entre a <strong>Universidade Nacional de Taipei</strong> (Laboratório SMSPL, Departamento de Engenharia de Comunicações) e a <strong>Associação Taiwanesa de Doença do Neurónio Motor</strong>. Investigador principal: Prof. Chen-Yu Chiang (江振宇); a equipa completa está na versão chinesa desta página.</p>`],
       ["Contacto", `<ul><li><strong>Técnico e cooperação</strong>: Prof. Chen-Yu Chiang, Universidade Nacional de Taipei — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a> · <a href="https://web.ntpu.edu.tw/~cychiang/" target="_blank" rel="noopener">web.ntpu.edu.tw/~cychiang</a></li>
 <li><strong>Doentes que queiram experimentar</strong>: Associação Taiwanesa de Doença do Neurónio Motor.</li>
 <li><strong>Problemas com o software</strong>: envie por e-mail o ficheiro de registo (callbell.log na pasta do programa), a hora e o que aconteceu.</li></ul>
-<p>Estado: versão candidata em testes no terreno; é um dispositivo de apoio à chamada, <strong>não é um dispositivo médico</strong> e não substitui os cuidados e a vigilância humana. As traduções não foram revistas por falantes nativos — agradecemos que comuniquem erros.</p>`]
+<p>Estado: o software está na versão 1.1.0; o dispositivo ainda está em testes no terreno; é um dispositivo de apoio à chamada, <strong>não é um dispositivo médico</strong> e não substitui os cuidados e a vigilância humana. As traduções não foram revistas por falantes nativos — agradecemos que comuniquem erros.</p>`]
     ]
   }
 };
