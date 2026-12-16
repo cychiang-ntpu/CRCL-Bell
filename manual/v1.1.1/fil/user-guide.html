@@ -1,0 +1,1546 @@
+<!doctype html><html lang="fil"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bell na Pantawag na Kinokontrol ng Mata: Simpleng Gabay sa Paggamit</title>
+<style>
+body { font-family: system-ui, "Segoe UI", "Noto Sans", "Leelawadee UI", "Noto Sans Thai", "Noto Sans Lao", "Khmer UI", "Noto Sans Khmer", "Myanmar Text", "Noto Sans Myanmar", sans-serif; }
+table { border-collapse: collapse; width: 100%; } img { max-width: 100%; } code { font-family: Consolas, monospace; }
+/* 使用說明書的版面（make_pdf.py --manual／--quick 才會載入）。
+ * 依據：對照十二份居家產品的快速開始與手冊後整理的做法 ——
+ * 章節編號加目錄、每章換頁、警告放進有圖示的框、圖片固定寬度並綁在步驟旁、
+ * 粗體只留給步驟標題、表格只用在排除問題與規格。 */
+:root { --accent: #0b5cab; --accent-soft: #e8f1fb; --ink: #1a1a1a; --mute: #5b6470; --line: #c9d1da;
+        --warn: #b3261e; --warn-soft: #fdecea; --caution: #8a5a00; --caution-soft: #fff4d6; }
+html { font-size: 11pt; }
+body { color: var(--ink); line-height: 1.62; }
+h1 { font-size: 24pt; text-align: left; margin: 0 0 4pt; padding-bottom: 8pt; border-bottom: 3px solid var(--accent); letter-spacing: .02em; }
+h2 { font-size: 17pt; border: 0; padding: 0; margin: 0 0 12pt; break-before: page; break-after: avoid;
+     display: flex; align-items: center; gap: 9pt; }
+h2 .num { flex: none; min-width: 27pt; height: 27pt; border-radius: 6pt; background: var(--accent); color: #fff;
+          font-size: 15pt; display: inline-flex; align-items: center; justify-content: center; padding: 0 3pt; box-sizing: border-box; }
+h3 { font-size: 12.5pt; margin: 18pt 0 7pt; padding-left: 8pt; border-left: 4px solid var(--accent); line-height: 1.35; }
+h4 { font-size: 11pt; margin: 13pt 0 4pt; color: var(--accent); }
+p { margin: 6pt 0; }
+ul, ol { padding-left: 17pt; margin: 6pt 0; }
+li { margin: 3pt 0; }
+li > p { margin: 3pt 0; }
+strong { font-weight: 700; }
+a { color: var(--accent); }
+
+/* 目錄 */
+.toc { margin: 16pt 0 0; padding: 12pt 16pt; border: 1px solid var(--line); border-radius: 8pt; }
+.toc .toc-title { font-weight: 700; font-size: 12.5pt; margin-bottom: 6pt; }
+.toc ol { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 20pt; }
+.toc li { margin: 0; padding: 3.5pt 0; break-inside: avoid; display: flex; gap: 8pt; align-items: baseline; }
+.toc li .n { flex: none; width: 17pt; height: 17pt; border-radius: 4pt; background: var(--accent); color: #fff; font-size: 9.5pt;
+             display: inline-flex; align-items: center; justify-content: center; }
+.toc li a { color: var(--ink); }
+
+/* 三種提示框：警告（可能叫不到人或受傷）、注意（可能弄壞機器或不舒服）、提示 */
+blockquote { margin: 10pt 0; padding: 8pt 12pt 8pt 40pt; border: 0; border-radius: 7pt; background: var(--accent-soft);
+             position: relative; break-inside: avoid; color: var(--ink); }
+blockquote::before { content: "i"; position: absolute; left: 11pt; top: 9pt; width: 19pt; height: 19pt; border-radius: 50%;
+                     background: var(--accent); color: #fff; font-weight: 700; font-size: 12pt; line-height: 19pt; text-align: center;
+                     font-family: Georgia, "Times New Roman", serif; }
+blockquote.warn { background: var(--warn-soft); }
+blockquote.warn::before { content: "!"; background: var(--warn); font-family: inherit; }
+blockquote.caution { background: var(--caution-soft); }
+blockquote.caution::before { content: "!"; background: var(--caution); font-family: inherit; }
+blockquote .tag { font-weight: 700; margin-right: 2pt; }
+blockquote.warn .tag { color: var(--warn); }
+blockquote.caution .tag { color: var(--caution); }
+blockquote.note .tag { color: var(--accent); }
+blockquote p { margin: 2pt 0; }
+blockquote ul { margin: 3pt 0; padding-left: 14pt; }
+blockquote.long { break-inside: auto; }
+
+/* 圖：固定寬度、有圖說；步驟裡的圖靠右，文字在左 */
+figure { margin: 9pt auto; text-align: center; break-inside: avoid; }
+figure img { display: block; margin: 0 auto; border: 1px solid var(--line); border-radius: 5pt; }
+figure.screen img { width: 66mm; }
+figure.photo img { width: 64mm; }
+figure.wide img { width: 120mm; }
+figcaption { font-size: 8.8pt; color: var(--mute); margin-top: 3pt; line-height: 1.4; }
+li.haspic > .row { display: grid; grid-template-columns: 1fr auto; column-gap: 12pt; align-items: start; }
+li.haspic .txt > :first-child { margin-top: 0; }
+li .pics figure { margin: 2pt 0 6pt; }
+li .pics figure img { width: 58mm; }
+li .pics figcaption { max-width: 58mm; }
+
+/* 步驟：大號的數字當錨點 */
+ol.steps { list-style: none; padding: 0; counter-reset: step; }
+ol.steps > li { counter-increment: step; position: relative; padding: 7pt 0 7pt 34pt; margin: 0; border-top: 1px solid var(--line);
+                break-inside: avoid; }
+ol.steps > li:first-child { border-top: 0; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 6pt; width: 24pt; height: 24pt; border-radius: 50%;
+                        background: var(--accent); color: #fff; font-weight: 700; font-size: 13pt; line-height: 24pt; text-align: center; }
+ol.steps > li.long { break-inside: auto; }
+
+/* 表格：只留橫線 */
+table { font-size: 9.6pt; line-height: 1.5; margin: 8pt 0 12pt; border-top: 2px solid var(--accent); }
+th, td { border: 0; border-bottom: 1px solid var(--line); padding: 5pt 7pt; }
+th { background: var(--accent-soft); text-align: left; color: var(--ink); }
+table.kv th { display: none; }
+table.kv td:first-child { font-weight: 700; width: 30%; background: #f6f8fa; }
+
+/* 燈號的色點 */
+.dot { display: inline-block; width: 9pt; height: 9pt; border-radius: 50%; vertical-align: -1pt; margin-right: 3pt; border: 1px solid rgba(0,0,0,.25); }
+.dot.g { background: #2faa4f; } .dot.r { background: #d93025; } .dot.y { background: #f2b600; } .dot.w { background: #fff; }
+.dot.k { background: #222; } .dot.b { background: #3b6fe0; }
+.key { display: inline-block; padding: 0 5pt; border: 1px solid #8b95a1; border-radius: 4pt; background: #f3f5f7; font-size: .93em; white-space: nowrap; }
+.pagebreak { break-before: page; height: 0; }
+.lead { font-size: 12pt; color: var(--mute); margin: 6pt 0 0; }
+.stamp { font-size: 9pt; color: var(--mute); margin-top: 14pt; }
+
+/* ---------- 快速開始：一張紙的正反兩面 ---------- */
+body.quick h1 { font-size: 22pt; margin-bottom: 2pt; }
+body.quick h2 { break-before: auto; font-size: 14pt; margin: 12pt 0 6pt; padding-left: 8pt; border-left: 5px solid var(--accent); display: block; }
+body.quick { line-height: 1.55; }
+body.quick ol.steps > li { padding: 2.5pt 0 2.5pt 40pt; }
+body.quick ol.steps > li::before { width: 30pt; height: 30pt; line-height: 30pt; font-size: 17pt; top: 7pt; }
+body.quick ol.steps > li .txt { font-size: 12pt; align-self: center; }
+body.quick li .pics figure { margin: 0; }
+body.quick li .pics figure img { width: 36mm; height: 22mm; object-fit: cover; }
+body.quick li .pics figcaption { display: none; }
+body.quick .box { display: grid; grid-template-columns: 50mm 1fr; gap: 12pt; align-items: center; margin: 6pt 0 2pt; }
+body.quick .box figure { margin: 0; }
+body.quick .box figure img { width: 50mm; }
+body.quick .box figure figcaption { display: none; }
+body.quick .box ol { margin: 0; columns: 2; column-gap: 14pt; font-size: 11pt; }
+body.quick table { font-size: 10.3pt; }
+body.quick blockquote { font-size: 11pt; }
+body.quick .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8pt; margin: 6pt 0; }
+body.quick .three > div { border: 1px solid var(--line); border-radius: 7pt; padding: 8pt 9pt; font-size: 10.5pt; line-height: 1.5; }
+body.quick .three b { display: block; color: var(--accent); font-size: 12pt; margin-bottom: 2pt; }
+body.quick .help { margin-top: 10pt; border: 2px solid var(--accent); border-radius: 8pt; padding: 9pt 12pt; display: grid;
+                   grid-template-columns: 1fr 1fr; gap: 6pt 16pt; font-size: 11pt; }
+body.quick .help .line { border-bottom: 1px solid var(--mute); min-height: 20pt; }
+body.quick .help .full { grid-column: 1 / -1; }
+/* 手機版（make_pdf.py --mobile，和 --manual 或 --quick 一起用）。
+ * 內容與 A4 版是同一份 Markdown，只換排版：頁面是手機螢幕的比例、單欄、字放大、
+ * 圖和步驟上下疊、表格拆成一張一張的卡片，不用放大縮小就能讀。 */
+
+html { font-size: 11.5pt; }
+body { line-height: 1.6; }
+h1 { font-size: 19pt; }
+h2 { font-size: 15.5pt; margin-bottom: 9pt; }
+h2 .num { min-width: 24pt; height: 24pt; font-size: 13.5pt; }
+h3 { font-size: 12.5pt; margin: 14pt 0 6pt; }
+h4 { font-size: 11.5pt; }
+.lead { font-size: 11.5pt; }
+.toc { padding: 9pt 11pt; }
+.toc ol { columns: 1; }
+.toc li { padding: 5pt 0; font-size: 12pt; }
+blockquote { padding: 7pt 9pt 7pt 33pt; }
+blockquote::before { left: 8pt; top: 8pt; width: 17pt; height: 17pt; line-height: 17pt; font-size: 11pt; }
+
+/* 圖：佔滿寬度；步驟裡的圖放到文字下面 */
+figure.screen img, figure.photo img, figure.wide img { width: 100%; max-width: 78mm; }
+li.haspic > .row { display: block; }
+li .pics figure { margin: 6pt 0 4pt; }
+li .pics figure img { width: 100%; max-width: 78mm; }
+li .pics figcaption { max-width: none; }
+ol.steps > li { padding: 8pt 0 8pt 30pt; break-inside: avoid; }
+ol.steps > li.long { break-inside: auto; }
+ol.steps > li::before { width: 22pt; height: 22pt; line-height: 22pt; font-size: 12pt; top: 8pt; }
+figure { break-inside: avoid; }
+
+/* 表格拆成卡片：每一列一張，欄名寫在每一格前面 */
+table, thead, tbody, tr, th, td { display: block; }
+table { border-top: 0; font-size: 10.8pt; margin: 6pt 0 10pt; }
+thead { display: none; }
+tr { border: 1px solid var(--line); border-radius: 6pt; padding: 5pt 8pt; margin: 0 0 6pt; break-inside: avoid; }
+td { border: 0; padding: 2pt 0; }
+td:empty { display: none; }
+td[data-label]::before { content: attr(data-label); display: block; font-size: 8.6pt; color: var(--mute); line-height: 1.3; }
+td:first-child { font-weight: 700; }
+table.kv td:first-child { width: auto; background: none; }
+th:first-child, td:first-child { min-width: 0; }
+
+/* 快速開始 */
+body.quick h1 { font-size: 19pt; }
+body.quick h2 { font-size: 13.5pt; }
+body.quick .box { display: block; }
+body.quick .box figure img { width: 100%; max-width: 78mm; }
+body.quick .box ol { columns: 2; margin-top: 6pt; font-size: 11pt; }
+/* 快速開始的步驟：一頁一步 —— 大號碼、一張大圖、一句話（像組裝說明書那樣） */
+body.quick h2 { break-before: page; margin-top: 0; }
+body.quick h2:first-of-type { break-before: auto; margin-top: 12pt; }
+body.quick ol.steps { margin: 0; }
+body.quick ol.steps > li { break-before: page; break-inside: avoid; border: 0; padding: 46pt 0 0; }
+body.quick ol.steps > li:first-child { break-before: auto; padding-top: 50pt; }
+body.quick ol.steps > li::before { left: 0; top: 0; width: 38pt; height: 38pt; line-height: 38pt; font-size: 22pt; }
+body.quick ol.steps > li:first-child::before { top: 4pt; }
+body.quick li.haspic > .row { display: flex; flex-direction: column-reverse; }
+body.quick ol.steps > li .txt { font-size: 12pt; line-height: 1.55; margin-top: 10pt; }
+body.quick ol.steps > li .txt strong { display: block; font-size: 15pt; line-height: 1.4; margin-bottom: 4pt; }
+body.quick li .pics figure { margin: 0; }
+body.quick li .pics figure img { width: 100%; max-width: none; height: 58mm; object-fit: cover; border-radius: 8pt; }
+body.quick li .pics figcaption { display: none; }
+body.quick ol.steps + p { margin-top: 14pt; font-size: 12pt; }
+body.quick .three { display: block; }
+body.quick .three > div { margin-bottom: 6pt; }
+body.quick .help { display: block; }
+body.quick .help > div { margin-bottom: 8pt; }
+body.quick table { font-size: 10.8pt; }
+body.quick .pagebreak { display: none; }
+body.quick li.haspic > .row { align-items: stretch; }
+body.quick li .pics, body.quick li .pics figure, body.quick ol.steps > li .txt { width: 100%; text-align: left; }
+body.quick ol.steps > li .txt p { margin: 0; }
+/* 手機網頁版（make_pdf.py --web）。接在 manual.css、mobile.css 後面：沿用它們的
+ * 提示框、步驟、卡片式表格，換成螢幕用的尺寸，並加上固定在上面的導覽列。 */
+html { font-size: 17px; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #eef1f4; }
+#out { max-width: 640px; margin: 0 auto; background: #fff; min-height: 100vh; padding: 68px 18px 40px; box-sizing: border-box; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.35rem; margin: 6px 0 14px; }
+h2 .num { min-width: 34px; height: 34px; font-size: 1.15rem; border-radius: 8px; }
+h3 { font-size: 1.12rem; margin: 26px 0 10px; scroll-margin-top: 66px; }
+h4 { font-size: 1rem; }
+.lead { font-size: 1rem; }
+figure.screen img, figure.photo img, figure.wide img, li .pics figure img { width: 100%; max-width: 420px; height: auto; }
+figcaption { font-size: .8rem; }
+table { font-size: .95rem; }
+td[data-label]::before { font-size: .74rem; }
+tr { padding: 8px 12px; margin-bottom: 8px; border-radius: 10px; }
+blockquote { padding: 10px 12px 10px 44px; border-radius: 10px; }
+blockquote::before { left: 11px; top: 11px; width: 23px; height: 23px; line-height: 23px; font-size: 15px; }
+ol.steps > li { padding: 12px 0 12px 42px; }
+ol.steps > li::before { width: 30px; height: 30px; line-height: 30px; font-size: 1rem; top: 12px; }
+a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* 上面固定的導覽列 */
+#bar { position: fixed; top: 0; left: 0; right: 0; z-index: 20; background: var(--accent); color: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.25); }
+#bar .in { max-width: 640px; margin: 0 auto; display: flex; align-items: center; gap: 10px; height: 54px; padding: 0 10px; box-sizing: border-box; }
+#bar button { flex: none; width: 44px; height: 44px; border: 0; border-radius: 10px; background: rgba(255,255,255,.16); color: #fff; font-size: 22px; line-height: 1; }
+#bar .where { flex: 1; min-width: 0; font-weight: 700; font-size: 1.02rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#bar .count { flex: none; font-size: .82rem; opacity: .9; }
+#prog { height: 3px; background: rgba(255,255,255,.3); }
+#prog i { display: block; height: 3px; background: #fff; width: 0; transition: width .2s; }
+
+/* 章節清單 */
+#menu { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,.45); display: none; }
+#menu.open { display: block; }
+#menu .sheet { position: absolute; top: 0; bottom: 0; left: 0; width: min(86vw, 380px); background: #fff; overflow-y: auto; padding: 14px 12px 30px; box-sizing: border-box; }
+#menu .mt { font-weight: 700; font-size: 1.1rem; padding: 8px 8px 12px; }
+#menu a { display: flex; gap: 12px; align-items: center; padding: 13px 8px; border-radius: 10px; color: var(--ink); text-decoration: none; font-size: 1.05rem; }
+#menu a.on { background: var(--accent-soft); font-weight: 700; }
+#menu a .n { flex: none; width: 28px; height: 28px; border-radius: 7px; background: var(--accent); color: #fff; font-size: .9rem; display: inline-flex; align-items: center; justify-content: center; }
+#menu a.home .n { background: var(--mute); }
+
+/* 一次只看一章 */
+section { display: none; scroll-margin-top: 70px; }
+section.on { display: block; }
+.toc { border-radius: 12px; padding: 12px 10px; }
+.toc li { padding: 0; }
+.toc li a { display: block; padding: 11px 0; flex: 1; text-decoration: none; font-size: 1.05rem; }
+.toc li .n { width: 26px; height: 26px; font-size: .85rem; align-self: center; }
+.subs { margin: 0 0 16px; padding: 10px 12px; background: #f6f8fa; border-radius: 10px; font-size: .93rem; }
+.subs b { display: block; font-size: .8rem; color: var(--mute); margin-bottom: 4px; }
+.subs a { display: block; padding: 6px 0; color: var(--accent); text-decoration: none; }
+.pager { display: flex; gap: 10px; margin-top: 34px; }
+.pager a { flex: 1; display: block; padding: 13px 12px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink); font-size: .95rem; line-height: 1.35; }
+.pager a small { display: block; color: var(--mute); font-size: .76rem; }
+.pager a.next { text-align: right; background: var(--accent); border-color: var(--accent); color: #fff; }
+.pager a.next small { color: rgba(255,255,255,.85); }
+.pager a.off { visibility: hidden; }
+
+/* 快速開始：一頁捲到底，每一步一張卡片 */
+body.quick #out { padding-top: 66px; }
+body.quick h2 { font-size: 1.2rem; margin: 30px 0 10px; }
+body.quick ol.steps > li, body.quick ol.steps > li:first-child { padding: 58px 14px 16px; margin: 0 0 14px; border: 1px solid var(--line); border-radius: 14px; }
+body.quick ol.steps > li::before, body.quick ol.steps > li:first-child::before { left: 14px; top: 12px; width: 38px; height: 38px; line-height: 38px; font-size: 1.3rem; }
+body.quick li .pics figure img { height: auto; max-height: 300px; object-fit: cover; max-width: none; }
+body.quick ol.steps > li .txt { font-size: 1rem; }
+body.quick ol.steps > li .txt strong { font-size: 1.15rem; }
+body.quick .box figure img { max-width: none; }
+body.quick .help .line { min-height: 28px; }
+
+</style></head><body class="web"><div id="bar"><div class="in"><button aria-label="Listahan ng mga kabanata">&#9776;</button><div class="where"></div><div class="count"></div></div><div id="prog"><i></i></div></div><div id="menu"><div class="sheet"></div></div>
+<div id="out"><h1 id="bell-na-pantawag-na-kinokontrol-ng-mata-simpleng-gabay-sa-paggamit">Bell na Pantawag na Kinokontrol ng Mata: Simpleng Gabay sa Paggamit</h1>
+<p class="lead">Para ito sa pamilya at mga tagapag-alaga, na babalikan kapag may gustong alamin. Kung unang beses kang gagamit, basahin muna ang hiwalay na pahinang “Mabilisang Pagsisimula”; sundin ang 7 hakbang doon at magagamit mo na ito.</p>
+
+<blockquote class="note">
+<p><strong class="tag">Tip</strong> Hindi kailangang basahin ito mula umpisa hanggang dulo. Kung ano ang gusto mong gawin, buksan lang ang kabanatang iyon. Narito ang electronic na kopya ng “Mabilisang Pagsisimula”: <a href="quick-start.html">Mabilisang Pagsisimula</a>.</p>
+</blockquote>
+<div class="toc"><div class="toc-title">Talaan ng nilalaman</div><ol><li><span class="n">1</span><a href="#kilalanin-ang-makina">Kilalanin ang makina</a></li><li><span class="n">2</span><a href="#mga-paalala-sa-kaligtasan">Mga paalala sa kaligtasan</a></li><li><span class="n">3</span><a href="#unang-pagkakabit">Unang pagkakabit</a></li><li><span class="n">4</span><a href="#araw-araw-na-paggamit">Araw-araw na paggamit</a></li><li><span class="n">5</span><a href="#pagpili-ng-paraan-ng-pagtawag">Pagpili ng paraan ng pagtawag</a></li><li><span class="n">6</span><a href="#pag-set-up-ng-speaker">Pag-set up ng speaker</a></li><li><span class="n">7</span><a href="#iba-pang-setting">Iba pang setting</a></li><li><span class="n">8</span><a href="#pagkonekta-sa-network-at-sa-telepono">Pagkonekta sa network at sa telepono</a></li><li><span class="n">9</span><a href="#karaniwang-pag-aalaga-sa-makina">Karaniwang pag-aalaga sa makina</a></li><li><span class="n">10</span><a href="#kapag-may-problema">Kapag may problema</a></li><li><span class="n">11</span><a href="#mga-specification">Mga specification</a></li><li><span class="n">12</span><a href="#pag-aayos-at-pakikipag-ugnayan">Pag-aayos at pakikipag-ugnayan</a></li></ol></div><h2 id="kilalanin-ang-makina"><span class="num">1</span><span>Kilalanin ang makina</span></h2>
+<h3 id="ano-ang-laman-ng-kahon">Ano ang laman ng kahon</h3>
+<figure class="photo"><img src="../img/rpi4_user_guide/parts_labeled.jpg" alt="Ang mga laman ng kahon. Tugma ang mga numero sa paliwanag sa ibaba"><figcaption>Ang mga laman ng kahon. Tugma ang mga numero sa paliwanag sa ibaba</figcaption></figure>
+<ol class="steps">
+<li><strong>Sensor.</strong> Ang puting piraso na may tig-isang grupo ng maliliit na ilaw sa tatlong sulok nito. Nakatapat ito sa mukha ng pasyente at tinitingnan nito ang mga mata ng pasyente.</li>
+<li><strong>Stand.</strong> Ang itim na brasong may mga kasukasuan na nakakabit sa sensor. May clamp ito sa dulo, na ikinakabit sa gilid ng kama o mesa.</li>
+<li><strong>Dalawang USB cable</strong>, mga 3 metro ang bawat isa, na galing sa sensor at ikinakabit sa main unit. Mahaba ang cable, kaya mailalagay mo ang main unit kung saan madali mo itong makita at mapindot.</li>
+<li><strong>Main unit.</strong> Maliit na itim na kahon. Touch screen ang harap nito, na ginagamit para makita ang kalagayan at para magpatakbo.</li>
+<li><strong>Power adapter.</strong> Ang puting bloke at puting kable. Kapag isinaksak, bubukas ang makina; kapag binunot, mamamatay ito.</li>
+<li><strong>Speaker</strong> (ikaw ang maghahanda; wala ito sa larawan). Dito lumalabas ang tunog ng bell. Ang speaker na may kable ay isinasaksak sa bilog na butas ng main unit, o gumamit ng Bluetooth speaker.</li>
+</ol>
+<p>Pagbukas ng kahon, pakibilang: 1 set ng sensor na kasama ang stand at dalawang USB cable, 1 main unit, 1 power adapter, ang manwal na ito, at ang “Mabilisang Pagsisimula”. Walang kasamang speaker, kaya maghanda ng isa: speaker na may kable na may 3.5 mm na plug, o Bluetooth speaker. Kapag may kulang o may sira, makipag-ugnayan muna sa tagapag-ayos at huwag itong gamitin.</p>
+<blockquote class="caution">
+<p><strong class="tag">Mag-ingat</strong> Naka-assemble na mula sa pabrika ang sensor, ang stand, at ang dalawang USB cable. Hindi mo na kailangang buuin ang mga ito, at pakiusap, huwag ding kalasin.</p>
+</blockquote>
+<h3 id="ano-ang-nasa-sensor">Ano ang nasa sensor</h3>
+<ul>
+<li>Ang bilog na butas sa gitna ay ang camera.</li>
+<li>Nasa tatlong sulok ang maliliit na ilaw na titingnan ng pasyente. May dalawang uri ng ilaw sa bawat sulok: ang isa ay infrared na ilaw na laging nakabukas, at malabong pulang tuldok lang ang nakikita ng mata; ang isa pa ay nakikitang ilaw na pahiwatig, na karaniwang patay. Kapag nakilala ng makina na tiningnan ng pasyente ang sulok na iyon, kikislap ito nang dalawang beses.</li>
+<li>Ang maliit na itim na bintana sa ibaba ay ang maliit na screen. Ipinapakita nito kung pang-ilang hakbang na ang natingnan ng pasyente.</li>
+</ul>
+<h3 id="alamin-muna-ang-dalawang-bagay-na-ito">Alamin muna ang dalawang bagay na ito</h3>
+<ul>
+<li>Ang ibig sabihin ng “pagbabantay”: tinitingnan ng makina ang mga mata ng pasyente, at makakatawag ang pasyente.</li>
+<li>Ang touch screen ng main unit ay dapat pindutin nang madiin gamit ang kuko (o stylus). Kapag marahan lang ang dampi, baka hindi ito tumugon.</li>
+</ul>
+<h2 id="mga-paalala-sa-kaligtasan"><span class="num">2</span><span>Mga paalala sa kaligtasan</span></h2>
+<h3 id="babala">Babala</h3>
+<blockquote class="warn">
+<p><strong class="tag">Babala</strong> Kapag hindi sinunod ang bahaging ito, maaaring hindi makatawag ang pasyente, o maaaring may masaktan.</p>
+</blockquote>
+<ul>
+<li><strong>Hindi mapapalitan ng makinang ito ang pagbabantay ng tao.</strong> Dagdag na paraan ito ng pagtawag; hindi ito kagamitang pansuporta sa buhay, at hindi rin kagamitang pansagip sa emergency. Ituloy pa rin ang karaniwang pagsilip sa pasyente, at pakiusap, maglaan pa rin ng isa pang paraan ng pagtawag para sa pasyente.</li>
+<li><strong>Sa mga sitwasyong ito, hindi tutunog ang bell, at maaaring hindi ka rin paalalahanan ng makina:</strong> nawalan ng kuryente o nabunot ang power adapter; hindi nakabukas ang speaker, ubos na ang baterya nito, o masyadong mahina ang volume; may pumindot ng “ITIGIL ANG PAGBABANTAY” at nakalimutang ibalik; natabig ang sensor o gumalaw ang pasyente kaya wala na sa larawan ang mata; may nakaharang sa pagitan ng sensor at ng mukha; lumuwag ang USB cable.</li>
+<li><strong>Walang baterya ang makina.</strong> Hindi ito gagana kahit kaunti kapag walang kuryente. Pagbalik ng kuryente, kusa itong bubukas, at babalik ang pagbabantay pagkalipas ng mga 1 minuto. Tiyaking “Nagbabantay” ang nakasulat sa home screen, saka hilingin sa pasyente na subukang tumawag nang isang beses. Huwag isaksak ang power adapter sa extension cord na may switch at maaaring mapatay nang hindi sinasadya.</li>
+<li><strong>Nasa harap ng mukha ng pasyente ang sensor, kaya dapat itong nakakabit at nakahigpit nang mabuti.</strong> Pagkatapos ikabit, hilahin nang marahan ang sensor at ang stand para matiyak na hindi ito luluwag, lalaylay, o babagsak sa pasyente. Huwag ikabit ang clamp sa bahaging umuuga o itinataas-baba (halimbawa, rehas ng kama na gumagalaw). Kung doon lang talaga puwedeng ikabit, tiyakin itong muli tuwing matapos ayusin ang kama.</li>
+<li><strong>Dapat walang anumang nakaharang sa pagitan ng sensor at ng mukha ng pasyente.</strong> Kailangang tumama ang infrared sa mata para makilala ito ng makina. Kapag masyadong mataas ang kumot, o may tuwalya, unan, rehas ng kama, o tubo ng ventilator na nakaharang sa pagitan, hindi makikilala ng makina ang mata, at hindi ka nito paaalalahanan. Sulyapan ito pagkatapos kumutan, ibaling, o punasan ang mukha ng pasyente.</li>
+<li><strong>Panatilihing 40 hanggang 60 sentimetro ang layo ng mukha ng pasyente sa sensor; hindi dapat kumulang sa 40 sentimetro ang layo.</strong> Naglalabas ng near-infrared ang maliliit na ilaw. Hindi ito nakakasilaw, kaya hindi kusang umiiwas ang tao. Sa 40 sentimetro pataas, puwedeng tumingin ang pasyente sa maliliit na ilaw para tumawag; kapag kulang sa 40 sentimetro ang layo, hindi pa natitiyak na ligtas ito, at ang matagal na pagtitig nang malapitan ay maaaring makapinsala sa mata. Huwag ilapit ang sensor para lang mas madaling makilala ang mata. Ayos lang na mapalapit ka sandali habang inaayos mo ang stand, pero huwag ilapit ang mukha para titigan ang maliliit na ilaw, at huwag ding hayaang gawin ito ng mga bata.</li>
+<li><strong>Iligpit nang maayos ang mga kable.</strong> Huwag padaanin ang USB cable at ang kable ng power adapter sa leeg ng pasyente, sa ibabaw ng katawan niya, o sa tabi ng mga tubo ng ventilator. Huwag ding patawirin ang mga ito sa daanan, para walang mapuluputan o matisod.</li>
+<li><strong>Huwag hayaang makaharang ang makina habang inaalagaan ang pasyente.</strong> Kapag kailangan ng agarang pagsagip (emergency) o kailangang ilipat ang pasyente, itulak agad palayo ang stand o tanggalin ito; huwag nang alalahanin ang makina.</li>
+</ul>
+<h3 id="mag-ingat">Mag-ingat</h3>
+<blockquote class="caution">
+<p><strong class="tag">Mag-ingat</strong> Kapag hindi sinunod ang bahaging ito, maaaring masira ang makina, o maaaring hindi maging komportable ang mata.</p>
+</blockquote>
+<ul>
+<li>Kapag nanuyo, nangalay, o hindi naging komportable ang mata ng pasyente, itigil muna ang paggamit at sabihin sa tagapag-ayos at sa mga doktor at nars.</li>
+<li>Kung may kasaysayan ang pasyente ng photosensitive epilepsy, magtanong muna sa doktor bago gumamit.</li>
+<li>Ang kasamang power adapter lang ang gamitin. Huwag kalasin ang makina, huwag itong baguhin, at huwag ikabit ang mga kable sa ibang kagamitan.</li>
+<li>Takot sa tubig ang makina at ang power adapter. Huwag ilagay ang mga ito kung saan maaaring matalsikan o mabasa, at huwag isaksak o bunutin ang power adapter nang basa ang kamay.</li>
+<li>Umiinit ang makina. Ilagay ito sa lugar na may maayos na daloy ng hangin, at huwag takpan ng kumot o damit.</li>
+<li>Huwag hayaang paglaruan ng mga bata at alagang hayop ang mga kable at ang stand.</li>
+</ul>
+<h2 id="unang-pagkakabit"><span class="num">3</span><span>Unang pagkakabit</span></h2>
+<p>Ito ang detalyadong bersyon ng “Mabilisang Pagsisimula”. May dagdag itong pagpili ng paraan ng pagtawag, kaya 8 hakbang lahat. Gawin ayon sa pagkakasunod.</p>
+<ol class="steps">
+<li class="haspic long"><div class="row"><div class="txt"><p><strong>Ikabit nang matibay ang stand.</strong> Gamitin ang clamp sa dulo ng stand para ikabit ito sa gilid ng kama o mesa, at higpitan. Ang pulang knob sa stand ay pang-lock ng kasukasuan: luwagan para mabago ang anggulo, at higpitan muli kapag ayos na.</p>
+<p>Ilagay ang sensor nang 40 hanggang 60 sentimetro sa harap ng mga mata ng pasyente, nakaharap sa mukha; hindi dapat kumulang sa 40 sentimetro ang layo. Ang 40 hanggang 60 sentimetro ay halos kasinghaba ng bisig at palad ng isang adulto; puwede mo itong sukatin nang isang beses gamit ang ruler.</p>
+<p>Dapat walang nakaharang sa pagitan ng sensor at ng mukha ng pasyente. Kasama rito ang kumot, unan, tuwalya, rehas ng kama, tubo ng ventilator, manika, at buhok na nakalaylay.</p>
+<p>Tiyaking hindi babagsak ang sensor sa pasyente at walang matitisod sa mga kable.</p>
+
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_setup.jpg" alt="Itsura kapag nakakabit na"><figcaption>Itsura kapag nakakabit na</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p><strong>Isaksak sa main unit ang dalawang USB cable ng sensor.</strong> May apat na USB port sa gilid ng main unit; kahit alin sa dalawa, puwede.</p>
+<p>Puwedeng ilagay sa mesa ang main unit. 3 metro ang haba ng USB cable, kaya ilagay lang ito kung saan madali itong makita at mapindot ng tagapag-alaga at hindi matatabig; hindi kailangang ilagay sa kama.</p>
+
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_usb.jpg" alt="Mga USB port"><figcaption>Mga USB port</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p><strong>Isaksak ang power adapter.</strong> Isaksak ang puting kable ng power adapter sa port na nasa pinakadulo ng main unit (ang bilog na butas sa tabi nito ay para sa speaker na may kable). Maghintay ng mga 1 minuto at lalabas ang home screen.</p>
+
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_power.jpg" alt="Nasa pinakadulong port ang power adapter; ang bilog na butas ay para sa speaker"><figcaption>Nasa pinakadulong port ang power adapter; ang bilog na butas ay para sa speaker</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p><strong>Tingnan ang home screen.</strong> Kapag parehong berde ang ilaw sa unahan ng “Camera” at ng “Control box” at “Nagbabantay” ang nakasulat sa gitna, normal ito. Ang “Control box” ay tumutukoy sa maliliit na ilaw at sa maliit na screen na nasa sensor.</p>
+<p>Kung hindi berde ang ilaw, o hindi “Nagbabantay” ang nakasulat: tingnan ang “Ano ang ibig sabihin ng screen at mga ilaw” sa Kabanata 4 “Araw-araw na paggamit”.</p>
+
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_main.jpg" alt="Home screen ng aktuwal na makina"><figcaption>Home screen ng aktuwal na makina</figcaption></figure></div></div></li>
+<li class="long"><p><strong>Ikabit ang speaker at subukan ang tunog.</strong> Pumili sa speaker na may kable o Bluetooth speaker; puwede ring ikabit ang dalawa.</p>
+<ul>
+<li>Speaker na may kable: isaksak ang kable sa bilog na butas sa tabi ng port ng power adapter ng main unit, hanggang sa dulo. Kung kailangang isaksak sa kuryente o i-charge ang speaker, gawin ito. Buksan ang speaker at lakasan ang sarili nitong volume.</li>
+<li>Bluetooth speaker: ipares ayon sa “Bluetooth speaker” sa Kabanata 6 “Pag-set up ng speaker”.</li>
+</ul>
+<p>Pagkatapos ikabit, pindutin ang “Settings”, saka pindutin ang <code>&gt;</code> sa kanang itaas para pumunta sa pahina 2, pindutin ang “Tunog”, saka pindutin ang “Subukan”. Patutugtugin ng speaker ang napiling tunog ng bell; kapag narinig mo na, pindutin muli para tumigil. Kung may naipares nang Bluetooth speaker, sabay na tutunog ang speaker na may kable at ang Bluetooth speaker (sa pahina 3 ng “Tunog” ay may isa pang button, ang “Subukan ang tunog”, na nagpapa-beep lang nang tatlong beses sa Bluetooth speaker para matiyak ang koneksyon). Nasa Kabanata 6 “Pag-set up ng speaker” ang screen ng bawat hakbang.</p>
+<p>Kung walang tunog o masyadong mahina: tingnan din ang Kabanata 6 “Pag-set up ng speaker”. Pagkatapos makinig, pindutin ang “Bumalik” nang paulit-ulit hanggang makabalik sa home screen.</p>
+</li>
+<li class="long"><p><strong>Piliin ang paraan ng pagtawag.</strong> Ang factory setting ay “Kanan→Kaliwa”: titingnan muna ng pasyente ang maliit na ilaw sa kanan niya, saka ang nasa kaliwa. Ang dilaw na sulat sa ilalim ng “Nagbabantay” sa home screen ang nagsasabi ng kasalukuyang pagkakasunod.</p>
+<p>Puwedeng baguhin ang pagkakasunod na ito ayon sa nakasanayan ng pasyente. Tanungin muna ang pasyente (o ang mga doktor at nars) kung saang mga direksyon naibabaling ang mata at aling paraan ng pagtingin ang pinakamadali:</p>
+<ul>
+<li>Bagay na ang factory setting na “Kanan→Kaliwa”: huwag nang baguhin; dumiretso sa susunod na hakbang.</li>
+<li>May isang panig na hindi maibaling ang mata, o sanay ang pasyente sa ibang pagkakasunod: baguhin ayon sa Kabanata 5 “Pagpili ng paraan ng pagtawag”.</li>
+</ul>
+</li>
+<li class="haspic long"><div class="row"><div class="txt"><p><strong>Itapat sa mukha.</strong> Pindutin ang “Focus” sa home screen. Ang button na ito ay para makita kung nakatapat ang camera sa mukha. Kusang nagfo-focus ang camera; wala kang kailangang ipihit.</p>
+<p>Igalaw ang stand hanggang nasa loob ng putol-putol na frame ang kahit isang mata (o ang buong mukha) ng pasyente. Sa hakbang na ito, puwede nang iayos ang posisyon kahit nakapikit pa ang pasyente.</p>
+
+<p>Pagdilat ng pasyente, kusang lalaki ang larawan papunta sa mata. Kapag lumabas ang berdeng bilog (ang pupil) at ang maliliit na dilaw na tatsulok (ang repleksyon ng tatlong grupo ng maliliit na ilaw), nakatutok na ito.</p>
+
+<ul>
+<li>Ang maliit na larawan sa sulok ay ang buong mukha, para malaman mo kung aling mata ang pinalaki ngayon.</li>
+<li>Huwag pansinin ang mga icon sa kanan. Ang ⇄ sa kaliwang itaas ay binabaligtad lang ang larawan pakaliwa-pakanan; hindi ito kailangang pindutin.</li>
+<li>Pindutin ang “Bumalik” para bumalik sa home screen.</li>
+</ul>
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_focus_face.jpg" alt="Ilagay ang kahit isang mata sa loob ng putol-putol na frame"><figcaption>Ilagay ang kahit isang mata sa loob ng putol-putol na frame</figcaption></figure><figure class="photo"><img src="../img/rpi4_user_guide/real_focus_eye.jpg" alt="Kusang lumalaki ang larawan papunta sa mata"><figcaption>Kusang lumalaki ang larawan papunta sa mata</figcaption></figure></div></div></li>
+<li class="haspic long"><div class="row"><div class="txt"><p><strong>Subukang tumawag nang totohanan.</strong> Sa kaliwang itaas ng home screen ay may larawan ng tatlong ilaw. Ipinapakita nito ang direksyon ayon sa tingin ng pasyente: ang dalawa sa itaas ay kaliwa at kanan, at ang isa sa ibaba ay gitna. Ang may nakasulat na 1 sa bilog ang unang titingnan, at ang may 2 ang pangalawa. Ang factory setting ay tingnan muna ang ilaw sa kanang panig ng pasyente mismo, saka ang nasa kaliwang panig niya; kung binago ito sa hakbang 6, sundin ang 1, 2, 3 sa larawan.</p>
+
+<p>Hilingin sa pasyente na tingnan muna ang unang ilaw at manatili roon nang mga 1 segundo. Kapag nakilala ito ng makina, kikislap nang dalawang beses ang ilaw na pahiwatig ng ilaw na iyon. Kapag nakita itong kumislap, tingnan naman ang pangalawang ilaw at manatili roon nang mga 1 segundo; kikislap din nang dalawang beses ang ilaw na pahiwatig ng pangalawa, at saka tutunog ang bell. Kung may pangatlong ilaw, ituloy lang sa ganoon ding paraan.</p>
+<p>Kapag tumunog ang bell at naririnig mo ito kahit nasa ibang kuwarto ka, tapos na ang pagkakabit. Pindutin nang isang beses ang kahit saang bahagi ng screen at mamamatay ang bell.</p>
+<p>Kung hindi tumunog: tingnan ang Kabanata 10 “Kapag may problema”.</p>
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/main.png" alt="Home screen"><figcaption>Home screen</figcaption></figure></div></div></li>
+</ol>
+<h2 id="araw-araw-na-paggamit"><span class="num">4</span><span>Araw-araw na paggamit</span></h2>
+<blockquote class="note">
+<p><strong class="tag">Tip</strong> Pagkabukas ng makina, isang bagay lang ang tiyakin: “Nagbabantay” ang nakasulat sa home screen.</p>
+</blockquote>
+<h3 id="paano-tumatawag-ang-pasyente">Paano tumatawag ang pasyente</h3>
+<p>Titingnan ang maliliit na ilaw ayon sa pagkakasunod sa larawan sa kaliwang itaas ng home screen (sa factory setting, kanan muna, saka kaliwa), mga 1 segundo sa bawat ilaw, at tutunog ang bell. Hindi ito tutunog kapag napasulyap lang o mali ang pagkakasunod. Kung gustong palitan ang pagkakasunod, tingnan ang Kabanata 5 “Pagpili ng paraan ng pagtawag”.</p>
+<p>Sa bawat sulok ng sensor, bukod sa maliit na ilaw na titingnan, may isa pang nakikitang ilaw na pahiwatig na karaniwang patay. Puwede itong tingnan ng pasyente para malaman kung nakilala siya ng makina:</p>
+<table>
+<thead>
+<tr>
+<th>Ilaw na pahiwatig</th>
+<th>Ibig sabihin</th>
+<th>Ano ang gagawin ng pasyente</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Kumislap nang dalawang beses ang ilaw na tinitingnan</td>
+<td data-label="Ibig sabihin">Nakilala ang hakbang na ito</td>
+<td data-label="Ano ang gagawin ng pasyente">Tingnan ang susunod na ilaw. Kung iyon na ang huli, tutunog ang bell</td>
+</tr>
+<tr>
+<td>Sabay-sabay na mabilis kumislap nang tatlong beses ang tatlong ilaw</td>
+<td data-label="Ibig sabihin">Hindi binilang ang pagsubok na ito (maling ilaw ang tiningnan, o masyadong natagalan bago tiningnan ang susunod)</td>
+<td data-label="Ano ang gagawin ng pasyente">Umulit mula sa unang ilaw</td>
+</tr>
+<tr>
+<td>Tiningnan pero walang kumislap</td>
+<td data-label="Ibig sabihin">Hindi nakilala ng makina</td>
+<td data-label="Ano ang gagawin ng pasyente">Ituloy ang pagtingin sa ilaw na iyon nang mas matagal. Kung hindi pa rin kumikislap, hilingin sa tagapag-alaga na pindutin ang “Focus” para suriin</td>
+</tr>
+</tbody></table>
+<p>Sa oras ng gabi (10 ng gabi hanggang 7 ng umaga), mga 2 segundo dapat sa bawat ilaw bago tumunog, para mas bihira ang maling tunog sa gabi. Kailangang nakakonekta sa network ang main unit para malaman nito kung oras ng gabi na (nasa Kabanata 8 “Pagkonekta sa network at sa telepono” ang paraan); kung hindi ito nakakonekta, 1 segundo buong araw.</p>
+<h3 id="ayaw-nang-tumawag-sa-kalagitnaan-ng-pagtingin-paano-kanselahin">Ayaw nang tumawag sa kalagitnaan ng pagtingin: paano kanselahin</h3>
+<p>Natingnan na ng pasyente ang unang ilaw pero ayaw na palang tumawag, o hindi sinasadyang napatingin lang: puwede pa itong kanselahin hangga't hindi pa natatapos tingnan ang huling ilaw. May dalawang paraan:</p>
+<table>
+<thead>
+<tr>
+<th>Paraan</th>
+<th>Ano ang gagawin ng pasyente</th>
+<th>Gaano katagal bago makansela</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Huwag nang tumingin sa maliliit na ilaw</td>
+<td data-label="Ano ang gagawin ng pasyente">Ilayo ang tingin at huwag tumingin sa alinmang maliit na ilaw; puwede ring pumikit</td>
+<td data-label="Gaano katagal bago makansela">Lampas 5 segundo (factory setting)</td>
+</tr>
+<tr>
+<td>Tumingin sa ibang ilaw</td>
+<td data-label="Ano ang gagawin ng pasyente">Tumingin sa maliit na ilaw na “hindi ang susunod”. Halimbawa, sa factory setting na “Kanan→Kaliwa”, pagkatapos tingnan ang kanan ay ang ilaw sa ibaba ang tingnan</td>
+<td data-label="Gaano katagal bago makansela">Mga 1 segundo, kanselado agad</td>
+</tr>
+</tbody></table>
+<p>Kapag nakansela, sabay-sabay na mabilis kikislap nang tatlong beses ang tatlong ilaw na pahiwatig. Pagkatapos, kung gustong tumawag, umulit mula sa unang ilaw.</p>
+<p>Ilang bagay na dapat tandaan:</p>
+<ul>
+<li>Kapag nanatiling nakatitig sa ilaw na katatapos lang tingnan, hindi ito agad makakansela, pero tuloy ang bilang ng oras; paglampas ng 5 segundo, makakansela rin ito.</li>
+<li>Puwedeng baguhin ang 5 segundong ito (3 hanggang 15 segundo) sa “Pagkatapos ng isang ilaw, ilang segundo para tingnan ang susunod” sa pahina 1 ng “Paano tumawag” (tingnan ang Kabanata 5 “Pagpili ng paraan ng pagtawag”). Kung mabagal gumalaw ang mata ng pasyente, habaan ito; kung madalas ang maling tunog, iklian ito.</li>
+<li><strong>Kapag tumunog na ang bell, hindi na ito makakansela ng pasyente mismo.</strong> Tuloy-tuloy na tutunog ang bell, at titigil lang kapag may pumindot sa screen ng main unit (o gumamit ng telepono). Sinadya ito: kapag tumunog ang bell, dapat may pumunta para tingnan ang pasyente.</li>
+</ul>
+<h3 id="mga-dapat-gawin-ng-tagapag-alaga">Mga dapat gawin ng tagapag-alaga</h3>
+<table>
+<thead>
+<tr>
+<th>Gustong gawin</th>
+<th>Paano gawin</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Patayin ang tunog ng bell</td>
+<td data-label="Paano gawin">Kapag tumunog ang bell, magiging pula ang buong screen at nakasulat ang “PATAYIN ANG BELL”. Pindutin nang isang beses ang kahit saang bahagi ng screen</td>
+</tr>
+<tr>
+<td>Pansamantalang huwag patunugin ang bell (halimbawa, habang pinupunasan ang mukha ng pasyente)</td>
+<td data-label="Paano gawin">Pindutin nang matagal ang “ITIGIL ANG PAGBABANTAY” nang hindi bababa sa 1 segundo, saka bitawan</td>
+</tr>
+<tr>
+<td>Ibalik</td>
+<td data-label="Paano gawin">Pindutin ang “SIMULAN ANG PAGBABANTAY”</td>
+</tr>
+</tbody></table>
+<figure class="photo"><img src="../img/rpi4_user_guide/real_bell_tap.jpg" alt="Nag-iiba ang kulay ng screen kapag tumunog ang bell; pindutin nang isang beses para patayin"><figcaption>Nag-iiba ang kulay ng screen kapag tumunog ang bell; pindutin nang isang beses para patayin</figcaption></figure>
+<blockquote class="warn">
+<p><strong class="tag">Babala</strong> Habang nakatigil ang pagbabantay, hindi makakatawag ang pasyente. Pagkatapos ng ginagawa mo, siguraduhing pindutin muli ang “SIMULAN ANG PAGBABANTAY”.</p>
+</blockquote>
+<ul>
+<li><strong>Araw-araw, hilingin sa pasyente na subukang tumawag nang isang beses.</strong> Ganito kapag pasado: nag-iba ang kulay ng screen, tumunog ang speaker, naririnig mo ito sa lugar kung saan ka karaniwang nananatili, at tumitigil ang bell sa isang pindot sa screen. Kapag may isang hindi tama, tingnan ang Kabanata 10 “Kapag may problema”.</li>
+<li>Sa mga pagkakataong ito, subukang tumawag nang isa pang beses: pagkatapos mawalan ng kuryente o mabunot ang power adapter, pagkatapos galawin ang stand o ang speaker, pagkatapos baguhin ang setting, at pagkatapos mag-iba ng posisyon o lumipat ng kama ang pasyente.</li>
+<li>Tuloy-tuloy na tutunog ang bell hanggang may pumatay nito. Pagkatapos patayin, itutuloy ng makina ang pagbabantay, at puwedeng tumawag muli ang pasyente.</li>
+<li>Pagkatapos ibaling o ilipat ang pasyente, o matabig ang makina, pindutin muli ang “Focus” para matiyak na nasa loob pa rin ng putol-putol na frame ang mata, at walang kumot, tuwalya, o tubo na nakaharang sa pagitan.</li>
+<li>Kusang didilim ang screen pagkalipas ng 5 minuto (mamamatay pati ang ilaw sa likod ng screen, kaya hindi nito maiilawan ang pasyente sa gabi). Normal ito, at nagbabantay pa rin ang makina. Pindutin nang isang beses ang screen at liliwanag ito; pampailaw lang ng screen ang pindot na iyon, kaya kung may pipinduting button, pumindot pa nang isang beses.</li>
+</ul>
+<h3 id="ano-ang-ibig-sabihin-ng-screen-at-mga-ilaw">Ano ang ibig sabihin ng screen at mga ilaw</h3>
+<table>
+<thead>
+<tr>
+<th>Ang nakikita mo</th>
+<th>Ibig sabihin</th>
+<th>Ano ang gagawin</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>“Nagbabantay” ang nakasulat sa gitna ng home screen</td>
+<td data-label="Ibig sabihin">Normal; makakatawag ang pasyente</td>
+<td data-label="Ano ang gagawin">Walang kailangang gawin</td>
+</tr>
+<tr>
+<td>“Naghihintay (preview)” ang nakasulat sa gitna ng home screen</td>
+<td data-label="Ibig sabihin">May pumindot ng “ITIGIL ANG PAGBABANTAY”; hindi makakatawag ang pasyente</td>
+<td data-label="Ano ang gagawin">Pindutin ang “SIMULAN ANG PAGBABANTAY”</td>
+</tr>
+<tr>
+<td><span class="dot g"></span>Berde ang ilaw sa unahan ng “Camera” at ng “Control box”</td>
+<td data-label="Ibig sabihin">Maayos ang pagkakakabit ng sensor</td>
+<td data-label="Ano ang gagawin">Walang kailangang gawin</td>
+</tr>
+<tr>
+<td><span class="dot r"></span>Pula ang isa sa mga ito</td>
+<td data-label="Ibig sabihin">Hindi maayos ang pagkakakabit ng sensor; hindi makakatawag ang pasyente</td>
+<td data-label="Ano ang gagawin">Isaksak muli nang mahigpit ang dalawang USB cable, o lumipat sa ibang USB port</td>
+</tr>
+<tr>
+<td>Naging pula ang buong screen at nakasulat ang “PATAYIN ANG BELL”</td>
+<td data-label="Ibig sabihin">Tumatawag ang pasyente</td>
+<td data-label="Ano ang gagawin">Puntahan ang pasyente, at pindutin nang isang beses ang screen para patayin ang bell</td>
+</tr>
+<tr>
+<td>May pulang bahagi sa home screen na may nakasulat na “HINDI gumagana ang call bell ngayon”, at may tunog ng alarma</td>
+<td data-label="Ibig sabihin">May problema ang makina; hindi makakatawag ang pasyente</td>
+<td data-label="Ano ang gagawin">Tingnan ang “May pulang babala sa screen” sa Kabanata 10 “Kapag may problema”</td>
+</tr>
+<tr>
+<td><span class="dot w"></span>Puti ang oras sa home screen</td>
+<td data-label="Ibig sabihin">Nakakonekta na sa network at tama na ang oras</td>
+<td data-label="Ano ang gagawin">Walang kailangang gawin</td>
+</tr>
+<tr>
+<td><span class="dot y"></span>Dilaw ang oras sa home screen at may “?” sa hulihan</td>
+<td data-label="Ibig sabihin">Hindi nakakonekta sa network; hindi tama ang oras</td>
+<td data-label="Ano ang gagawin">Makakatawag pa rin. Kung gustong itama ang oras, tingnan ang Kabanata 8 “Pagkonekta sa network at sa telepono”</td>
+</tr>
+<tr>
+<td>“Kumokonekta...” ang nakasulat sa screen</td>
+<td data-label="Ibig sabihin">Kabubukas lang at naghahanda pa</td>
+<td data-label="Ano ang gagawin">Maghintay ng 1 minuto</td>
+</tr>
+<tr>
+<td><span class="dot k"></span>Itim ang screen</td>
+<td data-label="Ibig sabihin">Kusa itong dumilim pagkalipas ng 5 minuto; nagbabantay pa rin ang makina</td>
+<td data-label="Ano ang gagawin">Pindutin nang isang beses at liliwanag ito; kung hindi lumiwanag, tingnan ang Kabanata 10 “Kapag may problema”</td>
+</tr>
+<tr>
+<td>May isang numero sa maliit na screen ng sensor</td>
+<td data-label="Ibig sabihin">Kung pang-ilang hakbang na ang natingnan ng pasyente</td>
+<td data-label="Ano ang gagawin">Walang kailangang gawin</td>
+</tr>
+<tr>
+<td>Nakasulat ang WiFi at mga salitang Ingles sa maliit na screen ng sensor</td>
+<td data-label="Ibig sabihin">Hindi pa nakakonekta sa network ang main unit, at hinihintay nitong i-set up mo ang Wi-Fi</td>
+<td data-label="Ano ang gagawin">Makakatawag pa rin. Kung ayaw mong mag-set up, huwag na itong pansinin</td>
+</tr>
+<tr>
+<td>May malabong pulang tuldok sa maliliit na ilaw ng sensor</td>
+<td data-label="Ibig sabihin">Normal na nakabukas ang infrared na ilaw</td>
+<td data-label="Ano ang gagawin">Walang kailangang gawin</td>
+</tr>
+<tr>
+<td>Kumislap nang dalawang beses ang ilaw na pahiwatig sa isang sulok ng sensor</td>
+<td data-label="Ibig sabihin">Nakilala ng makina na tiningnan ng pasyente ang ilaw na iyon; tapos ang isang hakbang</td>
+<td data-label="Ano ang gagawin">Walang kailangang gawin</td>
+</tr>
+<tr>
+<td>Sabay-sabay na mabilis kumislap nang tatlong beses ang mga ilaw na pahiwatig sa tatlong sulok ng sensor</td>
+<td data-label="Ibig sabihin">Maling ilaw ang tiningnan ng pasyente o masyadong natagalan; hindi binilang ang pagsubok na ito</td>
+<td data-label="Ano ang gagawin">Uulit ang pasyente mula sa unang ilaw</td>
+</tr>
+</tbody></table>
+<h2 id="pagpili-ng-paraan-ng-pagtawag"><span class="num">5</span><span>Pagpili ng paraan ng pagtawag</span></h2>
+<p>Ang paraan ng pagtawag (“Paano tumawag” sa screen) ay kung sa anong pagkakasunod dapat tingnan ng pasyente ang maliliit na ilaw para tumunog ang bell.</p>
+<p><strong>Ang factory setting ay “Kanan→Kaliwa”</strong>: tingnan muna ang ilaw sa kanan, saka ang nasa kaliwa. Puwede mo itong baguhin ayon sa nakasanayan ng pasyente: pumili ng isa sa 9 na nakahandang pagkakasunod, o gumawa ng sarili mong pagkakasunod.</p>
+<p>Sa pagkakabit pa lang, piliin na ang bagay sa pasyenteng ito. Kapag nangyari ang mga sumusunod sa bandang huli, sa bahaging ito rin bumalik para magbago:</p>
+<ul>
+<li>Hindi maibaling ng pasyente ang mata sa isang panig, o hirap na hirap siyang ibaling ito. Palitan ng pagkakasunod na gumagamit lang ng mga ilaw na kaya niyang tingnan.</li>
+<li>Madalas tumunog kahit hindi tumatawag. Palitan ng may mas maraming hakbang.</li>
+<li>Nahihirapan ang pasyente at madalas hindi makatawag. Palitan ng may mas kaunting hakbang at nasa direksyong madali niyang ibaling ang mata.</li>
+</ul>
+<p>Ang “Kaliwa” at “Kanan” ay ang kaliwa at kanan ayon sa tingin ng pasyente mismo; ang “Gitna” ay ang ilaw sa ibaba.</p>
+<h3 id="paano-pumasok">Paano pumasok</h3>
+<p>Pindutin ang “Settings” sa home screen at lalabas ang menu ng Settings. Pindutin ang pangalawang item, ang “Paano tumawag”.</p>
+<figure class="screen"><img src="../img/rpi4_user_guide/menu.png" alt="Menu ng Settings"><figcaption>Menu ng Settings</figcaption></figure>
+<p>May 4 na pahina ang “Paano tumawag”. Gamitin ang <code>&lt;</code> at <code>&gt;</code> sa kanang itaas para magpalit ng pahina, at pindutin ang “Bumalik” para umakyat sa nakaraang antas. Ang “Paano tumawag 1/4” sa pinakagitna ay nangangahulugang nasa pahina 1 ka ng 4 na pahina.</p>
+<table>
+<thead>
+<tr>
+<th>Pahina</th>
+<th>Ano ang laman nito</th>
+<th>Para saan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td data-label="Ano ang laman nito">“Paano tumawag”; “Sensitivity ng pupil detection”; “Pagkatapos ng isang ilaw, ilang segundo para tingnan ang susunod”</td>
+<td data-label="Para saan">Pagpili ng nakahandang pagkakasunod</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="Ano ang laman nito">“Pang-iwas sa maling tunog sa gabi”; “Araw: tagal ng tingin bawat hakbang (seg)”; “Gabi: tagal ng tingin bawat hakbang (seg)”</td>
+<td data-label="Para saan">Gaano katagal titingnan ang bawat ilaw</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="Ano ang laman nito">Tatlong button: “Kaliwa”, “Gitna”, “Kanan”</td>
+<td data-label="Para saan">Paggawa ng sariling pagkakasunod</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="Ano ang laman nito">“Sariling ayos”, “I-apply”, “Burahin”</td>
+<td data-label="Para saan">Paggawa ng sariling pagkakasunod</td>
+</tr>
+</tbody></table>
+<h3 id="unang-paraan-pumili-ng-nakahandang-pagkakasunod-ito-muna-ang-inirerekomenda">Unang paraan: Pumili ng nakahandang pagkakasunod (ito muna ang inirerekomenda)</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/call1.png" alt="Pahina 1 ng “Paano tumawag”"><figcaption>Pahina 1 ng “Paano tumawag”</figcaption></figure>
+<ol>
+<li>Sa pahina 1, ang nakasulat sa gitna ng pinakaitaas na hilera ang kasalukuyang pagkakasunod (sa larawan, “Kanan→Kaliwa”).</li>
+<li>Pindutin ang + sa kanan para sa susunod na uri, at ang − sa kaliwa para bumalik sa nauna. May 9 na uri lahat; pagdating sa huli, iikot ito pabalik sa una.</li>
+<li>Kapag ang gusto mong pagkakasunod na ang nakasulat sa gitna, huminto na. Hindi kailangang pumindot ng pangkumpirma; may bisa agad ang pinalitan.</li>
+<li>Pindutin ang “Bumalik” nang paulit-ulit hanggang makabalik sa home screen.</li>
+</ol>
+<p>Sa bawat pindot ng +, isa-isang lalabas ang mga ito ayon sa pagkakasunod sa ibaba:</p>
+<table>
+<thead>
+<tr>
+<th>Pang-ilan</th>
+<th>Nakasulat sa screen</th>
+<th>Paano titingin ang pasyente</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td data-label="Nakasulat sa screen">Kanan→Kaliwa (factory setting)</td>
+<td data-label="Paano titingin ang pasyente">Kanan muna, saka kaliwa</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="Nakasulat sa screen">Kaliwa→Kanan</td>
+<td data-label="Paano titingin ang pasyente">Kaliwa muna, saka kanan</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="Nakasulat sa screen">Kaliwa→Kaliwa</td>
+<td data-label="Paano titingin ang pasyente">Ang ilaw sa kaliwa lang ang tingnan; titigan ito nang hindi inaalis ang tingin, mga 2 segundo</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="Nakasulat sa screen">Kanan→Kanan</td>
+<td data-label="Paano titingin ang pasyente">Ang ilaw sa kanan lang ang tingnan; titigan ito nang hindi inaalis ang tingin, mga 2 segundo</td>
+</tr>
+<tr>
+<td>5</td>
+<td data-label="Nakasulat sa screen">Kaliwa→Kanan→Kaliwa→Kanan</td>
+<td data-label="Paano titingin ang pasyente">Kaliwa, kanan, kaliwa, kanan; apat na hakbang. Ito ang pinakabihirang tumunog nang mali, pero ito rin ang pinakanakakapagod</td>
+</tr>
+<tr>
+<td>6</td>
+<td data-label="Nakasulat sa screen">Gitna→Gitna→Gitna→Gitna→Gitna</td>
+<td data-label="Paano titingin ang pasyente">Ang ilaw sa ibaba lang ang tingnan; titigan ito nang hindi inaalis ang tingin, mga 5 segundo</td>
+</tr>
+<tr>
+<td>7</td>
+<td data-label="Nakasulat sa screen">Kaliwa→Gitna</td>
+<td data-label="Paano titingin ang pasyente">Kaliwa muna, saka ang nasa ibaba</td>
+</tr>
+<tr>
+<td>8</td>
+<td data-label="Nakasulat sa screen">Kanan→Gitna</td>
+<td data-label="Paano titingin ang pasyente">Kanan muna, saka ang nasa ibaba</td>
+</tr>
+<tr>
+<td>9</td>
+<td data-label="Nakasulat sa screen">Kaliwa→Kanan→Gitna</td>
+<td data-label="Paano titingin ang pasyente">Kaliwa, kanan, ibaba; tatlong hakbang</td>
+</tr>
+</tbody></table>
+<p>Ganito bumibilang ang makina:</p>
+<ul>
+<li><strong>Ang bawat hakbang ay tuloy-tuloy na pagtingin sa ilaw na iyon nang mga 1 segundo.</strong> Kapag nabuo ang oras, tapos ang isang hakbang, kikislap nang dalawang beses ang ilaw na pahiwatig ng ilaw na iyon, at saka bibilangin ang susunod na hakbang.</li>
+<li><strong>Kung ilang beses nakasulat ang iisang ilaw, ganoon karaming segundo itong tititigan nang tuloy-tuloy.</strong> Hindi kailangang ialis ang tingin at ibalik. Ang “Kaliwa→Kaliwa” ay pagtitig sa ilaw sa kaliwa nang mga 2 segundo, at dalawang ulit kikislap ang ilaw na pahiwatig; ang “Gitna→Gitna→Gitna→Gitna→Gitna” ay pagtitig sa ilaw sa ibaba nang mga 5 segundo, at limang ulit kikislap ang ilaw na pahiwatig.</li>
+<li><strong>Sa oras ng gabi, mga 2 segundo dapat tingnan ang bawat hakbang</strong>, kaya doble ang lahat ng oras sa itaas (mga 4 na segundo ang “Kaliwa→Kaliwa”). Kailangang nakakonekta sa network ang main unit para malaman nito kung oras ng gabi na; tingnan ang “Gaano katagal titingnan ang bawat ilaw, at gaano katagal puwedeng huminto sa pagitan”.</li>
+<li>Ang ika-3, ika-4, at ika-6 na uri ay para sa mga pasyenteng sa iisang direksyon lang naibabaling ang mata. Iisang ilaw lang ang gamit ng mga ito, kaya mas madali itong tumunog nang mali kapag nagkataong nakatingin ang pasyente sa direksyong iyon; sa mga ito, ang limang beses na “Gitna” ang pinakamatagal tingnan at pinakabihirang tumunog nang mali.</li>
+<li>Ang numero sa maliit na screen ng sensor ay “kung ilang hakbang na ang tapos”. Puwede itong tingnan ng pasyente at puwede mo rin itong tingnan para malaman kung nabilang na.</li>
+</ul>
+<p>Nasa Kabanata 4 “Araw-araw na paggamit” kung paano basahin ang ilaw na pahiwatig at kung paano kanselahin sa kalagitnaan ng pagtingin.</p>
+<h3 id="ikalawang-paraan-gumawa-ng-sariling-pagkakasunod">Ikalawang paraan: Gumawa ng sariling pagkakasunod</h3>
+<p>Kailangan lang ito kapag walang bagay sa 9 na nakahandang uri. Hanggang 16 na hakbang ang puwedeng iayos.</p>
+<ol>
+<li class="haspic"><div class="row"><div class="txt"><p>Pindutin ang <code>&gt;</code> para pumunta sa pahina 3. Ayon sa pagkakasunod na gusto mo, isa-isang pindutin ang “Kaliwa”, “Gitna”, at “Kanan”. Walang magbabago sa screen kapag pinindot; normal ito.</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/call3.png" alt="Pahina 3 ng “Paano tumawag”"><figcaption>Pahina 3 ng “Paano tumawag”</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p>Pindutin ang <code>&gt;</code> para pumunta sa pahina 4. Ang nakasulat sa pinakaitaas na hilera, ang “Sariling ayos”, ang pagkakasunod na kapipindot mo lang (sa larawan, “Kaliwa→Gitna→Kanan”).</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/call4.png" alt="Pahina 4 ng “Paano tumawag”"><figcaption>Pahina 4 ng “Paano tumawag”</figcaption></figure></div></div></li>
+<li><p>Kapag tama ang pagkakasunod, pindutin ang “I-apply”. Magkakabisa lang ito kapag pinindot.</p>
+</li>
+<li><p>Kung nagkamali ng pindot: pindutin ang “Burahin” at bumalik sa pahina 3 para pumindot ulit. Ang “Burahin” ay binubura lang ang kapipindot mo; hindi nito binabago ang pagkakasunod na kasalukuyang ginagamit.</p>
+</li>
+<li><p>Kung gustong bumalik sa nakahandang pagkakasunod: bumalik sa pahina 1 at pumili gamit ang − at +.</p>
+</li>
+</ol>
+<h3 id="tatlong-bagay-na-dapat-gawin-pagkatapos-magbago">Tatlong bagay na dapat gawin pagkatapos magbago</h3>
+<ol class="steps">
+<li class="haspic"><div class="row"><div class="txt"><p><strong>Bumalik sa home screen at tingnan ang larawan sa kaliwang itaas.</strong> Ang 1, 2, 3 sa mga bilog ang pagkakasunod ng pagtingin, at nakasulat din ang pagkakasunod sa dilaw na sulat sa ilalim ng “Nagbabantay”. Ang larawan sa ibaba ang itsura pagkatapos palitan ng “Kaliwa→Kanan→Gitna”.</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/main_lmr.png" alt="Home screen pagkatapos palitan ng Kaliwa→Kanan→Gitna"><figcaption>Home screen pagkatapos palitan ng Kaliwa→Kanan→Gitna</figcaption></figure></div></div></li>
+<li><p><strong>Sabihin sa pasyente ang bagong pagkakasunod</strong>, at sabihin din sa iba pang nag-aalaga sa pasyente. Puwedeng isulat sa papel at idikit sa tabi ng kama.</p>
+</li>
+<li><p><strong>Hilingin sa pasyente na tumawag nang totohanan nang isang beses</strong> para matiyak na tutunog ang bell. Sa unang pagkakabit, isabay na ang hakbang na ito sa huling hakbang ng pagkakabit.</p>
+</li>
+</ol>
+<h3 id="gaano-katagal-titingnan-ang-bawat-ilaw-at-gaano-katagal-puwedeng-huminto-sa-pagitan">Gaano katagal titingnan ang bawat ilaw, at gaano katagal puwedeng huminto sa pagitan</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/call2.png" alt="Pahina 2 ng “Paano tumawag”"><figcaption>Pahina 2 ng “Paano tumawag”</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Saan</th>
+<th>Hilera</th>
+<th>Ibig sabihin</th>
+<th>Factory setting</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Pahina 1</td>
+<td data-label="Hilera">Pagkatapos ng isang ilaw, ilang segundo para tingnan ang susunod</td>
+<td data-label="Ibig sabihin">Pagkatapos tingnan ang isang ilaw, kapag lumampas sa oras na ito at hindi pa tinitingnan ang susunod, ituturing na hindi tumatawag at kailangang umulit mula sa umpisa. Kung mabagal gumalaw ang mata ng pasyente, lakihan ito; puwedeng itakda mula 3 hanggang 15 segundo</td>
+<td data-label="Factory setting">5 segundo</td>
+</tr>
+<tr>
+<td>Pahina 2</td>
+<td data-label="Hilera">Pang-iwas sa maling tunog sa gabi</td>
+<td data-label="Ibig sabihin">Ang “Oras ng gabi” ay mas matagal na pagtingin mula 10 ng gabi hanggang 7 ng umaga lang; ang “Buong araw” ay mas matagal na pagtingin sa buong araw; ang “Sarado” ay walang mas matagal na pagtingin sa buong araw</td>
+<td data-label="Factory setting">Oras ng gabi</td>
+</tr>
+<tr>
+<td>Pahina 2</td>
+<td data-label="Hilera">Araw: tagal ng tingin bawat hakbang (seg)</td>
+<td data-label="Ibig sabihin">Kung ilang segundo dapat tuloy-tuloy na tingnan ang bawat ilaw sa araw para mabilang. Puwedeng itakda mula 1 hanggang 3 segundo</td>
+<td data-label="Factory setting">1 segundo</td>
+</tr>
+<tr>
+<td>Pahina 2</td>
+<td data-label="Hilera">Gabi: tagal ng tingin bawat hakbang (seg)</td>
+<td data-label="Ibig sabihin">Kung ilang segundo dapat tuloy-tuloy na tingnan ang bawat ilaw sa oras ng gabi para mabilang. Puwedeng itakda mula 1 hanggang 3 segundo</td>
+<td data-label="Factory setting">2 segundo</td>
+</tr>
+</tbody></table>
+<ul>
+<li>Madalas tumunog kahit hindi tumatawag: dagdagan nang 1 segundo ang “tagal ng tingin bawat hakbang”, o gawing “Buong araw” ang “Pang-iwas sa maling tunog sa gabi”.</li>
+<li>Hindi kaya ng pasyente na tumingin nang ganoon katagal at madalas hindi makatawag: bawasan ang “tagal ng tingin bawat hakbang”.</li>
+<li>Para sa “Oras ng gabi”, kailangang nakakonekta sa network ang main unit at tama ang oras para malaman nito kung araw o gabi (tingnan ang Kabanata 8 “Pagkonekta sa network at sa telepono”).</li>
+</ul>
+<p>Ipinapaliwanag sa Kabanata 7 “Iba pang setting” ang “Sensitivity ng pupil detection” na nasa pahina 1.</p>
+<h2 id="pag-set-up-ng-speaker"><span class="num">6</span><span>Pag-set up ng speaker</span></h2>
+<p>Bell na pantawag ito: kapag walang tunog ang speaker, walang makakaalam kahit tumawag ang pasyente. Ikaw ang maghahanda ng speaker: pumili sa speaker na may kable (3.5 mm na plug) o Bluetooth speaker; puwede ring ikabit ang dalawa, at sabay na lalabas ang tunog ng bell sa dalawa. Kung walang tunog o masyadong mahina noong sinubukan sa pagkakabit, o kung magpapares ng Bluetooth speaker, ang bahaging ito ang tingnan.</p>
+<h3 id="paano-pumunta-sa-tunog">Paano pumunta sa “Tunog”</h3>
+<ol>
+<li>Pindutin ang “Settings” sa home screen.</li>
+<li>Pindutin ang <code>&gt;</code> sa kanang itaas para pumunta sa pahinang may nakasulat na “Settings 2/5” sa pinakagitna.</li>
+<li>Pindutin ang “Tunog”.</li>
+</ol>
+<figure class="screen"><img src="../img/rpi4_user_guide/menu2.png" alt="Pahina 2 ng Settings"><figcaption>Pahina 2 ng Settings</figcaption></figure>
+<p>May 3 pahina ang “Tunog”. Gamitin ang <code>&lt;</code> at <code>&gt;</code> sa kanang itaas para magpalit ng pahina. Ang “Tunog 1/3” sa pinakagitna ay nangangahulugang nasa pahina 1 ka.</p>
+<table>
+<thead>
+<tr>
+<th>Pahina</th>
+<th>Ano ang laman nito</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td data-label="Ano ang laman nito">Tunog ng bell, volume, “Subukan”</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="Ano ang laman nito">Kalagayan ng Bluetooth speaker, “Maghanap”, pagpili ng speaker</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="Ano ang laman nito">“Ipares”, “Subukan ang tunog” ng Bluetooth speaker, “Alisin ang pagpapares”</td>
+</tr>
+</tbody></table>
+<h3 id="speaker-na-may-kable">Speaker na may kable</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/sound1.png" alt="Pahina 1 ng “Tunog”"><figcaption>Pahina 1 ng “Tunog”</figcaption></figure>
+<ol>
+<li>Tiyaking nakasaksak ang kable ng speaker sa bilog na butas ng main unit (sa panig kung nasaan ang port ng power adapter), hanggang sa dulo.</li>
+<li>Tiyaking nakabukas ang speaker at may kuryente ito, at lakasan ang sarili nitong volume.</li>
+<li>Pumunta sa pahina 1 ng “Tunog” at pindutin ang “Subukan”. Paulit-ulit na patutugtugin ng speaker ang kasalukuyang napiling tunog ng bell; pindutin muli (magiging “■ Itigil” ang hilerang iyon) para tumigil. Ganoon din kapag pinindot ang “Subukan” sa page sa telepono: sa speaker pa rin ng makina lalabas ang tunog (tutunog din ang telepono mismo), sabay na magiging “Itigil” ang button sa dalawang panig, at mapapatigil ito kahit saang panig pindutin. Kapag nakalimutang patigilin, kusa itong titigil pagkalipas ng limang minuto.</li>
+<li>Kung masyadong mahina: sa gitnang hilera, ang “Volume”, pindutin ang + para lumakas, saka subukan ulit. Pumunta sa lugar kung saan ka karaniwang naroon (kusina, sala, ibang kuwarto) at pakinggan kung sapat ang lakas.</li>
+<li>Kung gustong palitan ang tunog ng bell: sa pinakaitaas na hilera, pindutin ang − o + para magpalit; may labindalawang uri lahat. Pagkatapos magpalit, pindutin ang “Subukan”; ang maririnig mo ay ang bagong napiling tunog. Huwag piliin ang “Tahimik”: kapag ito ang pinili, walang tunog ang bell at hindi rin ito masusubukan.</li>
+</ol>
+<h3 id="bluetooth-speaker">Bluetooth speaker</h3>
+<p>Puwedeng Bluetooth speaker lang ang gamitin, o isabay ito sa speaker na may kable (halimbawa, dagdag na isa sa ibang kuwarto). Kapag parehong nakakabit, sabay na lalabas ang tunog ng bell sa dalawa.</p>
+<blockquote class="caution">
+<p><strong class="tag">Mag-ingat</strong> Nauubusan ng baterya at napuputol ang koneksyon ng Bluetooth speaker. Kung Bluetooth speaker lang ang gamit, panatilihin itong nakasaksak sa charger at malapit sa main unit, at tiyaking tumutunog ito sa pagsubok na tawag araw-araw. Kung kaya, magkabit pa ng isang speaker na may kable bilang reserba.</p>
+</blockquote>
+<ol>
+<li><p>Buksan ang Bluetooth speaker at ilagay ito sa pairing mode. Kadalasan, pinipindot nang matagal ang Bluetooth button ng speaker hanggang mabilis na kumislap ang ilaw o may marinig na tunog na hudyat (iba-iba ang bawat speaker, kaya tingnan ang gabay ng speaker). Ilagay ang speaker sa tabi ng main unit.</p>
+</li>
+<li><p>Pumunta sa “Tunog” at pindutin ang <code>&gt;</code> sa kanang itaas para pumunta sa pahina 2.</p>
+</li>
+<li><p>Pindutin ang “Maghanap” sa gitna at maghintay ng mga 15 segundo.</p>
+</li>
+<li class="haspic"><div class="row"><div class="txt"><p>Sa pinakaibabang hilera ng pahina ring iyon, pindutin ang − o + hanggang lumabas ang pangalan ng speaker mo.</p>
+
+<p>Halimbawa lang ang “JBL GO 3” sa larawan; ang pangalan ng sarili mong speaker ang makikita mo.</p>
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/sound2.png" alt="Pahina 2 ng “Tunog”, pagkatapos mahanap ang speaker"><figcaption>Pahina 2 ng “Tunog”, pagkatapos mahanap ang speaker</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p>Pindutin ang <code>&gt;</code> para pumunta sa pahina 3, pindutin ang “Ipares”, at maghintay ng mga 30 segundo.</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/sound3.png" alt="Pahina 3 ng “Tunog”"><figcaption>Pahina 3 ng “Tunog”</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p>Pindutin ang <code>&lt;</code> para bumalik sa pahina 2. Ang pinakaitaas na hilera ay dating “Wala pang naipares na Bluetooth speaker”; kapag naging pangalan na ito ng speaker, naipares na.</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/sound2_paired.png" alt="Pagkatapos maipares, nagiging pangalan ng speaker ang pinakaitaas na hilera"><figcaption>Pagkatapos maipares, nagiging pangalan ng speaker ang pinakaitaas na hilera</figcaption></figure></div></div></li>
+<li><p>Pumunta sa pahina 3 at pindutin ang “Subukan ang tunog”. Magbi-beep nang tatlong beses ang Bluetooth speaker (pagkapindot, maghintay ng isa o dalawang segundo bago ito tumunog), na nangangahulugang nakakonekta na ito. Saka bumalik sa pahina 1 at pindutin ang “Subukan” para pakinggan kung sapat ang lakas ng tunog ng bell mula sa Bluetooth speaker.</p>
+</li>
+<li><p>Hilingin sa pasyente na tumawag nang totohanan nang isang beses para matiyak na tumutunog ang dalawa.</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Sitwasyon</th>
+<th>Ano ang gagawin</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Hindi mahanap ang speaker</td>
+<td data-label="Ano ang gagawin">Baka umalis na sa pairing mode ang speaker. Ilagay ulit ito sa pairing mode at pindutin muli ang “Maghanap”</td>
+</tr>
+<tr>
+<td>Nakasulat ang “Hindi nagtagumpay”</td>
+<td data-label="Ano ang gagawin">Tiyaking may karga ang baterya ng speaker, nasa pairing mode ito, at nasa tabi ng main unit, saka ulitin mula sa hakbang 3</td>
+</tr>
+<tr>
+<td>Naipares na pero walang tunog ang Bluetooth speaker</td>
+<td data-label="Ano ang gagawin">Nakapatay ang speaker, ubos na ang baterya nito, o masyado itong malayo. Buksan ang speaker at ilapit ito; kusang kokonekta ulit ang makina. Pindutin muli ang “Subukan” para matiyak</td>
+</tr>
+<tr>
+<td>Ayaw nang gamitin, o papalitan ng iba</td>
+<td data-label="Ano ang gagawin">Sa pahina 3, pindutin ang “Alisin ang pagpapares”; magiging pula ito at lalabas ang “Pindutin muli para kumpirmahin”; pindutin muli</td>
+</tr>
+</tbody></table>
+<p>Isang beses lang kailangang magpares. Pagkatapos nito, kapag binuksan ang speaker, kusang kokonekta ang makina. Gamitin ang Bluetooth speaker nang nakasaksak sa charger; sa pagsubok na tawag araw-araw, pakinggan na rin kung tumutunog ito.</p>
+<h2 id="iba-pang-setting"><span class="num">7</span><span>Iba pang setting</span></h2>
+<p>Nasa “Settings” sa home screen ang lahat ng puwedeng baguhin. Sa menu ng Settings, gamitin ang <code>&lt;</code> at <code>&gt;</code> sa kanang itaas para magpalit ng pahina, at pindutin ang “Bumalik” para umakyat sa nakaraang antas. Pareho ang paggamit ng bawat hilera sa loob: ang − sa kaliwa at ang + sa kanan ay pampalit, at nasa gitna ang kasalukuyang setting.</p>
+<p><strong>Pagkatapos magbago, siguraduhing hilingin sa pasyente na tumawag nang totohanan nang isang beses</strong> para matiyak na nakakatawag pa rin siya.</p>
+<p>Ang mga item na hindi ipinaliwanag sa manwal na ito ay para sa pag-aayos; pakiusap, huwag baguhin ang mga ito nang mag-isa. Kapag nakapindot ka ng button na nagiging pula at may nakasulat na “Pindutin muli para kumpirmahin”, huwag nang pindutin sa ikalawang beses kung hindi ka sigurado.</p>
+<h3 id="anong-sitwasyon-saan-babaguhin">Anong sitwasyon, saan babaguhin</h3>
+<table>
+<thead>
+<tr>
+<th>Sitwasyon</th>
+<th>Saan babaguhin</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Gustong palitan ang pagkakasunod ng pagtingin sa maliliit na ilaw, o kung gaano katagal titingnan ang bawat isa</td>
+<td data-label="Saan babaguhin">Tingnan ang Kabanata 5 “Pagpili ng paraan ng pagtawag”</td>
+</tr>
+<tr>
+<td>Madalas hindi makatawag</td>
+<td data-label="Saan babaguhin">Tiyakin muna na nakatapat ang sensor at walang nakaharang sa pagitan. Saka pumunta sa pahina 1 ng “Paano tumawag” at pindutin ang + para itaas nang isang antas ang “Sensitivity ng pupil detection”. Kung ayaw pa rin, magpalit ng ibang uri ayon sa Kabanata 5 “Pagpili ng paraan ng pagtawag”, o makipag-ugnayan sa tagapag-ayos</td>
+</tr>
+<tr>
+<td>Madalas tumunog kahit hindi tumatawag</td>
+<td data-label="Saan babaguhin">Pindutin ang − para ibaba nang isang antas ang “Sensitivity ng pupil detection”, o ayon sa Kabanata 5 “Pagpili ng paraan ng pagtawag”, palitan ng may mas maraming hakbang at habaan ang oras ng pagtingin sa bawat ilaw</td>
+</tr>
+<tr>
+<td>Masyadong mahina ang tunog ng bell, gustong palitan ang tunog ng bell, o magkakabit ng Bluetooth speaker</td>
+<td data-label="Saan babaguhin">“Tunog”; nasa Kabanata 6 “Pag-set up ng speaker” ang paraan</td>
+</tr>
+<tr>
+<td>Hindi mabasa ang wikang nasa screen, nagpalit ng telepono, nagpalit ng Wi-Fi, o nagulo ang setting at gustong ibalik</td>
+<td data-label="Saan babaguhin">“系統” (System) (pahina 5 ng Settings); tingnan ang “系統 (System)” sa ibaba</td>
+</tr>
+<tr>
+<td>Masyadong maliwanag ang screen sa gabi</td>
+<td data-label="Saan babaguhin">Sa “Screen” (pahina 2 ng Settings), puwedeng padilimin ang screen at baguhin kung gaano katagal bago ito dumilim</td>
+</tr>
+<tr>
+<td>Baligtad ang pagkakakabit ng sensor (baligtad ang larawan, nasa ibaba ang itaas)</td>
+<td data-label="Saan babaguhin">Sa “Camera” (pahina 2 ng Settings), piliin ang 180 sa “Anggulo ng camera”</td>
+</tr>
+</tbody></table>
+<h3 id="ano-ang-laman-ng-menu-ng-settings">Ano ang laman ng menu ng Settings</h3>
+<p>May 5 pahina at 13 item lahat. Ang gagamitin mo lang ay ang mga may tsek; ang iba ay para sa tagapag-ayos at sa pananaliksik.</p>
+<table>
+<thead>
+<tr>
+<th>Pahina</th>
+<th>Item</th>
+<th>Para saan</th>
+<th>Gagamitin mo ba</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td data-label="Item">Paano gamitin</td>
+<td data-label="Para saan">I-scan ang code para mabasa ang manwal sa telepono; paano kumonekta sa network</td>
+<td data-label="Gagamitin mo ba">✓</td>
+</tr>
+<tr>
+<td>1</td>
+<td data-label="Item">Paano tumawag</td>
+<td data-label="Para saan">Pagkakasunod ng pagtingin sa maliliit na ilaw, gaano katagal titingnan ang bawat isa, sensitivity</td>
+<td data-label="Gagamitin mo ba">✓</td>
+</tr>
+<tr>
+<td>1</td>
+<td data-label="Item">I-adjust para sa pasyenteng ito</td>
+<td data-label="Para saan">Laki ng pupil, pag-detect ng mga repleksyon</td>
+<td data-label="Gagamitin mo ba">Tagapag-ayos</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="Item">Tunog</td>
+<td data-label="Para saan">Tunog ng bell, volume, Bluetooth speaker</td>
+<td data-label="Gagamitin mo ba">✓</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="Item">Screen</td>
+<td data-label="Para saan">Liwanag, gaano katagal bago dumilim</td>
+<td data-label="Gagamitin mo ba">✓</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="Item">Camera</td>
+<td data-label="Para saan">Anggulo ng camera, exposure</td>
+<td data-label="Gagamitin mo ba">“Anggulo ng camera” lang</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="Item">Control box (ESP32)</td>
+<td data-label="Para saan">Koneksyon at calibration ng sensor</td>
+<td data-label="Gagamitin mo ba">Tagapag-ayos</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="Item">偵測參數 (Mga parameter ng detection)</td>
+<td data-label="Para saan">Mga parameter ng pagkilala sa larawan</td>
+<td data-label="Gagamitin mo ba">Tagapag-ayos</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="Item">Mga environment profile</td>
+<td data-label="Para saan">Pag-save ng buong set ng setting para ma-load ulit sa susunod</td>
+<td data-label="Gagamitin mo ba">Tagapag-ayos</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="Item">I-replay ang recording</td>
+<td data-label="Para saan">Pag-record ng maikling video para i-replay at suriin sa susunod</td>
+<td data-label="Gagamitin mo ba">Tagapag-ayos</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="Item">Eksperimento</td>
+<td data-label="Para saan">Pangongolekta ng data sa pananaliksik</td>
+<td data-label="Gagamitin mo ba">Mananaliksik</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="Item">進階參數 (Mga advanced na parameter)</td>
+<td data-label="Para saan">Mga parameter ng pagkilala sa larawan</td>
+<td data-label="Gagamitin mo ba">Tagapag-ayos</td>
+</tr>
+<tr>
+<td>5</td>
+<td data-label="Item">系統 (System)</td>
+<td data-label="Para saan">Wika, pagpapares ng telepono, Wi-Fi, pagbabalik sa factory settings</td>
+<td data-label="Gagamitin mo ba">✓ (tingnan sa ibaba)</td>
+</tr>
+</tbody></table>
+<figure class="screen"><img src="../img/rpi4_user_guide/menu3.png" alt="Pahina 3 ng Settings"><figcaption>Pahina 3 ng Settings</figcaption></figure>
+<p>Kapag hindi sinasadyang napasok ang mga item sa pahina 3 at 4, pindutin lang ang “Bumalik” sa kaliwang itaas para lumabas; huwag baguhin ang mga numero sa loob.</p>
+<h3 id="sensitivity-ng-pupil-detection">Sensitivity ng pupil detection</h3>
+<p>Nasa ikalawang hilera ito ng pahina 1 ng “Paano tumawag” (nasa Kabanata 5 “Pagpili ng paraan ng pagtawag” ang screen). Habang mas malaki ang numero, mas madaling makatawag, pero mas madali ring tumunog nang mali; kabaligtaran kapag mas maliit. Isang antas lang ang baguhin sa bawat pagkakataon, at pagkatapos ay hilingin sa pasyente na subukang tumawag.</p>
+<h3 id="screen">Screen</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/display1.png" alt="Screen"><figcaption>Screen</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Hilera</th>
+<th>Ibig sabihin</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Paitimin kapag idle</td>
+<td data-label="Ibig sabihin">Kung gaano katagal bago kusang dumilim ang screen kapag walang pumipindot dito. 5 minuto ang nasa larawan</td>
+</tr>
+<tr>
+<td>Liwanag</td>
+<td data-label="Ibig sabihin">Kung gaano kaliwanag ang screen. Kung masyadong maliwanag sa gabi, pindutin ang − para padilimin</td>
+</tr>
+<tr>
+<td>Sumabay ang display ng control box</td>
+<td data-label="Ibig sabihin">Kapag ON ang pinili, sabay na didilim ang maliit na screen sa sensor kapag dumilim ang screen ng main unit, kaya hindi nito gaanong maiilawan ang pasyente sa gabi</td>
+</tr>
+</tbody></table>
+<p>Hindi nakakaapekto sa pagtawag ang pagdilim ng screen; nagbabantay pa rin ang makina.</p>
+<h3 id="camera">Camera</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/camera1.png" alt="Camera"><figcaption>Camera</figcaption></figure>
+<p>Ang “Anggulo ng camera” lang sa pahina 1 ang para sa iyo: kapag baligtad ang larawan sa Focus screen (nasa ibaba ang itaas), pindutin ang − o + para gawing 180°. Pakiusap, huwag galawin ang “Tanaw ng pasyente”, ang “Exposure”, at ang dalawang kasunod na pahina.</p>
+<h3 id="系統-system">系統 (System)</h3>
+<p>Nasa pahina 5 ng Settings ang “系統” (System), at may 3 pahina sa loob nito.</p>
+<figure class="screen"><img src="../img/rpi4_user_guide/system1.png" alt="Pahina 1 ng “系統” (System)"><figcaption>Pahina 1 ng “系統” (System)</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Saan</th>
+<th>Hilera</th>
+<th>Para saan</th>
+<th>Kailan gagamitin</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Pahina 1</td>
+<td data-label="Hilera">Wika</td>
+<td data-label="Para saan">Pinapalitan ang teksto sa screen. Pindutin ang − o + para magpalit; may bisa agad ang pinalitan</td>
+<td data-label="Kailan gagamitin">Kapag hindi mabasa ng nag-aalaga ang wikang nasa screen</td>
+</tr>
+<tr>
+<td>Pahina 1</td>
+<td data-label="Hilera">Burahin ang lahat ng pagpapares</td>
+<td data-label="Para saan">Pinapawalang-bisa ang lahat ng naipares na telepono; kailangang ilagay muli ang pairing code para makakonekta ulit</td>
+<td data-label="Kailan gagamitin">Nawala ang telepono, o nagpalit ng nag-aalaga</td>
+</tr>
+<tr>
+<td>Pahina 1</td>
+<td data-label="Hilera">Sige, patahimikin ang alarma nang 10 minuto</td>
+<td data-label="Para saan">Titigil nang 10 minuto ang tunog ng pulang babala. Naroon pa rin ang screen ng babala, at kung hindi pa nalulutas ang problema, tutunog ulit ito pagkalipas ng 10 minuto</td>
+<td data-label="Kailan gagamitin">Alam na ang problema at inaayos na ito</td>
+</tr>
+<tr>
+<td>Pahina 2</td>
+<td data-label="Hilera">I-reset ang FSA</td>
+<td data-label="Para saan">Ibinabalik sa zero ang “kung pang-ilang hakbang na ang natingnan ng pasyente”</td>
+<td data-label="Kailan gagamitin">Karaniwang hindi kailangan</td>
+</tr>
+<tr>
+<td>Pahina 2</td>
+<td data-label="Hilera">Awtomatikong update</td>
+<td data-label="Para saan">Pakiusap, huwag galawin</td>
+<td data-label="Kailan gagamitin">—</td>
+</tr>
+<tr>
+<td>Pahina 2</td>
+<td data-label="Hilera">Ibalik sa factory settings</td>
+<td data-label="Para saan">Ibinabalik sa factory setting ang lahat ng binagong setting</td>
+<td data-label="Kailan gagamitin">Nagulo ang setting at hindi na alam kung paano ibalik</td>
+</tr>
+<tr>
+<td>Pahina 3</td>
+<td data-label="Hilera">Kalimutan ang lahat ng Wi-Fi</td>
+<td data-label="Para saan">Ipinapalimot sa main unit ang mga natandaang Wi-Fi, at bumabalik ito sa kalagayan noong kabubukas ng kahon</td>
+<td data-label="Kailan gagamitin">Inilipat ang makina sa ibang bahay, o nagpalit ng router</td>
+</tr>
+</tbody></table>
+<p>Code ang nakalagay sa hilera ng wika; nasa ibaba ang katumbas ng bawat isa. Ang factory setting ay “Sundin ang system”.</p>
+<table>
+<thead>
+<tr>
+<th>Nakasulat sa screen</th>
+<th>Wika</th>
+<th>Nakasulat sa screen</th>
+<th>Wika</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>zh-TW</td>
+<td data-label="Wika">Traditional Chinese</td>
+<td data-label="Nakasulat sa screen">fil</td>
+<td data-label="Wika">Filipino</td>
+</tr>
+<tr>
+<td>en</td>
+<td data-label="Wika">English</td>
+<td data-label="Nakasulat sa screen">th</td>
+<td data-label="Wika">Thai</td>
+</tr>
+<tr>
+<td>vi</td>
+<td data-label="Wika">Vietnamese</td>
+<td data-label="Nakasulat sa screen">km</td>
+<td data-label="Wika">Khmer</td>
+</tr>
+<tr>
+<td>id</td>
+<td data-label="Wika">Indonesian</td>
+<td data-label="Nakasulat sa screen">my</td>
+<td data-label="Wika">Burmese</td>
+</tr>
+<tr>
+<td>ms</td>
+<td data-label="Wika">Malay</td>
+<td data-label="Nakasulat sa screen">lo</td>
+<td data-label="Wika">Lao</td>
+</tr>
+</tbody></table>
+<p>Kapag pinalitan ang wika, magbabago ang lahat ng teksto sa screen ng main unit. Ang mga pangalan ng button na nakasulat sa manwal na ito ay ang nasa Filipino, at ang mga larawan ay nagpapakita ng screen na nasa Traditional Chinese. Ang wika ng console sa telepono ay pinipili sa telepono mismo, hiwalay sa main unit.</p>
+<p>Kapag pinindot ang “Burahin ang lahat ng pagpapares”, “Ibalik sa factory settings”, o “Kalimutan ang lahat ng Wi-Fi”, magiging pula ito at lalabas ang “Pindutin muli para kumpirmahin”. Gagawin lang ito kapag pinindot muli sa loob ng 3 segundo; kapag hindi pinindot, kanselado.</p>
+<ul>
+<li><strong>Pagkatapos ibalik sa factory settings</strong>: babalik sa factory setting ang tunog ng bell, volume, wika, exposure, mga parameter ng detection, at pagkakasunod ng pagtingin sa maliliit na ilaw (babalik sa “Kanan→Kaliwa” ang pagkakasunod). Hindi magbabago ang anggulo ng camera at ang Wi-Fi. Pagkatapos, subukan ulit ang tunog ng speaker at hilingin sa pasyente na tumawag nang totohanan nang isang beses.</li>
+<li><strong>Pagkatapos kalimutan ang lahat ng Wi-Fi</strong>: pindutin ang “Telepono” sa home screen at mag-set up ulit ayon sa unang hakbang ng Kabanata 8 “Pagkonekta sa network at sa telepono”. Kung hindi ito nagawa, lalabas sa screen ang “I-restart at subukan ulit”; bunutin ang power adapter, maghintay ng 10 segundo, at isaksak muli.</li>
+</ul>
+<h3 id="ang-paano-gamitin-sa-makina">Ang “Paano gamitin” sa makina</h3>
+<p>Kapag wala sa tabi mo ang manwal, i-scan ng telepono ang code sa makina para mabuksan ang manwal sa website.</p>
+<p>Pindutin ang “Settings” sa home screen, saka pindutin ang unang item, ang “Paano gamitin”. May 2 pahina ito; walang mababago rito at hindi nito gagalawin ang anumang setting.</p>
+<ul>
+<li>Ang <code>&gt;</code> sa kanang itaas ay para sa susunod na pahina, at ang <code>&lt;</code> ay para sa nakaraang pahina.</li>
+<li>Ang “Paano gamitin 1/2” sa pinakagitna ay nangangahulugang nasa pahina 1 ka ng 2 pahina.</li>
+<li>Ang “Bumalik” sa kaliwang itaas ay pabalik sa menu ng Settings; pindutin muli ang “Bumalik” para bumalik sa home screen.</li>
+<li>Kapag tumunog ang bell habang nagbabasa ka, magiging pula pa rin ang buong screen; pindutin nang isang beses para patayin ang bell.</li>
+</ul>
+<h4 id="pahina-1-paano-gamitin">Pahina 1: Paano gamitin</h4>
+<figure class="screen"><img src="../img/rpi4_user_guide/help1.png" alt="Pahina 1 ng “Paano gamitin”"><figcaption>Pahina 1 ng “Paano gamitin”</figcaption></figure>
+<p>Itutok ang camera ng telepono sa code sa kaliwa at mabubuksan ang website ng CRCL-Bell. Naroon ang web na bersyon ng “Mabilisang Pagsisimula” at ng manwal na ito. Mabubuksan ito ng telepono gamit ang sarili nitong internet; hindi kailangang nakakonekta sa network ang main unit.</p>
+<p>Kung hindi ma-scan, i-type sa browser ng telepono ang address na nasa screen: cychiang-ntpu.github.io/CRCL-Bell</p>
+<h4 id="pahina-2-pagkonekta-sa-internet">Pahina 2: Pagkonekta sa internet</h4>
+<figure class="screen"><img src="../img/rpi4_user_guide/help2.png" alt="Pahina 2 ng “Paano gamitin”"><figcaption>Pahina 2 ng “Paano gamitin”</figcaption></figure>
+<p>Nagbabago ang laman ng pahinang ito ayon sa kalagayan ng main unit, at ito rin ang pahinang makikita kapag pinindot ang “Telepono” sa home screen:</p>
+<table>
+<thead>
+<tr>
+<th>Ano ang nakasulat sa pahinang ito</th>
+<th>Ibig sabihin</th>
+<th>Ano ang gagawin</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>“Hindi pa nakakonekta”, walang parisukat na code</td>
+<td data-label="Ibig sabihin">Kabubukas lang, o kapuputol lang ng koneksyon</td>
+<td data-label="Ano ang gagawin">Maghintay ng mga 1 minuto; kusang magbabago ang pahinang ito</td>
+</tr>
+<tr>
+<td>May parisukat na code, at nakasulat ang “sumali sa Wi-Fi ng device na ito”</td>
+<td data-label="Ibig sabihin">Hindi pa nakakonekta ang main unit sa Wi-Fi sa bahay, at hinihintay nitong mag-set up ka</td>
+<td data-label="Ano ang gagawin">Sundin ang unang hakbang sa Kabanata 8 “Pagkonekta sa network at sa telepono”</td>
+</tr>
+<tr>
+<td>May parisukat na code, at nakasulat ang “Ikonekta ang telepono sa Wi-Fi...” (ang larawan sa itaas)</td>
+<td data-label="Ibig sabihin">Nakakonekta na sa network ang main unit</td>
+<td data-label="Ano ang gagawin">Sundin ang ikalawang hakbang sa Kabanata 8 “Pagkonekta sa network at sa telepono” para magbantay gamit ang telepono</td>
+</tr>
+</tbody></table>
+<p>Halimbawa lang ang “MyHome” at ang mga hanay ng letra at numero sa larawan; ipapakita ng makina mo ang pangalan ng Wi-Fi sa bahay mo at ang sarili nitong mga numero.</p>
+<p>Magkaiba ang code sa dalawang pahina: manwal ang binubuksan ng code sa pahina 1, at ang console ng makinang ito ang binubuksan ng code sa pahina 2.</p>
+<h2 id="pagkonekta-sa-network-at-sa-telepono"><span class="num">8</span><span>Pagkonekta sa network at sa telepono</span></h2>
+<blockquote class="note">
+<p><strong class="tag">Tip</strong> Puwedeng hindi gawin ang kabanatang ito. Kahit hindi nakakonekta sa network, makakatawag pa rin gamit ang makina.</p>
+</blockquote>
+<p>Kapag nakakonekta na ang main unit sa Wi-Fi sa bahay, may dalawa pang pakinabang:</p>
+<p><strong>Kusang tumatama ang oras.</strong> Walang baterya para sa orasan ang main unit, kaya umaasa ito sa network para itama ang oras tuwing bubukas. Kapag tama na ang oras:</p>
+<ul>
+<li>Saka lang tama ang oras sa home screen.</li>
+<li>Saka lang malalaman ng makina kung araw o gabi. Sa oras ng gabi, mga 2 segundo dapat tingnan ang bawat maliit na ilaw bago tumunog, kaya mas bihira ang maling tunog. Kapag hindi pa naitatama ang oras, itinuturing ng makina na araw ang buong maghapon at magdamag.</li>
+<li>Saka lang tama ang oras sa mga naka-save na tala.</li>
+</ul>
+<p><strong>Puwedeng magbantay gamit ang telepono.</strong> Sa telepono, makikita ang larawan ng camera, mapapatay ang bell, at mababago ang mga setting nang hindi lumalapit sa main unit. Ang page na ito na binubuksan sa telepono ay tatawaging “console sa telepono” mula rito.</p>
+<h3 id="unang-hakbang-ikonekta-ang-main-unit-sa-wi-fi-sa-bahay">Unang hakbang: Ikonekta ang main unit sa Wi-Fi sa bahay</h3>
+<ol>
+<li>Pagkabukas ng main unit, maghintay ng 1 minuto o higit pa, saka pindutin ang “Telepono” sa home screen. May lalabas na parisukat na code sa screen. Kung sulat lang at walang code, maghintay pa ng 1 minuto.</li>
+<li>Itutok ang camera ng telepono sa code na iyon para sumali sa Wi-Fi na binuksan ng makina mismo. Kung hindi ma-scan, piliin sa listahan ng Wi-Fi ng telepono ang pangalang nakasulat sa screen (nagsisimula sa CallBell) at ilagay ang password na nakasulat sa screen.</li>
+<li>May lalabas na setup page sa telepono; piliin ang Wi-Fi sa bahay at ilagay ang password.</li>
+<li>Maghintay ng mga 1 minuto. Kapag may lumabas na hanay ng mga numero sa kanan ng home screen (halimbawa, 192.168.1.23) at naging puti ang oras at wala nang “?”, nakakonekta na ito at tama na rin ang oras.</li>
+</ol>
+<figure class="screen"><img src="../img/rpi4_user_guide/wifi_setup.png" alt="Pag-set up ng Wi-Fi"><figcaption>Pag-set up ng Wi-Fi</figcaption></figure>
+<p>Isang beses lang ito kailangang gawin. Pagkatapos nito, tuwing bubukas ang main unit, kusa itong kokonekta at kusang itatama ang oras.</p>
+<p>Kapag nagpalit ng Wi-Fi o password sa bahay: mga 2 minuto matapos hindi makakonekta ang main unit sa dating Wi-Fi, bubuksan nitong muli ang sarili nitong Wi-Fi. Sa puntong iyon, ulitin ang mga hakbang sa itaas. Kung ayaw maghintay, o naroon pa ang lumang Wi-Fi pero gusto mong lumipat sa iba: pumunta sa “系統” (System) sa pahina 5 ng “Settings”, at sa pahina 3 ay pindutin ang “Kalimutan ang lahat ng Wi-Fi” (nasa “系統 (System)” sa Kabanata 7 “Iba pang setting” ang paraan).</p>
+<h3 id="ikalawang-hakbang-magbantay-gamit-ang-telepono">Ikalawang hakbang: Magbantay gamit ang telepono</h3>
+<ol>
+<li>Ikonekta ang telepono sa parehong Wi-Fi sa bahay.</li>
+<li>Pindutin ang “Telepono” sa home screen at itutok ang camera ng telepono sa code sa screen; bubuksan ng telepono ang console.</li>
+<li>Sa unang pagkonekta, hihingi ang telepono ng pairing code na may 6 na digit. Pindutin sa telepono ang “Ipakita ang pairing code sa maliit na screen”, saka pumunta sa tabi ng kama at tingnan ang maliit na screen sa ibaba ng sensor; may lalabas doong 6 na numero. Ilagay ito sa telepono sa loob ng 2 minuto.</li>
+</ol>
+<figure class="screen"><img src="../img/rpi4_user_guide/phone_online.png" alt="Pagkonekta ng telepono"><figcaption>Pagkonekta ng telepono</figcaption></figure>
+<blockquote class="warn">
+<p><strong class="tag">Babala</strong> Hindi puwedeng ang telepono ang tanging abiso. Kapag naka-lock ang telepono, o hindi nakabukas ang page ng console, baka hindi tumunog ang telepono. Sa speaker pa rin dapat umasa para sa tunog ng bell.</p>
+</blockquote>
+<h3 id="pagpapalit-ng-tunog-ng-bell-pag-aayos-ng-volume-at-pagsubok-ng-tunog-gamit-ang-telepono">Pagpapalit ng tunog ng bell, pag-aayos ng volume, at pagsubok ng tunog gamit ang telepono</h3>
+<p>Hindi kailangang lumapit sa main unit; magagawa ito sa console sa telepono, at iisang set ng setting ito at ang pahina 1 ng “Tunog” sa main unit:</p>
+<ol>
+<li>Sa console sa telepono, pindutin ang “Mga setting ng pagtawag” at mag-scroll pababa hanggang sa bahaging “Tunog”.</li>
+<li>Palitan ang tunog ng bell gamit ang listahan, at hilahin ang slider na “Volume” para lakasan o hinaan.</li>
+<li>Pindutin ang “Subukan”. Lalabas ang tunog sa speaker ng main unit (kung may naipares na Bluetooth speaker, tutunog din ito), at patutugtugin din ng telepono mismo ang parehong tunog ng bell. Magiging pulang “Itigil” ang button; pindutin muli para tumigil.</li>
+</ol>
+<p>Ang binago sa telepono ay magbabago rin sa screen ng main unit; ang binago sa main unit ay magbabago rin sa telepono. Ganoon din ang pagsubok ng tunog: kapag sinimulan sa isang panig, magiging “Itigil” din ang button sa kabilang panig, at mapapatigil ito kahit saang panig pindutin. Kapag pinalitan ang tunog ng bell o ang volume habang sinusubukan, ang bago na ang itutuloy na patutugtugin. Kapag nakalimutang patigilin, kusa itong titigil pagkalipas ng limang minuto. Kapag talagang tumawag ang pasyente habang sinusubukan ang tunog, magbibigay-daan ang pagsubok at tutunog ang bell gaya ng dati.</p>
+<p>Kapag pinili ang “Tahimik” o ibinaba sa 0 ang volume, may lalabas na paalala sa ilalim ng bahaging ito: walang lalabas na tunog kapag tumunog ang bell.</p>
+<h3 id="kaliwa-kanang-direksyon-ng-larawan-sabay-na-nagbabago-sa-telepono-at-sa-main-unit">Kaliwa-kanang direksyon ng larawan: sabay na nagbabago sa telepono at sa main unit</h3>
+<p>Ang ⇄ (Tanaw ng pasyente) sa console sa telepono at ang ⇄ sa kaliwang itaas ng Focus screen ng main unit ay iisang switch. Binabaligtad lang nito ang larawan pakaliwa-pakanan at hindi ito nakakaapekto sa pagtawag. Kapag pinindot sa telepono, babaligtad din ang larawan sa main unit, at ganoon din sa kabaligtaran. Karaniwang hindi ito kailangang pindutin; kung hindi sinasadyang napindot, pindutin muli at babalik ito.</p>
+<h2 id="karaniwang-pag-aalaga-sa-makina"><span class="num">9</span><span>Karaniwang pag-aalaga sa makina</span></h2>
+<h3 id="paglilinis">Paglilinis</h3>
+<ul>
+<li>Pindutin muna nang matagal ang “ITIGIL ANG PAGBABANTAY” nang hindi bababa sa 1 segundo saka bitawan; pagkatapos magpunas, pindutin ang “SIMULAN ANG PAGBABANTAY”. Hindi kailangang bunutin ang power adapter.</li>
+<li>Gumamit ng malambot na telang tuyo, o bahagyang binasa at piniga, para punasan ang screen, ang camera sa gitna ng sensor, at ang labas ng makina.</li>
+<li>Huwag direktang mag-spray ng alcohol, bleach, o panlinis; huwag hayaang pumasok ang tubig sa mga butas; at huwag kayurin ang camera ng matulis na bagay.</li>
+<li>Pagkatapos magpunas, pindutin ang “Focus” para matiyak na hindi natabig ang sensor.</li>
+</ul>
+<h3 id="saan-ilalagay">Saan ilalagay</h3>
+<ul>
+<li>Para sa loob ng bahay o gusali. Ilagay sa lugar na may maayos na daloy ng hangin at tuyo; huwag takpan; ilayo sa tubig, sa buga ng heater, at sa tabi ng bintanang direktang nasisikatan ng araw.</li>
+<li>Kapag direktang tumama ang sikat ng araw o napakalakas na ilaw sa mukha ng pasyente o sa sensor, baka hindi makilala ang mata. Puwedeng isara ang kurtina o ibahin ang anggulo.</li>
+</ul>
+<h3 id="kuryente">Kuryente</h3>
+<ul>
+<li>Ang pagbunot ng power adapter ay pagpatay sa makina. Bunutin lang ito kapag hindi kailangang tumawag ng pasyente.</li>
+<li>Ang kasamang power adapter lang ang gamitin.</li>
+</ul>
+<h3 id="pagliligpit-o-paglilipat">Pagliligpit o paglilipat</h3>
+<ul>
+<li>Bunutin muna ang power adapter, saka ang mga USB cable. Iikot nang maluwag ang mga kable; huwag itiklop nang mariin.</li>
+<li>Higpitan muna ang mga kasukasuan ng stand bago ilipat; huwag buhatin sa sensor o sa mga kable.</li>
+<li>Kapag ikakabit ulit, gawin mula sa umpisa ang Kabanata 3 “Unang pagkakabit”, at sa huli ay siguraduhing subukang tumawag.</li>
+</ul>
+<h3 id="iba-pa">Iba pa</h3>
+<ul>
+<li>Wala kang kailangang gawin para sa update ng software.</li>
+<li>Huwag tanggalin ang sticker ng pangalan at password ng Wi-Fi na nakadikit sa main unit; kakailanganin ito sa pag-set up ng Wi-Fi.</li>
+<li>Kapag hindi na gagamitin, pakisauli ito sa organisasyong nagbigay ng makina. Huwag itapon na parang karaniwang basura; may naka-save na mga larawan ng pasyente sa loob ng makina.</li>
+</ul>
+<h3 id="anong-mga-larawan-ang-sine-save-ng-makina">Anong mga larawan ang sine-save ng makina</h3>
+<p>Para masuri pagkatapos kung “bakit tumunog” o “bakit hindi tumunog”, sine-save ng makina ang mga larawang kuha ng camera.</p>
+<blockquote class="caution">
+<p><strong class="tag">Mag-ingat</strong> Mukha at mga mata ng pasyente ang nasa mga larawan. Pakiusap, ipaalam ito sa pasyente at sa pamilya.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Ano ang sine-save</th>
+<th>Gaano karami</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Maikling video mula 10 segundo bago hanggang 5 segundo pagkatapos ng bawat pagtunog ng bell</td>
+<td data-label="Gaano karami">Ang pinakahuling 50 video; kusang binubura ang mga luma</td>
+</tr>
+<tr>
+<td>Isang larawan tuwing 5 segundo</td>
+<td data-label="Gaano karami">Ang huling mga 8 oras; kusang binubura ang mga luma</td>
+</tr>
+</tbody></table>
+<ul>
+<li>Sa makinang ito lang naka-save; hindi ipinapadala sa internet.</li>
+<li>Kapag kailangang suriin ang isang problema, maaaring hingin ng tagapag-ayos ang pahintulot mo para makuha at matingnan nila ang mga larawan.</li>
+<li>Kung ayaw mong mag-save ito: gamitin ang console sa telepono; pindutin muna ang “Mga setting ng pagtawag”, saka ang “Pang-iwas sa maling tunog sa gabi”, saka ang “Iba pang setting”, at i-off ang “I-save ang video sa paligid ng bawat tunog”. Kapag naka-off, hindi na ise-save ang mga maikling video at mga larawan. Walang ganitong switch sa touch screen; kung hindi ka gumagamit ng telepono, lumapit sa tagapag-ayos.</li>
+</ul>
+<h2 id="kapag-may-problema"><span class="num">10</span><span>Kapag may problema</span></h2>
+<h3 id="may-pulang-babala-sa-screen">May pulang babala sa screen</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/alarm.png" alt="Screen ng babala"><figcaption>Screen ng babala</figcaption></figure>
+<blockquote class="warn">
+<p><strong class="tag">Babala</strong> Kapag narinig ang tunog ng alarma at lumabas sa home screen ang “HINDI gumagana ang call bell ngayon”, hindi makakatawag ang pasyente sa oras na iyon.</p>
+</blockquote>
+<ol>
+<li>Bantayan muna ang pasyente sa ibang paraan.</li>
+<li>Tingnan kung lumuwag ang dalawang USB cable ng sensor; tingnan ang dalawa. Maaaring “itim na USB cable” o “puting USB cable” ang nakasulat sa screen, pero parehong itim ang dalawang cable ng makinang ito. Kusa itong babalik kapag naisaksak muli.</li>
+<li>Kung ayaw pa rin kahit naisaksak na muli: makipag-ugnayan sa tagapag-ayos (nasa Kabanata 12 “Pag-aayos at pakikipag-ugnayan” ang paraan ng pakikipag-ugnayan).</li>
+</ol>
+<p>Kung masyadong maingay ang alarma, puwedeng pindutin ang pulang bahagi para tumigil ito nang 10 minuto. Tumigil man ang tunog, naroon pa rin ang problema, at hindi pa rin makakatawag ang pasyente.</p>
+<h3 id="kapag-may-problema-dito-muna-tumingin">Kapag may problema, dito muna tumingin</h3>
+<table>
+<thead>
+<tr>
+<th>Sitwasyon</th>
+<th>Ano ang gagawin</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>May pulang babala sa home screen at may tunog ng alarma</td>
+<td data-label="Ano ang gagawin">Tingnan ang “May pulang babala sa screen” sa itaas. Hindi makakatawag ang pasyente sa oras na ito</td>
+</tr>
+<tr>
+<td>Kagagaling lang sa pagkawala ng kuryente</td>
+<td data-label="Ano ang gagawin">Pagbalik ng kuryente, kusang bubukas ang makina. Maghintay ng 1 minuto, tiyaking “Nagbabantay” ang nakasulat, at hilingin sa pasyente na subukang tumawag nang isang beses</td>
+</tr>
+<tr>
+<td>Walang larawan sa screen</td>
+<td data-label="Ano ang gagawin">Baka dumilim lang ito; pindutin muna nang isang beses. Kung wala pa rin, maghintay ng 1 minuto; kung wala pa rin, bunutin ang power adapter at isaksak muli</td>
+</tr>
+<tr>
+<td>“Kumokonekta...” ang nakasulat sa screen</td>
+<td data-label="Ano ang gagawin">Maghintay ng 1 minuto. Kung ganoon pa rin, bunutin ang power adapter at isaksak muli</td>
+</tr>
+<tr>
+<td>Pula ang ilaw ng “Camera” o ng “Control box”</td>
+<td data-label="Ano ang gagawin">Isaksak muli nang mahigpit ang dalawang USB cable ng sensor, o lumipat sa ibang USB port. Habang pula ang ilaw, hindi makakatawag ang pasyente</td>
+</tr>
+<tr>
+<td>Walang tugon kapag pinindot</td>
+<td data-label="Ano ang gagawin">Pindutin nang madiin gamit ang kuko. Kung itim ang screen bago pindutin, pampailaw lang ang unang pindot, kaya pumindot pa nang isang beses. Ang “ITIGIL ANG PAGBABANTAY” ay dapat pindutin nang matagal nang hindi bababa sa 1 segundo saka bitawan</td>
+</tr>
+<tr>
+<td>Tumunog ang bell (nag-iba ang kulay ng screen) pero walang tunog</td>
+<td data-label="Ano ang gagawin">Tingnan kung nakabukas ang speaker, ang volume, at kung nakasaksak nang maayos ang kable (sa Bluetooth speaker, tingnan kung may baterya ito at kung nakakonekta), at kung “Tahimik” ang napiling tunog ng bell. Nasa Kabanata 6 “Pag-set up ng speaker” ang paraan</td>
+</tr>
+<tr>
+<td>Tinitingnan ng pasyente ang maliliit na ilaw pero madalas hindi tumutunog</td>
+<td data-label="Ano ang gagawin">Tingnan muna ang mga ilaw na pahiwatig: kung walang kumikislap kahit tinitingnan, hindi nakilala ng makina; kung madalas sabay-sabay na mabilis kumislap ang tatlo, maling ilaw ang tinitingnan o masyadong natatagalan. Saka tingnan kung may nakaharang sa pagitan ng sensor at ng mukha, at pindutin ang “Focus” para matiyak na nasa loob pa ng putol-putol na frame ang mata. Sa oras ng gabi, mga 2 segundo dapat tingnan ang bawat ilaw. Kung ganoon pa rin, tingnan ang Kabanata 5 “Pagpili ng paraan ng pagtawag” at ang Kabanata 7 “Iba pang setting”</td>
+</tr>
+<tr>
+<td>Tumutunog kahit hindi tumatawag</td>
+<td data-label="Ano ang gagawin">Tingnan ang Kabanata 5 “Pagpili ng paraan ng pagtawag” at ang Kabanata 7 “Iba pang setting”</td>
+</tr>
+<tr>
+<td>Ayaw nang tumawag ng pasyente sa kalagitnaan ng pagtingin</td>
+<td data-label="Ano ang gagawin">Huwag tumingin sa maliliit na ilaw nang lampas 5 segundo, o tumingin sa ibang ilaw; tingnan ang Kabanata 4 “Araw-araw na paggamit”</td>
+</tr>
+<tr>
+<td>Hindi mapatay ang bell</td>
+<td data-label="Ano ang gagawin">Kung naka-set up ang telepono, patayin gamit ang telepono; kung ayaw pa rin, bunutin ang power adapter at isaksak muli</td>
+</tr>
+<tr>
+<td>Hindi lumalaki ang larawan papunta sa mata sa Focus screen</td>
+<td data-label="Ano ang gagawin">Tiyaking “Nagbabantay” ang nasa home screen. Tiyaking walang nakaharang sa pagitan ng sensor at ng mukha. Saka ayusin ang stand para nasa loob ng putol-putol na frame ang mata at 40 hanggang 60 sentimetro ang layo</td>
+</tr>
+<tr>
+<td>Hindi makilala kapag nakasalamin sa mata</td>
+<td data-label="Ano ang gagawin">Nagre-reflect ang lente ng salamin. Subukang ibahin nang kaunti ang anggulo ng sensor</td>
+</tr>
+<tr>
+<td>Dilaw ang oras sa home screen at may “?” sa hulihan</td>
+<td data-label="Ano ang gagawin">Hindi nakakonekta sa network ang main unit at hindi pa tama ang oras. Makakatawag pa rin, pero itinuturing ng makina na araw ang buong maghapon at magdamag, kaya mas madali itong tumunog nang mali sa gabi. Tingnan ang Kabanata 8 “Pagkonekta sa network at sa telepono”</td>
+</tr>
+<tr>
+<td>Hindi makakonekta ang telepono</td>
+<td data-label="Ano ang gagawin">Tiyaking nasa parehong Wi-Fi ang telepono at ang main unit. Tutunog pa rin ang bell</td>
+</tr>
+</tbody></table>
+<p>Tuwing matapos bunutin at isaksak muli ang power adapter: maghintay ng 1 minuto, tiyaking “Nagbabantay” ang nakasulat, saka hilingin sa pasyente na tumawag nang totohanan nang isang beses.</p>
+<p>Kapag hindi mo ito malutas, bantayan muna ang pasyente sa ibang paraan, saka makipag-ugnayan sa tagapag-ayos (nasa Kabanata 12 “Pag-aayos at pakikipag-ugnayan” ang paraan ng pakikipag-ugnayan).</p>
+<h3 id="bago-makipag-ugnayan-sa-tagapag-ayos">Bago makipag-ugnayan sa tagapag-ayos</h3>
+<p>Pakihanda muna ang mga ito:</p>
+<ol>
+<li>Mas mabuti kung nasa tabi ka ng makina habang nakikipag-ugnayan.</li>
+<li>Ang bersyong nagsisimula sa <code>v</code>, na nasa kaliwa ng home screen, sa ilalim ng larawan ng tatlong ilaw; at ang numero ng makina na nakasulat sa sticker sa main unit.</li>
+<li>Kung ano ang nakasulat sa screen ngayon at aling ilaw ang pula. Pinakamabuti kung makakakuha ng litrato.</li>
+<li>Kailan ito nagsimula, at ano ang ginalaw bago nito (inilipat, nawalan ng kuryente, binago ang setting).</li>
+</ol>
+<h2 id="mga-specification"><span class="num">11</span><span>Mga specification</span></h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Detalye</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Layo ng sensor sa mata</td>
+<td data-label="Detalye">40 hanggang 60 sentimetro. Hindi dapat kumulang sa 40 sentimetro</td>
+</tr>
+<tr>
+<td>Maliliit na ilaw ng sensor</td>
+<td data-label="Detalye">Near-infrared LED (850 nm); malabong pulang tuldok lang ang nakikita ng mata. May hiwalay pang nakikitang ilaw na pahiwatig na kumikislap nang dalawang beses kapag nakilala ang isang hakbang</td>
+</tr>
+<tr>
+<td>Mga kable ng sensor</td>
+<td data-label="Detalye">Dalawang USB cable, mga 3 metro ang bawat isa</td>
+</tr>
+<tr>
+<td>Screen ng main unit</td>
+<td data-label="Detalye">3.5-pulgadang touch screen</td>
+</tr>
+<tr>
+<td>Kuryente</td>
+<td data-label="Detalye">Kasamang USB-C power adapter, isinasaksak sa saksakan sa bahay. Walang baterya</td>
+</tr>
+<tr>
+<td>Tunog</td>
+<td data-label="Detalye">Speaker na may kable (3.5 mm na bilog na butas) o Bluetooth speaker; isa sa dalawa o pareho (ikaw ang maghahanda ng speaker)</td>
+</tr>
+<tr>
+<td>Network</td>
+<td data-label="Detalye">Wi-Fi. Puwedeng hindi gamitin; kapag nakakonekta, kusang itinatama ang oras at puwedeng magbantay gamit ang telepono</td>
+</tr>
+<tr>
+<td>Mga larawang naka-save sa makina</td>
+<td data-label="Detalye">Ang pinakahuling 50 maikling video ng pagtunog ng bell; isang larawan tuwing 5 segundo, ang huling mga 8 oras</td>
+</tr>
+<tr>
+<td>Lugar ng paggamit</td>
+<td data-label="Detalye">Loob ng bahay o gusali</td>
+</tr>
+</tbody></table>
+<h2 id="pag-aayos-at-pakikipag-ugnayan"><span class="num">12</span><span>Pag-aayos at pakikipag-ugnayan</span></h2>
+<p><strong>Kapag may problema ang makina at hindi mo ito malutas, bantayan muna ang pasyente sa ibang paraan, saka makipag-ugnayan sa taong nasa ibaba.</strong></p>
+<table class="kv">
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tagapag-ayos</td>
+<td>Assoc. Prof. Chen-Yu Chiang (Department of Communication Engineering, National Taipei University)</td>
+</tr>
+<tr>
+<td>Email</td>
+<td><a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a></td>
+</tr>
+<tr>
+<td>Numero ng makina</td>
+<td>(pakisulat, o tingnan ang sticker sa main unit)</td>
+</tr>
+<tr>
+<td>Petsa ng pagbibigay</td>
+<td>(pakisulat)</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Ano ang kailangan</th>
+<th>Sino ang lalapitan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sira ang makina, hindi alam gamitin, o may gustong baguhin</td>
+<td data-label="Sino ang lalapitan">Ang tagapag-ayos sa itaas</td>
+</tr>
+<tr>
+<td>Pag-apply para sumubok, paghiram, at pagsasauli</td>
+<td data-label="Sino ang lalapitan">Taiwan Motor Neuron Disease Association (ang Association)</td>
+</tr>
+<tr>
+<td>Pag-uulat ng problema sa software, teknikal na usapin, at pakikipagtulungan</td>
+<td data-label="Sino ang lalapitan">Ang tagapag-ayos sa itaas (SMSPL Lab, Department of Communication Engineering, National Taipei University)</td>
+</tr>
+</tbody></table>
+<p>Kapag sumulat para mag-ulat ng problema, pakilakip ang numero ng makina, ang bersyong nasa home screen, at ang oras at sitwasyon nang mangyari ito; pinakamabuti kung may kalakip na litrato ng screen.</p>
+<p>Ang makinang ito ay binuo ng “Proyekto ng Taiwan Motor Neuron Disease Association sa Pagbuo ng Bell na Pantawag na Kinokontrol ng Mata” (SMSPL Lab, Department of Communication Engineering, National Taipei University × Taiwan Motor Neuron Disease Association, 2026).</p>
+<p>Ang manwal na ito: edisyong 2026-12-17, para sa software 1.1.1.</p>
+</div>
+
+<script>
+window.__labels = {"toc": "Talaan ng nilalaman", "chapter": "Kabanata {n}", "count": "Kabanata {i} ng {n}", "prev": "← Nakaraang kabanata", "next": "Susunod na kabanata →", "subs": "Sa kabanatang ito", "menu": "Listahan ng mga kabanata", "warn": "Babala", "caution": "Mag-ingat", "note": "Tip", "edition": "Edisyong {date} · para sa software {version}", "page": "Pahina {p} ng {n}", "images_note": "Nasa Traditional Chinese ang mga screen na makikita sa mga larawan; ang teksto sa makina ay nasa wikang pinili mo.", "sep": " ", "quote": ""};
+// 手機網頁版的導覽（make_pdf.py --web 會把這一段放進輸出的 HTML）。
+// 內容已經是排好的 HTML；這裡只做：一章一頁、上面的導覽列、章節清單、上一章／下一章。
+(function () {
+  // 介面上的字：中文是預設；其他語言由 make_pdf.py --lang 從 labels.json 帶進來（window.__labels）
+  const L = Object.assign({ toc: '目錄', chapter: '第 {n} 章', count: '第 {i} 章，共 {n} 章', prev: '← 上一章', next: '下一章 →',
+                            subs: '這一章有', sep: '　', quote: '(?:「[^」]+」)?' }, window.__labels || {});
+  const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const CH = reEsc(L.chapter).replace('\\{n\\}', '(\\d+)');          // 「第 N 章」在這個語言的寫法
+  const out = document.getElementById('out');
+  const bar = document.getElementById('bar');
+  const where = bar.querySelector('.where'), count = bar.querySelector('.count'), prog = document.querySelector('#prog i');
+  const docTitle = (out.querySelector('h1') || {}).textContent || document.title;
+  if (document.body.classList.contains('quick')) {          // 快速開始：只有一頁
+    where.textContent = docTitle; count.textContent = ''; bar.querySelector('button').style.display = 'none';
+    addEventListener('scroll', () => { const h = document.documentElement; prog.style.width = (100 * h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) + '%'; });
+    return;
+  }
+  // 依 h2 切成一章一個 section；第一個是封面與目錄
+  const secs = []; let cur = document.createElement('section'); secs.push(cur);
+  [...out.childNodes].forEach((n) => {
+    if (n.nodeType === 1 && n.tagName === 'H2') { cur = document.createElement('section'); secs.push(cur); }
+    cur.appendChild(n);
+  });
+  const titles = [L.toc];
+  secs.forEach((s, i) => { s.id = i ? 'ch' + i : 'home'; out.appendChild(s); if (i) titles.push(s.querySelector('h2 span:last-child').textContent); });
+  const total = secs.length - 1;
+
+  // 目錄與內文裡的「第 N 章」都變成可以點的連結
+  out.querySelectorAll('.toc li').forEach((li, i) => { const a = li.querySelector('a'); if (a) a.setAttribute('href', '#ch' + (i + 1)); });
+  const walker = document.createTreeWalker(out, NodeFilter.SHOW_TEXT);
+  const hits = []; while (walker.nextNode()) { const t = walker.currentNode; if (new RegExp(CH).test(t.nodeValue) && !t.parentNode.closest('a, h2, .toc')) hits.push(t); }
+  hits.forEach((t) => {
+    const frag = document.createDocumentFragment();
+    t.nodeValue.split(new RegExp('(' + CH.replace('(\\d+)', '\\d+') + L.quote + ')')).forEach((part) => {
+      const m = part.match(new RegExp('^' + CH));
+      if (m && +m[1] >= 1 && +m[1] <= total) { const a = document.createElement('a'); a.href = '#ch' + m[1]; a.textContent = part; frag.appendChild(a); }
+      else frag.appendChild(document.createTextNode(part));
+    });
+    t.replaceWith(frag);
+  });
+
+  // 每一章：開頭列出這一章有哪些小節，結尾放上一章／下一章
+  secs.forEach((s, i) => {
+    if (!i) return;
+    const h3 = [...s.querySelectorAll('h3')];
+    if (h3.length > 1) {
+      const box = document.createElement('div'); box.className = 'subs'; box.innerHTML = '<b></b>'; box.firstChild.textContent = L.subs;
+      h3.forEach((h, k) => { h.id = 'ch' + i + '-' + (k + 1); const a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.textContent; box.appendChild(a); });
+      s.querySelector('h2').after(box);
+    }
+    const p = document.createElement('div'); p.className = 'pager';
+    const link = (j, cls, label) => '<a class="' + cls + (j < 0 || j > total ? ' off' : '') + '" href="#' + (j > 0 ? 'ch' + j : 'home') + '"><small>' + label + '</small>' + (j >= 0 && j <= total ? (j ? j + L.sep : '') + titles[j] : '') + '</a>';
+    p.innerHTML = link(i - 1, 'prev', L.prev) + link(i + 1, 'next', L.next);
+    s.appendChild(p);
+  });
+
+  // 章節清單
+  const menu = document.getElementById('menu'), sheet = menu.querySelector('.sheet');
+  sheet.innerHTML = '<div class="mt"></div>'; sheet.firstChild.textContent = docTitle;
+  titles.forEach((t, i) => { const a = document.createElement('a'); a.href = '#' + (i ? 'ch' + i : 'home'); if (!i) a.className = 'home';
+    a.innerHTML = '<span class="n">' + (i || '≡') + '</span><span></span>'; a.lastChild.textContent = t; sheet.appendChild(a); });
+  bar.querySelector('button').addEventListener('click', () => menu.classList.toggle('open'));
+  menu.addEventListener('click', (e) => { if (e.target === menu || e.target.closest('a')) menu.classList.remove('open'); });
+
+  function show() {
+    const id = decodeURIComponent(location.hash.slice(1)) || 'home';
+    const m = id.match(/^ch(\d+)(-\d+)?$/);
+    const i = m ? Math.min(+m[1], total) : 0;
+    secs.forEach((s, k) => s.classList.toggle('on', k === i));
+    sheet.querySelectorAll('a').forEach((a, k) => a.classList.toggle('on', k === i));
+    where.textContent = i ? i + L.sep + titles[i] : docTitle;
+    count.textContent = i ? L.count.replace('{i}', i).replace('{n}', total) : '';
+    prog.style.width = (100 * i / total) + '%';
+    const target = m && m[2] ? document.getElementById(id) : null;
+    const go = () => { if (target) target.scrollIntoView(); else scrollTo(0, 0); };
+    go(); setTimeout(go, 60);          // 瀏覽器自己捲到錨點之後再捲一次，章名才不會被導覽列蓋住
+  }
+  addEventListener('hashchange', show); show();
+})();
+</script><style>
+/* 網站的外殼：和首頁同一份清單、同樣的字型與底色 */
+body.web { background: #fff; font-family: system-ui, "Segoe UI", "Noto Sans", "Leelawadee UI", "Noto Sans Thai", "Noto Sans Lao", "Khmer UI", "Noto Sans Khmer", "Myanmar Text", "Noto Sans Myanmar", sans-serif; }
+#bar .in { max-width: none; }
+#bar .where a { color: #fff; text-decoration: none; }
+@media (max-width: 520px) { #bar .count { display: none; } }
+#menu .sheet { display: flex; flex-direction: column; width: min(86vw, 360px); }
+#menu .sheet > * { flex: none; order: 2; }
+#menu .sheet > .mt, #menu .sheet > .s1 { order: 1; }
+#menu .sheet > .s3 { order: 3; }
+#menu .grp { font-size: .8rem; color: var(--mute); padding: 14px 8px 4px; letter-spacing: .05em; }
+#menu a { padding: 11px 8px; font-size: 1.03rem; line-height: 1.4; }
+#menu a.sub { padding: 8px 8px 8px 48px; font-size: .97rem; color: var(--accent); }
+#menu a.sub::before { content: "\21B3"; color: var(--mute); margin-right: -4px; }
+#menu a.sub.cur { background: var(--accent-soft); font-weight: 700; }
+#menu .sheet > a:not(.site) { padding: 7px 8px 7px 62px; font-size: .95rem; gap: 10px; }      /* 說明書的章節 */
+#menu .sheet > a:not(.site) .n { width: 24px; height: 24px; font-size: .8rem; background: none; color: var(--mute); border: 1px solid var(--line); }
+@media (min-width: 1000px) {
+  html { font-size: 18px; }
+  #bar button { display: none !important; }
+  #bar .in { padding-left: 20px; }
+  #menu { display: block; inset: 57px auto 0 0; width: 300px; background: none; z-index: 5; border-right: 1px solid #d5dbe2; }
+  #menu .sheet { width: 100%; }
+  #out { max-width: 760px; margin-left: calc(300px + max(24px, (100vw - 300px - 760px) / 2)); margin-right: 24px; }
+}
+@media print { #menu { display: none !important; } #out { margin: 0 auto; } }
+</style>
+<script>
+(function () {
+  var PAGES = [["home", "Home"], ["manual", "Paano gamitin (manwal)"], ["who", "Paano makakakuha"], ["download", "Software para sa Windows"], ["what", "Ano ito"], ["how", "Paano ito gumagana at kaligtasan"], ["team", "Proyekto at team"], ["status", "Kasalukuyang kalagayan at mga pahayag"], ["support", "Pag-sponsor at pakikipagtulungan"], ["contact", "Makipag-ugnayan"]], GROUPS = {"manual": "Paggamit", "what": "Kilalanin ang CRCL-Bell", "support": "Suporta at pakikipag-ugnayan"}, HERE = "user-guide", T = {"site": "CRCL-Bell, bell na pantawag na kinokontrol ng mata", "quick": "Mabilisang Pagsisimula", "guide": "Simpleng Gabay sa Paggamit", "home": "../../../?lang=fil#", "font": "system-ui, \"Segoe UI\", \"Noto Sans\", \"Leelawadee UI\", \"Noto Sans Thai\", \"Noto Sans Lao\", \"Khmer UI\", \"Noto Sans Khmer\", \"Myanmar Text\", \"Noto Sans Myanmar\", sans-serif"};
+  var menu = document.getElementById('menu'), sheet = menu.querySelector('.sheet'), btn = document.querySelector('#bar button');
+  var quick = document.body.classList.contains('quick');
+  function add(tag, cls, html, href) {
+    var e = document.createElement(tag); e.className = cls; e.innerHTML = html; if (href) e.href = href; sheet.appendChild(e); return e;
+  }
+  var mt = sheet.querySelector('.mt') || add('div', 'mt', '');
+  mt.textContent = T.site;
+  var slot = 's1';
+  PAGES.forEach(function (p, i) {
+    if (GROUPS[p[0]]) add('div', 'grp ' + slot, GROUPS[p[0]]);
+    add('a', 'site ' + slot + (i ? '' : ' home'), '<span class="n">' + (i || '\u2261') + '</span><span>' + p[1] + '</span>', T.home + p[0]);
+    if (p[0] === 'manual') {
+      add('a', 'site sub ' + slot + (HERE === 'quick-start' ? ' cur' : ''), T.quick, 'quick-start.html');
+      add('a', 'site sub ' + slot + (HERE === 'user-guide' ? ' cur' : ''), T.guide, 'user-guide.html');
+      slot = 's3';          /* 說明書自己的章節（order 2）排在這裡 */
+    }
+  });
+  if (quick) {              /* 快速開始原本沒有清單：把按鈕接上 */
+    btn.style.display = '';
+    btn.addEventListener('click', function () { menu.classList.toggle('open'); });
+    menu.addEventListener('click', function (e) { if (e.target === menu || e.target.closest('a')) menu.classList.remove('open'); });
+  }
+})();
+</script>
+<div style="position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff7d6;border-top:1px solid #d9b100;padding:8px 14px;font-size:.9rem;line-height:1.4;text-align:center">Ito ang naka-archive na gabay para sa software 1.1.1. <a href="../../fil/user-guide.html">Tingnan ang pinakabagong bersyon</a></div><div style="height:60px"></div></body></html>

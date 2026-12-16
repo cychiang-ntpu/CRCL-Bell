@@ -1,0 +1,511 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mulai cepat Bel Panggil Kendali Mata</title>
+<style>
+body { font-family: system-ui, "Segoe UI", "Noto Sans", "Leelawadee UI", "Noto Sans Thai", "Noto Sans Lao", "Khmer UI", "Noto Sans Khmer", "Myanmar Text", "Noto Sans Myanmar", sans-serif; }
+table { border-collapse: collapse; width: 100%; } img { max-width: 100%; } code { font-family: Consolas, monospace; }
+/* 使用說明書的版面（make_pdf.py --manual／--quick 才會載入）。
+ * 依據：對照十二份居家產品的快速開始與手冊後整理的做法 ——
+ * 章節編號加目錄、每章換頁、警告放進有圖示的框、圖片固定寬度並綁在步驟旁、
+ * 粗體只留給步驟標題、表格只用在排除問題與規格。 */
+:root { --accent: #0b5cab; --accent-soft: #e8f1fb; --ink: #1a1a1a; --mute: #5b6470; --line: #c9d1da;
+        --warn: #b3261e; --warn-soft: #fdecea; --caution: #8a5a00; --caution-soft: #fff4d6; }
+html { font-size: 11pt; }
+body { color: var(--ink); line-height: 1.62; }
+h1 { font-size: 24pt; text-align: left; margin: 0 0 4pt; padding-bottom: 8pt; border-bottom: 3px solid var(--accent); letter-spacing: .02em; }
+h2 { font-size: 17pt; border: 0; padding: 0; margin: 0 0 12pt; break-before: page; break-after: avoid;
+     display: flex; align-items: center; gap: 9pt; }
+h2 .num { flex: none; min-width: 27pt; height: 27pt; border-radius: 6pt; background: var(--accent); color: #fff;
+          font-size: 15pt; display: inline-flex; align-items: center; justify-content: center; padding: 0 3pt; box-sizing: border-box; }
+h3 { font-size: 12.5pt; margin: 18pt 0 7pt; padding-left: 8pt; border-left: 4px solid var(--accent); line-height: 1.35; }
+h4 { font-size: 11pt; margin: 13pt 0 4pt; color: var(--accent); }
+p { margin: 6pt 0; }
+ul, ol { padding-left: 17pt; margin: 6pt 0; }
+li { margin: 3pt 0; }
+li > p { margin: 3pt 0; }
+strong { font-weight: 700; }
+a { color: var(--accent); }
+
+/* 目錄 */
+.toc { margin: 16pt 0 0; padding: 12pt 16pt; border: 1px solid var(--line); border-radius: 8pt; }
+.toc .toc-title { font-weight: 700; font-size: 12.5pt; margin-bottom: 6pt; }
+.toc ol { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 20pt; }
+.toc li { margin: 0; padding: 3.5pt 0; break-inside: avoid; display: flex; gap: 8pt; align-items: baseline; }
+.toc li .n { flex: none; width: 17pt; height: 17pt; border-radius: 4pt; background: var(--accent); color: #fff; font-size: 9.5pt;
+             display: inline-flex; align-items: center; justify-content: center; }
+.toc li a { color: var(--ink); }
+
+/* 三種提示框：警告（可能叫不到人或受傷）、注意（可能弄壞機器或不舒服）、提示 */
+blockquote { margin: 10pt 0; padding: 8pt 12pt 8pt 40pt; border: 0; border-radius: 7pt; background: var(--accent-soft);
+             position: relative; break-inside: avoid; color: var(--ink); }
+blockquote::before { content: "i"; position: absolute; left: 11pt; top: 9pt; width: 19pt; height: 19pt; border-radius: 50%;
+                     background: var(--accent); color: #fff; font-weight: 700; font-size: 12pt; line-height: 19pt; text-align: center;
+                     font-family: Georgia, "Times New Roman", serif; }
+blockquote.warn { background: var(--warn-soft); }
+blockquote.warn::before { content: "!"; background: var(--warn); font-family: inherit; }
+blockquote.caution { background: var(--caution-soft); }
+blockquote.caution::before { content: "!"; background: var(--caution); font-family: inherit; }
+blockquote .tag { font-weight: 700; margin-right: 2pt; }
+blockquote.warn .tag { color: var(--warn); }
+blockquote.caution .tag { color: var(--caution); }
+blockquote.note .tag { color: var(--accent); }
+blockquote p { margin: 2pt 0; }
+blockquote ul { margin: 3pt 0; padding-left: 14pt; }
+blockquote.long { break-inside: auto; }
+
+/* 圖：固定寬度、有圖說；步驟裡的圖靠右，文字在左 */
+figure { margin: 9pt auto; text-align: center; break-inside: avoid; }
+figure img { display: block; margin: 0 auto; border: 1px solid var(--line); border-radius: 5pt; }
+figure.screen img { width: 66mm; }
+figure.photo img { width: 64mm; }
+figure.wide img { width: 120mm; }
+figcaption { font-size: 8.8pt; color: var(--mute); margin-top: 3pt; line-height: 1.4; }
+li.haspic > .row { display: grid; grid-template-columns: 1fr auto; column-gap: 12pt; align-items: start; }
+li.haspic .txt > :first-child { margin-top: 0; }
+li .pics figure { margin: 2pt 0 6pt; }
+li .pics figure img { width: 58mm; }
+li .pics figcaption { max-width: 58mm; }
+
+/* 步驟：大號的數字當錨點 */
+ol.steps { list-style: none; padding: 0; counter-reset: step; }
+ol.steps > li { counter-increment: step; position: relative; padding: 7pt 0 7pt 34pt; margin: 0; border-top: 1px solid var(--line);
+                break-inside: avoid; }
+ol.steps > li:first-child { border-top: 0; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 6pt; width: 24pt; height: 24pt; border-radius: 50%;
+                        background: var(--accent); color: #fff; font-weight: 700; font-size: 13pt; line-height: 24pt; text-align: center; }
+ol.steps > li.long { break-inside: auto; }
+
+/* 表格：只留橫線 */
+table { font-size: 9.6pt; line-height: 1.5; margin: 8pt 0 12pt; border-top: 2px solid var(--accent); }
+th, td { border: 0; border-bottom: 1px solid var(--line); padding: 5pt 7pt; }
+th { background: var(--accent-soft); text-align: left; color: var(--ink); }
+table.kv th { display: none; }
+table.kv td:first-child { font-weight: 700; width: 30%; background: #f6f8fa; }
+
+/* 燈號的色點 */
+.dot { display: inline-block; width: 9pt; height: 9pt; border-radius: 50%; vertical-align: -1pt; margin-right: 3pt; border: 1px solid rgba(0,0,0,.25); }
+.dot.g { background: #2faa4f; } .dot.r { background: #d93025; } .dot.y { background: #f2b600; } .dot.w { background: #fff; }
+.dot.k { background: #222; } .dot.b { background: #3b6fe0; }
+.key { display: inline-block; padding: 0 5pt; border: 1px solid #8b95a1; border-radius: 4pt; background: #f3f5f7; font-size: .93em; white-space: nowrap; }
+.pagebreak { break-before: page; height: 0; }
+.lead { font-size: 12pt; color: var(--mute); margin: 6pt 0 0; }
+.stamp { font-size: 9pt; color: var(--mute); margin-top: 14pt; }
+
+/* ---------- 快速開始：一張紙的正反兩面 ---------- */
+body.quick h1 { font-size: 22pt; margin-bottom: 2pt; }
+body.quick h2 { break-before: auto; font-size: 14pt; margin: 12pt 0 6pt; padding-left: 8pt; border-left: 5px solid var(--accent); display: block; }
+body.quick { line-height: 1.55; }
+body.quick ol.steps > li { padding: 2.5pt 0 2.5pt 40pt; }
+body.quick ol.steps > li::before { width: 30pt; height: 30pt; line-height: 30pt; font-size: 17pt; top: 7pt; }
+body.quick ol.steps > li .txt { font-size: 12pt; align-self: center; }
+body.quick li .pics figure { margin: 0; }
+body.quick li .pics figure img { width: 36mm; height: 22mm; object-fit: cover; }
+body.quick li .pics figcaption { display: none; }
+body.quick .box { display: grid; grid-template-columns: 50mm 1fr; gap: 12pt; align-items: center; margin: 6pt 0 2pt; }
+body.quick .box figure { margin: 0; }
+body.quick .box figure img { width: 50mm; }
+body.quick .box figure figcaption { display: none; }
+body.quick .box ol { margin: 0; columns: 2; column-gap: 14pt; font-size: 11pt; }
+body.quick table { font-size: 10.3pt; }
+body.quick blockquote { font-size: 11pt; }
+body.quick .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8pt; margin: 6pt 0; }
+body.quick .three > div { border: 1px solid var(--line); border-radius: 7pt; padding: 8pt 9pt; font-size: 10.5pt; line-height: 1.5; }
+body.quick .three b { display: block; color: var(--accent); font-size: 12pt; margin-bottom: 2pt; }
+body.quick .help { margin-top: 10pt; border: 2px solid var(--accent); border-radius: 8pt; padding: 9pt 12pt; display: grid;
+                   grid-template-columns: 1fr 1fr; gap: 6pt 16pt; font-size: 11pt; }
+body.quick .help .line { border-bottom: 1px solid var(--mute); min-height: 20pt; }
+body.quick .help .full { grid-column: 1 / -1; }
+/* 手機版（make_pdf.py --mobile，和 --manual 或 --quick 一起用）。
+ * 內容與 A4 版是同一份 Markdown，只換排版：頁面是手機螢幕的比例、單欄、字放大、
+ * 圖和步驟上下疊、表格拆成一張一張的卡片，不用放大縮小就能讀。 */
+
+html { font-size: 11.5pt; }
+body { line-height: 1.6; }
+h1 { font-size: 19pt; }
+h2 { font-size: 15.5pt; margin-bottom: 9pt; }
+h2 .num { min-width: 24pt; height: 24pt; font-size: 13.5pt; }
+h3 { font-size: 12.5pt; margin: 14pt 0 6pt; }
+h4 { font-size: 11.5pt; }
+.lead { font-size: 11.5pt; }
+.toc { padding: 9pt 11pt; }
+.toc ol { columns: 1; }
+.toc li { padding: 5pt 0; font-size: 12pt; }
+blockquote { padding: 7pt 9pt 7pt 33pt; }
+blockquote::before { left: 8pt; top: 8pt; width: 17pt; height: 17pt; line-height: 17pt; font-size: 11pt; }
+
+/* 圖：佔滿寬度；步驟裡的圖放到文字下面 */
+figure.screen img, figure.photo img, figure.wide img { width: 100%; max-width: 78mm; }
+li.haspic > .row { display: block; }
+li .pics figure { margin: 6pt 0 4pt; }
+li .pics figure img { width: 100%; max-width: 78mm; }
+li .pics figcaption { max-width: none; }
+ol.steps > li { padding: 8pt 0 8pt 30pt; break-inside: avoid; }
+ol.steps > li.long { break-inside: auto; }
+ol.steps > li::before { width: 22pt; height: 22pt; line-height: 22pt; font-size: 12pt; top: 8pt; }
+figure { break-inside: avoid; }
+
+/* 表格拆成卡片：每一列一張，欄名寫在每一格前面 */
+table, thead, tbody, tr, th, td { display: block; }
+table { border-top: 0; font-size: 10.8pt; margin: 6pt 0 10pt; }
+thead { display: none; }
+tr { border: 1px solid var(--line); border-radius: 6pt; padding: 5pt 8pt; margin: 0 0 6pt; break-inside: avoid; }
+td { border: 0; padding: 2pt 0; }
+td:empty { display: none; }
+td[data-label]::before { content: attr(data-label); display: block; font-size: 8.6pt; color: var(--mute); line-height: 1.3; }
+td:first-child { font-weight: 700; }
+table.kv td:first-child { width: auto; background: none; }
+th:first-child, td:first-child { min-width: 0; }
+
+/* 快速開始 */
+body.quick h1 { font-size: 19pt; }
+body.quick h2 { font-size: 13.5pt; }
+body.quick .box { display: block; }
+body.quick .box figure img { width: 100%; max-width: 78mm; }
+body.quick .box ol { columns: 2; margin-top: 6pt; font-size: 11pt; }
+/* 快速開始的步驟：一頁一步 —— 大號碼、一張大圖、一句話（像組裝說明書那樣） */
+body.quick h2 { break-before: page; margin-top: 0; }
+body.quick h2:first-of-type { break-before: auto; margin-top: 12pt; }
+body.quick ol.steps { margin: 0; }
+body.quick ol.steps > li { break-before: page; break-inside: avoid; border: 0; padding: 46pt 0 0; }
+body.quick ol.steps > li:first-child { break-before: auto; padding-top: 50pt; }
+body.quick ol.steps > li::before { left: 0; top: 0; width: 38pt; height: 38pt; line-height: 38pt; font-size: 22pt; }
+body.quick ol.steps > li:first-child::before { top: 4pt; }
+body.quick li.haspic > .row { display: flex; flex-direction: column-reverse; }
+body.quick ol.steps > li .txt { font-size: 12pt; line-height: 1.55; margin-top: 10pt; }
+body.quick ol.steps > li .txt strong { display: block; font-size: 15pt; line-height: 1.4; margin-bottom: 4pt; }
+body.quick li .pics figure { margin: 0; }
+body.quick li .pics figure img { width: 100%; max-width: none; height: 58mm; object-fit: cover; border-radius: 8pt; }
+body.quick li .pics figcaption { display: none; }
+body.quick ol.steps + p { margin-top: 14pt; font-size: 12pt; }
+body.quick .three { display: block; }
+body.quick .three > div { margin-bottom: 6pt; }
+body.quick .help { display: block; }
+body.quick .help > div { margin-bottom: 8pt; }
+body.quick table { font-size: 10.8pt; }
+body.quick .pagebreak { display: none; }
+body.quick li.haspic > .row { align-items: stretch; }
+body.quick li .pics, body.quick li .pics figure, body.quick ol.steps > li .txt { width: 100%; text-align: left; }
+body.quick ol.steps > li .txt p { margin: 0; }
+/* 手機網頁版（make_pdf.py --web）。接在 manual.css、mobile.css 後面：沿用它們的
+ * 提示框、步驟、卡片式表格，換成螢幕用的尺寸，並加上固定在上面的導覽列。 */
+html { font-size: 17px; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #eef1f4; }
+#out { max-width: 640px; margin: 0 auto; background: #fff; min-height: 100vh; padding: 68px 18px 40px; box-sizing: border-box; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.35rem; margin: 6px 0 14px; }
+h2 .num { min-width: 34px; height: 34px; font-size: 1.15rem; border-radius: 8px; }
+h3 { font-size: 1.12rem; margin: 26px 0 10px; scroll-margin-top: 66px; }
+h4 { font-size: 1rem; }
+.lead { font-size: 1rem; }
+figure.screen img, figure.photo img, figure.wide img, li .pics figure img { width: 100%; max-width: 420px; height: auto; }
+figcaption { font-size: .8rem; }
+table { font-size: .95rem; }
+td[data-label]::before { font-size: .74rem; }
+tr { padding: 8px 12px; margin-bottom: 8px; border-radius: 10px; }
+blockquote { padding: 10px 12px 10px 44px; border-radius: 10px; }
+blockquote::before { left: 11px; top: 11px; width: 23px; height: 23px; line-height: 23px; font-size: 15px; }
+ol.steps > li { padding: 12px 0 12px 42px; }
+ol.steps > li::before { width: 30px; height: 30px; line-height: 30px; font-size: 1rem; top: 12px; }
+a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* 上面固定的導覽列 */
+#bar { position: fixed; top: 0; left: 0; right: 0; z-index: 20; background: var(--accent); color: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.25); }
+#bar .in { max-width: 640px; margin: 0 auto; display: flex; align-items: center; gap: 10px; height: 54px; padding: 0 10px; box-sizing: border-box; }
+#bar button { flex: none; width: 44px; height: 44px; border: 0; border-radius: 10px; background: rgba(255,255,255,.16); color: #fff; font-size: 22px; line-height: 1; }
+#bar .where { flex: 1; min-width: 0; font-weight: 700; font-size: 1.02rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#bar .count { flex: none; font-size: .82rem; opacity: .9; }
+#prog { height: 3px; background: rgba(255,255,255,.3); }
+#prog i { display: block; height: 3px; background: #fff; width: 0; transition: width .2s; }
+
+/* 章節清單 */
+#menu { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,.45); display: none; }
+#menu.open { display: block; }
+#menu .sheet { position: absolute; top: 0; bottom: 0; left: 0; width: min(86vw, 380px); background: #fff; overflow-y: auto; padding: 14px 12px 30px; box-sizing: border-box; }
+#menu .mt { font-weight: 700; font-size: 1.1rem; padding: 8px 8px 12px; }
+#menu a { display: flex; gap: 12px; align-items: center; padding: 13px 8px; border-radius: 10px; color: var(--ink); text-decoration: none; font-size: 1.05rem; }
+#menu a.on { background: var(--accent-soft); font-weight: 700; }
+#menu a .n { flex: none; width: 28px; height: 28px; border-radius: 7px; background: var(--accent); color: #fff; font-size: .9rem; display: inline-flex; align-items: center; justify-content: center; }
+#menu a.home .n { background: var(--mute); }
+
+/* 一次只看一章 */
+section { display: none; scroll-margin-top: 70px; }
+section.on { display: block; }
+.toc { border-radius: 12px; padding: 12px 10px; }
+.toc li { padding: 0; }
+.toc li a { display: block; padding: 11px 0; flex: 1; text-decoration: none; font-size: 1.05rem; }
+.toc li .n { width: 26px; height: 26px; font-size: .85rem; align-self: center; }
+.subs { margin: 0 0 16px; padding: 10px 12px; background: #f6f8fa; border-radius: 10px; font-size: .93rem; }
+.subs b { display: block; font-size: .8rem; color: var(--mute); margin-bottom: 4px; }
+.subs a { display: block; padding: 6px 0; color: var(--accent); text-decoration: none; }
+.pager { display: flex; gap: 10px; margin-top: 34px; }
+.pager a { flex: 1; display: block; padding: 13px 12px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink); font-size: .95rem; line-height: 1.35; }
+.pager a small { display: block; color: var(--mute); font-size: .76rem; }
+.pager a.next { text-align: right; background: var(--accent); border-color: var(--accent); color: #fff; }
+.pager a.next small { color: rgba(255,255,255,.85); }
+.pager a.off { visibility: hidden; }
+
+/* 快速開始：一頁捲到底，每一步一張卡片 */
+body.quick #out { padding-top: 66px; }
+body.quick h2 { font-size: 1.2rem; margin: 30px 0 10px; }
+body.quick ol.steps > li, body.quick ol.steps > li:first-child { padding: 58px 14px 16px; margin: 0 0 14px; border: 1px solid var(--line); border-radius: 14px; }
+body.quick ol.steps > li::before, body.quick ol.steps > li:first-child::before { left: 14px; top: 12px; width: 38px; height: 38px; line-height: 38px; font-size: 1.3rem; }
+body.quick li .pics figure img { height: auto; max-height: 300px; object-fit: cover; max-width: none; }
+body.quick ol.steps > li .txt { font-size: 1rem; }
+body.quick ol.steps > li .txt strong { font-size: 1.15rem; }
+body.quick .box figure img { max-width: none; }
+body.quick .help .line { min-height: 28px; }
+
+</style></head><body class="web quick"><div id="bar"><div class="in"><button aria-label="Daftar bab">&#9776;</button><div class="where"></div><div class="count"></div></div><div id="prog"><i></i></div></div><div id="menu"><div class="sheet"></div></div>
+<div id="out"><h1 id="mulai-cepat-bel-panggil-kendali-mata">Mulai cepat Bel Panggil Kendali Mata</h1>
+<p class="lead">Ikuti 7 langkah di bawah ini, dan alat sudah bisa dipakai. Tidak perlu membaca buku panduan lengkap lebih dulu.</p>
+
+<h2 id="isi-kotak">Isi kotak</h2>
+<div class="box">
+<figure class="photo"><img src="../img/rpi4_user_guide/parts_labeled.jpg" alt="Isi kotak"><figcaption>Isi kotak</figcaption></figure>
+<ol>
+<li>Sensor</li>
+<li>Penyangga (sudah terpasang)</li>
+<li>Dua kabel USB</li>
+<li>Unit utama (dengan layar sentuh)</li>
+<li>Adaptor daya</li>
+<li>Speaker (harap sediakan sendiri, kabel atau Bluetooth)</li>
+</ol>
+</div>
+
+<h2 id="terpasang-dalam-7-langkah">Terpasang dalam 7 langkah</h2>
+<ol class="steps">
+<li class="haspic"><div class="row"><div class="txt"><p><strong>Jepitkan penyangga dengan kuat, sensor menghadap lurus ke wajah pasien.</strong> Jaraknya 40 sampai 60 cm, dan di antaranya tidak boleh terhalang selimut, handuk, atau selang.</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/scene_setup.png" alt="Sensor menghadap lurus ke wajah pasien, jaraknya 40 sampai 60 cm"><figcaption>Sensor menghadap lurus ke wajah pasien, jaraknya 40 sampai 60 cm</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p><strong>Colokkan dua kabel USB ke unit utama.</strong> Unit utama boleh diletakkan di meja; kabelnya sepanjang 3 meter. Boleh dicolokkan ke dua lubang mana saja.</p>
+
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_usb.jpg" alt="Lubang USB pada unit utama"><figcaption>Lubang USB pada unit utama</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p><strong>Colokkan adaptor daya, tunggu 1 menit, lalu lihat layar utama.</strong> Adaptor daya dicolokkan ke lubang yang paling pinggir. Jika ada dua lampu hijau dan di tengah tertulis "Memantau", berarti normal.</p>
+
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_main.jpg" alt="Layar utama yang normal"><figcaption>Layar utama yang normal</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p><strong>Sambungkan speaker, lalu tekan "Coba".</strong> Colokkan speaker ke lubang bulat (3.5 mm) pada unit utama dan nyalakan; atau tekan "Pengaturan", lalu pasangkan speaker Bluetooth di "Suara". Di "Suara" tekan "Coba"; baru beres jika ada suaranya.</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/sound1.png" alt="&quot;Coba&quot; di dalam &quot;Suara&quot;"><figcaption>"Coba" di dalam "Suara"</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p><strong>Tekan "Fokus", lalu atur sensor sampai mata terlihat.</strong> Putar arah sensor, pada jarak 40 sampai 60 cm dari wajah pasien, sampai setidaknya satu mata ada di dalam gambar. Jika gambar membesar sendiri ke mata, berarti sudah pas; tekan "Kembali".</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/aim_focus.png" alt="Putar sensor, jarak 40 sampai 60 cm, setidaknya satu mata di dalam gambar"><figcaption>Putar sensor, jarak 40 sampai 60 cm, setidaknya satu mata di dalam gambar</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p><strong>Minta pasien mencoba memanggil satu kali.</strong> Lihat dulu lampu kecil di kanan selama 1 detik, lalu lampu di kiri selama 1 detik, dan bel berbunyi. Jika Anda bisa mendengarnya dari ruangan lain, alat sudah selesai dipasang.</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/look_order.png" alt="Lihat kanan dulu, lalu kiri"><figcaption>Lihat kanan dulu, lalu kiri</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p><strong>Saat bel berbunyi, layar menjadi merah. Tekan layar sekali untuk mematikan bel.</strong> Bel tidak berhenti sendiri. Datangi dulu pasien, lalu tekan sekali dengan kuat memakai kuku.</p>
+
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_bell_tap.jpg" alt="Saat bel berbunyi layar menjadi merah, tekan sekali untuk mematikannya"><figcaption>Saat bel berbunyi layar menjadi merah, tekan sekali untuk mematikannya</figcaption></figure></div></div></li>
+</ol>
+<div class="pagebreak"></div>
+
+<h2 id="setiap-hari-cukup-ingat-tiga-hal">Setiap hari cukup ingat tiga hal</h2>
+<div class="three">
+<div><b>Lihat layar</b>Layar utama harus bertuliskan "Memantau"; hanya dengan begitu pasien bisa memanggil orang.</div>
+<div><b>Matikan bel</b>Saat bel berbunyi, datangi dulu pasien, lalu tekan layar sekali.</div>
+<div><b>Coba memanggil</b>Setiap hari minta pasien mencoba memanggil satu kali, dan pastikan Anda bisa mendengarnya.</div>
+</div>
+
+<blockquote class="warn long">
+<p><strong class="tag">Peringatan</strong></p>
+<ul>
+<li>Alat ini tidak dapat menggantikan pengawasan oleh manusia. Pemeriksaan rutin tetap harus dilakukan.</li>
+<li>Speaker harus selalu menyala. Jika speaker tidak bersuara, pasien memanggil pun tidak ada yang tahu.</li>
+<li>Alat ini tidak punya baterai. Saat listrik padam atau adaptor daya dicabut, pasien tidak bisa memanggil orang.</li>
+<li>Jarak sensor dari wajah jangan lebih dekat dari 40 cm, dan jangan mendekatkan wajah lalu menatap lampu kecil.</li>
+</ul>
+</blockquote>
+<h2 id="jika-melihat-ini-lakukan-ini">Jika melihat ini, lakukan ini</h2>
+<table>
+<thead>
+<tr>
+<th>Yang terlihat</th>
+<th>Arti</th>
+<th>Yang harus dilakukan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="dot g"></span>Dua lampu hijau, tertulis "Memantau"</td>
+<td data-label="Arti">Normal</td>
+<td data-label="Yang harus dilakukan">Tidak perlu melakukan apa-apa</td>
+</tr>
+<tr>
+<td>Tertulis "Siaga"</td>
+<td data-label="Arti">Ada yang menekan tombol berhenti, pasien tidak bisa memanggil orang</td>
+<td data-label="Yang harus dilakukan">Tekan "MULAI PEMANTAUAN"</td>
+</tr>
+<tr>
+<td><span class="dot r"></span>Salah satu lampu merah</td>
+<td data-label="Arti">Sensor tidak tersambung dengan baik, pasien tidak bisa memanggil orang</td>
+<td data-label="Yang harus dilakukan">Colokkan ulang kedua kabel USB sampai kencang</td>
+</tr>
+<tr>
+<td>Seluruh layar menjadi merah</td>
+<td data-label="Arti">Pasien sedang memanggil orang</td>
+<td data-label="Yang harus dilakukan">Datangi pasien, lalu tekan layar sekali</td>
+</tr>
+<tr>
+<td>Peringatan merah, disertai bunyi alarm</td>
+<td data-label="Arti">Alat bermasalah, pasien tidak bisa memanggil orang</td>
+<td data-label="Yang harus dilakukan">Jaga dulu pasien, lalu colokkan kabel USB sampai kencang</td>
+</tr>
+<tr>
+<td>Layar menjadi merah tetapi tidak ada suara</td>
+<td data-label="Arti">Speaker tidak menyala, tidak tercolok dengan baik, atau kehabisan daya</td>
+<td data-label="Yang harus dilakukan">Nyalakan speaker, colokkan kabelnya dengan baik atau isi dayanya, besarkan volumenya</td>
+</tr>
+<tr>
+<td>Pasien sudah melihat lampu tetapi bel tidak berbunyi</td>
+<td data-label="Arti">Alat tidak melihat mata</td>
+<td data-label="Yang harus dilakukan">Singkirkan benda yang menghalangi; tekan "Fokus" dan arahkan ke mata</td>
+</tr>
+<tr>
+<td><span class="dot k"></span>Layar gelap</td>
+<td data-label="Arti">Sedang istirahat, alat tetap memantau</td>
+<td data-label="Yang harus dilakukan">Tekan sekali dan layar menyala</td>
+</tr>
+</tbody></table>
+<p>Jika semua sudah dicoba dan tetap tidak bisa: cabut adaptor daya, tunggu 10 detik lalu colokkan lagi, dan tunggu 1 menit.</p>
+<h2 id="perlu-bantuan">Perlu bantuan</h2>
+<div class="help">
+<div>Narahubung<br><strong>Assoc. Prof. Chen-Yu Chiang</strong><br>Department of Communication Engineering, National Taipei University</div>
+<div>Surel<br><strong><a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a></strong></div>
+<div class="full">Jika tidak bisa diatasi, jaga dan awasi dulu pasien dengan cara lain, lalu hubungi kami lewat surel. Untuk mengganti urutan melihat lampu, langkah demi langkah memasangkan speaker Bluetooth, melihat lewat ponsel, dan mengganti bahasa, lihat <a href="user-guide.html">"Panduan pengguna ringkas"</a>.</div>
+</div>
+
+<p class="stamp">Buku panduan ini: edisi 2026-12-17, untuk perangkat lunak 1.1.1.</p>
+</div>
+
+<script>
+window.__labels = {"toc": "Daftar isi", "chapter": "Bab {n}", "count": "Bab {i} dari {n}", "prev": "← Bab sebelumnya", "next": "Bab berikutnya →", "subs": "Dalam bab ini", "menu": "Daftar bab", "warn": "Peringatan", "caution": "Perhatian", "note": "Tips", "edition": "Edisi {date} · untuk perangkat lunak {version}", "page": "Halaman {p} dari {n}", "images_note": "Gambar layar di buku ini memakai bahasa Mandarin Tradisional; tulisan di alat akan tampil dalam bahasa yang Anda pilih.", "sep": " ", "quote": ""};
+// 手機網頁版的導覽（make_pdf.py --web 會把這一段放進輸出的 HTML）。
+// 內容已經是排好的 HTML；這裡只做：一章一頁、上面的導覽列、章節清單、上一章／下一章。
+(function () {
+  // 介面上的字：中文是預設；其他語言由 make_pdf.py --lang 從 labels.json 帶進來（window.__labels）
+  const L = Object.assign({ toc: '目錄', chapter: '第 {n} 章', count: '第 {i} 章，共 {n} 章', prev: '← 上一章', next: '下一章 →',
+                            subs: '這一章有', sep: '　', quote: '(?:「[^」]+」)?' }, window.__labels || {});
+  const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const CH = reEsc(L.chapter).replace('\\{n\\}', '(\\d+)');          // 「第 N 章」在這個語言的寫法
+  const out = document.getElementById('out');
+  const bar = document.getElementById('bar');
+  const where = bar.querySelector('.where'), count = bar.querySelector('.count'), prog = document.querySelector('#prog i');
+  const docTitle = (out.querySelector('h1') || {}).textContent || document.title;
+  if (document.body.classList.contains('quick')) {          // 快速開始：只有一頁
+    where.textContent = docTitle; count.textContent = ''; bar.querySelector('button').style.display = 'none';
+    addEventListener('scroll', () => { const h = document.documentElement; prog.style.width = (100 * h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) + '%'; });
+    return;
+  }
+  // 依 h2 切成一章一個 section；第一個是封面與目錄
+  const secs = []; let cur = document.createElement('section'); secs.push(cur);
+  [...out.childNodes].forEach((n) => {
+    if (n.nodeType === 1 && n.tagName === 'H2') { cur = document.createElement('section'); secs.push(cur); }
+    cur.appendChild(n);
+  });
+  const titles = [L.toc];
+  secs.forEach((s, i) => { s.id = i ? 'ch' + i : 'home'; out.appendChild(s); if (i) titles.push(s.querySelector('h2 span:last-child').textContent); });
+  const total = secs.length - 1;
+
+  // 目錄與內文裡的「第 N 章」都變成可以點的連結
+  out.querySelectorAll('.toc li').forEach((li, i) => { const a = li.querySelector('a'); if (a) a.setAttribute('href', '#ch' + (i + 1)); });
+  const walker = document.createTreeWalker(out, NodeFilter.SHOW_TEXT);
+  const hits = []; while (walker.nextNode()) { const t = walker.currentNode; if (new RegExp(CH).test(t.nodeValue) && !t.parentNode.closest('a, h2, .toc')) hits.push(t); }
+  hits.forEach((t) => {
+    const frag = document.createDocumentFragment();
+    t.nodeValue.split(new RegExp('(' + CH.replace('(\\d+)', '\\d+') + L.quote + ')')).forEach((part) => {
+      const m = part.match(new RegExp('^' + CH));
+      if (m && +m[1] >= 1 && +m[1] <= total) { const a = document.createElement('a'); a.href = '#ch' + m[1]; a.textContent = part; frag.appendChild(a); }
+      else frag.appendChild(document.createTextNode(part));
+    });
+    t.replaceWith(frag);
+  });
+
+  // 每一章：開頭列出這一章有哪些小節，結尾放上一章／下一章
+  secs.forEach((s, i) => {
+    if (!i) return;
+    const h3 = [...s.querySelectorAll('h3')];
+    if (h3.length > 1) {
+      const box = document.createElement('div'); box.className = 'subs'; box.innerHTML = '<b></b>'; box.firstChild.textContent = L.subs;
+      h3.forEach((h, k) => { h.id = 'ch' + i + '-' + (k + 1); const a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.textContent; box.appendChild(a); });
+      s.querySelector('h2').after(box);
+    }
+    const p = document.createElement('div'); p.className = 'pager';
+    const link = (j, cls, label) => '<a class="' + cls + (j < 0 || j > total ? ' off' : '') + '" href="#' + (j > 0 ? 'ch' + j : 'home') + '"><small>' + label + '</small>' + (j >= 0 && j <= total ? (j ? j + L.sep : '') + titles[j] : '') + '</a>';
+    p.innerHTML = link(i - 1, 'prev', L.prev) + link(i + 1, 'next', L.next);
+    s.appendChild(p);
+  });
+
+  // 章節清單
+  const menu = document.getElementById('menu'), sheet = menu.querySelector('.sheet');
+  sheet.innerHTML = '<div class="mt"></div>'; sheet.firstChild.textContent = docTitle;
+  titles.forEach((t, i) => { const a = document.createElement('a'); a.href = '#' + (i ? 'ch' + i : 'home'); if (!i) a.className = 'home';
+    a.innerHTML = '<span class="n">' + (i || '≡') + '</span><span></span>'; a.lastChild.textContent = t; sheet.appendChild(a); });
+  bar.querySelector('button').addEventListener('click', () => menu.classList.toggle('open'));
+  menu.addEventListener('click', (e) => { if (e.target === menu || e.target.closest('a')) menu.classList.remove('open'); });
+
+  function show() {
+    const id = decodeURIComponent(location.hash.slice(1)) || 'home';
+    const m = id.match(/^ch(\d+)(-\d+)?$/);
+    const i = m ? Math.min(+m[1], total) : 0;
+    secs.forEach((s, k) => s.classList.toggle('on', k === i));
+    sheet.querySelectorAll('a').forEach((a, k) => a.classList.toggle('on', k === i));
+    where.textContent = i ? i + L.sep + titles[i] : docTitle;
+    count.textContent = i ? L.count.replace('{i}', i).replace('{n}', total) : '';
+    prog.style.width = (100 * i / total) + '%';
+    const target = m && m[2] ? document.getElementById(id) : null;
+    const go = () => { if (target) target.scrollIntoView(); else scrollTo(0, 0); };
+    go(); setTimeout(go, 60);          // 瀏覽器自己捲到錨點之後再捲一次，章名才不會被導覽列蓋住
+  }
+  addEventListener('hashchange', show); show();
+})();
+</script><style>
+/* 網站的外殼：和首頁同一份清單、同樣的字型與底色 */
+body.web { background: #fff; font-family: system-ui, "Segoe UI", "Noto Sans", "Leelawadee UI", "Noto Sans Thai", "Noto Sans Lao", "Khmer UI", "Noto Sans Khmer", "Myanmar Text", "Noto Sans Myanmar", sans-serif; }
+#bar .in { max-width: none; }
+#bar .where a { color: #fff; text-decoration: none; }
+@media (max-width: 520px) { #bar .count { display: none; } }
+#menu .sheet { display: flex; flex-direction: column; width: min(86vw, 360px); }
+#menu .sheet > * { flex: none; order: 2; }
+#menu .sheet > .mt, #menu .sheet > .s1 { order: 1; }
+#menu .sheet > .s3 { order: 3; }
+#menu .grp { font-size: .8rem; color: var(--mute); padding: 14px 8px 4px; letter-spacing: .05em; }
+#menu a { padding: 11px 8px; font-size: 1.03rem; line-height: 1.4; }
+#menu a.sub { padding: 8px 8px 8px 48px; font-size: .97rem; color: var(--accent); }
+#menu a.sub::before { content: "\21B3"; color: var(--mute); margin-right: -4px; }
+#menu a.sub.cur { background: var(--accent-soft); font-weight: 700; }
+#menu .sheet > a:not(.site) { padding: 7px 8px 7px 62px; font-size: .95rem; gap: 10px; }      /* 說明書的章節 */
+#menu .sheet > a:not(.site) .n { width: 24px; height: 24px; font-size: .8rem; background: none; color: var(--mute); border: 1px solid var(--line); }
+@media (min-width: 1000px) {
+  html { font-size: 18px; }
+  #bar button { display: none !important; }
+  #bar .in { padding-left: 20px; }
+  #menu { display: block; inset: 57px auto 0 0; width: 300px; background: none; z-index: 5; border-right: 1px solid #d5dbe2; }
+  #menu .sheet { width: 100%; }
+  #out { max-width: 760px; margin-left: calc(300px + max(24px, (100vw - 300px - 760px) / 2)); margin-right: 24px; }
+}
+@media print { #menu { display: none !important; } #out { margin: 0 auto; } }
+</style>
+<script>
+(function () {
+  var PAGES = [["home", "Beranda"], ["manual", "Cara pakai (buku panduan)"], ["who", "Cara mendapatkannya"], ["download", "Perangkat lunak Windows"], ["what", "Apa ini"], ["how", "Cara kerja dan keamanan"], ["team", "Proyek dan tim"], ["status", "Keadaan saat ini dan pernyataan"], ["support", "Sponsor dan kerja sama"], ["contact", "Kontak"]], GROUPS = {"manual": "Pemakaian", "what": "Mengenal CRCL-Bell", "support": "Dukungan dan kontak"}, HERE = "quick-start", T = {"site": "CRCL-Bell Bel Panggil Kendali Mata", "quick": "Mulai cepat", "guide": "Panduan pengguna ringkas", "home": "../../../?lang=id#", "font": "system-ui, \"Segoe UI\", \"Noto Sans\", \"Leelawadee UI\", \"Noto Sans Thai\", \"Noto Sans Lao\", \"Khmer UI\", \"Noto Sans Khmer\", \"Myanmar Text\", \"Noto Sans Myanmar\", sans-serif"};
+  var menu = document.getElementById('menu'), sheet = menu.querySelector('.sheet'), btn = document.querySelector('#bar button');
+  var quick = document.body.classList.contains('quick');
+  function add(tag, cls, html, href) {
+    var e = document.createElement(tag); e.className = cls; e.innerHTML = html; if (href) e.href = href; sheet.appendChild(e); return e;
+  }
+  var mt = sheet.querySelector('.mt') || add('div', 'mt', '');
+  mt.textContent = T.site;
+  var slot = 's1';
+  PAGES.forEach(function (p, i) {
+    if (GROUPS[p[0]]) add('div', 'grp ' + slot, GROUPS[p[0]]);
+    add('a', 'site ' + slot + (i ? '' : ' home'), '<span class="n">' + (i || '\u2261') + '</span><span>' + p[1] + '</span>', T.home + p[0]);
+    if (p[0] === 'manual') {
+      add('a', 'site sub ' + slot + (HERE === 'quick-start' ? ' cur' : ''), T.quick, 'quick-start.html');
+      add('a', 'site sub ' + slot + (HERE === 'user-guide' ? ' cur' : ''), T.guide, 'user-guide.html');
+      slot = 's3';          /* 說明書自己的章節（order 2）排在這裡 */
+    }
+  });
+  if (quick) {              /* 快速開始原本沒有清單：把按鈕接上 */
+    btn.style.display = '';
+    btn.addEventListener('click', function () { menu.classList.toggle('open'); });
+    menu.addEventListener('click', function (e) { if (e.target === menu || e.target.closest('a')) menu.classList.remove('open'); });
+  }
+})();
+</script>
+<div style="position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff7d6;border-top:1px solid #d9b100;padding:8px 14px;font-size:.9rem;line-height:1.4;text-align:center">Ini arsip buku panduan untuk perangkat lunak 1.1.1. <a href="../../id/quick-start.html">Lihat versi terbaru</a></div><div style="height:60px"></div></body></html>

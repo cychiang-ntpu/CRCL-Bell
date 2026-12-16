@@ -20,7 +20,7 @@
   "footer": "SMSPL Lab, Department of Communication Engineering, National Taipei University × Taiwan Motor Neuron Disease Association · Patrocinado pela Associação MND de Taiwan · Instalador e notas de lançamento no <a href=\"https://github.com/cychiang-ntpu/calling_bell-releases/releases\">GitHub</a>",
   "rev": "Última atualização do site: {date} · Versão mais recente do software: {version}",
   "rev_log": "Registo de atualizações do site",
-  "manual_note": "Por agora o manual só existe em chinês tradicional. As imagens e os nomes dos botões que lá aparecem também estão em chinês.",
+  "manual_note": "O manual já está traduzido para português; as imagens que lá aparecem continuam a mostrar o ecrã em chinês tradicional.",
   "translation_note": "A tradução desta página foi feita pela equipa de desenvolvimento e ainda não foi revista por um falante nativo. Se encontrar um erro, escreva-nos a avisar. Em caso de diferença no conteúdo, vale a versão em chinês tradicional.",
   "pages": {
     "home": {
@@ -62,5 +62,10 @@
       "title": "Contacto",
       "blurb": "Quer experimentar, saber mais ou colaborar? Escreva-nos"
     }
-  }
+  },
+  "manual_versions": "Manuais de outras versões",
+  "manual_versions_hint": "Os manuais são atualizados juntamente com o software. Se o seu aparelho ainda não foi atualizado, leia o manual com o mesmo número de versão do aparelho; o número de versão está no ecrã principal e começa por v.",
+  "manual_current": "Versão atual",
+  "manual_archived": "Este é o manual arquivado para o software {version}.",
+  "manual_latest": "Ver a versão mais recente"
 }

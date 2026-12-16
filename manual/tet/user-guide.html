@@ -1,0 +1,1546 @@
+<!doctype html><html lang="tet"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sinu bolu ho matan – Manuál simples</title>
+<style>
+body { font-family: system-ui, "Segoe UI", "Noto Sans", "Leelawadee UI", "Noto Sans Thai", "Noto Sans Lao", "Khmer UI", "Noto Sans Khmer", "Myanmar Text", "Noto Sans Myanmar", sans-serif; }
+table { border-collapse: collapse; width: 100%; } img { max-width: 100%; } code { font-family: Consolas, monospace; }
+/* 使用說明書的版面（make_pdf.py --manual／--quick 才會載入）。
+ * 依據：對照十二份居家產品的快速開始與手冊後整理的做法 ——
+ * 章節編號加目錄、每章換頁、警告放進有圖示的框、圖片固定寬度並綁在步驟旁、
+ * 粗體只留給步驟標題、表格只用在排除問題與規格。 */
+:root { --accent: #0b5cab; --accent-soft: #e8f1fb; --ink: #1a1a1a; --mute: #5b6470; --line: #c9d1da;
+        --warn: #b3261e; --warn-soft: #fdecea; --caution: #8a5a00; --caution-soft: #fff4d6; }
+html { font-size: 11pt; }
+body { color: var(--ink); line-height: 1.62; }
+h1 { font-size: 24pt; text-align: left; margin: 0 0 4pt; padding-bottom: 8pt; border-bottom: 3px solid var(--accent); letter-spacing: .02em; }
+h2 { font-size: 17pt; border: 0; padding: 0; margin: 0 0 12pt; break-before: page; break-after: avoid;
+     display: flex; align-items: center; gap: 9pt; }
+h2 .num { flex: none; min-width: 27pt; height: 27pt; border-radius: 6pt; background: var(--accent); color: #fff;
+          font-size: 15pt; display: inline-flex; align-items: center; justify-content: center; padding: 0 3pt; box-sizing: border-box; }
+h3 { font-size: 12.5pt; margin: 18pt 0 7pt; padding-left: 8pt; border-left: 4px solid var(--accent); line-height: 1.35; }
+h4 { font-size: 11pt; margin: 13pt 0 4pt; color: var(--accent); }
+p { margin: 6pt 0; }
+ul, ol { padding-left: 17pt; margin: 6pt 0; }
+li { margin: 3pt 0; }
+li > p { margin: 3pt 0; }
+strong { font-weight: 700; }
+a { color: var(--accent); }
+
+/* 目錄 */
+.toc { margin: 16pt 0 0; padding: 12pt 16pt; border: 1px solid var(--line); border-radius: 8pt; }
+.toc .toc-title { font-weight: 700; font-size: 12.5pt; margin-bottom: 6pt; }
+.toc ol { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 20pt; }
+.toc li { margin: 0; padding: 3.5pt 0; break-inside: avoid; display: flex; gap: 8pt; align-items: baseline; }
+.toc li .n { flex: none; width: 17pt; height: 17pt; border-radius: 4pt; background: var(--accent); color: #fff; font-size: 9.5pt;
+             display: inline-flex; align-items: center; justify-content: center; }
+.toc li a { color: var(--ink); }
+
+/* 三種提示框：警告（可能叫不到人或受傷）、注意（可能弄壞機器或不舒服）、提示 */
+blockquote { margin: 10pt 0; padding: 8pt 12pt 8pt 40pt; border: 0; border-radius: 7pt; background: var(--accent-soft);
+             position: relative; break-inside: avoid; color: var(--ink); }
+blockquote::before { content: "i"; position: absolute; left: 11pt; top: 9pt; width: 19pt; height: 19pt; border-radius: 50%;
+                     background: var(--accent); color: #fff; font-weight: 700; font-size: 12pt; line-height: 19pt; text-align: center;
+                     font-family: Georgia, "Times New Roman", serif; }
+blockquote.warn { background: var(--warn-soft); }
+blockquote.warn::before { content: "!"; background: var(--warn); font-family: inherit; }
+blockquote.caution { background: var(--caution-soft); }
+blockquote.caution::before { content: "!"; background: var(--caution); font-family: inherit; }
+blockquote .tag { font-weight: 700; margin-right: 2pt; }
+blockquote.warn .tag { color: var(--warn); }
+blockquote.caution .tag { color: var(--caution); }
+blockquote.note .tag { color: var(--accent); }
+blockquote p { margin: 2pt 0; }
+blockquote ul { margin: 3pt 0; padding-left: 14pt; }
+blockquote.long { break-inside: auto; }
+
+/* 圖：固定寬度、有圖說；步驟裡的圖靠右，文字在左 */
+figure { margin: 9pt auto; text-align: center; break-inside: avoid; }
+figure img { display: block; margin: 0 auto; border: 1px solid var(--line); border-radius: 5pt; }
+figure.screen img { width: 66mm; }
+figure.photo img { width: 64mm; }
+figure.wide img { width: 120mm; }
+figcaption { font-size: 8.8pt; color: var(--mute); margin-top: 3pt; line-height: 1.4; }
+li.haspic > .row { display: grid; grid-template-columns: 1fr auto; column-gap: 12pt; align-items: start; }
+li.haspic .txt > :first-child { margin-top: 0; }
+li .pics figure { margin: 2pt 0 6pt; }
+li .pics figure img { width: 58mm; }
+li .pics figcaption { max-width: 58mm; }
+
+/* 步驟：大號的數字當錨點 */
+ol.steps { list-style: none; padding: 0; counter-reset: step; }
+ol.steps > li { counter-increment: step; position: relative; padding: 7pt 0 7pt 34pt; margin: 0; border-top: 1px solid var(--line);
+                break-inside: avoid; }
+ol.steps > li:first-child { border-top: 0; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 6pt; width: 24pt; height: 24pt; border-radius: 50%;
+                        background: var(--accent); color: #fff; font-weight: 700; font-size: 13pt; line-height: 24pt; text-align: center; }
+ol.steps > li.long { break-inside: auto; }
+
+/* 表格：只留橫線 */
+table { font-size: 9.6pt; line-height: 1.5; margin: 8pt 0 12pt; border-top: 2px solid var(--accent); }
+th, td { border: 0; border-bottom: 1px solid var(--line); padding: 5pt 7pt; }
+th { background: var(--accent-soft); text-align: left; color: var(--ink); }
+table.kv th { display: none; }
+table.kv td:first-child { font-weight: 700; width: 30%; background: #f6f8fa; }
+
+/* 燈號的色點 */
+.dot { display: inline-block; width: 9pt; height: 9pt; border-radius: 50%; vertical-align: -1pt; margin-right: 3pt; border: 1px solid rgba(0,0,0,.25); }
+.dot.g { background: #2faa4f; } .dot.r { background: #d93025; } .dot.y { background: #f2b600; } .dot.w { background: #fff; }
+.dot.k { background: #222; } .dot.b { background: #3b6fe0; }
+.key { display: inline-block; padding: 0 5pt; border: 1px solid #8b95a1; border-radius: 4pt; background: #f3f5f7; font-size: .93em; white-space: nowrap; }
+.pagebreak { break-before: page; height: 0; }
+.lead { font-size: 12pt; color: var(--mute); margin: 6pt 0 0; }
+.stamp { font-size: 9pt; color: var(--mute); margin-top: 14pt; }
+
+/* ---------- 快速開始：一張紙的正反兩面 ---------- */
+body.quick h1 { font-size: 22pt; margin-bottom: 2pt; }
+body.quick h2 { break-before: auto; font-size: 14pt; margin: 12pt 0 6pt; padding-left: 8pt; border-left: 5px solid var(--accent); display: block; }
+body.quick { line-height: 1.55; }
+body.quick ol.steps > li { padding: 2.5pt 0 2.5pt 40pt; }
+body.quick ol.steps > li::before { width: 30pt; height: 30pt; line-height: 30pt; font-size: 17pt; top: 7pt; }
+body.quick ol.steps > li .txt { font-size: 12pt; align-self: center; }
+body.quick li .pics figure { margin: 0; }
+body.quick li .pics figure img { width: 36mm; height: 22mm; object-fit: cover; }
+body.quick li .pics figcaption { display: none; }
+body.quick .box { display: grid; grid-template-columns: 50mm 1fr; gap: 12pt; align-items: center; margin: 6pt 0 2pt; }
+body.quick .box figure { margin: 0; }
+body.quick .box figure img { width: 50mm; }
+body.quick .box figure figcaption { display: none; }
+body.quick .box ol { margin: 0; columns: 2; column-gap: 14pt; font-size: 11pt; }
+body.quick table { font-size: 10.3pt; }
+body.quick blockquote { font-size: 11pt; }
+body.quick .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8pt; margin: 6pt 0; }
+body.quick .three > div { border: 1px solid var(--line); border-radius: 7pt; padding: 8pt 9pt; font-size: 10.5pt; line-height: 1.5; }
+body.quick .three b { display: block; color: var(--accent); font-size: 12pt; margin-bottom: 2pt; }
+body.quick .help { margin-top: 10pt; border: 2px solid var(--accent); border-radius: 8pt; padding: 9pt 12pt; display: grid;
+                   grid-template-columns: 1fr 1fr; gap: 6pt 16pt; font-size: 11pt; }
+body.quick .help .line { border-bottom: 1px solid var(--mute); min-height: 20pt; }
+body.quick .help .full { grid-column: 1 / -1; }
+/* 手機版（make_pdf.py --mobile，和 --manual 或 --quick 一起用）。
+ * 內容與 A4 版是同一份 Markdown，只換排版：頁面是手機螢幕的比例、單欄、字放大、
+ * 圖和步驟上下疊、表格拆成一張一張的卡片，不用放大縮小就能讀。 */
+
+html { font-size: 11.5pt; }
+body { line-height: 1.6; }
+h1 { font-size: 19pt; }
+h2 { font-size: 15.5pt; margin-bottom: 9pt; }
+h2 .num { min-width: 24pt; height: 24pt; font-size: 13.5pt; }
+h3 { font-size: 12.5pt; margin: 14pt 0 6pt; }
+h4 { font-size: 11.5pt; }
+.lead { font-size: 11.5pt; }
+.toc { padding: 9pt 11pt; }
+.toc ol { columns: 1; }
+.toc li { padding: 5pt 0; font-size: 12pt; }
+blockquote { padding: 7pt 9pt 7pt 33pt; }
+blockquote::before { left: 8pt; top: 8pt; width: 17pt; height: 17pt; line-height: 17pt; font-size: 11pt; }
+
+/* 圖：佔滿寬度；步驟裡的圖放到文字下面 */
+figure.screen img, figure.photo img, figure.wide img { width: 100%; max-width: 78mm; }
+li.haspic > .row { display: block; }
+li .pics figure { margin: 6pt 0 4pt; }
+li .pics figure img { width: 100%; max-width: 78mm; }
+li .pics figcaption { max-width: none; }
+ol.steps > li { padding: 8pt 0 8pt 30pt; break-inside: avoid; }
+ol.steps > li.long { break-inside: auto; }
+ol.steps > li::before { width: 22pt; height: 22pt; line-height: 22pt; font-size: 12pt; top: 8pt; }
+figure { break-inside: avoid; }
+
+/* 表格拆成卡片：每一列一張，欄名寫在每一格前面 */
+table, thead, tbody, tr, th, td { display: block; }
+table { border-top: 0; font-size: 10.8pt; margin: 6pt 0 10pt; }
+thead { display: none; }
+tr { border: 1px solid var(--line); border-radius: 6pt; padding: 5pt 8pt; margin: 0 0 6pt; break-inside: avoid; }
+td { border: 0; padding: 2pt 0; }
+td:empty { display: none; }
+td[data-label]::before { content: attr(data-label); display: block; font-size: 8.6pt; color: var(--mute); line-height: 1.3; }
+td:first-child { font-weight: 700; }
+table.kv td:first-child { width: auto; background: none; }
+th:first-child, td:first-child { min-width: 0; }
+
+/* 快速開始 */
+body.quick h1 { font-size: 19pt; }
+body.quick h2 { font-size: 13.5pt; }
+body.quick .box { display: block; }
+body.quick .box figure img { width: 100%; max-width: 78mm; }
+body.quick .box ol { columns: 2; margin-top: 6pt; font-size: 11pt; }
+/* 快速開始的步驟：一頁一步 —— 大號碼、一張大圖、一句話（像組裝說明書那樣） */
+body.quick h2 { break-before: page; margin-top: 0; }
+body.quick h2:first-of-type { break-before: auto; margin-top: 12pt; }
+body.quick ol.steps { margin: 0; }
+body.quick ol.steps > li { break-before: page; break-inside: avoid; border: 0; padding: 46pt 0 0; }
+body.quick ol.steps > li:first-child { break-before: auto; padding-top: 50pt; }
+body.quick ol.steps > li::before { left: 0; top: 0; width: 38pt; height: 38pt; line-height: 38pt; font-size: 22pt; }
+body.quick ol.steps > li:first-child::before { top: 4pt; }
+body.quick li.haspic > .row { display: flex; flex-direction: column-reverse; }
+body.quick ol.steps > li .txt { font-size: 12pt; line-height: 1.55; margin-top: 10pt; }
+body.quick ol.steps > li .txt strong { display: block; font-size: 15pt; line-height: 1.4; margin-bottom: 4pt; }
+body.quick li .pics figure { margin: 0; }
+body.quick li .pics figure img { width: 100%; max-width: none; height: 58mm; object-fit: cover; border-radius: 8pt; }
+body.quick li .pics figcaption { display: none; }
+body.quick ol.steps + p { margin-top: 14pt; font-size: 12pt; }
+body.quick .three { display: block; }
+body.quick .three > div { margin-bottom: 6pt; }
+body.quick .help { display: block; }
+body.quick .help > div { margin-bottom: 8pt; }
+body.quick table { font-size: 10.8pt; }
+body.quick .pagebreak { display: none; }
+body.quick li.haspic > .row { align-items: stretch; }
+body.quick li .pics, body.quick li .pics figure, body.quick ol.steps > li .txt { width: 100%; text-align: left; }
+body.quick ol.steps > li .txt p { margin: 0; }
+/* 手機網頁版（make_pdf.py --web）。接在 manual.css、mobile.css 後面：沿用它們的
+ * 提示框、步驟、卡片式表格，換成螢幕用的尺寸，並加上固定在上面的導覽列。 */
+html { font-size: 17px; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #eef1f4; }
+#out { max-width: 640px; margin: 0 auto; background: #fff; min-height: 100vh; padding: 68px 18px 40px; box-sizing: border-box; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.35rem; margin: 6px 0 14px; }
+h2 .num { min-width: 34px; height: 34px; font-size: 1.15rem; border-radius: 8px; }
+h3 { font-size: 1.12rem; margin: 26px 0 10px; scroll-margin-top: 66px; }
+h4 { font-size: 1rem; }
+.lead { font-size: 1rem; }
+figure.screen img, figure.photo img, figure.wide img, li .pics figure img { width: 100%; max-width: 420px; height: auto; }
+figcaption { font-size: .8rem; }
+table { font-size: .95rem; }
+td[data-label]::before { font-size: .74rem; }
+tr { padding: 8px 12px; margin-bottom: 8px; border-radius: 10px; }
+blockquote { padding: 10px 12px 10px 44px; border-radius: 10px; }
+blockquote::before { left: 11px; top: 11px; width: 23px; height: 23px; line-height: 23px; font-size: 15px; }
+ol.steps > li { padding: 12px 0 12px 42px; }
+ol.steps > li::before { width: 30px; height: 30px; line-height: 30px; font-size: 1rem; top: 12px; }
+a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* 上面固定的導覽列 */
+#bar { position: fixed; top: 0; left: 0; right: 0; z-index: 20; background: var(--accent); color: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.25); }
+#bar .in { max-width: 640px; margin: 0 auto; display: flex; align-items: center; gap: 10px; height: 54px; padding: 0 10px; box-sizing: border-box; }
+#bar button { flex: none; width: 44px; height: 44px; border: 0; border-radius: 10px; background: rgba(255,255,255,.16); color: #fff; font-size: 22px; line-height: 1; }
+#bar .where { flex: 1; min-width: 0; font-weight: 700; font-size: 1.02rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#bar .count { flex: none; font-size: .82rem; opacity: .9; }
+#prog { height: 3px; background: rgba(255,255,255,.3); }
+#prog i { display: block; height: 3px; background: #fff; width: 0; transition: width .2s; }
+
+/* 章節清單 */
+#menu { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,.45); display: none; }
+#menu.open { display: block; }
+#menu .sheet { position: absolute; top: 0; bottom: 0; left: 0; width: min(86vw, 380px); background: #fff; overflow-y: auto; padding: 14px 12px 30px; box-sizing: border-box; }
+#menu .mt { font-weight: 700; font-size: 1.1rem; padding: 8px 8px 12px; }
+#menu a { display: flex; gap: 12px; align-items: center; padding: 13px 8px; border-radius: 10px; color: var(--ink); text-decoration: none; font-size: 1.05rem; }
+#menu a.on { background: var(--accent-soft); font-weight: 700; }
+#menu a .n { flex: none; width: 28px; height: 28px; border-radius: 7px; background: var(--accent); color: #fff; font-size: .9rem; display: inline-flex; align-items: center; justify-content: center; }
+#menu a.home .n { background: var(--mute); }
+
+/* 一次只看一章 */
+section { display: none; scroll-margin-top: 70px; }
+section.on { display: block; }
+.toc { border-radius: 12px; padding: 12px 10px; }
+.toc li { padding: 0; }
+.toc li a { display: block; padding: 11px 0; flex: 1; text-decoration: none; font-size: 1.05rem; }
+.toc li .n { width: 26px; height: 26px; font-size: .85rem; align-self: center; }
+.subs { margin: 0 0 16px; padding: 10px 12px; background: #f6f8fa; border-radius: 10px; font-size: .93rem; }
+.subs b { display: block; font-size: .8rem; color: var(--mute); margin-bottom: 4px; }
+.subs a { display: block; padding: 6px 0; color: var(--accent); text-decoration: none; }
+.pager { display: flex; gap: 10px; margin-top: 34px; }
+.pager a { flex: 1; display: block; padding: 13px 12px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink); font-size: .95rem; line-height: 1.35; }
+.pager a small { display: block; color: var(--mute); font-size: .76rem; }
+.pager a.next { text-align: right; background: var(--accent); border-color: var(--accent); color: #fff; }
+.pager a.next small { color: rgba(255,255,255,.85); }
+.pager a.off { visibility: hidden; }
+
+/* 快速開始：一頁捲到底，每一步一張卡片 */
+body.quick #out { padding-top: 66px; }
+body.quick h2 { font-size: 1.2rem; margin: 30px 0 10px; }
+body.quick ol.steps > li, body.quick ol.steps > li:first-child { padding: 58px 14px 16px; margin: 0 0 14px; border: 1px solid var(--line); border-radius: 14px; }
+body.quick ol.steps > li::before, body.quick ol.steps > li:first-child::before { left: 14px; top: 12px; width: 38px; height: 38px; line-height: 38px; font-size: 1.3rem; }
+body.quick li .pics figure img { height: auto; max-height: 300px; object-fit: cover; max-width: none; }
+body.quick ol.steps > li .txt { font-size: 1rem; }
+body.quick ol.steps > li .txt strong { font-size: 1.15rem; }
+body.quick .box figure img { max-width: none; }
+body.quick .help .line { min-height: 28px; }
+
+</style></head><body class="web"><div id="bar"><div class="in"><button aria-label="Lista kapítulu">&#9776;</button><div class="where"></div><div class="count"></div></div><div id="prog"><i></i></div></div><div id="menu"><div class="sheet"></div></div>
+<div id="out"><h1 id="sinu-bolu-ho-matan--manuál-simples">Sinu bolu ho matan – Manuál simples</h1>
+<p class="lead">Ba família no ema ne'ebé kuida moras-na'in atu buka informasaun. Se uza dala uluk, favór lee uluk folla seluk ne'ebé naran “Hahú lalais”; halo tuir ninia pasu 7, bele uza ona.</p>
+
+<blockquote class="note">
+<p><strong class="tag">Nota</strong> Livru ida-ne'e la presiza lee husi hahú to'o remata. Hakarak halo saida, loke de'it kapítulu ne'ebá. Versaun eletróniku husi “Hahú lalais” iha ne'e: <a href="quick-start.html">Hahú lalais</a>.</p>
+</blockquote>
+<div class="toc"><div class="toc-title">Konteúdu</div><ol><li><span class="n">1</span><a href="#koñese-mákina">Koñese mákina</a></li><li><span class="n">2</span><a href="#seguransa">Seguransa</a></li><li><span class="n">3</span><a href="#monta-dala-uluk">Monta dala uluk</a></li><li><span class="n">4</span><a href="#uza-loroloron">Uza loroloron</a></li><li><span class="n">5</span><a href="#hili-maneira-bolu">Hili maneira bolu</a></li><li><span class="n">6</span><a href="#prepara-altifalante">Prepara altifalante</a></li><li><span class="n">7</span><a href="#konfigurasaun-seluk">Konfigurasaun seluk</a></li><li><span class="n">8</span><a href="#liga-ba-rede-no-telemovel">Liga ba rede no telemovel</a></li><li><span class="n">9</span><a href="#kuidadu-loroloron">Kuidadu loroloron</a></li><li><span class="n">10</span><a href="#bainhira-iha-problema">Bainhira iha problema</a></li><li><span class="n">11</span><a href="#espesifikasaun">Espesifikasaun</a></li><li><span class="n">12</span><a href="#manutensaun-no-kontaktu">Manutensaun no kontaktu</a></li></ol></div><h2 id="koñese-mákina"><span class="num">1</span><span>Koñese mákina</span></h2>
+<h3 id="iha-kaixa-laran-iha-saida">Iha kaixa laran iha saida</h3>
+<figure class="photo"><img src="../img/rpi4_user_guide/parts_labeled.jpg" alt="Sasán sira iha kaixa laran. Númeru sira tuir esplikasaun iha kraik"><figcaption>Sasán sira iha kaixa laran. Númeru sira tuir esplikasaun iha kraik</figcaption></figure>
+<ol class="steps">
+<li><strong>Sensór.</strong> Pesa mutin ne'ebé iha ahi ki'ik grupu ida iha ninia kantu tolu ida-idak. Hasoru ba moras-na'in nia oin, no haree moras-na'in nia matan.</li>
+<li><strong>Suporte.</strong> Liman metan ho junta sira ne'ebé liga ho sensór; iha rohan iha grampu, atu prende ba kama ninin ka meza ninin.</li>
+<li><strong>Kabu USB rua</strong>, ida-idak maizumenus metru 3, sai husi sensór no liga ba mákina prinsipál. Kabu naruk to'o, entaun mákina prinsipál bele tau iha fatin ne'ebé fasil ba Ita atu haree no hanehan.</li>
+<li><strong>Mákina prinsipál.</strong> Kaixa ki'ik metan; iha oin mak ekrã toke, atu haree estadu no atu uza mákina.</li>
+<li><strong>Adaptadór eletrisidade.</strong> Bloku mutin ho kabu mutin. Hatama ba tomada, mákina lakan; hasai, mákina mate.</li>
+<li><strong>Altifalante</strong> (favór prepara rasik; la iha foto laran). Fó sai lian sinu. Altifalante ho fiu liga ba kuak kabuar iha mákina prinsipál, ka uza altifalante Bluetooth.</li>
+</ol>
+<p>Bainhira loke kaixa, favór sura: sensór hamutuk ho suporte no kabu USB rua, konjuntu 1; mákina prinsipál 1; adaptadór eletrisidade 1; manuál ida-ne'e no “Hahú lalais”. Altifalante la inklui; favór prepara rasik ida: altifalante ho fiu ne'ebé iha fixa 3.5 mm, ka altifalante Bluetooth. Se sasán ruma falta ka aat, favór kontaktu uluk pesoál manutensaun; keta uza.</p>
+<blockquote class="caution">
+<p><strong class="tag">Atensaun</strong> Sensór, suporte no kabu USB rua monta hamutuk ona iha fábrika. La presiza monta rasik, no favór keta sobu.</p>
+</blockquote>
+<h3 id="iha-sensór-iha-saida">Iha sensór iha saida</h3>
+<ul>
+<li>Kuak kabuar iha klaran mak kámara.</li>
+<li>Kantu tolu mak ahi ki'ik sira ne'ebé moras-na'in tenke haree. Kantu ida-idak iha ahi tipu rua: ida mak ahi infravermellu, ne'ebé lakan nafatin, no matan haree de'it pontu mean ne'ebé naroman uitoan; ida seluk mak ahi sinál ne'ebé matan bele haree, baibain la lakan; bainhira mákina rekoñese katak moras-na'in haree ona kantu ne'e, nia piska dala rua.</li>
+<li>Janela ki'ik metan iha kraik mak ekrã ki'ik; nia hatudu moras-na'in haree to'o ona pasu hira.</li>
+</ul>
+<h3 id="hatene-uluk-buat-rua-nee">Hatene uluk buat rua ne'e</h3>
+<ul>
+<li>“Monitoring” (monitoriza) signifika: mákina haree hela moras-na'in nia matan, no moras-na'in bele bolu ema.</li>
+<li>Ekrã toke iha mákina prinsipál tenke hanehan maka'as ho liman-kukun (ka kaneta toke); se kona kmaan de'it, karik la iha reasaun.</li>
+</ul>
+<h2 id="seguransa"><span class="num">2</span><span>Seguransa</span></h2>
+<h3 id="avizu">Avizu</h3>
+<blockquote class="warn">
+<p><strong class="tag">Avizu</strong> Se la halo tuir parte ida-ne'e, moras-na'in karik labele bolu ema, ka ema ruma bele kanek.</p>
+</blockquote>
+<ul>
+<li><strong>Mákina ida-ne'e labele troka ema ne'ebé hein no haree moras-na'in.</strong> Nia maneira ida tan atu bolu ema; la'ós ekipamentu atu sustenta moris, no la'ós ekipamentu sokorru emerjénsia. Tenke kontinua bá haree moras-na'in hanesan baibain, no favór rai nafatin maneira seluk ida ba moras-na'in atu bolu ema.</li>
+<li><strong>Iha situasaun sira tuir mai, sinu sei la tanis, no mákina mós karik sei la fó-hatene Ita:</strong> eletrisidade mate ka adaptadór ema hasai tiha; altifalante seidauk loke, ka bateria mamuk, ka volume ki'ik liu; ema ruma hanehan “STOP MONITORING” (para monitoriza) no haluha hanehan fali; sensór ema kona to'o sees, ka moras-na'in muda fatin no matan la iha ona imajen laran; buat ruma taka entre sensór no oin; kabu USB namkore.</li>
+<li><strong>Mákina la iha bateria.</strong> Bainhira eletrisidade mate, nia la funsiona duni. Bainhira eletrisidade mai fali, nia lakan rasik, no maizumenus minutu 1 depois, hahú fali monitoriza. Favór haree loos katak ekrã prinsipál hakerek “Monitoring” (monitoriza hela), depois husu moras-na'in koko bolu dala ida. Adaptadór eletrisidade favór keta hatama ba estensaun ne'ebé iha interruptór, ne'ebé ema bele hamate arbiru.</li>
+<li><strong>Sensór hela hasoru moras-na'in nia oin; tenke prende metin no xave metin.</strong> Bainhira prende hotu, dada neineik sensór no suporte ho liman, atu hatene loos katak la namkore, la hakruuk tun, no la monu ba moras-na'in nia isin. Grampu keta prende ba fatin ne'ebé nakdoko ka sa'e-tun (ezemplu: kama nia grade ne'ebé book an). Se bele prende de'it iha ne'ebá, kada dala ajusta tiha kama tenke haree fali.</li>
+<li><strong>Entre sensór no moras-na'in nia oin labele iha buat ida ne'ebé taka.</strong> Infravermellu tenke to'o ba matan, mak mákina foin bele rekoñese. Se manta dada aas liu, ka toalla, xumasu, kama nia grade, ka tubu husi mákina dada-iis taka iha klaran, mákina la bele rekoñese, no nia sei la fó-hatene Ita. Depois taka manta, fila moras-na'in nia isin, ka hamoos oin, favór haree dala ida.</li>
+<li><strong>Rai distánsia 40 to'o 60 cm entre moras-na'in nia oin no sensór; keta besik liu 40 cm.</strong> Ahi ki'ik fó sai infravermellu besik, ne'ebé la halo matan sente naroman maka'as, entaun ema la sees an rasik. Dook 40 cm ba leten, moras-na'in bele haree ahi ki'ik atu bolu ema; besik liu 40 cm seidauk konfirma katak seguru, no hateke loos husi besik ba tempu naruk bele estraga matan. Keta dada sensór mai besik atu mákina rekoñese fasil liu. Bainhira Ita ajusta suporte no besik ba tempu badak, la iha problema; maibé keta lori matan besik atu hateke nafatin ba ahi ki'ik, no keta husik labarik sira halo nune'e.</li>
+<li><strong>Kabu sira tenke rai ho di'ak.</strong> Kabu USB no kabu eletrisidade keta liu husi moras-na'in nia kakorok, isin leten, ka besik tubu husi mákina dada-iis, no keta hakat dalan ema la'o, atu la kesi ema ka halo ema sidi.</li>
+<li><strong>Bainhira kuida moras-na'in, keta husik mákina taka dalan.</strong> Bainhira presiza sokorru emerjénsia ka muda moras-na'in, dudu sees kedas suporte ka hasai tiha; la presiza hanoin mákina.</li>
+</ul>
+<h3 id="atensaun">Atensaun</h3>
+<blockquote class="caution">
+<p><strong class="tag">Atensaun</strong> Se la halo tuir parte ida-ne'e, mákina karik bele aat, ka matan bele sente la di'ak.</p>
+</blockquote>
+<ul>
+<li>Se moras-na'in nia matan maran, kole ka sente la di'ak, para uza lai, no fó-hatene ba pesoál manutensaun no pesoál saúde.</li>
+<li>Se moras-na'in iha istória epilepsia ne'ebé sensível ba naroman, favór husu uluk ba doutór molok uza.</li>
+<li>Uza de'it adaptadór eletrisidade ne'ebé mai hamutuk ho mákina. Keta sobu mákina rasik, keta modifika, no keta liga kabu ba ekipamentu seluk.</li>
+<li>Mákina no adaptadór eletrisidade ta'uk bee. Keta tau iha fatin ne'ebé bee bele kona ka turu ba, no keta hatama ka hasai adaptadór ho liman bokon.</li>
+<li>Mákina sai manas; tenke tau iha fatin ne'ebé anin liu, no keta taka ho manta ka roupa.</li>
+<li>Labarik no animál hakiak labele halimar ho kabu no suporte.</li>
+</ul>
+<h2 id="monta-dala-uluk"><span class="num">3</span><span>Monta dala uluk</span></h2>
+<p>Ida-ne'e versaun detallada husi “Hahú lalais”; aumenta tan hili maneira bolu, hamutuk pasu 8. Halo tuir orden.</p>
+<ol class="steps">
+<li class="haspic long"><div class="row"><div class="txt"><p><strong>Prende suporte ho metin.</strong> Uza grampu iha suporte nia rohan atu prende ba kama ninin ka meza ninin, to'o metin. Butaun-roda mean iha suporte mak atu xave junta: halo mamar bele ajusta ángulu; ajusta hotu, xave fali to'o metin.</p>
+<p>Tau sensór iha moras-na'in nia matan oin, dook 40 to'o 60 cm, hasoru loos ba oin; keta besik liu 40 cm. 40 to'o 60 cm maizumenus hanesan ema boot ida nia liman husi sikun to'o liman-fuan rohan; bele sukat dala ida ho régua.</p>
+<p>Entre sensór no moras-na'in nia oin labele iha buat ne'ebé taka. Manta, xumasu, toalla, kama nia grade, tubu husi mákina dada-iis, boneka, no fuuk ne'ebé tun mai, hotu-hotu konta.</p>
+<p>Haree loos katak sensór sei la monu ba moras-na'in nia isin, no kabu sei la halo ema sidi.</p>
+
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_setup.jpg" alt="Oinsá bainhira monta hotu"><figcaption>Oinsá bainhira monta hotu</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p><strong>Hatama kabu USB rua husi sensór ba mákina prinsipál.</strong> Iha mákina prinsipál nia sorin iha kuak USB haat; hatama iha rua ne'ebé de'it mós bele.</p>
+<p>Mákina prinsipál bele tau iha meza leten. Kabu USB naruk metru 3; tau de'it iha fatin ne'ebé fasil ba ema ne'ebé kuida atu haree no hanehan, no ema la kona to'o monu. La presiza tau iha kama leten.</p>
+
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_usb.jpg" alt="Kuak USB"><figcaption>Kuak USB</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p><strong>Liga adaptadór eletrisidade.</strong> Hatama kabu eletrisidade mutin ba kuak ne'ebé besik liu ba mákina prinsipál nia ninin (kuak kabuar iha sorin mak ba altifalante ho fiu). Hein maizumenus minutu 1; ekrã sei hatudu ekrã prinsipál.</p>
+
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_power.jpg" alt="Adaptadór hatama iha kuak besik liu ba ninin; kuak kabuar mak ba altifalante"><figcaption>Adaptadór hatama iha kuak besik liu ba ninin; kuak kabuar mak ba altifalante</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p><strong>Haree ekrã prinsipál.</strong> Iha “Camera” (kámara) no “Control box” (kaixa kontrolu) nia oin iha ahi matak, no iha klaran hakerek “Monitoring” (monitoriza hela): ne'e normál. “Control box” mak ahi ki'ik sira no ekrã ki'ik iha sensór.</p>
+<p>Se la'ós ahi matak, ka la'ós “Monitoring”: lee Kapítulu 4 “Uza loroloron” nia parte “Ekrã no ahi sira signifika saida”.</p>
+
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_main.jpg" alt="Ekrã prinsipál iha mákina loloos"><figcaption>Ekrã prinsipál iha mákina loloos</figcaption></figure></div></div></li>
+<li class="long"><p><strong>Liga altifalante, koko rona.</strong> Hili ida entre altifalante ho fiu no altifalante Bluetooth; bele mós liga rua hotu.</p>
+<ul>
+<li>Altifalante ho fiu: hatama kabu ba kuak kabuar iha kuak eletrisidade nia sorin, iha mákina prinsipál, to'o rohan. Se altifalante presiza liga ketak ba eletrisidade ka karrega, favór liga. Loke altifalante, no hasa'e altifalante rasik nia volume.</li>
+<li>Altifalante Bluetooth: emparella tuir Kapítulu 6 “Prepara altifalante” nia parte “Altifalante Bluetooth”.</li>
+</ul>
+<p>Liga hotu, hanehan “Settings” (konfigurasaun), depois hanehan <code>&gt;</code> iha leten sorin loos atu ba pájina 2, hanehan “Sound” (lian), depois hanehan “Test” (koko rona); altifalante sei hahú toka lian sinu ne'ebé hili ona; rona tiha, hanehan dala ida tan atu para. Se emparella ona altifalante Bluetooth, altifalante ho fiu no altifalante Bluetooth sei lian hamutuk (iha “Sound” pájina 3 iha “Test sound” ida seluk, ne'ebé halo de'it altifalante Bluetooth lian “bip” dala tolu, atu konfirma ligasaun). Ekrã ba pasu ida-idak iha Kapítulu 6 “Prepara altifalante”.</p>
+<p>La iha lian ka lian ki'ik liu: lee mós Kapítulu 6 “Prepara altifalante”. Rona hotu, hanehan “Back” (fila), hanehan to'o fila ba ekrã prinsipál.</p>
+</li>
+<li class="long"><p><strong>Hili maneira bolu.</strong> Konfigurasaun husi fábrika mak “Right→Left” (loos→karuk): moras-na'in haree uluk ahi ki'ik iha ninia sorin loos, depois haree ida iha sorin karuk. Iha ekrã prinsipál, letra kinur iha “Monitoring” nia okos hakerek orden ne'ebé uza agora.</p>
+<p>Orden ida-ne'e bele ajusta tuir moras-na'in nia toman. Husu uluk moras-na'in (ka pesoál saúde) katak matan bele fila ba diresaun ida-ne'ebé de'it, no maneira haree ida-ne'ebé mak kmaan liu:</p>
+<ul>
+<li>“Right→Left” husi fábrika di'ak ona: la presiza troka; halo kedas pasu tuir mai.</li>
+<li>Sorin ida matan la bele fila ba, ka moras-na'in toman ona orden seluk: troka tuir Kapítulu 5 “Hili maneira bolu”.</li>
+</ul>
+</li>
+<li class="haspic long"><div class="row"><div class="txt"><p><strong>Hatuur loos ba oin.</strong> Hanehan “Focus” (foka) iha ekrã prinsipál. Butaun ida-ne'e atu haree kámara hasoru loos ba oin ka lae; kámara foka rasik, la presiza roda buat ida.</p>
+<p>Book suporte atu moras-na'in nia matan pelumenus ida (ka oin tomak) iha kuadru ho liña kotu-kotu nia laran. Iha pasu ida-ne'e, maski moras-na'in taka matan mós bele hatuur uluk pozisaun.</p>
+
+<p>Bainhira moras-na'in loke matan, imajen sei boot rasik ba matan. Bainhira haree sírkulu matak (pupila) no triángulu ki'ik kinur (ahi ki'ik grupu tolu nia refleksaun) mosu, ne'e loos ona.</p>
+
+<ul>
+<li>Imajen ki'ik iha kantu mak oin tomak, atu Ita hatene agora boot hela ba matan ida-ne'ebé.</li>
+<li>Íkone sira iha sorin loos la presiza tau atensaun. ⇄ iha leten sorin karuk fila de'it imajen karuk-loos; la presiza hanehan.</li>
+<li>Hanehan “Back” atu fila ba ekrã prinsipál.</li>
+</ul>
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_focus_face.jpg" alt="Halo pelumenus matan ida iha kuadru ho liña kotu-kotu nia laran"><figcaption>Halo pelumenus matan ida iha kuadru ho liña kotu-kotu nia laran</figcaption></figure><figure class="photo"><img src="../img/rpi4_user_guide/real_focus_eye.jpg" alt="Imajen boot rasik ba matan"><figcaption>Imajen boot rasik ba matan</figcaption></figure></div></div></li>
+<li class="haspic long"><div class="row"><div class="txt"><p><strong>Koko bolu loloos dala ida.</strong> Iha ekrã prinsipál nia leten sorin karuk iha dezeñu ida ho ahi tolu, ne'ebé hatudu diresaun tuir moras-na'in nia haree: rua iha leten mak karuk no loos, ida iha kraik mak klaran. Sírkulu ne'ebé hakerek 1 mak ahi dahuluk atu haree, ne'ebé hakerek 2 mak daruak. Maneira bolu husi fábrika mak haree uluk ahi iha moras-na'in rasik nia liman loos, depois ida iha liman karuk; se troka ona iha pasu 6, haree tuir 1, 2, 3 iha dezeñu.</p>
+
+<p>Husu moras-na'in haree uluk ahi dahuluk, no hela maizumenus segundu 1. Bainhira mákina rekoñese ona, ahi sinál husi ahi ne'e piska dala rua. Haree nia piska ona, mak haree ahi daruak, hela maizumenus segundu 1; ahi daruak nia ahi sinál mós piska dala rua, depois sinu tanis. Se iha ahi datoluk, kontinua haree nune'e.</p>
+<p>Sinu tanis, no Ita rona mós iha kuartu seluk: monta hotu ona. Hanehan dala ida iha ekrã nia fatin ne'ebé de'it, sinu mate.</p>
+<p>Sinu la tanis: lee Kapítulu 10 “Bainhira iha problema”.</p>
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/main.png" alt="Ekrã prinsipál"><figcaption>Ekrã prinsipál</figcaption></figure></div></div></li>
+</ol>
+<h2 id="uza-loroloron"><span class="num">4</span><span>Uza loroloron</span></h2>
+<blockquote class="note">
+<p><strong class="tag">Nota</strong> Depois mákina lakan, presiza konfirma de'it buat ida: ekrã prinsipál hakerek “Monitoring” (monitoriza hela).</p>
+</blockquote>
+<h3 id="moras-nain-bolu-ema-oinsá">Moras-na'in bolu ema oinsá</h3>
+<p>Haree ahi ki'ik sira tuir orden iha dezeñu iha ekrã prinsipál nia leten sorin karuk (husi fábrika: uluk haree sorin loos, depois haree sorin karuk), hela maizumenus segundu 1 iha ahi ida-idak, sinu sei tanis. Se haree arbiru dala ida de'it, ka orden sala, sinu la tanis. Hakarak troka orden, lee Kapítulu 5 “Hili maneira bolu”.</p>
+<p>Iha sensór nia kantu ida-idak, aleinde ahi ki'ik ne'ebé tenke haree, iha mós ahi sinál ida ne'ebé matan bele haree; baibain la lakan. Moras-na'in bele haree ahi ne'e atu hatene mákina rekoñese ona ka lae:</p>
+<table>
+<thead>
+<tr>
+<th>Ahi sinál</th>
+<th>Signifika</th>
+<th>Moras-na'in tenke halo saida</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ahi ne'ebé haree hela piska dala rua</td>
+<td data-label="Signifika">Pasu ida-ne'e rekoñese ona</td>
+<td data-label="Moras-na'in tenke halo saida">Kontinua haree ahi tuir mai. Se ne'e ahi ikus ona, sinu sei tanis</td>
+</tr>
+<tr>
+<td>Ahi tolu piska lalais hamutuk dala tolu</td>
+<td data-label="Signifika">Dala ida-ne'e la konta (haree ahi sala, ka kleur liu la haree ahi tuir mai)</td>
+<td data-label="Moras-na'in tenke halo saida">Haree fali husi ahi dahuluk</td>
+</tr>
+<tr>
+<td>Haree ona maibé la iha ida piska</td>
+<td data-label="Signifika">Mákina la rekoñese</td>
+<td data-label="Moras-na'in tenke halo saida">Kontinua haree ahi ne'e kleur uitoan tan. Se nafatin la piska, husu ema ne'ebé kuida atu hanehan “Focus” (foka) hodi verifika</td>
+</tr>
+</tbody></table>
+<p>Iha kalan (tuku 10 kalan to'o tuku 7 dadeer) tenke hela maizumenus segundu 2 iha ahi ida-idak mak sinu foin tanis; nune'e iha kalan sinu la tanis sala beibeik. Mákina prinsipál tenke liga ba rede mak foin hatene kalan (maneira iha Kapítulu 8 “Liga ba rede no telemovel”); se la liga, loron tomak segundu 1 de'it.</p>
+<h3 id="haree-too-klaran-la-hakarak-bolu-ona-kansela-oinsá">Haree to'o klaran, la hakarak bolu ona: kansela oinsá</h3>
+<p>Moras-na'in haree ona ahi dahuluk, depois la hakarak bolu ona, ka haree tanba la kuidadu de'it: molok haree hotu ahi ikus, bele kansela nafatin. Iha maneira rua:</p>
+<table>
+<thead>
+<tr>
+<th>Maneira</th>
+<th>Moras-na'in halo oinsá</th>
+<th>Kleur hira mak kansela</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>La haree tan ahi ki'ik</td>
+<td data-label="Moras-na'in halo oinsá">Hasees matan, la haree ahi ki'ik ida; taka matan mós bele</td>
+<td data-label="Kleur hira mak kansela">Liu segundu 5 (konfigurasaun husi fábrika)</td>
+</tr>
+<tr>
+<td>Haree ahi seluk</td>
+<td data-label="Moras-na'in halo oinsá">Bá haree ahi ki'ik ida ne'ebé “la'ós ahi tuir mai”. Ezemplu ho “Right→Left” (loos→karuk) husi fábrika: haree hotu sorin loos, depois haree fali ida iha kraik</td>
+<td data-label="Kleur hira mak kansela">Maizumenus segundu 1, kansela kedas</td>
+</tr>
+</tbody></table>
+<p>Bainhira kansela, ahi sinál tolu sei piska lalais hamutuk dala tolu. Depois, atu bolu ema, haree fali husi ahi dahuluk.</p>
+<p>Favór hanoin buat balu:</p>
+<ul>
+<li>Se hateke nafatin ba ahi ne'ebé foin haree hotu no la book, la kansela kedas; maibé tempu konta nafatin, no liu segundu 5 kansela hanesan.</li>
+<li>Segundu 5 ne'e bele troka (segundu 3 to'o 15), iha “How to call” (maneira bolu) pájina 1, iha “After one light, seconds allowed before the next” (depois ahi ida, segundu hira mak tenke haree ahi tuir mai) (lee Kapítulu 5 “Hili maneira bolu”). Se moras-na'in nia matan fila neineik, halo naruk; se sinu tanis sala beibeik, halo badak.</li>
+<li><strong>Bainhira sinu tanis ona, moras-na'in rasik labele kansela.</strong> Sinu tanis nafatin; tenke iha ema ida hanehan mákina prinsipál nia ekrã (ka uza telemovel) mak foin para. Ida-ne'e halo ho intensaun: sinu tanis ona, tenke iha ema mai haree.</li>
+</ul>
+<h3 id="buat-neebé-ema-neebé-kuida-tenke-halo">Buat ne'ebé ema ne'ebé kuida tenke halo</h3>
+<table>
+<thead>
+<tr>
+<th>Hakarak halo saida</th>
+<th>Halo oinsá</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Hamate lian sinu</td>
+<td data-label="Halo oinsá">Bainhira sinu tanis, ekrã tomak sai mean, no hakerek “SILENCE THE BELL” (hamate sinu). Hanehan dala ida iha ekrã nia fatin ne'ebé de'it</td>
+</tr>
+<tr>
+<td>Halo sinu la tanis ba tempu badak (ezemplu: bainhira hamoos moras-na'in nia oin)</td>
+<td data-label="Halo oinsá">Hanehan nafatin “STOP MONITORING” (para monitoriza) pelumenus segundu 1, mak husik</td>
+</tr>
+<tr>
+<td>Hahú fali</td>
+<td data-label="Halo oinsá">Hanehan “START MONITORING” (hahú monitoriza)</td>
+</tr>
+</tbody></table>
+<figure class="photo"><img src="../img/rpi4_user_guide/real_bell_tap.jpg" alt="Bainhira sinu tanis ekrã troka kór; hanehan dala ida atu hamate"><figcaption>Bainhira sinu tanis ekrã troka kór; hanehan dala ida atu hamate</figcaption></figure>
+<blockquote class="warn">
+<p><strong class="tag">Avizu</strong> Bainhira monitorizasaun para, moras-na'in labele bolu ema. Halo hotu servisu, tenke hanehan fali “START MONITORING”.</p>
+</blockquote>
+<ul>
+<li><strong>Loroloron husu moras-na'in koko bolu dala ida.</strong> Oinsá mak di'ak: ekrã troka kór, altifalante lian, Ita rona iha fatin ne'ebé Ita baibain hela, no hanehan ekrã dala ida sinu para. Se buat ida la loos, lee Kapítulu 10 “Bainhira iha problema”.</li>
+<li>Iha tempu sira-ne'e tenke koko bolu dala ida tan: depois eletrisidade mate ka adaptadór hasai tiha; depois book suporte ka altifalante; depois troka konfigurasaun; depois moras-na'in troka pozisaun ka troka kama.</li>
+<li>Sinu sei tanis nafatin to'o ema ruma hanehan atu hamate. Hamate tiha, mákina kontinua monitoriza, no moras-na'in bele bolu fali.</li>
+<li>Depois moras-na'in fila isin, muda fatin, ka ema kona mákina, favór hanehan fali “Focus” atu konfirma katak matan sei iha kuadru ho liña kotu-kotu nia laran, no iha klaran la iha manta, toalla ka tubu ne'ebé taka.</li>
+<li>Liu minutu 5, ekrã sei sai metan rasik (ahi iha ekrã nia kotuk mós mate, atu iha kalan la leno ba moras-na'in). Ne'e normál; mákina sei monitoriza. Hanehan ekrã dala ida, nia lakan fali; hanehan ida-ne'e halo de'it ekrã lakan; atu hanehan butaun, favór hanehan dala ida tan.</li>
+</ul>
+<h3 id="ekrã-no-ahi-sira-signifika-saida">Ekrã no ahi sira signifika saida</h3>
+<table>
+<thead>
+<tr>
+<th>Ita haree saida</th>
+<th>Signifika</th>
+<th>Tenke halo saida</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Iha ekrã prinsipál nia klaran hakerek “Monitoring”</td>
+<td data-label="Signifika">Normál; moras-na'in bele bolu ema</td>
+<td data-label="Tenke halo saida">La presiza halo buat ida</td>
+</tr>
+<tr>
+<td>Iha ekrã prinsipál nia klaran hakerek “Standby (preview)” (hein, haree de'it imajen)</td>
+<td data-label="Signifika">Ema ruma hanehan ona “STOP MONITORING”; moras-na'in labele bolu ema</td>
+<td data-label="Tenke halo saida">Hanehan “START MONITORING”</td>
+</tr>
+<tr>
+<td><span class="dot g"></span>Iha “Camera” (kámara) no “Control box” (kaixa kontrolu) nia oin iha ahi matak</td>
+<td data-label="Signifika">Sensór liga ho di'ak</td>
+<td data-label="Tenke halo saida">La presiza halo buat ida</td>
+</tr>
+<tr>
+<td><span class="dot r"></span>Ida husi sira mak ahi mean</td>
+<td data-label="Signifika">Sensór la liga di'ak; moras-na'in labele bolu ema</td>
+<td data-label="Tenke halo saida">Hatama fali kabu USB rua ne'e to'o metin, ka troka ba kuak USB seluk</td>
+</tr>
+<tr>
+<td>Ekrã tomak sai mean, no hakerek “SILENCE THE BELL”</td>
+<td data-label="Signifika">Moras-na'in bolu hela ema</td>
+<td data-label="Tenke halo saida">Bá haree moras-na'in, hanehan ekrã dala ida atu hamate sinu</td>
+</tr>
+<tr>
+<td>Iha ekrã prinsipál iha bloku mean, hakerek “The call bell is NOT working right now” (sinu bolu agora LA funsiona), no iha lian alarme</td>
+<td data-label="Signifika">Mákina iha problema; moras-na'in labele bolu ema</td>
+<td data-label="Tenke halo saida">Lee Kapítulu 10 “Bainhira iha problema” nia parte “Ekrã hatudu avizu mean”</td>
+</tr>
+<tr>
+<td><span class="dot w"></span>Oras iha ekrã prinsipál kór mutin</td>
+<td data-label="Signifika">Liga ona ba rede, no oras loos ona</td>
+<td data-label="Tenke halo saida">La presiza halo buat ida</td>
+</tr>
+<tr>
+<td><span class="dot y"></span>Oras iha ekrã prinsipál kór kinur, no iha kotuk iha “?”</td>
+<td data-label="Signifika">La liga ba rede; oras la loos</td>
+<td data-label="Tenke halo saida">Bele bolu ema nafatin. Hakarak hadi'a oras, lee Kapítulu 8 “Liga ba rede no telemovel”</td>
+</tr>
+<tr>
+<td>Ekrã hakerek “Connecting...” (liga hela)</td>
+<td data-label="Signifika">Foin lakan; sei prepara hela</td>
+<td data-label="Tenke halo saida">Hein minutu 1</td>
+</tr>
+<tr>
+<td><span class="dot k"></span>Ekrã metan</td>
+<td data-label="Signifika">Liu minutu 5 nia sai metan rasik; mákina sei monitoriza</td>
+<td data-label="Tenke halo saida">Hanehan dala ida, nia lakan; se la lakan, lee Kapítulu 10 “Bainhira iha problema”</td>
+</tr>
+<tr>
+<td>Iha sensór nia ekrã ki'ik iha númeru ida</td>
+<td data-label="Signifika">Moras-na'in haree to'o ona pasu hira</td>
+<td data-label="Tenke halo saida">La presiza halo buat ida</td>
+</tr>
+<tr>
+<td>Iha sensór nia ekrã ki'ik hakerek WiFi no liafuan Inglés</td>
+<td data-label="Signifika">Mákina prinsipál seidauk liga ba rede, no hein hela Ita atu konfigura Wi-Fi</td>
+<td data-label="Tenke halo saida">Bele bolu ema nafatin. Se la hakarak konfigura, husik de'it</td>
+</tr>
+<tr>
+<td>Ahi ki'ik iha sensór iha pontu mean ne'ebé naroman uitoan</td>
+<td data-label="Signifika">Ahi infravermellu lakan normál</td>
+<td data-label="Tenke halo saida">La presiza halo buat ida</td>
+</tr>
+<tr>
+<td>Ahi sinál iha sensór nia kantu ida piska dala rua</td>
+<td data-label="Signifika">Mákina rekoñese katak moras-na'in haree ona ahi ne'e; pasu ida kompletu</td>
+<td data-label="Tenke halo saida">La presiza halo buat ida</td>
+</tr>
+<tr>
+<td>Ahi sinál iha sensór nia kantu tolu piska lalais hamutuk dala tolu</td>
+<td data-label="Signifika">Moras-na'in haree ahi sala ka kleur liu; dala ida-ne'e la konta</td>
+<td data-label="Tenke halo saida">Moras-na'in haree fali husi ahi dahuluk</td>
+</tr>
+</tbody></table>
+<h2 id="hili-maneira-bolu"><span class="num">5</span><span>Hili maneira bolu</span></h2>
+<p>“Maneira bolu” mak orden ne'ebé moras-na'in tenke tuir atu haree ahi ki'ik sira, mak sinu foin tanis.</p>
+<p><strong>Konfigurasaun husi fábrika mak “Right→Left” (loos→karuk)</strong>: uluk haree ahi iha sorin loos, depois haree ahi iha sorin karuk. Ita bele ajusta tuir moras-na'in nia toman: hili ida husi tipu 9 ne'ebé prontu ona, ka halo rasik orden ida.</p>
+<p>Bainhira monta, hili kedas ida ne'ebé di'ak ba moras-na'in ida-ne'e. Depois, se hasoru situasaun sira tuir mai, fila mós mai parte ida-ne'e atu troka:</p>
+<ul>
+<li>Moras-na'in nia matan la bele fila ba sorin ruma, ka fila ba ne'ebá susar tebes. Troka ba ahi sira ne'ebé nia bele uza.</li>
+<li>Sinu tanis beibeik maski la bolu. Troka ba ida ne'ebé iha pasu barak liu.</li>
+<li>Moras-na'in sente susar liu, no beibeik bolu la to'o. Troka ba ida ne'ebé iha pasu uitoan liu, no ba diresaun ne'ebé matan fila fasil.</li>
+</ul>
+<p>“Left” (karuk) no “Right” (loos) hotu mak karuk no loos tuir moras-na'in rasik nia haree; “Middle” (klaran) mak ahi ida iha kraik.</p>
+<h3 id="tama-oinsá">Tama oinsá</h3>
+<p>Hanehan “Settings” (konfigurasaun) iha ekrã prinsipál; Ita sei haree menu konfigurasaun. Hanehan item daruak, “How to call” (maneira bolu).</p>
+<figure class="screen"><img src="../img/rpi4_user_guide/menu.png" alt="Menu konfigurasaun"><figcaption>Menu konfigurasaun</figcaption></figure>
+<p>“How to call” iha hamutuk pájina 4; uza <code>&lt;</code> no <code>&gt;</code> iha leten sorin loos atu troka pájina, no hanehan “Back” (fila) atu fila ba nivel leten. “How to call 1/4” iha klaran loos hatudu katak agora iha pájina 1 husi pájina 4.</p>
+<table>
+<thead>
+<tr>
+<th>Pájina</th>
+<th>Iha leten iha saida</th>
+<th>Atu halo saida</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td data-label="Iha leten iha saida">“How to call”, “Pupil-detection sensitivity” (sensibilidade deteksaun pupila), “After one light, seconds allowed before the next” (depois ahi ida, segundu hira mak tenke haree ahi tuir mai)</td>
+<td data-label="Atu halo saida">Hili orden ne'ebé prontu ona</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="Iha leten iha saida">“Night false-ring guard” (prevene tanis sala iha kalan), “Daytime: hold each step (s)” (loron: haree nafatin pasu ida-idak, segundu), “Night: hold each step (s)” (kalan: haree nafatin pasu ida-idak, segundu)</td>
+<td data-label="Atu halo saida">Tenke haree ahi ida-idak kleur hira</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="Iha leten iha saida">Butaun tolu: “Left” (karuk), “Middle” (klaran), “Right” (loos)</td>
+<td data-label="Atu halo saida">Halo rasik orden</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="Iha leten iha saida">“Your own order” (Ita-nia orden rasik), “Apply” (aplika), “Clear” (hamoos)</td>
+<td data-label="Atu halo saida">Halo rasik orden</td>
+</tr>
+</tbody></table>
+<h3 id="maneira-dahuluk-hili-orden-neebé-prontu-ona-rekomenda-uza-uluk-ida-nee">Maneira dahuluk: hili orden ne'ebé prontu ona (rekomenda uza uluk ida-ne'e)</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/call1.png" alt="Pájina 1 husi “How to call”"><figcaption>Pájina 1 husi “How to call”</figcaption></figure>
+<ol>
+<li>Iha pájina 1, liña leten liu nia klaran hakerek orden ne'ebé uza agora (iha imajen mak “Right→Left”).</li>
+<li>Hanehan + iha sorin loos atu troka ba tipu tuir mai; hanehan − iha sorin karuk atu fila ba tipu molok. Hamutuk tipu 9; hanehan to'o tipu ikus, sei fila ba tipu dahuluk.</li>
+<li>Bainhira iha klaran hakerek orden ne'ebé Ita hakarak, para iha ne'ebá. La presiza hanehan konfirma; troka tiha, vale kedas.</li>
+<li>Hanehan “Back”, hanehan to'o fila ba ekrã prinsipál.</li>
+</ol>
+<p>Hanehan +, tipu sira sei mosu ida-ida tuir orden iha kraik:</p>
+<table>
+<thead>
+<tr>
+<th>Tipu númeru</th>
+<th>Ekrã hakerek</th>
+<th>Moras-na'in tenke haree oinsá</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td data-label="Ekrã hakerek">Right→Left (husi fábrika)</td>
+<td data-label="Moras-na'in tenke haree oinsá">Uluk haree sorin loos, depois haree sorin karuk</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="Ekrã hakerek">Left→Right</td>
+<td data-label="Moras-na'in tenke haree oinsá">Uluk haree sorin karuk, depois haree sorin loos</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="Ekrã hakerek">Left→Left</td>
+<td data-label="Moras-na'in tenke haree oinsá">Haree de'it ahi iha sorin karuk; haree nafatin, keta hasees matan, maizumenus segundu 2</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="Ekrã hakerek">Right→Right</td>
+<td data-label="Moras-na'in tenke haree oinsá">Haree de'it ahi iha sorin loos; haree nafatin, keta hasees matan, maizumenus segundu 2</td>
+</tr>
+<tr>
+<td>5</td>
+<td data-label="Ekrã hakerek">Left→Right→Left→Right</td>
+<td data-label="Moras-na'in tenke haree oinsá">Karuk, loos, karuk, loos; pasu haat. Susar liu atu tanis sala, maibé kole liu mós</td>
+</tr>
+<tr>
+<td>6</td>
+<td data-label="Ekrã hakerek">Middle→Middle→Middle→Middle→Middle</td>
+<td data-label="Moras-na'in tenke haree oinsá">Haree de'it ahi iha kraik; haree nafatin, keta hasees matan, maizumenus segundu 5</td>
+</tr>
+<tr>
+<td>7</td>
+<td data-label="Ekrã hakerek">Left→Middle</td>
+<td data-label="Moras-na'in tenke haree oinsá">Uluk haree sorin karuk, depois haree iha kraik</td>
+</tr>
+<tr>
+<td>8</td>
+<td data-label="Ekrã hakerek">Right→Middle</td>
+<td data-label="Moras-na'in tenke haree oinsá">Uluk haree sorin loos, depois haree iha kraik</td>
+</tr>
+<tr>
+<td>9</td>
+<td data-label="Ekrã hakerek">Left→Right→Middle</td>
+<td data-label="Moras-na'in tenke haree oinsá">Karuk, loos, kraik; pasu tolu</td>
+</tr>
+</tbody></table>
+<p>Mákina sura hanesan ne'e:</p>
+<ul>
+<li><strong>Pasu ida-idak mak haree nafatin ahi ne'e maizumenus segundu 1.</strong> Haree to'o tempu, konta pasu ida kompletu; ahi ne'e nia ahi sinál piska dala rua, depois hahú konta pasu tuir mai.</li>
+<li><strong>Ahi ida hakerek dala hira, signifika haree nafatin nia segundu hanesan ne'e.</strong> La presiza hasees matan no haree fali. “Left→Left” mak hateke nafatin ba ahi iha sorin karuk maizumenus segundu 2, no ahi sinál piska ronda rua; “Middle→Middle→Middle→Middle→Middle” mak hateke nafatin ba ahi iha kraik maizumenus segundu 5, no ahi sinál piska ronda lima.</li>
+<li><strong>Iha kalan, pasu ida-idak tenke haree maizumenus segundu 2</strong>; tempu sira iha leten hotu tenke dobru (“Left→Left” maizumenus segundu 4). Mákina prinsipál tenke liga ba rede mak foin hatene kalan; lee “Tenke haree ahi ida-idak kleur hira, no bele para kleur hira iha klaran”.</li>
+<li>Tipu 3, 4 no 6 mak ba moras-na'in ne'ebé matan bele fila de'it ba diresaun ida. Sira uza ahi ida de'it, entaun fasil liu atu tanis sala bainhira moras-na'in haree hela ba diresaun ne'e; husi sira, “Middle” dala lima mak tenke haree kleur liu, no susar liu atu tanis sala.</li>
+<li>Númeru iha sensór nia ekrã ki'ik mak “pasu hira kompletu ona”; moras-na'in no Ita hotu bele haree nia atu hatene konta ona ka lae.</li>
+</ul>
+<p>Oinsá haree ahi sinál, no oinsá kansela iha klaran, iha Kapítulu 4 “Uza loroloron”.</p>
+<h3 id="maneira-daruak-halo-rasik-orden">Maneira daruak: halo rasik orden</h3>
+<p>Presiza de'it bainhira tipu 9 ne'ebé prontu ona la iha ida mak di'ak. Bele halo to'o pasu 16.</p>
+<ol>
+<li class="haspic"><div class="row"><div class="txt"><p>Hanehan <code>&gt;</code> atu ba pájina 3. Tuir orden ne'ebé Ita hakarak, hanehan ida-ida “Left” (karuk), “Middle” (klaran), “Right” (loos). Hanehan tiha, ekrã la troka; ne'e normál.</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/call3.png" alt="Pájina 3 husi “How to call”"><figcaption>Pájina 3 husi “How to call”</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p>Hanehan <code>&gt;</code> atu ba pájina 4. Liña leten liu, “Your own order” (Ita-nia orden rasik), hakerek orden ne'ebé Ita foin hanehan (iha imajen mak “Left→Middle→Right”).</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/call4.png" alt="Pájina 4 husi “How to call”"><figcaption>Pájina 4 husi “How to call”</figcaption></figure></div></div></li>
+<li><p>Orden loos ona, hanehan “Apply” (aplika). Hanehan tiha mak foin vale.</p>
+</li>
+<li><p>Hanehan sala: hanehan “Clear” (hamoos), fila ba pájina 3 no hanehan fali. “Clear” hamoos de'it buat ne'ebé Ita foin hanehan; la troka orden ne'ebé uza hela.</p>
+</li>
+<li><p>Hakarak fila ba orden ne'ebé prontu ona: fila ba pájina 1, hili ho − no +.</p>
+</li>
+</ol>
+<h3 id="buat-tolu-neebé-tenke-halo-depois-troka">Buat tolu ne'ebé tenke halo depois troka</h3>
+<ol class="steps">
+<li class="haspic"><div class="row"><div class="txt"><p><strong>Fila ba ekrã prinsipál no haree dezeñu iha leten sorin karuk.</strong> 1, 2, 3 iha sírkulu laran mak orden atu haree; letra kinur iha “Monitoring” (monitoriza hela) nia okos mós hakerek orden. Imajen iha kraik hatudu oinsá depois troka ba “Left→Right→Middle”.</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/main_lmr.png" alt="Ekrã prinsipál depois troka ba Left→Right→Middle"><figcaption>Ekrã prinsipál depois troka ba Left→Right→Middle</figcaption></figure></div></div></li>
+<li><p><strong>Fó-hatene orden foun ba moras-na'in</strong>, no fó-hatene mós ba ema seluk ne'ebé kuida moras-na'in. Bele hakerek iha surat-tahan ida no taka iha kama sorin.</p>
+</li>
+<li><p><strong>Husu moras-na'in koko bolu loloos dala ida</strong>, atu konfirma katak sinu tanis. Bainhira monta dala uluk, pasu ida-ne'e husik ba pasu ikus husi montajen, halo hamutuk.</p>
+</li>
+</ol>
+<h3 id="tenke-haree-ahi-ida-idak-kleur-hira-no-bele-para-kleur-hira-iha-klaran">Tenke haree ahi ida-idak kleur hira, no bele para kleur hira iha klaran</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/call2.png" alt="Pájina 2 husi “How to call”"><figcaption>Pájina 2 husi “How to call”</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Iha ne'ebé</th>
+<th>Liña</th>
+<th>Signifika</th>
+<th>Husi fábrika</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Pájina 1</td>
+<td data-label="Liña">“After one light, seconds allowed before the next” (depois ahi ida, segundu hira mak tenke haree ahi tuir mai)</td>
+<td data-label="Signifika">Depois haree hotu ahi ida, se liu tempu ida-ne'e seidauk haree ahi tuir mai, mákina konsidera katak la bolu ema, no tenke hahú fali. Se moras-na'in nia matan fila neineik, hasa'e; bele ajusta segundu 3 to'o 15</td>
+<td data-label="Husi fábrika">Segundu 5</td>
+</tr>
+<tr>
+<td>Pájina 2</td>
+<td data-label="Liña">“Night false-ring guard” (prevene tanis sala iha kalan)</td>
+<td data-label="Signifika">“Night hours” (oras kalan): tenke haree kleur liu iha de'it tuku 10 kalan to'o tuku 7 dadeer; “All day” (loron tomak): loron tomak tenke haree kleur liu; “Off” (mate): loron tomak la presiza</td>
+<td data-label="Husi fábrika">Night hours</td>
+</tr>
+<tr>
+<td>Pájina 2</td>
+<td data-label="Liña">“Daytime: hold each step (s)” (loron: haree nafatin pasu ida-idak, segundu)</td>
+<td data-label="Signifika">Iha loron, tenke haree nafatin ahi ida-idak segundu hira mak foin konta. Bele ajusta segundu 1 to'o 3</td>
+<td data-label="Husi fábrika">Segundu 1</td>
+</tr>
+<tr>
+<td>Pájina 2</td>
+<td data-label="Liña">“Night: hold each step (s)” (kalan: haree nafatin pasu ida-idak, segundu)</td>
+<td data-label="Signifika">Iha kalan, tenke haree nafatin ahi ida-idak segundu hira mak foin konta. Bele ajusta segundu 1 to'o 3</td>
+<td data-label="Husi fábrika">Segundu 2</td>
+</tr>
+</tbody></table>
+<ul>
+<li>Sinu tanis beibeik maski la bolu: hasa'e “hold each step” segundu 1, ka troka “Night false-ring guard” ba “All day”.</li>
+<li>Moras-na'in la bele haree kleur hanesan ne'e, no beibeik bolu la to'o: hatún “hold each step”.</li>
+<li>“Night hours” presiza mákina prinsipál liga ba rede no oras loos ona, mak foin hatene loron no kalan (lee Kapítulu 8 “Liga ba rede no telemovel”).</li>
+</ul>
+<p>“Pupil-detection sensitivity” iha pájina 1 esplika iha Kapítulu 7 “Konfigurasaun seluk”.</p>
+<h2 id="prepara-altifalante"><span class="num">6</span><span>Prepara altifalante</span></h2>
+<p>Ida-ne'e sinu bolu: se altifalante la iha lian, moras-na'in bolu mós la iha ema ida hatene. Altifalante favór prepara rasik: hili ida entre altifalante ho fiu (fixa 3.5 mm) no altifalante Bluetooth; bele mós liga rua hotu, no lian sinu sei sai husi rua hotu iha tempu hanesan. Se bainhira monta, koko rona la iha lian ka lian ki'ik liu, ka hakarak emparella altifalante Bluetooth, lee parte ida-ne'e.</p>
+<h3 id="oinsá-tama-ba-sound">Oinsá tama ba “Sound”</h3>
+<ol>
+<li>Hanehan “Settings” (konfigurasaun) iha ekrã prinsipál.</li>
+<li>Hanehan <code>&gt;</code> iha leten sorin loos, to'o pájina ne'ebé iha klaran loos hakerek “Settings 2/5”.</li>
+<li>Hanehan “Sound” (lian).</li>
+</ol>
+<figure class="screen"><img src="../img/rpi4_user_guide/menu2.png" alt="Pájina 2 husi “Settings”"><figcaption>Pájina 2 husi “Settings”</figcaption></figure>
+<p>“Sound” iha hamutuk pájina 3; uza <code>&lt;</code> no <code>&gt;</code> iha leten sorin loos atu troka pájina. “Sound 1/3” iha klaran loos hatudu katak agora iha pájina 1.</p>
+<table>
+<thead>
+<tr>
+<th>Pájina</th>
+<th>Iha leten iha saida</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td data-label="Iha leten iha saida">Lian sinu, “Volume” (volume), “Test” (koko rona)</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="Iha leten iha saida">Altifalante Bluetooth nia estadu, “Search” (buka), hili altifalante</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="Iha leten iha saida">“Pair” (emparella), “Test sound” (koko rona altifalante Bluetooth), “Unpair” (hasai emparellamentu)</td>
+</tr>
+</tbody></table>
+<h3 id="altifalante-ho-fiu">Altifalante ho fiu</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/sound1.png" alt="Pájina 1 husi “Sound”"><figcaption>Pájina 1 husi “Sound”</figcaption></figure>
+<ol>
+<li>Haree loos katak altifalante nia kabu hatama iha kuak kabuar iha mákina prinsipál (iha sorin hanesan ho kuak eletrisidade), to'o rohan.</li>
+<li>Haree loos katak altifalante loke ona no iha eletrisidade, no hasa'e altifalante rasik nia volume.</li>
+<li>Tama ba “Sound” pájina 1, hanehan “Test”; altifalante sei toka beibeik lian sinu ne'ebé hili agora; hanehan dala ida tan (liña ne'e sei sai “■ Stop”, katak para) mak para. Hanehan “Test” iha pájina telemovel mós hanesan de'it: lian sai nafatin husi mákina nia altifalante (telemovel rasik mós lian), butaun iha sorin rua hotu sei sai “Stop” hamutuk, no hanehan iha sorin ida-ne'ebé de'it mós bele para. Se haluha hanehan para, minutu lima depois sei para rasik.</li>
+<li>Lian ki'ik liu: iha liña klaran, “Volume”, hanehan + atu hasa'e, depois koko rona dala ida tan. La'o ba fatin ne'ebé Ita baibain hela (dapur, sala vizita, kuartu seluk) atu rona lian to'o ka lae.</li>
+<li>Hakarak troka lian sinu: iha liña leten liu, hanehan − ka + atu troka; hamutuk tipu sanulu-resin-rua. Troka hotu, hanehan “Test”; lian ne'ebé Ita rona mak lian sinu foun ne'ebé hili. Keta hili “Silent” (la iha lian); se hili, sinu la iha lian, no labele koko rona.</li>
+</ol>
+<h3 id="altifalante-bluetooth">Altifalante Bluetooth</h3>
+<p>Bele uza de'it altifalante Bluetooth, ka uza hamutuk ho altifalante ho fiu (ezemplu: tau ida tan iha kuartu seluk). Bainhira liga rua hotu, lian sinu sei sai husi rua hotu iha tempu hanesan.</p>
+<blockquote class="caution">
+<p><strong class="tag">Atensaun</strong> Altifalante Bluetooth nia bateria bele mamuk, no ligasaun bele kotu. Se uza de'it altifalante Bluetooth, favór husik nia liga nafatin ba karregadór, tau besik mákina prinsipál, no loroloron bainhira koko bolu konfirma katak nia lian. Se bele, liga tan altifalante ho fiu ida hanesan rezerva.</p>
+</blockquote>
+<ol>
+<li><p>Loke altifalante Bluetooth, no halo nia tama ba modu emparellamentu. Baibain mak hanehan kleur butaun Bluetooth iha altifalante, to'o ahi piska lalais ka rona lian sinál (altifalante ida-idak la hanesan; favór lee altifalante nia manuál). Tau altifalante iha mákina prinsipál nia sorin.</p>
+</li>
+<li><p>Tama ba “Sound”, hanehan <code>&gt;</code> iha leten sorin loos atu ba pájina 2.</p>
+</li>
+<li><p>Hanehan “Search” (buka) iha klaran, hein maizumenus segundu 15.</p>
+</li>
+<li class="haspic"><div class="row"><div class="txt"><p>Iha pájina hanesan, iha liña kraik liu, hanehan − ka + to'o hetan Ita-nia altifalante nia naran.</p>
+
+<p>“JBL GO 3” iha imajen ezemplu de'it; Ita sei haree Ita-nia altifalante rasik nia naran.</p>
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/sound2.png" alt="Pájina 2 husi “Sound”, depois hetan altifalante"><figcaption>Pájina 2 husi “Sound”, depois hetan altifalante</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p>Hanehan <code>&gt;</code> atu ba pájina 3, hanehan “Pair” (emparella), hein maizumenus segundu 30.</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/sound3.png" alt="Pájina 3 husi “Sound”"><figcaption>Pájina 3 husi “Sound”</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p>Hanehan <code>&lt;</code> atu fila ba pájina 2. Liña leten liu uluk hakerek “No Bluetooth speaker paired yet” (seidauk emparella altifalante Bluetooth); bainhira nia sai altifalante nia naran, emparella hotu ona.</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/sound2_paired.png" alt="Depois emparella, liña leten liu sai altifalante nia naran"><figcaption>Depois emparella, liña leten liu sai altifalante nia naran</figcaption></figure></div></div></li>
+<li><p>Bá pájina 3 no hanehan “Test sound” (koko rona altifalante Bluetooth); altifalante Bluetooth sei lian “bip” dala tolu (hanehan tiha, tenke hein segundu ida ka rua mak lian sai), ne'e hatudu katak liga ona. Depois fila ba pájina 1 no hanehan “Test”, atu rona lian sinu husi altifalante Bluetooth maka'as to'o ka lae.</p>
+</li>
+<li><p>Husu moras-na'in koko bolu loloos dala ida, atu konfirma katak sorin rua hotu lian.</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Situasaun</th>
+<th>Halo saida</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>La hetan altifalante</td>
+<td data-label="Halo saida">Altifalante karik sai ona husi modu emparellamentu. Halo nia tama fali ba modu emparellamentu, depois hanehan “Search” dala ida tan</td>
+</tr>
+<tr>
+<td>Hakerek “That did not work” (la konsege)</td>
+<td data-label="Halo saida">Haree loos katak altifalante iha eletrisidade, iha modu emparellamentu, no iha mákina prinsipál nia sorin; depois halo fali husi pasu 3</td>
+</tr>
+<tr>
+<td>Emparella ona maibé altifalante Bluetooth la iha lian</td>
+<td data-label="Halo saida">Altifalante mate, bateria mamuk ka dook liu. Loke altifalante, lori mai besik, mákina sei liga fali rasik; depois hanehan “Test” atu konfirma</td>
+</tr>
+<tr>
+<td>La hakarak uza ona, ka hakarak troka ba ida seluk</td>
+<td data-label="Halo saida">Iha pájina 3 hanehan “Unpair” (hasai emparellamentu); nia sei sai mean no hakerek “Press again to confirm” (hanehan dala ida tan atu konfirma); hanehan dala ida tan</td>
+</tr>
+</tbody></table>
+<p>Emparellamentu halo dala ida de'it. Depois, bainhira altifalante lakan, mákina sei liga rasik. Altifalante Bluetooth favór uza ho karregadór liga nafatin; loroloron bainhira koko bolu, rona mós nia lian ka lae.</p>
+<h2 id="konfigurasaun-seluk"><span class="num">7</span><span>Konfigurasaun seluk</span></h2>
+<p>Buat hotu ne'ebé bele ajusta iha “Settings” (konfigurasaun) iha ekrã prinsipál. Iha menu konfigurasaun, uza <code>&lt;</code> no <code>&gt;</code> iha leten sorin loos atu troka pájina, no hanehan “Back” (fila) atu fila ba nivel leten. Liña ida-idak iha laran uza hanesan: − iha sorin karuk no + iha sorin loos atu troka; iha klaran mak konfigurasaun agora.</p>
+<p><strong>Troka hotu, tenke husu moras-na'in koko bolu loloos dala ida</strong>, atu konfirma katak sei bele bolu.</p>
+<p>Item sira ne'ebé manuál ida-ne'e la esplika mak ba manutensaun; favór keta troka rasik. Se hanehan butaun ruma no nia sai mean no hakerek “Press again to confirm” (hanehan dala ida tan atu konfirma), se Ita la iha serteza, keta hanehan dala daruak.</p>
+<h3 id="hasoru-situasaun-saida-ajusta-iha-neebé">Hasoru situasaun saida, ajusta iha ne'ebé</h3>
+<table>
+<thead>
+<tr>
+<th>Situasaun</th>
+<th>Ajusta iha ne'ebé</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Hakarak troka orden haree ahi ki'ik, ka tenke haree ahi ida-idak kleur hira</td>
+<td data-label="Ajusta iha ne'ebé">Lee Kapítulu 5 “Hili maneira bolu”</td>
+</tr>
+<tr>
+<td>Beibeik bolu la to'o</td>
+<td data-label="Ajusta iha ne'ebé">Uluk konfirma katak sensór hasoru loos no iha klaran la iha buat ne'ebé taka. Depois bá “How to call” (maneira bolu) pájina 1, iha “Pupil-detection sensitivity” (sensibilidade deteksaun pupila) hanehan + atu hasa'e nivel ida. Se seidauk di'ak, troka ba tipu seluk tuir Kapítulu 5 “Hili maneira bolu”, ka kontaktu pesoál manutensaun</td>
+</tr>
+<tr>
+<td>Sinu tanis beibeik maski la bolu</td>
+<td data-label="Ajusta iha ne'ebé">Iha “Pupil-detection sensitivity” hanehan − atu hatún nivel ida, ka tuir Kapítulu 5 “Hili maneira bolu” troka ba ida ne'ebé iha pasu barak liu, ka halo naruk tempu atu haree ahi ida-idak</td>
+</tr>
+<tr>
+<td>Lian sinu ki'ik liu, hakarak troka lian sinu, hakarak liga altifalante Bluetooth</td>
+<td data-label="Ajusta iha ne'ebé">“Sound” (lian); maneira iha Kapítulu 6 “Prepara altifalante”</td>
+</tr>
+<tr>
+<td>La hatene lee lian ne'ebé hatudu iha ekrã, troka telemovel, troka Wi-Fi, ajusta sala hotu no hakarak fila ba uluk</td>
+<td data-label="Ajusta iha ne'ebé">“系統” (sistema) (pájina 5 husi “Settings”); lee “系統 (sistema)” iha kraik</td>
+</tr>
+<tr>
+<td>Iha kalan ekrã naroman liu</td>
+<td data-label="Ajusta iha ne'ebé">“Display” (ekrã) (pájina 2 husi “Settings”) bele halo imajen nakukun uitoan, no troka kleur hira mak sai metan</td>
+</tr>
+<tr>
+<td>Sensór monta ulun ba kraik (imajen leten-kraik fila)</td>
+<td data-label="Ajusta iha ne'ebé">Iha “Camera” (kámara) (pájina 2 husi “Settings”), iha “Camera angle” (ángulu kámara) hili 180</td>
+</tr>
+</tbody></table>
+<h3 id="iha-menu-konfigurasaun-iha-saida">Iha menu konfigurasaun iha saida</h3>
+<p>Hamutuk pájina 5, item 13. Ita sei uza de'it item sira ne'ebé iha sinál ✓; sira seluk ba pesoál manutensaun no ba peskiza.</p>
+<table>
+<thead>
+<tr>
+<th>Pájina</th>
+<th>Item</th>
+<th>Atu halo saida</th>
+<th>Ita sei uza ka lae</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td data-label="Item">“How to use” (uza oinsá)</td>
+<td data-label="Atu halo saida">Lee kódigu ho telemovel atu lee manuál; oinsá liga ba rede</td>
+<td data-label="Ita sei uza ka lae">✓</td>
+</tr>
+<tr>
+<td>1</td>
+<td data-label="Item">“How to call” (maneira bolu)</td>
+<td data-label="Atu halo saida">Orden haree ahi ki'ik, haree ahi ida-idak kleur hira, sensibilidade</td>
+<td data-label="Ita sei uza ka lae">✓</td>
+</tr>
+<tr>
+<td>1</td>
+<td data-label="Item">“Adjust to this patient” (ajusta ba moras-na'in ida-ne'e)</td>
+<td data-label="Atu halo saida">Pupila nia boot, deteksaun pontu refleksaun</td>
+<td data-label="Ita sei uza ka lae">Pesoál manutensaun</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="Item">“Sound” (lian)</td>
+<td data-label="Atu halo saida">Lian sinu, volume, altifalante Bluetooth</td>
+<td data-label="Ita sei uza ka lae">✓</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="Item">“Display” (ekrã)</td>
+<td data-label="Atu halo saida">Naroman, kleur hira mak sai metan</td>
+<td data-label="Ita sei uza ka lae">✓</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="Item">“Camera” (kámara)</td>
+<td data-label="Atu halo saida">Ángulu kámara, espozisaun</td>
+<td data-label="Ita sei uza ka lae">Uza de'it “Camera angle”</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="Item">“Control box (ESP32)” (kaixa kontrolu)</td>
+<td data-label="Atu halo saida">Sensór nia ligasaun no kalibrasaun</td>
+<td data-label="Ita sei uza ka lae">Pesoál manutensaun</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="Item">“偵測參數” (parámetru deteksaun)</td>
+<td data-label="Atu halo saida">Parámetru ba rekoñesimentu imajen</td>
+<td data-label="Ita sei uza ka lae">Pesoál manutensaun</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="Item">“Environment profiles” (perfil ambiente)</td>
+<td data-label="Atu halo saida">Rai konfigurasaun tomak, no depois loke fali</td>
+<td data-label="Ita sei uza ka lae">Pesoál manutensaun</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="Item">“Replay a recording” (toka fali gravasaun)</td>
+<td data-label="Atu halo saida">Grava imajen uitoan, no depois toka fali atu verifika</td>
+<td data-label="Ita sei uza ka lae">Pesoál manutensaun</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="Item">“Experiment” (esperimentu)</td>
+<td data-label="Atu halo saida">Atu rekolle dadus bainhira halo peskiza</td>
+<td data-label="Ita sei uza ka lae">Peskizadór sira</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="Item">“進階參數” (parámetru avansadu)</td>
+<td data-label="Atu halo saida">Parámetru ba rekoñesimentu imajen</td>
+<td data-label="Ita sei uza ka lae">Pesoál manutensaun</td>
+</tr>
+<tr>
+<td>5</td>
+<td data-label="Item">“系統” (sistema)</td>
+<td data-label="Atu halo saida">Lian, emparellamentu telemovel, Wi-Fi, fila ba konfigurasaun fábrika</td>
+<td data-label="Ita sei uza ka lae">✓ (lee iha kraik)</td>
+</tr>
+</tbody></table>
+<figure class="screen"><img src="../img/rpi4_user_guide/menu3.png" alt="Pájina 3 husi “Settings”"><figcaption>Pájina 3 husi “Settings”</figcaption></figure>
+<p>Se Ita hanehan sala no tama ba item ruma iha pájina 3 ka 4, hanehan de'it “Back” iha leten sorin karuk atu sai; keta troka númeru sira iha laran.</p>
+<h3 id="pupil-detection-sensitivity-sensibilidade-deteksaun-pupila">Pupil-detection sensitivity (sensibilidade deteksaun pupila)</h3>
+<p>Iha “How to call” pájina 1, liña daruak (ekrã iha Kapítulu 5 “Hili maneira bolu”). Númeru boot liu, fasil liu atu bolu, no fasil liu mós atu tanis sala; ki'ik liu, kontráriu. Ajusta nivel ida de'it kada dala; ajusta hotu, husu moras-na'in koko bolu.</p>
+<h3 id="display-ekrã">Display (ekrã)</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/display1.png" alt="“Display”"><figcaption>“Display”</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Liña</th>
+<th>Signifika</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>“Blank when idle” (metan bainhira la uza)</td>
+<td data-label="Signifika">La iha ema hanehan ekrã, kleur hira mak nia sai metan rasik. Iha imajen mak minutu 5</td>
+</tr>
+<tr>
+<td>“Brightness” (naroman)</td>
+<td data-label="Signifika">Imajen naroman oinsá. Se iha kalan naroman liu, hanehan − atu halo nakukun</td>
+</tr>
+<tr>
+<td>“Control box display sleeps too” (ekrã ki'ik iha kaixa kontrolu mós sai metan)</td>
+<td data-label="Signifika">Hili ON: bainhira mákina prinsipál nia ekrã sai metan, ekrã ki'ik iha sensór mós sai metan hamutuk, atu iha kalan la leno ba moras-na'in</td>
+</tr>
+</tbody></table>
+<p>Ekrã sai metan la afeta bolu ema; mákina monitoriza nafatin.</p>
+<h3 id="camera-kámara">Camera (kámara)</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/camera1.png" alt="“Camera”"><figcaption>“Camera”</figcaption></figure>
+<p>Iha pájina 1, “Camera angle” (ángulu kámara) de'it mak ba Ita atu uza: bainhira imajen iha ekrã “Focus” leten-kraik fila, hanehan − ka + atu troka ba 180°. “Patient view” (vizaun moras-na'in), “Exposure” (espozisaun) no pájina rua tuir mai, favór keta book.</p>
+<h3 id="系統-sistema">系統 (sistema)</h3>
+<p>Iha pájina 5 husi “Settings”; iha laran iha pájina 3.</p>
+<figure class="screen"><img src="../img/rpi4_user_guide/system1.png" alt="Pájina 1 husi “系統” (sistema)"><figcaption>Pájina 1 husi “系統” (sistema)</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Iha ne'ebé</th>
+<th>Liña</th>
+<th>Atu halo saida</th>
+<th>Uza bainhira</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Pájina 1</td>
+<td data-label="Liña">“Language” (lian)</td>
+<td data-label="Atu halo saida">Troka letra sira iha ekrã. Hanehan − ka + atu troka; troka tiha, vale kedas</td>
+<td data-label="Uza bainhira">Bainhira ema ne'ebé kuida la hatene lee lian ne'ebé hatudu iha ekrã</td>
+</tr>
+<tr>
+<td>Pájina 1</td>
+<td data-label="Liña">“Remove all pairings” (hasai emparellamentu hotu)</td>
+<td data-label="Atu halo saida">Halo telemovel hotu ne'ebé emparella ona la vale ona; tenke hatama fali kódigu emparellamentu mak bele liga fali</td>
+<td data-label="Uza bainhira">Telemovel lakon, ka troka ema ne'ebé kuida</td>
+</tr>
+<tr>
+<td>Pájina 1</td>
+<td data-label="Liña">“OK, silence the alarm for 10 minutes” (hatene ona; para lian alarme ba minutu hirak ne'e)</td>
+<td data-label="Atu halo saida">Lian husi avizu mean para minutu 10. Ekrã avizu sei iha; se problema seidauk rezolve, minutu 10 depois sei lian fali</td>
+<td data-label="Uza bainhira">Hatene ona problema, no rezolve hela</td>
+</tr>
+<tr>
+<td>Pájina 2</td>
+<td data-label="Liña">“Reset FSA”</td>
+<td data-label="Atu halo saida">Halo “moras-na'in haree to'o ona pasu hira” fila ba zero</td>
+<td data-label="Uza bainhira">Baibain la uza</td>
+</tr>
+<tr>
+<td>Pájina 2</td>
+<td data-label="Liña">“Auto update” (atualiza automátiku)</td>
+<td data-label="Atu halo saida">Favór keta book</td>
+<td data-label="Uza bainhira">—</td>
+</tr>
+<tr>
+<td>Pájina 2</td>
+<td data-label="Liña">“Restore factory settings” (fila ba konfigurasaun fábrika)</td>
+<td data-label="Atu halo saida">Halo konfigurasaun hotu ne'ebé ajusta ona fila ba hanesan husi fábrika</td>
+<td data-label="Uza bainhira">Ajusta sala hotu, no la hatene oinsá atu fila</td>
+</tr>
+<tr>
+<td>Pájina 3</td>
+<td data-label="Liña">“Forget all Wi-Fi” (haluha Wi-Fi hotu)</td>
+<td data-label="Atu halo saida">Halo mákina prinsipál haluha Wi-Fi sira ne'ebé nia rai, no fila ba hanesan foin loke kaixa</td>
+<td data-label="Uza bainhira">Mákina muda ba uma seluk, ka troka router</td>
+</tr>
+</tbody></table>
+<p>Liña “Language” hatudu kódigu; lista tuir mai esplika sira. Husi fábrika mak “Follow system” (tuir sistema).</p>
+<table>
+<thead>
+<tr>
+<th>Ekrã hakerek</th>
+<th>Lian</th>
+<th>Ekrã hakerek</th>
+<th>Lian</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>zh-TW</td>
+<td data-label="Lian">Xinés tradisionál</td>
+<td data-label="Ekrã hakerek">fil</td>
+<td data-label="Lian">Filipinu</td>
+</tr>
+<tr>
+<td>en</td>
+<td data-label="Lian">Inglés</td>
+<td data-label="Ekrã hakerek">th</td>
+<td data-label="Lian">Tailandés</td>
+</tr>
+<tr>
+<td>vi</td>
+<td data-label="Lian">Vietnamita</td>
+<td data-label="Ekrã hakerek">km</td>
+<td data-label="Lian">Khmer</td>
+</tr>
+<tr>
+<td>id</td>
+<td data-label="Lian">Indonéziu</td>
+<td data-label="Ekrã hakerek">my</td>
+<td data-label="Lian">Birmanés</td>
+</tr>
+<tr>
+<td>ms</td>
+<td data-label="Lian">Malaiu</td>
+<td data-label="Ekrã hakerek">lo</td>
+<td data-label="Lian">Lao</td>
+</tr>
+</tbody></table>
+<p>Troka tiha lian, letra hotu iha mákina prinsipál nia ekrã sei troka tuir; naran butaun sira ne'ebé manuál ida-ne'e hakerek mak iha lian Inglés, no imajen sira hatudu ekrã iha lian Xinés tradisionál. Konsola telemovel nia lian, Ita hili rasik iha telemovel; ketak husi mákina prinsipál.</p>
+<p>“Remove all pairings”, “Restore factory settings” no “Forget all Wi-Fi”, bainhira hanehan, sei sai mean no hakerek “Press again to confirm”; tenke hanehan dala ida tan iha segundu 3 nia laran mak foin halo; se la hanehan, kansela.</p>
+<ul>
+<li><strong>Depois fila ba konfigurasaun fábrika</strong>: lian sinu, volume, lian, espozisaun, parámetru deteksaun no orden haree ahi ki'ik, hotu fila ba hanesan husi fábrika (orden fila ba “Right→Left”, loos→karuk). Ángulu kámara no Wi-Fi la troka. Halo hotu, favór koko rona fali altifalante, no husu moras-na'in koko bolu loloos dala ida.</li>
+<li><strong>Depois haluha Wi-Fi hotu</strong>: hanehan “Phone” (telemovel) iha ekrã prinsipál, no konfigura fali tuir pasu dahuluk iha Kapítulu 8 “Liga ba rede no telemovel”. Se la konsege, ekrã sei hakerek “Could not do it. Restart and try again” (la konsege; hamate no lakan fali, depois koko tan); hasai adaptadór eletrisidade, hein segundu 10 mak hatama fali.</li>
+</ul>
+<h3 id="how-to-use-iha-mákina">“How to use” iha mákina</h3>
+<p>Bainhira manuál la iha Ita-nia sorin, uza telemovel atu lee kódigu iha mákina, bele loke kedas manuál iha website.</p>
+<p>Hanehan “Settings” iha ekrã prinsipál, depois hanehan item dahuluk, “How to use” (uza oinsá). Nia iha hamutuk pájina 2; la iha buat ida atu ajusta, no la troka konfigurasaun ida.</p>
+<ul>
+<li><code>&gt;</code> iha leten sorin loos atu haree pájina tuir mai; <code>&lt;</code> atu haree pájina molok.</li>
+<li>“How to use 1/2” iha klaran loos hatudu katak agora iha pájina 1 husi pájina 2.</li>
+<li>“Back” iha leten sorin karuk fila ba menu konfigurasaun; hanehan “Back” dala ida tan, fila ba ekrã prinsipál.</li>
+<li>Se sinu tanis bainhira Ita lee hela, ekrã tomak sei sai mean hanesan baibain; hanehan dala ida bele hamate sinu.</li>
+</ul>
+<h4 id="pájina-1-how-to-use-uza-oinsá">Pájina 1: “How to use” (uza oinsá)</h4>
+<figure class="screen"><img src="../img/rpi4_user_guide/help1.png" alt="Pájina 1 husi “How to use”"><figcaption>Pájina 1 husi “How to use”</figcaption></figure>
+<p>Hatudu telemovel nia kámara ba kódigu iha sorin karuk; sei loke website CRCL-Bell, ne'ebé iha “Hahú lalais” no manuál ida-ne'e nia versaun web. Telemovel uza ninia rede rasik bele loke; mákina prinsipál la presiza liga ba rede.</p>
+<p>Se la bele lee kódigu, hakerek iha telemovel nia browser enderesu ne'ebé hatudu iha ekrã: cychiang-ntpu.github.io/CRCL-Bell</p>
+<h4 id="pájina-2-connecting-to-the-internet-liga-ba-rede">Pájina 2: “Connecting to the internet” (liga ba rede)</h4>
+<figure class="screen"><img src="../img/rpi4_user_guide/help2.png" alt="Pájina 2 husi “How to use”"><figcaption>Pájina 2 husi “How to use”</figcaption></figure>
+<p>Pájina ida-ne'e nia konteúdu troka tuir mákina prinsipál nia situasaun, no hanesan ho pájina ne'ebé Ita haree bainhira hanehan “Phone” (telemovel) iha ekrã prinsipál:</p>
+<table>
+<thead>
+<tr>
+<th>Pájina ida-ne'e hakerek saida</th>
+<th>Signifika</th>
+<th>Tenke halo saida</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>“Not connected yet.” (seidauk liga ba rede), la iha kódigu kuadradu</td>
+<td data-label="Signifika">Foin lakan, ka ligasaun foin kotu</td>
+<td data-label="Tenke halo saida">Hein maizumenus minutu 1; pájina ida-ne'e sei troka rasik</td>
+</tr>
+<tr>
+<td>Iha kódigu kuadradu, hakerek “… join this device's Wi-Fi” (tama ba mákina ida-ne'e nia Wi-Fi)</td>
+<td data-label="Signifika">Mákina prinsipál seidauk liga ba Wi-Fi uma nian, no hein hela Ita atu konfigura</td>
+<td data-label="Tenke halo saida">Halo tuir pasu dahuluk iha Kapítulu 8 “Liga ba rede no telemovel”</td>
+</tr>
+<tr>
+<td>Iha kódigu kuadradu, hakerek “Join the Wi-Fi …” (telemovel liga uluk ba Wi-Fi…) (imajen iha leten)</td>
+<td data-label="Signifika">Mákina prinsipál liga ona ba rede</td>
+<td data-label="Tenke halo saida">Tuir pasu daruak iha Kapítulu 8 “Liga ba rede no telemovel”, uza telemovel atu liga no haree</td>
+</tr>
+</tbody></table>
+<p>“MyHome” no letra sira seluk iha imajen ezemplu de'it; Ita-nia mákina sei hatudu Wi-Fi nia naran husi Ita-nia uma no ninia númeru rasik.</p>
+<p>Kódigu iha pájina rua ne'e la hanesan: kódigu iha pájina 1 loke manuál; kódigu iha pájina 2 loke mákina ida-ne'e nia konsola.</p>
+<h2 id="liga-ba-rede-no-telemovel"><span class="num">8</span><span>Liga ba rede no telemovel</span></h2>
+<blockquote class="note">
+<p><strong class="tag">Nota</strong> Kapítulu ida-ne'e bele la halo. Maski la liga ba rede, mákina bele bolu ema nafatin.</p>
+</blockquote>
+<p>Depois mákina prinsipál liga ba Wi-Fi uma nian, iha vantajen rua tan:</p>
+<p><strong>Oras sei loos rasik.</strong> Iha mákina prinsipál laran la iha bateria ba relójiu; kada dala lakan, tenke uza rede atu hadi'a oras. Depois oras loos ona:</p>
+<ul>
+<li>Oras iha ekrã prinsipál mak foin loos.</li>
+<li>Mákina mak foin hatene loron no kalan. Iha kalan, tenke haree ahi ki'ik ida-idak maizumenus segundu 2 mak sinu foin tanis, atu la tanis sala beibeik. Bainhira oras seidauk loos, mákina konsidera loron tomak hanesan loron.</li>
+<li>Rejistu sira ne'ebé rai, sira-nia oras mak foin loos.</li>
+</ul>
+<p><strong>Bele uza telemovel atu liga no haree.</strong> Uza telemovel atu haree imajen husi kámara, hamate sinu no ajusta konfigurasaun, la presiza la'o ba mákina prinsipál nia oin. Pájina ne'ebé loke iha telemovel, husi ne'e ba oin ami bolu “konsola telemovel”.</p>
+<h3 id="pasu-dahuluk-halo-mákina-prinsipál-liga-ba-wi-fi-uma-nian">Pasu dahuluk: halo mákina prinsipál liga ba Wi-Fi uma nian</h3>
+<ol>
+<li>Depois mákina prinsipál lakan, hein minutu 1 ka liu, mak hanehan “Phone” (telemovel) iha ekrã prinsipál. Iha ekrã sei mosu kódigu kuadradu ida. Se iha de'it letra no la iha kódigu, hein minutu 1 tan.</li>
+<li>Hatudu telemovel nia kámara ba kódigu ne'e, atu tama ba Wi-Fi ne'ebé mákina rasik loke. Se la bele lee kódigu, iha telemovel nia lista Wi-Fi hili naran ne'ebé hakerek iha ekrã (hahú ho CallBell), no hatama password ne'ebé hakerek iha ekrã.</li>
+<li>Telemovel sei hatudu pájina konfigurasaun; hili Wi-Fi uma nian no hatama password.</li>
+<li>Hein maizumenus minutu 1. Bainhira iha ekrã prinsipál nia sorin loos mosu númeru lubuk ida (ezemplu 192.168.1.23), no oras sai kór mutin no la iha “?”, ne'e liga ona, no oras mós loos ona.</li>
+</ol>
+<figure class="screen"><img src="../img/rpi4_user_guide/wifi_setup.png" alt="Konfigura Wi-Fi"><figcaption>Konfigura Wi-Fi</figcaption></figure>
+<p>Halo dala ida de'it. Depois, bainhira lakan, mákina prinsipál sei liga rasik no hadi'a oras rasik.</p>
+<p>Se uma troka Wi-Fi ka password: bainhira mákina prinsipál la bele liga ba Wi-Fi uluk maizumenus minutu 2, nia sei loke fali ninia Wi-Fi rasik. Iha tempu ne'e, halo fali tuir pasu sira iha leten. Se la hakarak hein, ka Wi-Fi tuan sei iha maibé hakarak troka ba ida seluk: bá “系統” (sistema) iha pájina 5 husi “Settings” (konfigurasaun), iha pájina 3 hanehan “Forget all Wi-Fi” (haluha Wi-Fi hotu) (maneira iha Kapítulu 7 “Konfigurasaun seluk” nia parte “系統 (sistema)”).</p>
+<h3 id="pasu-daruak-uza-telemovel-atu-liga-no-haree">Pasu daruak: uza telemovel atu liga no haree</h3>
+<ol>
+<li>Telemovel liga ba Wi-Fi hanesan iha uma.</li>
+<li>Hanehan “Phone” iha ekrã prinsipál, hatudu telemovel nia kámara ba kódigu iha ekrã; telemovel sei loke konsola.</li>
+<li>Bainhira liga dala uluk, telemovel sei husu kódigu emparellamentu ho díjitu 6. Iha telemovel hanehan “Show the pairing code on the small screen” (hatudu kódigu emparellamentu iha ekrã ki'ik), depois la'o ba kama sorin no haree ekrã ki'ik iha sensór nia okos; iha ne'ebá sei mosu díjitu 6. Hatama sira ba telemovel iha minutu 2 nia laran.</li>
+</ol>
+<figure class="screen"><img src="../img/rpi4_user_guide/phone_online.png" alt="Liga ho telemovel"><figcaption>Liga ho telemovel</figcaption></figure>
+<blockquote class="warn">
+<p><strong class="tag">Avizu</strong> Telemovel labele sai maneira úniku atu simu avizu. Bainhira telemovel xave hela, ka pájina konsola la loke hela, telemovel karik sei la lian. Lian sinu tenke depende nafatin ba altifalante.</p>
+</blockquote>
+<h3 id="uza-telemovel-atu-troka-lian-sinu-ajusta-volume-no-koko-rona">Uza telemovel atu troka lian sinu, ajusta volume no koko rona</h3>
+<p>La presiza la'o ba mákina prinsipál nia oin; bele halo iha konsola telemovel. Konfigurasaun sira-ne'e hanesan ho sira iha “Sound” (lian) pájina 1 iha mákina prinsipál:</p>
+<ol>
+<li>Iha konsola telemovel hanehan “Call settings” (konfigurasaun bolu), no dada tun to'o hetan parte “Sound”.</li>
+<li>Uza menu atu troka lian sinu; dada liña “Volume” (volume) atu ajusta lian boot ka ki'ik.</li>
+<li>Hanehan “Test” (koko rona). Lian sai husi mákina prinsipál nia altifalante (se emparella ona altifalante Bluetooth, altifalante Bluetooth mós lian), no telemovel rasik mós toka lian sinu hanesan. Butaun sei sai “Stop” (para) kór mean; hanehan dala ida tan mak para.</li>
+</ol>
+<p>Buat ne'ebé troka iha telemovel, mákina prinsipál nia ekrã mós troka tuir; buat ne'ebé troka iha mákina prinsipál, telemovel mós troka tuir. Koko rona mós hanesan: hahú iha sorin ida, butaun iha sorin seluk mós sai “Stop”, no hanehan iha sorin ida-ne'ebé de'it mós bele para. Se troka lian sinu ka volume bainhira koko rona hela, nia sei kontinua toka ida foun. Se haluha hanehan para, minutu lima depois sei para rasik. Se moras-na'in bolu duni ema bainhira koko rona hela, koko rona sei fó fatin, no sinu tanis hanesan baibain.</p>
+<p>Se hili “Silent” (la iha lian) ka volume tun to'o 0, iha parte ne'e nia okos sei mosu avizu: bainhira sinu tanis sei la iha lian.</p>
+<h3 id="imajen-nia-diresaun-karuk-loos-telemovel-no-mákina-prinsipál-troka-hamutuk">Imajen nia diresaun karuk-loos: telemovel no mákina prinsipál troka hamutuk</h3>
+<p>⇄ (“Patient view”, vizaun moras-na'in) iha konsola telemovel no ⇄ iha leten sorin karuk iha ekrã “Focus” (foka) iha mákina prinsipál mak interruptór ida de'it; nia fila de'it imajen karuk-loos, no la afeta bolu ema. Hanehan iha telemovel, imajen iha mákina prinsipál mós fila tuir; kontráriu mós hanesan. Baibain la presiza hanehan; se hanehan sala, hanehan dala ida tan, nia fila fali.</p>
+<h2 id="kuidadu-loroloron"><span class="num">9</span><span>Kuidadu loroloron</span></h2>
+<h3 id="hamoos">Hamoos</h3>
+<ul>
+<li>Uluk hanehan nafatin “STOP MONITORING” (para monitoriza) pelumenus segundu 1 mak husik; hamoos hotu, hanehan “START MONITORING” (hahú monitoriza). La presiza hasai adaptadór eletrisidade.</li>
+<li>Uza hena mamar ne'ebé maran, ka ne'ebé bokon uitoan no bilas ona to'o maran, atu hamoos ekrã, kámara iha sensór nia klaran no kaixa li'ur.</li>
+<li>Keta rega diretamente ho álkol, lixívia ka detergente; keta husik bee tama ba kuak sira; keta koi kámara ho buat kro'at.</li>
+<li>Hamoos hotu, hanehan “Focus” (foka) atu konfirma katak sensór la sees tanba ema kona.</li>
+</ul>
+<h3 id="tau-iha-neebé">Tau iha ne'ebé</h3>
+<ul>
+<li>Uza iha uma laran. Tau iha fatin ne'ebé anin liu no maran; keta taka; tau dook husi bee, husi fatin ne'ebé anin manas sai, no husi janela ne'ebé loro-matan leno diretamente.</li>
+<li>Se loro-matan ka ahi ne'ebé maka'as tebes leno diretamente ba moras-na'in nia oin ka ba sensór, mákina karik la bele rekoñese. Bele taka kortina, ka troka ángulu.</li>
+</ul>
+<h3 id="eletrisidade">Eletrisidade</h3>
+<ul>
+<li>Hasai adaptadór eletrisidade signifika hamate mákina. Favór hasai de'it bainhira la presiza bolu ema.</li>
+<li>Uza de'it adaptadór eletrisidade ne'ebé mai hamutuk ho mákina.</li>
+</ul>
+<h3 id="rai-ka-muda">Rai ka muda</h3>
+<ul>
+<li>Uluk hasai adaptadór eletrisidade, depois hasai kabu USB. Lulun kabu ho mamar; keta hakruuk ho forsa.</li>
+<li>Xave metin suporte nia junta sira mak foin muda; keta hi'it liuhusi sensór ka kabu.</li>
+<li>Bainhira monta fali, halo fali husi hahú tuir Kapítulu 3 “Monta dala uluk”; ikus liu tenke koko bolu.</li>
+</ul>
+<h3 id="seluk">Seluk</h3>
+<ul>
+<li>Atualizasaun software la presiza Ita halo buat ida.</li>
+<li>Etiketa ho Wi-Fi nia naran no password ne'ebé taka iha mákina prinsipál, favór rai nafatin; sei uza bainhira konfigura Wi-Fi.</li>
+<li>Bainhira la uza ona, favór entrega fali ba unidade ne'ebé fó mákina. Keta soe hanesan lixu baibain; iha mákina laran rai hela moras-na'in nia imajen.</li>
+</ul>
+<h3 id="mákina-rai-imajen-saida">Mákina rai imajen saida</h3>
+<p>Atu depois bele buka hatene “tanbasá sinu tanis” ka “tanbasá sinu la tanis”, mákina rai imajen ne'ebé kámara hasai.</p>
+<blockquote class="caution">
+<p><strong class="tag">Atensaun</strong> Iha imajen laran mak moras-na'in nia oin no matan. Favór fó-hatene buat ida-ne'e ba moras-na'in no ba família hotu.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Rai saida</th>
+<th>Rai hira</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Vídeu badak husi segundu 10 molok sinu tanis to'o segundu 5 depois, kada dala sinu tanis</td>
+<td data-label="Rai hira">Vídeu 50 ikus liu; sira tuan apaga automátiku</td>
+</tr>
+<tr>
+<td>Foto ida kada segundu 5</td>
+<td data-label="Rai hira">Maizumenus oras 8 ikus liu; sira tuan apaga automátiku</td>
+</tr>
+</tbody></table>
+<ul>
+<li>Rai de'it iha mákina ida-ne'e laran; la haruka ba internet.</li>
+<li>Bainhira presiza buka problema, pesoál manutensaun karik sei husu Ita-nia konkordánsia atu sira hasai imajen hodi haree.</li>
+<li>La hakarak rai: uza konsola telemovel, uluk hanehan “Call settings” (konfigurasaun bolu), depois hanehan “Night false-ring guard” (prevene tanis sala iha kalan), depois hanehan “More settings” (konfigurasaun seluk), no hamate “Save video around each ring” (rai vídeu molok no depois sinu tanis). Hamate tiha, vídeu badak no foto sei la rai tan. Iha ekrã toke la iha interruptór ida-ne'e; se la uza telemovel, favór husu pesoál manutensaun.</li>
+</ul>
+<h2 id="bainhira-iha-problema"><span class="num">10</span><span>Bainhira iha problema</span></h2>
+<h3 id="ekrã-hatudu-avizu-mean">Ekrã hatudu avizu mean</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/alarm.png" alt="Ekrã avizu"><figcaption>Ekrã avizu</figcaption></figure>
+<blockquote class="warn">
+<p><strong class="tag">Avizu</strong> Bainhira rona lian alarme, no iha ekrã prinsipál mosu “The call bell is NOT working right now” (sinu bolu agora LA funsiona), iha tempu ne'e moras-na'in labele bolu ema.</p>
+</blockquote>
+<ol>
+<li>Uluk uza maneira seluk atu hein no haree moras-na'in.</li>
+<li>Verifika kabu USB rua husi sensór namkore ka lae; tenke haree rua hotu. Ekrã karik hakerek “black USB cable” (kabu USB metan) ka “white USB cable” (kabu USB mutin); iha mákina ida-ne'e rua hotu metan. Hatama fali, mákina sei di'ak fali rasik.</li>
+<li>Hatama fali maibé seidauk di'ak: kontaktu pesoál manutensaun (kontaktu iha Kapítulu 12 “Manutensaun no kontaktu”).</li>
+</ol>
+<p>Se lian alarme barullu liu, bele hanehan bloku mean atu nia para minutu 10. Lian para ona, maibé problema sei iha; moras-na'in nafatin labele bolu ema.</p>
+<h3 id="bainhira-iha-problema-haree-uluk-iha-nee">Bainhira iha problema, haree uluk iha ne'e</h3>
+<table>
+<thead>
+<tr>
+<th>Situasaun</th>
+<th>Halo saida</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Iha ekrã prinsipál mosu avizu mean, no iha lian alarme</td>
+<td data-label="Halo saida">Lee “Ekrã hatudu avizu mean” iha leten. Iha tempu ne'e moras-na'in labele bolu ema</td>
+</tr>
+<tr>
+<td>Eletrisidade foin mate</td>
+<td data-label="Halo saida">Bainhira eletrisidade mai fali, mákina sei lakan rasik. Hein minutu 1, konfirma katak hakerek “Monitoring” (monitoriza hela), no husu moras-na'in koko bolu dala ida</td>
+</tr>
+<tr>
+<td>Ekrã la hatudu buat ida</td>
+<td data-label="Halo saida">Karik sai metan de'it; hanehan uluk dala ida. Se nafatin la iha, hein minutu 1; se nafatin la iha, hasai adaptadór eletrisidade no hatama fali</td>
+</tr>
+<tr>
+<td>Ekrã hakerek “Connecting...” (liga hela)</td>
+<td data-label="Halo saida">Hein minutu 1. Se nune'e nafatin, hasai adaptadór eletrisidade no hatama fali</td>
+</tr>
+<tr>
+<td>“Camera” (kámara) ka “Control box” (kaixa kontrolu) iha ahi mean</td>
+<td data-label="Halo saida">Hatama fali kabu USB rua husi sensór to'o metin, ka troka ba kuak USB seluk. Bainhira ahi mean, moras-na'in labele bolu ema</td>
+</tr>
+<tr>
+<td>Hanehan maibé la iha reasaun</td>
+<td data-label="Halo saida">Hanehan maka'as ho liman-kukun. Se ekrã uluk metan, hanehan dahuluk halo de'it nia lakan; tenke hanehan dala ida tan. “STOP MONITORING” (para monitoriza) tenke hanehan nafatin pelumenus segundu 1 mak husik</td>
+</tr>
+<tr>
+<td>Sinu tanis ona (ekrã troka kór) maibé la iha lian</td>
+<td data-label="Halo saida">Verifika altifalante loke ona ka lae, volume, no kabu hatama di'ak ka lae (altifalante Bluetooth: haree iha bateria ka lae, no liga ona ka lae), no lian sinu hili ba “Silent” (la iha lian) ka lae. Maneira iha Kapítulu 6 “Prepara altifalante”</td>
+</tr>
+<tr>
+<td>Moras-na'in haree ahi ki'ik maibé beibeik sinu la tanis</td>
+<td data-label="Halo saida">Uluk haree ahi sinál: haree ona maibé la piska, signifika mákina la rekoñese; tolu hotu beibeik piska lalais hamutuk, signifika haree ahi sala ka kleur liu. Depois haree iha buat ruma taka entre sensór no oin ka lae, no hanehan “Focus” (foka) atu konfirma katak matan sei iha kuadru ho liña kotu-kotu nia laran. Iha kalan tenke haree ahi ida-idak maizumenus segundu 2. Se hanesan nafatin, lee Kapítulu 5 “Hili maneira bolu” no Kapítulu 7 “Konfigurasaun seluk”</td>
+</tr>
+<tr>
+<td>Sinu tanis maski la bolu</td>
+<td data-label="Halo saida">Lee Kapítulu 5 “Hili maneira bolu” no Kapítulu 7 “Konfigurasaun seluk”</td>
+</tr>
+<tr>
+<td>Moras-na'in haree to'o klaran no la hakarak bolu ona</td>
+<td data-label="Halo saida">La haree tan ahi ki'ik liu segundu 5, ka haree fali ahi seluk; lee Kapítulu 4 “Uza loroloron”</td>
+</tr>
+<tr>
+<td>Sinu labele hamate</td>
+<td data-label="Halo saida">Se konfigura ona telemovel, uza telemovel atu hamate; se nafatin labele, hasai adaptadór eletrisidade no hatama fali</td>
+</tr>
+<tr>
+<td>Imajen iha ekrã “Focus” nunka boot ba matan</td>
+<td data-label="Halo saida">Konfirma katak ekrã prinsipál hakerek “Monitoring”. Konfirma katak entre sensór no oin la iha buat ne'ebé taka. Depois ajusta suporte, atu matan iha kuadru ho liña kotu-kotu nia laran, no distánsia 40 to'o 60 cm</td>
+</tr>
+<tr>
+<td>Bainhira uza ókulu, mákina la rekoñese</td>
+<td data-label="Halo saida">Lente sei reflete naroman. Koko troka uitoan sensór nia ángulu</td>
+</tr>
+<tr>
+<td>Oras iha ekrã prinsipál kór kinur, no iha kotuk iha “?”</td>
+<td data-label="Halo saida">Mákina prinsipál la liga ba rede, no oras seidauk loos. Bele bolu ema nafatin; maibé mákina konsidera loron tomak hanesan loron, entaun iha kalan fasil liu atu tanis sala. Lee Kapítulu 8 “Liga ba rede no telemovel”</td>
+</tr>
+<tr>
+<td>Telemovel la bele liga</td>
+<td data-label="Halo saida">Konfirma katak telemovel no mákina prinsipál iha Wi-Fi hanesan. Sinu sei tanis nafatin</td>
+</tr>
+</tbody></table>
+<p>Kada dala hasai adaptadór eletrisidade no hatama fali: hein minutu 1, konfirma katak hakerek “Monitoring”, depois husu moras-na'in koko bolu loloos dala ida.</p>
+<p>Bainhira la bele rezolve, uluk uza maneira seluk atu hein no haree moras-na'in, depois kontaktu pesoál manutensaun (kontaktu iha Kapítulu 12 “Manutensaun no kontaktu”).</p>
+<h3 id="molok-kontaktu-pesoál-manutensaun">Molok kontaktu pesoál manutensaun</h3>
+<p>Favór prepara uluk:</p>
+<ol>
+<li>Bainhira kontaktu, di'ak liu Ita iha mákina nia sorin.</li>
+<li>Versaun ne'ebé hahú ho <code>v</code>, iha ekrã prinsipál nia sorin karuk, iha dezeñu ahi tolu nia okos; no mós númeru mákina ne'ebé hakerek iha etiketa iha mákina prinsipál.</li>
+<li>Agora ekrã hakerek saida, no ahi ida-ne'ebé mak mean. Se bele hasai foto ida, di'ak liu.</li>
+<li>Hahú bainhira, no molok ne'e book saida (muda mákina, eletrisidade mate, troka konfigurasaun).</li>
+</ol>
+<h2 id="espesifikasaun"><span class="num">11</span><span>Espesifikasaun</span></h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Konteúdu</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Distánsia husi sensór to'o matan</td>
+<td data-label="Konteúdu">40 to'o 60 cm. Keta besik liu 40 cm</td>
+</tr>
+<tr>
+<td>Ahi ki'ik iha sensór</td>
+<td data-label="Konteúdu">LED infravermellu besik (850 nm); matan haree de'it pontu mean ne'ebé naroman uitoan. Iha mós ahi sinál ne'ebé matan bele haree, ne'ebé piska dala rua bainhira rekoñese pasu ida</td>
+</tr>
+<tr>
+<td>Kabu husi sensór</td>
+<td data-label="Konteúdu">USB rua, ida-idak maizumenus metru 3</td>
+</tr>
+<tr>
+<td>Mákina prinsipál nia ekrã</td>
+<td data-label="Konteúdu">Ekrã toke 3.5 polegada</td>
+</tr>
+<tr>
+<td>Eletrisidade</td>
+<td data-label="Konteúdu">Adaptadór USB-C ne'ebé mai hamutuk ho mákina, liga ba tomada uma nian. La iha bateria</td>
+</tr>
+<tr>
+<td>Lian</td>
+<td data-label="Konteúdu">Altifalante ho fiu (kuak kabuar 3.5 mm) ka altifalante Bluetooth; hili ida ka liga rua hotu (altifalante favór prepara rasik)</td>
+</tr>
+<tr>
+<td>Rede</td>
+<td data-label="Konteúdu">Wi-Fi. Bele la uza; depois liga, oras sei loos automátiku, no bele uza telemovel atu liga no haree</td>
+</tr>
+<tr>
+<td>Imajen ne'ebé rai iha mákina laran</td>
+<td data-label="Konteúdu">Vídeu badak bainhira sinu tanis, vídeu 50 ikus liu; foto ida kada segundu 5, maizumenus oras 8 ikus liu</td>
+</tr>
+<tr>
+<td>Fatin uza</td>
+<td data-label="Konteúdu">Iha uma laran</td>
+</tr>
+</tbody></table>
+<h2 id="manutensaun-no-kontaktu"><span class="num">12</span><span>Manutensaun no kontaktu</span></h2>
+<p><strong>Bainhira mákina iha problema no Ita la bele rezolve, uluk uza maneira seluk atu hein no haree moras-na'in, depois kontaktu ema sira iha kraik.</strong></p>
+<table class="kv">
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Pesoál manutensaun</td>
+<td>Assoc. Prof. Chen-Yu Chiang (Department of Communication Engineering, National Taipei University)</td>
+</tr>
+<tr>
+<td>Email</td>
+<td><a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a></td>
+</tr>
+<tr>
+<td>Númeru mákina</td>
+<td>(favór prenxe, ka haree etiketa iha mákina prinsipál)</td>
+</tr>
+<tr>
+<td>Data entrega</td>
+<td>(favór prenxe)</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Asuntu saida</th>
+<th>Buka sé</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Mákina aat, la hatene uza, hakarak ajusta</td>
+<td data-label="Buka sé">Pesoál manutensaun iha leten</td>
+</tr>
+<tr>
+<td>Husu atu koko uza, empresta no entrega fali</td>
+<td data-label="Buka sé">Taiwan Motor Neuron Disease Association (Asosiasaun MND Taiwan)</td>
+</tr>
+<tr>
+<td>Relata problema software, téknika no kolaborasaun</td>
+<td data-label="Buka sé">Pesoál manutensaun iha leten (SMSPL Lab, Department of Communication Engineering, National Taipei University)</td>
+</tr>
+</tbody></table>
+<p>Bainhira hakerek email atu relata problema, favór hatama númeru mákina, versaun iha ekrã prinsipál, no oras no situasaun bainhira problema mosu; se bele hatama foto ida husi ekrã, di'ak liu.</p>
+<p>Mákina ida-ne'e dezenvolve husi “Projetu peskiza no dezenvolvimentu sinu bolu ho matan husi Asosiasaun MND Taiwan” (SMSPL Lab, Department of Communication Engineering, National Taipei University × Taiwan Motor Neuron Disease Association, 2026).</p>
+<p>Manuál ida-ne'e: edisaun 2026-12-17, ba software 1.1.1.</p>
+</div>
+
+<script>
+window.__labels = {"toc": "Konteúdu", "chapter": "Kapítulu {n}", "count": "Kapítulu {i} husi {n}", "prev": "← Kapítulu molok", "next": "Kapítulu tuir mai →", "subs": "Iha kapítulu ida-ne'e", "menu": "Lista kapítulu", "warn": "Avizu", "caution": "Atensaun", "note": "Nota", "edition": "Edisaun {date} · ba software {version}", "page": "Pájina {p} husi {n}", "images_note": "Imajen sira hatudu ekrã iha lian Xinés tradisionál; iha mákina, ekrã toke sei hatudu lian Inglés ka lian seluk ne'ebé Ita hili.", "sep": " ", "quote": ""};
+// 手機網頁版的導覽（make_pdf.py --web 會把這一段放進輸出的 HTML）。
+// 內容已經是排好的 HTML；這裡只做：一章一頁、上面的導覽列、章節清單、上一章／下一章。
+(function () {
+  // 介面上的字：中文是預設；其他語言由 make_pdf.py --lang 從 labels.json 帶進來（window.__labels）
+  const L = Object.assign({ toc: '目錄', chapter: '第 {n} 章', count: '第 {i} 章，共 {n} 章', prev: '← 上一章', next: '下一章 →',
+                            subs: '這一章有', sep: '　', quote: '(?:「[^」]+」)?' }, window.__labels || {});
+  const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const CH = reEsc(L.chapter).replace('\\{n\\}', '(\\d+)');          // 「第 N 章」在這個語言的寫法
+  const out = document.getElementById('out');
+  const bar = document.getElementById('bar');
+  const where = bar.querySelector('.where'), count = bar.querySelector('.count'), prog = document.querySelector('#prog i');
+  const docTitle = (out.querySelector('h1') || {}).textContent || document.title;
+  if (document.body.classList.contains('quick')) {          // 快速開始：只有一頁
+    where.textContent = docTitle; count.textContent = ''; bar.querySelector('button').style.display = 'none';
+    addEventListener('scroll', () => { const h = document.documentElement; prog.style.width = (100 * h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) + '%'; });
+    return;
+  }
+  // 依 h2 切成一章一個 section；第一個是封面與目錄
+  const secs = []; let cur = document.createElement('section'); secs.push(cur);
+  [...out.childNodes].forEach((n) => {
+    if (n.nodeType === 1 && n.tagName === 'H2') { cur = document.createElement('section'); secs.push(cur); }
+    cur.appendChild(n);
+  });
+  const titles = [L.toc];
+  secs.forEach((s, i) => { s.id = i ? 'ch' + i : 'home'; out.appendChild(s); if (i) titles.push(s.querySelector('h2 span:last-child').textContent); });
+  const total = secs.length - 1;
+
+  // 目錄與內文裡的「第 N 章」都變成可以點的連結
+  out.querySelectorAll('.toc li').forEach((li, i) => { const a = li.querySelector('a'); if (a) a.setAttribute('href', '#ch' + (i + 1)); });
+  const walker = document.createTreeWalker(out, NodeFilter.SHOW_TEXT);
+  const hits = []; while (walker.nextNode()) { const t = walker.currentNode; if (new RegExp(CH).test(t.nodeValue) && !t.parentNode.closest('a, h2, .toc')) hits.push(t); }
+  hits.forEach((t) => {
+    const frag = document.createDocumentFragment();
+    t.nodeValue.split(new RegExp('(' + CH.replace('(\\d+)', '\\d+') + L.quote + ')')).forEach((part) => {
+      const m = part.match(new RegExp('^' + CH));
+      if (m && +m[1] >= 1 && +m[1] <= total) { const a = document.createElement('a'); a.href = '#ch' + m[1]; a.textContent = part; frag.appendChild(a); }
+      else frag.appendChild(document.createTextNode(part));
+    });
+    t.replaceWith(frag);
+  });
+
+  // 每一章：開頭列出這一章有哪些小節，結尾放上一章／下一章
+  secs.forEach((s, i) => {
+    if (!i) return;
+    const h3 = [...s.querySelectorAll('h3')];
+    if (h3.length > 1) {
+      const box = document.createElement('div'); box.className = 'subs'; box.innerHTML = '<b></b>'; box.firstChild.textContent = L.subs;
+      h3.forEach((h, k) => { h.id = 'ch' + i + '-' + (k + 1); const a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.textContent; box.appendChild(a); });
+      s.querySelector('h2').after(box);
+    }
+    const p = document.createElement('div'); p.className = 'pager';
+    const link = (j, cls, label) => '<a class="' + cls + (j < 0 || j > total ? ' off' : '') + '" href="#' + (j > 0 ? 'ch' + j : 'home') + '"><small>' + label + '</small>' + (j >= 0 && j <= total ? (j ? j + L.sep : '') + titles[j] : '') + '</a>';
+    p.innerHTML = link(i - 1, 'prev', L.prev) + link(i + 1, 'next', L.next);
+    s.appendChild(p);
+  });
+
+  // 章節清單
+  const menu = document.getElementById('menu'), sheet = menu.querySelector('.sheet');
+  sheet.innerHTML = '<div class="mt"></div>'; sheet.firstChild.textContent = docTitle;
+  titles.forEach((t, i) => { const a = document.createElement('a'); a.href = '#' + (i ? 'ch' + i : 'home'); if (!i) a.className = 'home';
+    a.innerHTML = '<span class="n">' + (i || '≡') + '</span><span></span>'; a.lastChild.textContent = t; sheet.appendChild(a); });
+  bar.querySelector('button').addEventListener('click', () => menu.classList.toggle('open'));
+  menu.addEventListener('click', (e) => { if (e.target === menu || e.target.closest('a')) menu.classList.remove('open'); });
+
+  function show() {
+    const id = decodeURIComponent(location.hash.slice(1)) || 'home';
+    const m = id.match(/^ch(\d+)(-\d+)?$/);
+    const i = m ? Math.min(+m[1], total) : 0;
+    secs.forEach((s, k) => s.classList.toggle('on', k === i));
+    sheet.querySelectorAll('a').forEach((a, k) => a.classList.toggle('on', k === i));
+    where.textContent = i ? i + L.sep + titles[i] : docTitle;
+    count.textContent = i ? L.count.replace('{i}', i).replace('{n}', total) : '';
+    prog.style.width = (100 * i / total) + '%';
+    const target = m && m[2] ? document.getElementById(id) : null;
+    const go = () => { if (target) target.scrollIntoView(); else scrollTo(0, 0); };
+    go(); setTimeout(go, 60);          // 瀏覽器自己捲到錨點之後再捲一次，章名才不會被導覽列蓋住
+  }
+  addEventListener('hashchange', show); show();
+})();
+</script><style>
+/* 網站的外殼：和首頁同一份清單、同樣的字型與底色 */
+body.web { background: #fff; font-family: system-ui, "Segoe UI", "Noto Sans", "Leelawadee UI", "Noto Sans Thai", "Noto Sans Lao", "Khmer UI", "Noto Sans Khmer", "Myanmar Text", "Noto Sans Myanmar", sans-serif; }
+#bar .in { max-width: none; }
+#bar .where a { color: #fff; text-decoration: none; }
+@media (max-width: 520px) { #bar .count { display: none; } }
+#menu .sheet { display: flex; flex-direction: column; width: min(86vw, 360px); }
+#menu .sheet > * { flex: none; order: 2; }
+#menu .sheet > .mt, #menu .sheet > .s1 { order: 1; }
+#menu .sheet > .s3 { order: 3; }
+#menu .grp { font-size: .8rem; color: var(--mute); padding: 14px 8px 4px; letter-spacing: .05em; }
+#menu a { padding: 11px 8px; font-size: 1.03rem; line-height: 1.4; }
+#menu a.sub { padding: 8px 8px 8px 48px; font-size: .97rem; color: var(--accent); }
+#menu a.sub::before { content: "\21B3"; color: var(--mute); margin-right: -4px; }
+#menu a.sub.cur { background: var(--accent-soft); font-weight: 700; }
+#menu .sheet > a:not(.site) { padding: 7px 8px 7px 62px; font-size: .95rem; gap: 10px; }      /* 說明書的章節 */
+#menu .sheet > a:not(.site) .n { width: 24px; height: 24px; font-size: .8rem; background: none; color: var(--mute); border: 1px solid var(--line); }
+@media (min-width: 1000px) {
+  html { font-size: 18px; }
+  #bar button { display: none !important; }
+  #bar .in { padding-left: 20px; }
+  #menu { display: block; inset: 57px auto 0 0; width: 300px; background: none; z-index: 5; border-right: 1px solid #d5dbe2; }
+  #menu .sheet { width: 100%; }
+  #out { max-width: 760px; margin-left: calc(300px + max(24px, (100vw - 300px - 760px) / 2)); margin-right: 24px; }
+}
+@media print { #menu { display: none !important; } #out { margin: 0 auto; } }
+</style>
+<script>
+(function () {
+  var PAGES = [["home", "P\u00e1jina dahuluk"], ["manual", "Uza oins\u00e1 (manu\u00e1l)"], ["who", "Hetan oins\u00e1"], ["download", "Software ba Windows"], ["what", "Ida-ne'e saida"], ["how", "Funsiona oins\u00e1, no seguransa"], ["team", "Projetu no ekipa"], ["status", "Situasaun agora no deklarasaun"], ["support", "Apoiu no kolaborasaun"], ["contact", "Kontaktu"]], GROUPS = {"manual": "Uza", "what": "Ko\u00f1ese CRCL-Bell", "support": "Apoiu no kontaktu"}, HERE = "user-guide", T = {"site": "CRCL-Bell sinu bolu ho matan", "quick": "Hah\u00fa lalais", "guide": "Manu\u00e1l simples", "home": "../../?lang=tet#", "font": "system-ui, \"Segoe UI\", \"Noto Sans\", \"Leelawadee UI\", \"Noto Sans Thai\", \"Noto Sans Lao\", \"Khmer UI\", \"Noto Sans Khmer\", \"Myanmar Text\", \"Noto Sans Myanmar\", sans-serif"};
+  var menu = document.getElementById('menu'), sheet = menu.querySelector('.sheet'), btn = document.querySelector('#bar button');
+  var quick = document.body.classList.contains('quick');
+  function add(tag, cls, html, href) {
+    var e = document.createElement(tag); e.className = cls; e.innerHTML = html; if (href) e.href = href; sheet.appendChild(e); return e;
+  }
+  var mt = sheet.querySelector('.mt') || add('div', 'mt', '');
+  mt.textContent = T.site;
+  var slot = 's1';
+  PAGES.forEach(function (p, i) {
+    if (GROUPS[p[0]]) add('div', 'grp ' + slot, GROUPS[p[0]]);
+    add('a', 'site ' + slot + (i ? '' : ' home'), '<span class="n">' + (i || '\u2261') + '</span><span>' + p[1] + '</span>', T.home + p[0]);
+    if (p[0] === 'manual') {
+      add('a', 'site sub ' + slot + (HERE === 'quick-start' ? ' cur' : ''), T.quick, 'quick-start.html');
+      add('a', 'site sub ' + slot + (HERE === 'user-guide' ? ' cur' : ''), T.guide, 'user-guide.html');
+      slot = 's3';          /* 說明書自己的章節（order 2）排在這裡 */
+    }
+  });
+  if (quick) {              /* 快速開始原本沒有清單：把按鈕接上 */
+    btn.style.display = '';
+    btn.addEventListener('click', function () { menu.classList.toggle('open'); });
+    menu.addEventListener('click', function (e) { if (e.target === menu || e.target.closest('a')) menu.classList.remove('open'); });
+  }
+})();
+</script>
+</body></html>

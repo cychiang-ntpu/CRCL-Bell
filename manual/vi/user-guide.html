@@ -1,0 +1,1546 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chuông gọi người điều khiển bằng mắt: Sổ tay sử dụng đơn giản</title>
+<style>
+body { font-family: system-ui, "Segoe UI", "Noto Sans", "Leelawadee UI", "Noto Sans Thai", "Noto Sans Lao", "Khmer UI", "Noto Sans Khmer", "Myanmar Text", "Noto Sans Myanmar", sans-serif; }
+table { border-collapse: collapse; width: 100%; } img { max-width: 100%; } code { font-family: Consolas, monospace; }
+/* 使用說明書的版面（make_pdf.py --manual／--quick 才會載入）。
+ * 依據：對照十二份居家產品的快速開始與手冊後整理的做法 ——
+ * 章節編號加目錄、每章換頁、警告放進有圖示的框、圖片固定寬度並綁在步驟旁、
+ * 粗體只留給步驟標題、表格只用在排除問題與規格。 */
+:root { --accent: #0b5cab; --accent-soft: #e8f1fb; --ink: #1a1a1a; --mute: #5b6470; --line: #c9d1da;
+        --warn: #b3261e; --warn-soft: #fdecea; --caution: #8a5a00; --caution-soft: #fff4d6; }
+html { font-size: 11pt; }
+body { color: var(--ink); line-height: 1.62; }
+h1 { font-size: 24pt; text-align: left; margin: 0 0 4pt; padding-bottom: 8pt; border-bottom: 3px solid var(--accent); letter-spacing: .02em; }
+h2 { font-size: 17pt; border: 0; padding: 0; margin: 0 0 12pt; break-before: page; break-after: avoid;
+     display: flex; align-items: center; gap: 9pt; }
+h2 .num { flex: none; min-width: 27pt; height: 27pt; border-radius: 6pt; background: var(--accent); color: #fff;
+          font-size: 15pt; display: inline-flex; align-items: center; justify-content: center; padding: 0 3pt; box-sizing: border-box; }
+h3 { font-size: 12.5pt; margin: 18pt 0 7pt; padding-left: 8pt; border-left: 4px solid var(--accent); line-height: 1.35; }
+h4 { font-size: 11pt; margin: 13pt 0 4pt; color: var(--accent); }
+p { margin: 6pt 0; }
+ul, ol { padding-left: 17pt; margin: 6pt 0; }
+li { margin: 3pt 0; }
+li > p { margin: 3pt 0; }
+strong { font-weight: 700; }
+a { color: var(--accent); }
+
+/* 目錄 */
+.toc { margin: 16pt 0 0; padding: 12pt 16pt; border: 1px solid var(--line); border-radius: 8pt; }
+.toc .toc-title { font-weight: 700; font-size: 12.5pt; margin-bottom: 6pt; }
+.toc ol { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 20pt; }
+.toc li { margin: 0; padding: 3.5pt 0; break-inside: avoid; display: flex; gap: 8pt; align-items: baseline; }
+.toc li .n { flex: none; width: 17pt; height: 17pt; border-radius: 4pt; background: var(--accent); color: #fff; font-size: 9.5pt;
+             display: inline-flex; align-items: center; justify-content: center; }
+.toc li a { color: var(--ink); }
+
+/* 三種提示框：警告（可能叫不到人或受傷）、注意（可能弄壞機器或不舒服）、提示 */
+blockquote { margin: 10pt 0; padding: 8pt 12pt 8pt 40pt; border: 0; border-radius: 7pt; background: var(--accent-soft);
+             position: relative; break-inside: avoid; color: var(--ink); }
+blockquote::before { content: "i"; position: absolute; left: 11pt; top: 9pt; width: 19pt; height: 19pt; border-radius: 50%;
+                     background: var(--accent); color: #fff; font-weight: 700; font-size: 12pt; line-height: 19pt; text-align: center;
+                     font-family: Georgia, "Times New Roman", serif; }
+blockquote.warn { background: var(--warn-soft); }
+blockquote.warn::before { content: "!"; background: var(--warn); font-family: inherit; }
+blockquote.caution { background: var(--caution-soft); }
+blockquote.caution::before { content: "!"; background: var(--caution); font-family: inherit; }
+blockquote .tag { font-weight: 700; margin-right: 2pt; }
+blockquote.warn .tag { color: var(--warn); }
+blockquote.caution .tag { color: var(--caution); }
+blockquote.note .tag { color: var(--accent); }
+blockquote p { margin: 2pt 0; }
+blockquote ul { margin: 3pt 0; padding-left: 14pt; }
+blockquote.long { break-inside: auto; }
+
+/* 圖：固定寬度、有圖說；步驟裡的圖靠右，文字在左 */
+figure { margin: 9pt auto; text-align: center; break-inside: avoid; }
+figure img { display: block; margin: 0 auto; border: 1px solid var(--line); border-radius: 5pt; }
+figure.screen img { width: 66mm; }
+figure.photo img { width: 64mm; }
+figure.wide img { width: 120mm; }
+figcaption { font-size: 8.8pt; color: var(--mute); margin-top: 3pt; line-height: 1.4; }
+li.haspic > .row { display: grid; grid-template-columns: 1fr auto; column-gap: 12pt; align-items: start; }
+li.haspic .txt > :first-child { margin-top: 0; }
+li .pics figure { margin: 2pt 0 6pt; }
+li .pics figure img { width: 58mm; }
+li .pics figcaption { max-width: 58mm; }
+
+/* 步驟：大號的數字當錨點 */
+ol.steps { list-style: none; padding: 0; counter-reset: step; }
+ol.steps > li { counter-increment: step; position: relative; padding: 7pt 0 7pt 34pt; margin: 0; border-top: 1px solid var(--line);
+                break-inside: avoid; }
+ol.steps > li:first-child { border-top: 0; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 6pt; width: 24pt; height: 24pt; border-radius: 50%;
+                        background: var(--accent); color: #fff; font-weight: 700; font-size: 13pt; line-height: 24pt; text-align: center; }
+ol.steps > li.long { break-inside: auto; }
+
+/* 表格：只留橫線 */
+table { font-size: 9.6pt; line-height: 1.5; margin: 8pt 0 12pt; border-top: 2px solid var(--accent); }
+th, td { border: 0; border-bottom: 1px solid var(--line); padding: 5pt 7pt; }
+th { background: var(--accent-soft); text-align: left; color: var(--ink); }
+table.kv th { display: none; }
+table.kv td:first-child { font-weight: 700; width: 30%; background: #f6f8fa; }
+
+/* 燈號的色點 */
+.dot { display: inline-block; width: 9pt; height: 9pt; border-radius: 50%; vertical-align: -1pt; margin-right: 3pt; border: 1px solid rgba(0,0,0,.25); }
+.dot.g { background: #2faa4f; } .dot.r { background: #d93025; } .dot.y { background: #f2b600; } .dot.w { background: #fff; }
+.dot.k { background: #222; } .dot.b { background: #3b6fe0; }
+.key { display: inline-block; padding: 0 5pt; border: 1px solid #8b95a1; border-radius: 4pt; background: #f3f5f7; font-size: .93em; white-space: nowrap; }
+.pagebreak { break-before: page; height: 0; }
+.lead { font-size: 12pt; color: var(--mute); margin: 6pt 0 0; }
+.stamp { font-size: 9pt; color: var(--mute); margin-top: 14pt; }
+
+/* ---------- 快速開始：一張紙的正反兩面 ---------- */
+body.quick h1 { font-size: 22pt; margin-bottom: 2pt; }
+body.quick h2 { break-before: auto; font-size: 14pt; margin: 12pt 0 6pt; padding-left: 8pt; border-left: 5px solid var(--accent); display: block; }
+body.quick { line-height: 1.55; }
+body.quick ol.steps > li { padding: 2.5pt 0 2.5pt 40pt; }
+body.quick ol.steps > li::before { width: 30pt; height: 30pt; line-height: 30pt; font-size: 17pt; top: 7pt; }
+body.quick ol.steps > li .txt { font-size: 12pt; align-self: center; }
+body.quick li .pics figure { margin: 0; }
+body.quick li .pics figure img { width: 36mm; height: 22mm; object-fit: cover; }
+body.quick li .pics figcaption { display: none; }
+body.quick .box { display: grid; grid-template-columns: 50mm 1fr; gap: 12pt; align-items: center; margin: 6pt 0 2pt; }
+body.quick .box figure { margin: 0; }
+body.quick .box figure img { width: 50mm; }
+body.quick .box figure figcaption { display: none; }
+body.quick .box ol { margin: 0; columns: 2; column-gap: 14pt; font-size: 11pt; }
+body.quick table { font-size: 10.3pt; }
+body.quick blockquote { font-size: 11pt; }
+body.quick .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8pt; margin: 6pt 0; }
+body.quick .three > div { border: 1px solid var(--line); border-radius: 7pt; padding: 8pt 9pt; font-size: 10.5pt; line-height: 1.5; }
+body.quick .three b { display: block; color: var(--accent); font-size: 12pt; margin-bottom: 2pt; }
+body.quick .help { margin-top: 10pt; border: 2px solid var(--accent); border-radius: 8pt; padding: 9pt 12pt; display: grid;
+                   grid-template-columns: 1fr 1fr; gap: 6pt 16pt; font-size: 11pt; }
+body.quick .help .line { border-bottom: 1px solid var(--mute); min-height: 20pt; }
+body.quick .help .full { grid-column: 1 / -1; }
+/* 手機版（make_pdf.py --mobile，和 --manual 或 --quick 一起用）。
+ * 內容與 A4 版是同一份 Markdown，只換排版：頁面是手機螢幕的比例、單欄、字放大、
+ * 圖和步驟上下疊、表格拆成一張一張的卡片，不用放大縮小就能讀。 */
+
+html { font-size: 11.5pt; }
+body { line-height: 1.6; }
+h1 { font-size: 19pt; }
+h2 { font-size: 15.5pt; margin-bottom: 9pt; }
+h2 .num { min-width: 24pt; height: 24pt; font-size: 13.5pt; }
+h3 { font-size: 12.5pt; margin: 14pt 0 6pt; }
+h4 { font-size: 11.5pt; }
+.lead { font-size: 11.5pt; }
+.toc { padding: 9pt 11pt; }
+.toc ol { columns: 1; }
+.toc li { padding: 5pt 0; font-size: 12pt; }
+blockquote { padding: 7pt 9pt 7pt 33pt; }
+blockquote::before { left: 8pt; top: 8pt; width: 17pt; height: 17pt; line-height: 17pt; font-size: 11pt; }
+
+/* 圖：佔滿寬度；步驟裡的圖放到文字下面 */
+figure.screen img, figure.photo img, figure.wide img { width: 100%; max-width: 78mm; }
+li.haspic > .row { display: block; }
+li .pics figure { margin: 6pt 0 4pt; }
+li .pics figure img { width: 100%; max-width: 78mm; }
+li .pics figcaption { max-width: none; }
+ol.steps > li { padding: 8pt 0 8pt 30pt; break-inside: avoid; }
+ol.steps > li.long { break-inside: auto; }
+ol.steps > li::before { width: 22pt; height: 22pt; line-height: 22pt; font-size: 12pt; top: 8pt; }
+figure { break-inside: avoid; }
+
+/* 表格拆成卡片：每一列一張，欄名寫在每一格前面 */
+table, thead, tbody, tr, th, td { display: block; }
+table { border-top: 0; font-size: 10.8pt; margin: 6pt 0 10pt; }
+thead { display: none; }
+tr { border: 1px solid var(--line); border-radius: 6pt; padding: 5pt 8pt; margin: 0 0 6pt; break-inside: avoid; }
+td { border: 0; padding: 2pt 0; }
+td:empty { display: none; }
+td[data-label]::before { content: attr(data-label); display: block; font-size: 8.6pt; color: var(--mute); line-height: 1.3; }
+td:first-child { font-weight: 700; }
+table.kv td:first-child { width: auto; background: none; }
+th:first-child, td:first-child { min-width: 0; }
+
+/* 快速開始 */
+body.quick h1 { font-size: 19pt; }
+body.quick h2 { font-size: 13.5pt; }
+body.quick .box { display: block; }
+body.quick .box figure img { width: 100%; max-width: 78mm; }
+body.quick .box ol { columns: 2; margin-top: 6pt; font-size: 11pt; }
+/* 快速開始的步驟：一頁一步 —— 大號碼、一張大圖、一句話（像組裝說明書那樣） */
+body.quick h2 { break-before: page; margin-top: 0; }
+body.quick h2:first-of-type { break-before: auto; margin-top: 12pt; }
+body.quick ol.steps { margin: 0; }
+body.quick ol.steps > li { break-before: page; break-inside: avoid; border: 0; padding: 46pt 0 0; }
+body.quick ol.steps > li:first-child { break-before: auto; padding-top: 50pt; }
+body.quick ol.steps > li::before { left: 0; top: 0; width: 38pt; height: 38pt; line-height: 38pt; font-size: 22pt; }
+body.quick ol.steps > li:first-child::before { top: 4pt; }
+body.quick li.haspic > .row { display: flex; flex-direction: column-reverse; }
+body.quick ol.steps > li .txt { font-size: 12pt; line-height: 1.55; margin-top: 10pt; }
+body.quick ol.steps > li .txt strong { display: block; font-size: 15pt; line-height: 1.4; margin-bottom: 4pt; }
+body.quick li .pics figure { margin: 0; }
+body.quick li .pics figure img { width: 100%; max-width: none; height: 58mm; object-fit: cover; border-radius: 8pt; }
+body.quick li .pics figcaption { display: none; }
+body.quick ol.steps + p { margin-top: 14pt; font-size: 12pt; }
+body.quick .three { display: block; }
+body.quick .three > div { margin-bottom: 6pt; }
+body.quick .help { display: block; }
+body.quick .help > div { margin-bottom: 8pt; }
+body.quick table { font-size: 10.8pt; }
+body.quick .pagebreak { display: none; }
+body.quick li.haspic > .row { align-items: stretch; }
+body.quick li .pics, body.quick li .pics figure, body.quick ol.steps > li .txt { width: 100%; text-align: left; }
+body.quick ol.steps > li .txt p { margin: 0; }
+/* 手機網頁版（make_pdf.py --web）。接在 manual.css、mobile.css 後面：沿用它們的
+ * 提示框、步驟、卡片式表格，換成螢幕用的尺寸，並加上固定在上面的導覽列。 */
+html { font-size: 17px; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #eef1f4; }
+#out { max-width: 640px; margin: 0 auto; background: #fff; min-height: 100vh; padding: 68px 18px 40px; box-sizing: border-box; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.35rem; margin: 6px 0 14px; }
+h2 .num { min-width: 34px; height: 34px; font-size: 1.15rem; border-radius: 8px; }
+h3 { font-size: 1.12rem; margin: 26px 0 10px; scroll-margin-top: 66px; }
+h4 { font-size: 1rem; }
+.lead { font-size: 1rem; }
+figure.screen img, figure.photo img, figure.wide img, li .pics figure img { width: 100%; max-width: 420px; height: auto; }
+figcaption { font-size: .8rem; }
+table { font-size: .95rem; }
+td[data-label]::before { font-size: .74rem; }
+tr { padding: 8px 12px; margin-bottom: 8px; border-radius: 10px; }
+blockquote { padding: 10px 12px 10px 44px; border-radius: 10px; }
+blockquote::before { left: 11px; top: 11px; width: 23px; height: 23px; line-height: 23px; font-size: 15px; }
+ol.steps > li { padding: 12px 0 12px 42px; }
+ol.steps > li::before { width: 30px; height: 30px; line-height: 30px; font-size: 1rem; top: 12px; }
+a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* 上面固定的導覽列 */
+#bar { position: fixed; top: 0; left: 0; right: 0; z-index: 20; background: var(--accent); color: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.25); }
+#bar .in { max-width: 640px; margin: 0 auto; display: flex; align-items: center; gap: 10px; height: 54px; padding: 0 10px; box-sizing: border-box; }
+#bar button { flex: none; width: 44px; height: 44px; border: 0; border-radius: 10px; background: rgba(255,255,255,.16); color: #fff; font-size: 22px; line-height: 1; }
+#bar .where { flex: 1; min-width: 0; font-weight: 700; font-size: 1.02rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#bar .count { flex: none; font-size: .82rem; opacity: .9; }
+#prog { height: 3px; background: rgba(255,255,255,.3); }
+#prog i { display: block; height: 3px; background: #fff; width: 0; transition: width .2s; }
+
+/* 章節清單 */
+#menu { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,.45); display: none; }
+#menu.open { display: block; }
+#menu .sheet { position: absolute; top: 0; bottom: 0; left: 0; width: min(86vw, 380px); background: #fff; overflow-y: auto; padding: 14px 12px 30px; box-sizing: border-box; }
+#menu .mt { font-weight: 700; font-size: 1.1rem; padding: 8px 8px 12px; }
+#menu a { display: flex; gap: 12px; align-items: center; padding: 13px 8px; border-radius: 10px; color: var(--ink); text-decoration: none; font-size: 1.05rem; }
+#menu a.on { background: var(--accent-soft); font-weight: 700; }
+#menu a .n { flex: none; width: 28px; height: 28px; border-radius: 7px; background: var(--accent); color: #fff; font-size: .9rem; display: inline-flex; align-items: center; justify-content: center; }
+#menu a.home .n { background: var(--mute); }
+
+/* 一次只看一章 */
+section { display: none; scroll-margin-top: 70px; }
+section.on { display: block; }
+.toc { border-radius: 12px; padding: 12px 10px; }
+.toc li { padding: 0; }
+.toc li a { display: block; padding: 11px 0; flex: 1; text-decoration: none; font-size: 1.05rem; }
+.toc li .n { width: 26px; height: 26px; font-size: .85rem; align-self: center; }
+.subs { margin: 0 0 16px; padding: 10px 12px; background: #f6f8fa; border-radius: 10px; font-size: .93rem; }
+.subs b { display: block; font-size: .8rem; color: var(--mute); margin-bottom: 4px; }
+.subs a { display: block; padding: 6px 0; color: var(--accent); text-decoration: none; }
+.pager { display: flex; gap: 10px; margin-top: 34px; }
+.pager a { flex: 1; display: block; padding: 13px 12px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink); font-size: .95rem; line-height: 1.35; }
+.pager a small { display: block; color: var(--mute); font-size: .76rem; }
+.pager a.next { text-align: right; background: var(--accent); border-color: var(--accent); color: #fff; }
+.pager a.next small { color: rgba(255,255,255,.85); }
+.pager a.off { visibility: hidden; }
+
+/* 快速開始：一頁捲到底，每一步一張卡片 */
+body.quick #out { padding-top: 66px; }
+body.quick h2 { font-size: 1.2rem; margin: 30px 0 10px; }
+body.quick ol.steps > li, body.quick ol.steps > li:first-child { padding: 58px 14px 16px; margin: 0 0 14px; border: 1px solid var(--line); border-radius: 14px; }
+body.quick ol.steps > li::before, body.quick ol.steps > li:first-child::before { left: 14px; top: 12px; width: 38px; height: 38px; line-height: 38px; font-size: 1.3rem; }
+body.quick li .pics figure img { height: auto; max-height: 300px; object-fit: cover; max-width: none; }
+body.quick ol.steps > li .txt { font-size: 1rem; }
+body.quick ol.steps > li .txt strong { font-size: 1.15rem; }
+body.quick .box figure img { max-width: none; }
+body.quick .help .line { min-height: 28px; }
+
+</style></head><body class="web"><div id="bar"><div class="in"><button aria-label="Danh sách chương">&#9776;</button><div class="where"></div><div class="count"></div></div><div id="prog"><i></i></div></div><div id="menu"><div class="sheet"></div></div>
+<div id="out"><h1 id="chuông-gọi-người-điều-khiển-bằng-mắt-sổ-tay-sử-dụng-đơn-giản">Chuông gọi người điều khiển bằng mắt: Sổ tay sử dụng đơn giản</h1>
+<p class="lead">Dành cho người nhà và người chăm sóc tra cứu. Lần đầu sử dụng, xin xem tờ “Bắt đầu nhanh” trước, làm theo 7 bước trong đó là dùng được.</p>
+
+<blockquote class="note">
+<p><strong class="tag">Gợi ý</strong> Cuốn này không cần đọc từ đầu đến cuối. Muốn làm việc gì thì lật tới chương đó. Bản điện tử của “Bắt đầu nhanh” ở đây: <a href="quick-start.html">Bắt đầu nhanh</a>.</p>
+</blockquote>
+<div class="toc"><div class="toc-title">Mục lục</div><ol><li><span class="n">1</span><a href="#làm-quen-với-máy">Làm quen với máy</a></li><li><span class="n">2</span><a href="#lưu-ý-an-toàn">Lưu ý an toàn</a></li><li><span class="n">3</span><a href="#lắp-đặt-lần-đầu">Lắp đặt lần đầu</a></li><li><span class="n">4</span><a href="#sử-dụng-hằng-ngày">Sử dụng hằng ngày</a></li><li><span class="n">5</span><a href="#chọn-cách-gọi">Chọn cách gọi</a></li><li><span class="n">6</span><a href="#cài-đặt-loa">Cài đặt loa</a></li><li><span class="n">7</span><a href="#các-cài-đặt-khác">Các cài đặt khác</a></li><li><span class="n">8</span><a href="#kết-nối-mạng-và-điện-thoại">Kết nối mạng và điện thoại</a></li><li><span class="n">9</span><a href="#chăm-sóc-máy-thường-ngày">Chăm sóc máy thường ngày</a></li><li><span class="n">10</span><a href="#khi-có-trục-trặc">Khi có trục trặc</a></li><li><span class="n">11</span><a href="#thông-số-kỹ-thuật">Thông số kỹ thuật</a></li><li><span class="n">12</span><a href="#bảo-trì-và-liên-hệ">Bảo trì và liên hệ</a></li></ol></div><h2 id="làm-quen-với-máy"><span class="num">1</span><span>Làm quen với máy</span></h2>
+<h3 id="trong-hộp-có-gì">Trong hộp có gì</h3>
+<figure class="photo"><img src="../img/rpi4_user_guide/parts_labeled.jpg" alt="Các thứ trong hộp. Các số ứng với phần giải thích bên dưới"><figcaption>Các thứ trong hộp. Các số ứng với phần giải thích bên dưới</figcaption></figure>
+<ol class="steps">
+<li><strong>Cảm biến.</strong> Khối màu trắng, ở ba góc mỗi góc có một cụm đèn nhỏ. Nó hướng vào mặt người bệnh và nhìn mắt người bệnh.</li>
+<li><strong>Giá đỡ.</strong> Tay khớp màu đen gắn liền với cảm biến, đầu cuối có kẹp, kẹp vào cạnh giường hoặc mép bàn.</li>
+<li><strong>Hai dây USB</strong>, mỗi dây dài khoảng 3 mét, đi ra từ cảm biến, nối vào máy chính. Dây đủ dài nên có thể đặt máy chính ở chỗ bạn dễ nhìn và dễ bấm.</li>
+<li><strong>Máy chính.</strong> Hộp nhỏ màu đen, mặt trước là màn hình cảm ứng, dùng để xem trạng thái và thao tác.</li>
+<li><strong>Bộ nguồn.</strong> Cục vuông màu trắng và dây trắng. Cắm vào là máy bật, rút ra là máy tắt.</li>
+<li><strong>Loa</strong> (xin tự chuẩn bị, trong ảnh không có). Phát ra tiếng chuông. Loa có dây cắm vào lỗ tròn của máy chính, hoặc dùng loa Bluetooth.</li>
+</ol>
+<p>Khi mở hộp xin kiểm đếm: 1 bộ cảm biến liền giá đỡ và hai dây USB, 1 máy chính, 1 bộ nguồn, cuốn sổ tay này và tờ “Bắt đầu nhanh”. Loa không kèm theo, xin tự chuẩn bị một chiếc: loa có dây với đầu cắm 3.5 mm, hoặc loa Bluetooth. Nếu thiếu đồ hoặc có hư hỏng, xin liên hệ người bảo trì trước, không sử dụng.</p>
+<blockquote class="caution">
+<p><strong class="tag">Chú ý</strong> Cảm biến, giá đỡ và hai dây USB đã được lắp sẵn khi xuất xưởng, không cần tự lắp, và xin đừng tháo ra.</p>
+</blockquote>
+<h3 id="trên-cảm-biến-có-gì">Trên cảm biến có gì</h3>
+<ul>
+<li>Lỗ tròn ở giữa là camera.</li>
+<li>Ba góc là các đèn nhỏ mà người bệnh cần nhìn. Mỗi góc có hai loại đèn: một loại là đèn hồng ngoại, luôn sáng, mắt chỉ thấy một chấm đỏ mờ; loại kia là đèn báo nhìn thấy được, bình thường không sáng, khi máy nhận ra người bệnh đã nhìn góc này thì nó nháy hai lần.</li>
+<li>Ô cửa nhỏ màu đen ở phía dưới là màn hình nhỏ, hiện cho biết người bệnh đã nhìn tới bước thứ mấy.</li>
+</ul>
+<h3 id="cần-biết-trước-hai-điều-này">Cần biết trước hai điều này</h3>
+<ul>
+<li>“Theo dõi” nghĩa là: máy đang nhìn mắt người bệnh, người bệnh có thể gọi người.</li>
+<li>Màn hình cảm ứng của máy chính phải bấm mạnh bằng móng tay (hoặc bút cảm ứng), chạm nhẹ có thể không có phản ứng.</li>
+</ul>
+<h2 id="lưu-ý-an-toàn"><span class="num">2</span><span>Lưu ý an toàn</span></h2>
+<h3 id="cảnh-báo">Cảnh báo</h3>
+<blockquote class="warn">
+<p><strong class="tag">Cảnh báo</strong> Không làm đúng phần này có thể khiến người bệnh không gọi được người, hoặc khiến có người bị thương.</p>
+</blockquote>
+<ul>
+<li><strong>Máy này không thể thay cho việc có người trông nom.</strong> Nó là thêm một cách để gọi người, không phải thiết bị duy trì sự sống, cũng không phải thiết bị cấp cứu. Vẫn phải đi xem người bệnh như thường lệ, và xin giữ lại cho người bệnh một cách gọi người khác.</li>
+<li><strong>Trong các trường hợp dưới đây chuông sẽ không reo, và máy cũng có thể không nhắc bạn:</strong> mất điện hoặc bộ nguồn bị rút ra; loa chưa bật, hết pin hoặc âm lượng quá nhỏ; có người bấm “DỪNG THEO DÕI” rồi quên bấm lại; cảm biến bị đụng lệch hoặc người bệnh đổi vị trí khiến mắt không còn trong hình; có vật che giữa cảm biến và mặt; dây USB bị lỏng.</li>
+<li><strong>Máy không có pin.</strong> Khi mất điện máy hoàn toàn không hoạt động. Có điện lại máy sẽ tự bật, khoảng 1 phút sau thì theo dõi trở lại. Xin kiểm tra màn hình chính ghi “Đang theo dõi”, rồi nhờ người bệnh gọi thử một lần. Xin đừng cắm bộ nguồn vào ổ cắm nối dài có công tắc, dễ bị ai đó tiện tay tắt đi.</li>
+<li><strong>Cảm biến nằm phía trước mặt người bệnh, nhất định phải kẹp chặt, khóa chặt.</strong> Kẹp xong hãy dùng tay kéo nhẹ cảm biến và giá đỡ, để chắc là chúng không bị lỏng, không trễ xuống và không rơi lên người bệnh. Đừng kẹp vào chỗ hay rung lắc hoặc nâng lên hạ xuống được (ví dụ thanh chắn giường di động). Nếu chỉ có thể kẹp ở đó thì sau mỗi lần chỉnh giường đều phải kiểm tra lại.</li>
+<li><strong>Giữa cảm biến và mặt người bệnh không được có bất cứ thứ gì che.</strong> Tia hồng ngoại phải chiếu được tới mắt thì máy mới nhận ra. Chăn kéo quá cao, khăn, gối, thanh chắn giường, ống của máy thở nằm chắn ở giữa thì máy sẽ không nhận ra, và máy cũng không nhắc bạn. Sau khi đắp chăn, trở mình, lau mặt cho người bệnh, xin nhìn lại một lần.</li>
+<li><strong>Giữ mặt người bệnh và cảm biến cách nhau 40 đến 60 cm, không để gần hơn 40 cm.</strong> Đèn nhỏ phát ra tia cận hồng ngoại, không gây chói mắt, nên người ta sẽ không tự tránh đi. Từ 40 cm trở lên, người bệnh nhìn đèn nhỏ để gọi người là được; trong vòng 40 cm thì chưa được xác nhận là an toàn, nhìn thẳng ở cự ly gần trong thời gian dài có thể làm hại mắt. Đừng kéo cảm biến lại gần để máy dễ nhận ra hơn. Bạn đến gần trong chốc lát khi chỉnh giá đỡ thì không sao, nhưng đừng ghé sát mắt nhìn chằm chằm vào đèn nhỏ, và cũng đừng để trẻ em làm như vậy.</li>
+<li><strong>Dây phải được thu xếp gọn.</strong> Dây USB và dây nguồn không được đi qua cổ người bệnh, phía trên thân người hay cạnh đường ống của máy thở, cũng không được chăng ngang lối đi, để khỏi quấn vào người hoặc làm người ta vấp ngã.</li>
+<li><strong>Khi chăm sóc người bệnh, đừng để máy cản đường.</strong> Khi cần cấp cứu hoặc di chuyển người bệnh, cứ đẩy giá đỡ ra hoặc tháo hẳn ra, không cần lo cho máy.</li>
+</ul>
+<h3 id="chú-ý">Chú ý</h3>
+<blockquote class="caution">
+<p><strong class="tag">Chú ý</strong> Không làm đúng phần này có thể khiến máy hỏng, hoặc khiến mắt khó chịu.</p>
+</blockquote>
+<ul>
+<li>Nếu mắt người bệnh khô, mỏi, khó chịu thì tạm ngừng dùng ngay, và báo cho người bảo trì cùng nhân viên y tế.</li>
+<li>Nếu người bệnh có tiền sử động kinh nhạy cảm với ánh sáng, xin hỏi bác sĩ trước khi dùng.</li>
+<li>Chỉ dùng bộ nguồn kèm theo máy. Không tự tháo máy, sửa đổi máy, hoặc nối dây sang thiết bị khác.</li>
+<li>Máy và bộ nguồn đều kỵ nước, không đặt ở nơi có thể bị nước hắt, nước tạt vào, không cắm rút bộ nguồn khi tay ướt.</li>
+<li>Máy tỏa nhiệt, phải đặt ở nơi thoáng khí, không lấy chăn, quần áo phủ lên.</li>
+<li>Không để trẻ em và thú nuôi nghịch dây và giá đỡ.</li>
+</ul>
+<h2 id="lắp-đặt-lần-đầu"><span class="num">3</span><span>Lắp đặt lần đầu</span></h2>
+<p>Đây là bản chi tiết của “Bắt đầu nhanh”, có thêm bước chọn cách gọi, tổng cộng 8 bước. Hãy làm theo thứ tự.</p>
+<ol class="steps">
+<li class="haspic long"><div class="row"><div class="txt"><p><strong>Cố định giá đỡ cho chắc.</strong> Dùng kẹp ở đầu cuối giá đỡ kẹp vào cạnh giường hoặc mép bàn, kẹp thật chặt. Núm vặn màu đỏ trên giá đỡ dùng để khóa khớp: nới ra thì chỉnh được góc, chỉnh xong thì khóa chặt lại.</p>
+<p>Đặt cảm biến trước mắt người bệnh 40 đến 60 cm, mặt trước hướng thẳng vào mặt, không để gần hơn 40 cm. 40 đến 60 cm dài khoảng bằng một cẳng tay cộng bàn tay của người lớn, có thể lấy thước đo một lần.</p>
+<p>Giữa cảm biến và mặt người bệnh không được có vật gì che. Chăn, gối, khăn, thanh chắn giường, ống của máy thở, thú bông, tóc rủ xuống đều tính là vật che.</p>
+<p>Kiểm tra để chắc là cảm biến không rơi lên người bệnh, dây không làm ai vấp.</p>
+
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_setup.jpg" alt="Hình dạng sau khi lắp xong"><figcaption>Hình dạng sau khi lắp xong</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p><strong>Cắm hai dây USB của cảm biến vào máy chính.</strong> Bên hông máy chính có bốn cổng USB, cắm vào hai cổng nào cũng được.</p>
+<p>Máy chính có thể đặt trên bàn. Dây USB dài 3 mét, chỉ cần đặt máy ở chỗ người chăm sóc dễ nhìn, dễ bấm và không bị đụng rơi, không cần đặt trên giường.</p>
+
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_usb.jpg" alt="Các cổng USB"><figcaption>Các cổng USB</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p><strong>Cắm bộ nguồn.</strong> Dây nguồn màu trắng cắm vào cổng nằm sát mép nhất của máy chính (lỗ tròn bên cạnh là để cắm loa có dây). Chờ khoảng 1 phút, màn hình chính sẽ hiện ra.</p>
+
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_power.jpg" alt="Bộ nguồn cắm vào cổng sát mép nhất, lỗ tròn là của loa"><figcaption>Bộ nguồn cắm vào cổng sát mép nhất, lỗ tròn là của loa</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p><strong>Xem màn hình chính.</strong> Trước chữ “Camera” và “Hộp điều khiển” đều là đèn xanh lá, ở giữa ghi “Đang theo dõi” là bình thường. “Hộp điều khiển” ở đây là các đèn nhỏ và màn hình nhỏ trên cảm biến.</p>
+<p>Không phải đèn xanh lá, hoặc không ghi “Đang theo dõi”: xem mục “Màn hình và đèn báo có nghĩa gì” trong Chương 4 “Sử dụng hằng ngày”.</p>
+
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_main.jpg" alt="Màn hình chính trên máy thật"><figcaption>Màn hình chính trên máy thật</figcaption></figure></div></div></li>
+<li class="long"><p><strong>Nối loa, rồi nghe thử.</strong> Chọn một trong hai: loa có dây hoặc loa Bluetooth, cũng có thể nối cả hai.</p>
+<ul>
+<li>Loa có dây: cắm dây vào lỗ tròn cạnh cổng nguồn của máy chính, cắm hết cỡ. Nếu loa cần cắm điện riêng hoặc sạc pin thì xin nối cho xong. Bật loa, vặn to âm lượng trên chính chiếc loa.</li>
+<li>Loa Bluetooth: ghép nối theo mục “Loa Bluetooth” trong Chương 6 “Cài đặt loa”.</li>
+</ul>
+<p>Nối xong bấm “Cài đặt”, rồi bấm <code>&gt;</code> ở góc trên bên phải để sang trang 2, bấm “Âm thanh”, rồi bấm “Nghe thử”; loa sẽ bắt đầu phát kiểu chuông đang chọn, nghe thấy rồi thì bấm lần nữa để dừng. Nếu đã ghép nối loa Bluetooth thì loa có dây và loa Bluetooth sẽ cùng kêu (ở trang 3 của “Âm thanh” còn một nút “Nghe thử” khác, chỉ làm loa Bluetooth kêu bíp ba tiếng, dùng để kiểm tra kết nối). Hình màn hình của từng bước có trong Chương 6 “Cài đặt loa”.</p>
+<p>Không có tiếng hoặc tiếng quá nhỏ: cũng xem Chương 6 “Cài đặt loa”. Nghe xong bấm “Quay lại”, bấm cho đến khi về màn hình chính.</p>
+</li>
+<li class="long"><p><strong>Chọn cách gọi.</strong> Cài đặt mặc định khi xuất xưởng là “Phải→Trái”: người bệnh nhìn đèn nhỏ bên phải của mình trước, rồi nhìn đèn bên trái. Dòng chữ màu vàng dưới chữ “Đang theo dõi” trên màn hình chính cho biết thứ tự hiện tại.</p>
+<p>Thứ tự này có thể chỉnh theo thói quen của người bệnh. Trước hết hãy hỏi người bệnh (hoặc nhân viên y tế) xem mắt đưa được về những hướng nào, cách nhìn nào thuận nhất:</p>
+<ul>
+<li>Cài đặt mặc định “Phải→Trái” đã hợp: không cần đổi, làm ngay bước tiếp theo.</li>
+<li>Mắt không đưa sang được một bên nào đó, hoặc người bệnh quen thứ tự khác: đổi theo Chương 5 “Chọn cách gọi”.</li>
+</ul>
+</li>
+<li class="haspic long"><div class="row"><div class="txt"><p><strong>Chỉnh cho đúng vào mặt.</strong> Bấm “Lấy nét” trên màn hình chính. Nút này dùng để xem camera đã hướng đúng vào mặt chưa; camera tự lấy nét, không cần xoay vặn thứ gì.</p>
+<p>Di chuyển giá đỡ để ít nhất một mắt (hoặc cả khuôn mặt) của người bệnh nằm trong khung nét đứt. Ở bước này người bệnh đang nhắm mắt cũng có thể chỉnh vị trí trước.</p>
+
+<p>Khi người bệnh mở mắt, hình sẽ tự phóng to vào mắt. Thấy vòng tròn màu xanh lá (đồng tử) và hình tam giác nhỏ màu vàng (ánh phản chiếu của ba cụm đèn nhỏ) hiện ra là đã chỉnh xong.</p>
+
+<ul>
+<li>Hình nhỏ ở góc là cả khuôn mặt, cho bạn biết đang phóng to con mắt nào.</li>
+<li>Các biểu tượng bên phải không cần để ý. Nút ⇄ ở góc trên bên trái chỉ lật hình theo chiều trái phải, không cần bấm.</li>
+<li>Bấm “Quay lại” để về màn hình chính.</li>
+</ul>
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_focus_face.jpg" alt="Để ít nhất một mắt nằm trong khung nét đứt"><figcaption>Để ít nhất một mắt nằm trong khung nét đứt</figcaption></figure><figure class="photo"><img src="../img/rpi4_user_guide/real_focus_eye.jpg" alt="Hình tự phóng to vào mắt"><figcaption>Hình tự phóng to vào mắt</figcaption></figure></div></div></li>
+<li class="haspic long"><div class="row"><div class="txt"><p><strong>Gọi thật một lần.</strong> Ở góc trên bên trái màn hình chính có một hình vẽ ba đèn, vẽ theo hướng người bệnh nhìn thấy: hai đèn phía trên là trái và phải, đèn phía dưới là giữa. Đèn có ghi số 1 trong vòng tròn là đèn phải nhìn đầu tiên, ghi số 2 là đèn thứ hai. Cách gọi mặc định là nhìn đèn bên tay phải của chính người bệnh trước, rồi nhìn đèn bên tay trái; nếu đã đổi ở bước 6 thì nhìn theo số 1, 2, 3 trên hình.</p>
+
+<p>Nhờ người bệnh nhìn đèn thứ nhất trước, giữ khoảng 1 giây. Khi máy nhận ra, đèn báo của đèn đó sẽ nháy hai lần. Thấy nó nháy rồi thì nhìn đèn thứ hai, giữ khoảng 1 giây, đèn báo của đèn thứ hai cũng nháy hai lần, rồi chuông reo. Nếu có đèn thứ ba thì cứ nhìn tiếp như vậy.</p>
+<p>Chuông reo và bạn ở phòng khác cũng nghe thấy là lắp đặt xong. Bấm một lần vào bất cứ chỗ nào trên màn hình, chuông sẽ tắt.</p>
+<p>Chuông không reo: xem Chương 10 “Khi có trục trặc”.</p>
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/main.png" alt="Màn hình chính"><figcaption>Màn hình chính</figcaption></figure></div></div></li>
+</ol>
+<h2 id="sử-dụng-hằng-ngày"><span class="num">4</span><span>Sử dụng hằng ngày</span></h2>
+<blockquote class="note">
+<p><strong class="tag">Gợi ý</strong> Sau khi máy bật, chỉ cần kiểm tra một điều: màn hình chính ghi “Đang theo dõi”.</p>
+</blockquote>
+<h3 id="người-bệnh-gọi-người-như-thế-nào">Người bệnh gọi người như thế nào</h3>
+<p>Nhìn các đèn nhỏ theo thứ tự trên hình ở góc trên bên trái màn hình chính (mặc định là nhìn bên phải trước, rồi bên trái), mỗi đèn giữ khoảng 1 giây, chuông sẽ reo. Liếc qua một cái, hoặc nhìn sai thứ tự, thì chuông không reo. Muốn đổi thứ tự, xem Chương 5 “Chọn cách gọi”.</p>
+<p>Ở mỗi góc của cảm biến, ngoài đèn nhỏ cần nhìn còn có một đèn báo nhìn thấy được, bình thường không sáng. Người bệnh có thể nhìn nó để biết máy đã nhận ra hay chưa:</p>
+<table>
+<thead>
+<tr>
+<th>Đèn báo</th>
+<th>Ý nghĩa</th>
+<th>Người bệnh cần làm gì</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Đèn đang được nhìn nháy hai lần</td>
+<td data-label="Ý nghĩa">Máy đã nhận ra bước này</td>
+<td data-label="Người bệnh cần làm gì">Nhìn tiếp đèn kế. Nếu đã là đèn cuối cùng thì chuông sẽ reo</td>
+</tr>
+<tr>
+<td>Cả ba đèn cùng nháy rất nhanh ba lần</td>
+<td data-label="Ý nghĩa">Lần này không tính (nhìn sai đèn, hoặc để quá lâu mới nhìn đèn kế)</td>
+<td data-label="Người bệnh cần làm gì">Nhìn lại từ đèn thứ nhất</td>
+</tr>
+<tr>
+<td>Đã nhìn mà không đèn nào nháy</td>
+<td data-label="Ý nghĩa">Máy chưa nhận ra</td>
+<td data-label="Người bệnh cần làm gì">Tiếp tục nhìn đèn đó lâu hơn một chút. Nếu mãi không nháy, nhờ người chăm sóc bấm “Lấy nét” để kiểm tra</td>
+</tr>
+</tbody></table>
+<p>Ban đêm (từ 10 giờ tối đến 7 giờ sáng) mỗi đèn phải giữ khoảng 2 giây chuông mới reo, như vậy ban đêm ít bị reo nhầm hơn. Máy chính phải nối được mạng thì mới phân biệt được ban đêm (cách làm ở Chương 8 “Kết nối mạng và điện thoại”); nếu chưa nối mạng thì cả ngày đều là 1 giây.</p>
+<h3 id="đang-nhìn-dở-mà-không-muốn-gọi-nữa-cách-hủy">Đang nhìn dở mà không muốn gọi nữa: cách hủy</h3>
+<p>Người bệnh đã nhìn đèn thứ nhất, sau đó không muốn gọi nữa, hoặc chỉ vô tình nhìn phải, thì trước khi nhìn xong đèn cuối cùng đều có thể hủy. Có hai cách:</p>
+<table>
+<thead>
+<tr>
+<th>Cách</th>
+<th>Người bệnh làm thế nào</th>
+<th>Bao lâu thì hủy</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Không nhìn đèn nhỏ nữa</td>
+<td data-label="Người bệnh làm thế nào">Đưa mắt đi chỗ khác, không nhìn đèn nhỏ nào, nhắm mắt cũng được</td>
+<td data-label="Bao lâu thì hủy">Quá 5 giây (cài đặt mặc định)</td>
+</tr>
+<tr>
+<td>Nhìn đèn khác</td>
+<td data-label="Người bệnh làm thế nào">Nhìn một đèn nhỏ “không phải đèn kế tiếp”. Ví dụ với “Phải→Trái” mặc định, nhìn xong bên phải thì chuyển sang nhìn đèn phía dưới</td>
+<td data-label="Bao lâu thì hủy">Khoảng 1 giây, hủy ngay</td>
+</tr>
+</tbody></table>
+<p>Khi hủy, ba đèn báo sẽ cùng nháy rất nhanh ba lần. Sau đó muốn gọi người thì nhìn lại từ đèn thứ nhất.</p>
+<p>Xin nhớ mấy điều:</p>
+<ul>
+<li>Cứ nhìn chằm chằm mãi vào đèn vừa nhìn xong thì không hủy ngay, nhưng thời gian vẫn tính, quá 5 giây cũng hủy.</li>
+<li>5 giây này có thể đổi (3 đến 15 giây), ở dòng “Sau một đèn, phải nhìn đèn tiếp theo trong bao nhiêu giây” trên trang 1 của “Cách gọi” (xem Chương 5 “Chọn cách gọi”). Mắt người bệnh chuyển chậm thì chỉnh dài ra; hay bị reo nhầm thì chỉnh ngắn lại.</li>
+<li><strong>Một khi chuông đã reo, người bệnh không tự hủy được.</strong> Chuông sẽ reo mãi, phải có người bấm vào màn hình máy chính (hoặc dùng điện thoại) thì mới dừng. Đây là cố ý: chuông đã reo thì phải có người đến xem.</li>
+</ul>
+<h3 id="những-việc-người-chăm-sóc-cần-làm">Những việc người chăm sóc cần làm</h3>
+<table>
+<thead>
+<tr>
+<th>Việc muốn làm</th>
+<th>Cách làm</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tắt tiếng chuông</td>
+<td data-label="Cách làm">Khi chuông reo cả màn hình chuyển sang màu đỏ, ghi “TẮT CHUÔNG”. Bấm một lần vào bất cứ chỗ nào trên màn hình</td>
+</tr>
+<tr>
+<td>Tạm thời không cho chuông reo (ví dụ khi lau mặt cho người bệnh)</td>
+<td data-label="Cách làm">Bấm giữ “DỪNG THEO DÕI” ít nhất 1 giây rồi thả ra</td>
+</tr>
+<tr>
+<td>Trở lại như cũ</td>
+<td data-label="Cách làm">Bấm “BẮT ĐẦU THEO DÕI”</td>
+</tr>
+</tbody></table>
+<figure class="photo"><img src="../img/rpi4_user_guide/real_bell_tap.jpg" alt="Khi chuông reo màn hình đổi màu, bấm một lần là tắt"><figcaption>Khi chuông reo màn hình đổi màu, bấm một lần là tắt</figcaption></figure>
+<blockquote class="warn">
+<p><strong class="tag">Cảnh báo</strong> Khi dừng theo dõi, người bệnh không gọi được người. Làm xong việc nhất định phải bấm lại “BẮT ĐẦU THEO DÕI”.</p>
+</blockquote>
+<ul>
+<li><strong>Mỗi ngày nhờ người bệnh gọi thử một lần.</strong> Thế nào là đạt: màn hình đổi màu, loa kêu, bạn ở chỗ mình thường có mặt cũng nghe thấy, bấm một lần vào màn hình thì chuông dừng. Có một điều không đúng thì xem Chương 10 “Khi có trục trặc”.</li>
+<li>Những lúc sau đây cần gọi thử thêm một lần: sau khi mất điện hoặc rút điện, sau khi động vào giá đỡ hoặc loa, sau khi đổi cài đặt, sau khi người bệnh đổi tư thế hoặc đổi giường.</li>
+<li>Chuông sẽ reo mãi cho đến khi có người bấm tắt. Tắt xong máy tiếp tục theo dõi, người bệnh có thể gọi lại.</li>
+<li>Sau khi người bệnh trở mình, đổi vị trí, hoặc máy bị đụng vào, xin bấm “Lấy nét” lần nữa để chắc là mắt vẫn nằm trong khung nét đứt, ở giữa không bị chăn, khăn hay ống dây che.</li>
+<li>Sau 5 phút màn hình sẽ tự tối đen (cả đèn nền phía sau cũng tắt, ban đêm không chiếu vào người bệnh), đây là bình thường, máy vẫn đang theo dõi. Bấm một lần vào màn hình là sáng; lần bấm này chỉ làm sáng màn hình, muốn bấm nút thì xin bấm thêm lần nữa.</li>
+</ul>
+<h3 id="màn-hình-và-đèn-báo-có-nghĩa-gì">Màn hình và đèn báo có nghĩa gì</h3>
+<table>
+<thead>
+<tr>
+<th>Bạn thấy</th>
+<th>Ý nghĩa</th>
+<th>Cần làm gì</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Giữa màn hình chính ghi “Đang theo dõi”</td>
+<td data-label="Ý nghĩa">Bình thường, người bệnh có thể gọi người</td>
+<td data-label="Cần làm gì">Không cần làm gì</td>
+</tr>
+<tr>
+<td>Giữa màn hình chính ghi “Chờ (xem trước)”</td>
+<td data-label="Ý nghĩa">Có người đã bấm “DỪNG THEO DÕI”, người bệnh không gọi được người</td>
+<td data-label="Cần làm gì">Bấm “BẮT ĐẦU THEO DÕI”</td>
+</tr>
+<tr>
+<td><span class="dot g"></span>Trước “Camera” và “Hộp điều khiển” là đèn xanh lá</td>
+<td data-label="Ý nghĩa">Cảm biến được nối tốt</td>
+<td data-label="Cần làm gì">Không cần làm gì</td>
+</tr>
+<tr>
+<td><span class="dot r"></span>Một trong hai là đèn đỏ</td>
+<td data-label="Ý nghĩa">Cảm biến chưa được nối chắc, người bệnh không gọi được người</td>
+<td data-label="Cần làm gì">Cắm lại thật chặt cả hai dây USB, hoặc đổi sang cổng USB khác</td>
+</tr>
+<tr>
+<td>Cả màn hình chuyển sang màu đỏ, ghi “TẮT CHUÔNG”</td>
+<td data-label="Ý nghĩa">Người bệnh đang gọi người</td>
+<td data-label="Cần làm gì">Đến xem người bệnh, bấm một lần vào màn hình để tắt chuông</td>
+</tr>
+<tr>
+<td>Trên màn hình chính có một khối màu đỏ, ghi “Chuông gọi hiện KHÔNG hoạt động”, có tiếng báo động</td>
+<td data-label="Ý nghĩa">Máy gặp sự cố, người bệnh không gọi được người</td>
+<td data-label="Cần làm gì">Xem mục “Màn hình hiện cảnh báo màu đỏ” trong Chương 10 “Khi có trục trặc”</td>
+</tr>
+<tr>
+<td><span class="dot w"></span>Giờ trên màn hình chính màu trắng</td>
+<td data-label="Ý nghĩa">Đã nối mạng, giờ đã được chỉnh đúng</td>
+<td data-label="Cần làm gì">Không cần làm gì</td>
+</tr>
+<tr>
+<td><span class="dot y"></span>Giờ trên màn hình chính màu vàng, phía sau có dấu “?”</td>
+<td data-label="Ý nghĩa">Chưa nối mạng, giờ không chính xác</td>
+<td data-label="Cần làm gì">Vẫn gọi người được. Muốn chỉnh giờ thì xem Chương 8 “Kết nối mạng và điện thoại”</td>
+</tr>
+<tr>
+<td>Màn hình ghi “Đang kết nối...”</td>
+<td data-label="Ý nghĩa">Máy vừa bật, còn đang chuẩn bị</td>
+<td data-label="Cần làm gì">Chờ 1 phút</td>
+</tr>
+<tr>
+<td><span class="dot k"></span>Màn hình màu đen</td>
+<td data-label="Ý nghĩa">Sau 5 phút tự tối đen, máy vẫn đang theo dõi</td>
+<td data-label="Cần làm gì">Bấm một lần là sáng; không sáng thì xem Chương 10 “Khi có trục trặc”</td>
+</tr>
+<tr>
+<td>Trên màn hình nhỏ của cảm biến có một con số</td>
+<td data-label="Ý nghĩa">Người bệnh đã nhìn tới bước thứ mấy</td>
+<td data-label="Cần làm gì">Không cần làm gì</td>
+</tr>
+<tr>
+<td>Trên màn hình nhỏ của cảm biến ghi WiFi và chữ tiếng Anh</td>
+<td data-label="Ý nghĩa">Máy chính chưa nối mạng, đang chờ bạn cài đặt Wi-Fi</td>
+<td data-label="Cần làm gì">Vẫn gọi người được. Không muốn cài đặt thì không cần để ý</td>
+</tr>
+<tr>
+<td>Đèn nhỏ của cảm biến có chấm đỏ mờ</td>
+<td data-label="Ý nghĩa">Đèn hồng ngoại đang sáng bình thường</td>
+<td data-label="Cần làm gì">Không cần làm gì</td>
+</tr>
+<tr>
+<td>Đèn báo ở một góc của cảm biến nháy hai lần</td>
+<td data-label="Ý nghĩa">Máy nhận ra người bệnh đã nhìn đèn đó, xong một bước</td>
+<td data-label="Cần làm gì">Không cần làm gì</td>
+</tr>
+<tr>
+<td>Đèn báo ở ba góc của cảm biến cùng nháy nhanh ba lần</td>
+<td data-label="Ý nghĩa">Người bệnh nhìn sai đèn hoặc để quá lâu, lần này không tính</td>
+<td data-label="Cần làm gì">Người bệnh nhìn lại từ đèn thứ nhất</td>
+</tr>
+</tbody></table>
+<h2 id="chọn-cách-gọi"><span class="num">5</span><span>Chọn cách gọi</span></h2>
+<p>“Cách gọi” là thứ tự người bệnh phải nhìn các đèn nhỏ thì chuông mới reo.</p>
+<p><strong>Cài đặt mặc định khi xuất xưởng là “Phải→Trái”</strong>: nhìn đèn bên phải trước, rồi nhìn đèn bên trái. Bạn có thể chỉnh theo thói quen của người bệnh, chọn một trong 9 kiểu có sẵn, hoặc tự xếp một thứ tự.</p>
+<p>Khi lắp đặt hãy chọn sẵn kiểu hợp với người bệnh này. Về sau gặp các trường hợp dưới đây, cũng quay lại phần này để đổi:</p>
+<ul>
+<li>Mắt người bệnh không đưa sang được một bên nào đó, hoặc đưa sang rất vất vả. Đổi sang kiểu chỉ dùng những đèn nhìn được.</li>
+<li>Hay bị reo dù không gọi. Đổi sang kiểu nhiều bước hơn.</li>
+<li>Người bệnh thấy khó quá, hay gọi không được. Đổi sang kiểu ít bước hơn, theo hướng mắt dễ đưa tới.</li>
+</ul>
+<p>“Trái” và “Phải” đều là bên trái và bên phải theo chính người bệnh nhìn thấy, “Giữa” là đèn phía dưới.</p>
+<h3 id="vào-bằng-cách-nào">Vào bằng cách nào</h3>
+<p>Bấm “Cài đặt” trên màn hình chính, sẽ thấy danh mục cài đặt. Bấm mục thứ hai “Cách gọi”.</p>
+<figure class="screen"><img src="../img/rpi4_user_guide/menu.png" alt="Danh mục cài đặt"><figcaption>Danh mục cài đặt</figcaption></figure>
+<p>“Cách gọi” có tổng cộng 4 trang, dùng <code>&lt;</code> và <code>&gt;</code> ở góc trên bên phải để đổi trang, bấm “Quay lại” để về cấp trên. Dòng “Cách gọi 1/4” ở chính giữa cho biết đang ở trang 1 trong 4 trang.</p>
+<table>
+<thead>
+<tr>
+<th>Trang</th>
+<th>Trên đó có gì</th>
+<th>Dùng để làm gì</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td data-label="Trên đó có gì">“Cách gọi”, “Độ nhạy nhận dạng đồng tử”, “Sau một đèn, phải nhìn đèn tiếp theo trong bao nhiêu giây”</td>
+<td data-label="Dùng để làm gì">Chọn thứ tự có sẵn</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="Trên đó có gì">“Chống chuông giả ban đêm”, “Ban ngày: giữ mỗi bước (giây)”, “Ban đêm: giữ mỗi bước (giây)”</td>
+<td data-label="Dùng để làm gì">Mỗi đèn phải nhìn bao lâu</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="Trên đó có gì">Ba nút “Trái”, “Giữa”, “Phải”</td>
+<td data-label="Dùng để làm gì">Tự xếp thứ tự</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="Trên đó có gì">“Tự xếp”, “Áp dụng”, “Xóa”</td>
+<td data-label="Dùng để làm gì">Tự xếp thứ tự</td>
+</tr>
+</tbody></table>
+<h3 id="cách-một-chọn-thứ-tự-có-sẵn-nên-dùng-cách-này-trước">Cách một: chọn thứ tự có sẵn (nên dùng cách này trước)</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/call1.png" alt="Trang 1 của Cách gọi"><figcaption>Trang 1 của Cách gọi</figcaption></figure>
+<ol>
+<li>Ở trang 1, chữ ghi ở giữa dòng trên cùng chính là thứ tự hiện tại (trong hình là “Phải→Trái”).</li>
+<li>Bấm + bên phải để sang kiểu kế tiếp, bấm − bên trái để về kiểu trước. Tổng cộng 9 kiểu, bấm tới kiểu cuối cùng sẽ vòng lại kiểu đầu tiên.</li>
+<li>Khi ở giữa ghi đúng thứ tự bạn muốn thì dừng lại. Không cần bấm xác nhận, đổi là có hiệu lực ngay.</li>
+<li>Bấm “Quay lại”, bấm cho đến khi về màn hình chính.</li>
+</ol>
+<p>Bấm + thì các kiểu lần lượt hiện ra theo thứ tự dưới đây:</p>
+<table>
+<thead>
+<tr>
+<th>Kiểu thứ</th>
+<th>Trên màn hình ghi</th>
+<th>Người bệnh nhìn thế nào</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td data-label="Trên màn hình ghi">Phải→Trái (mặc định)</td>
+<td data-label="Người bệnh nhìn thế nào">Nhìn bên phải trước, rồi nhìn bên trái</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="Trên màn hình ghi">Trái→Phải</td>
+<td data-label="Người bệnh nhìn thế nào">Nhìn bên trái trước, rồi nhìn bên phải</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="Trên màn hình ghi">Trái→Trái</td>
+<td data-label="Người bệnh nhìn thế nào">Chỉ nhìn đèn bên trái, nhìn liên tục không rời mắt, khoảng 2 giây</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="Trên màn hình ghi">Phải→Phải</td>
+<td data-label="Người bệnh nhìn thế nào">Chỉ nhìn đèn bên phải, nhìn liên tục không rời mắt, khoảng 2 giây</td>
+</tr>
+<tr>
+<td>5</td>
+<td data-label="Trên màn hình ghi">Trái→Phải→Trái→Phải</td>
+<td data-label="Người bệnh nhìn thế nào">Trái, phải, trái, phải, bốn bước. Khó reo nhầm nhất, nhưng cũng tốn sức nhất</td>
+</tr>
+<tr>
+<td>6</td>
+<td data-label="Trên màn hình ghi">Giữa→Giữa→Giữa→Giữa→Giữa</td>
+<td data-label="Người bệnh nhìn thế nào">Chỉ nhìn đèn phía dưới, nhìn liên tục không rời mắt, khoảng 5 giây</td>
+</tr>
+<tr>
+<td>7</td>
+<td data-label="Trên màn hình ghi">Trái→Giữa</td>
+<td data-label="Người bệnh nhìn thế nào">Nhìn bên trái trước, rồi nhìn phía dưới</td>
+</tr>
+<tr>
+<td>8</td>
+<td data-label="Trên màn hình ghi">Phải→Giữa</td>
+<td data-label="Người bệnh nhìn thế nào">Nhìn bên phải trước, rồi nhìn phía dưới</td>
+</tr>
+<tr>
+<td>9</td>
+<td data-label="Trên màn hình ghi">Trái→Phải→Giữa</td>
+<td data-label="Người bệnh nhìn thế nào">Trái, phải, phía dưới, ba bước</td>
+</tr>
+</tbody></table>
+<p>Máy đếm theo cách sau:</p>
+<ul>
+<li><strong>Mỗi bước là nhìn liên tục vào đèn đó khoảng 1 giây.</strong> Nhìn đủ thì tính xong một bước, đèn báo của đèn đó nháy hai lần, rồi tính sang bước kế.</li>
+<li><strong>Cùng một đèn được ghi mấy lần thì nhìn liên tục vào nó bấy nhiêu giây.</strong> Không cần rời mắt rồi nhìn lại. “Trái→Trái” là nhìn chằm chằm đèn bên trái khoảng 2 giây, đèn báo sẽ nháy hai lượt; “Giữa→Giữa→Giữa→Giữa→Giữa” là nhìn chằm chằm đèn phía dưới khoảng 5 giây, đèn báo sẽ nháy năm lượt.</li>
+<li><strong>Ban đêm mỗi bước phải nhìn khoảng 2 giây</strong>, các thời gian nêu trên đều phải nhân đôi (“Trái→Trái” khoảng 4 giây). Máy chính phải nối được mạng thì mới phân biệt được ban đêm, xem “Mỗi đèn phải nhìn bao lâu, giữa chừng được dừng bao lâu”.</li>
+<li>Kiểu thứ 3, 4 và 6 dành cho người bệnh mà mắt chỉ đưa được về một hướng. Các kiểu này chỉ dùng một đèn, nên dễ reo nhầm hơn khi người bệnh tình cờ đang nhìn về hướng đó; trong đó kiểu “Giữa” năm lần phải nhìn lâu nhất, khó reo nhầm nhất.</li>
+<li>Con số trên màn hình nhỏ của cảm biến là “đã xong mấy bước”, người bệnh và bạn đều có thể nhìn nó để biết máy đã tính hay chưa.</li>
+</ul>
+<p>Cách xem đèn báo, và cách hủy khi đang nhìn dở, có ở Chương 4 “Sử dụng hằng ngày”.</p>
+<h3 id="cách-hai-tự-xếp-thứ-tự">Cách hai: tự xếp thứ tự</h3>
+<p>Chỉ cần khi cả 9 kiểu có sẵn đều không hợp. Có thể xếp tối đa 16 bước.</p>
+<ol>
+<li class="haspic"><div class="row"><div class="txt"><p>Bấm <code>&gt;</code> để sang trang 3. Theo thứ tự bạn muốn, bấm lần lượt từng đèn “Trái”, “Giữa”, “Phải”. Bấm xong màn hình không có gì thay đổi, đó là bình thường.</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/call3.png" alt="Trang 3 của Cách gọi"><figcaption>Trang 3 của Cách gọi</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p>Bấm <code>&gt;</code> để sang trang 4. Dòng trên cùng “Tự xếp” ghi đúng thứ tự bạn vừa bấm (trong hình là “Trái→Giữa→Phải”).</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/call4.png" alt="Trang 4 của Cách gọi"><figcaption>Trang 4 của Cách gọi</figcaption></figure></div></div></li>
+<li><p>Thứ tự đúng rồi thì bấm “Áp dụng”. Bấm rồi mới có hiệu lực.</p>
+</li>
+<li><p>Bấm sai: bấm “Xóa”, quay về trang 3 bấm lại. “Xóa” chỉ xóa những gì bạn vừa bấm, không đổi thứ tự đang dùng.</p>
+</li>
+<li><p>Muốn đổi về thứ tự có sẵn: quay về trang 1, dùng − và + để chọn.</p>
+</li>
+</ol>
+<h3 id="ba-việc-nhất-định-phải-làm-sau-khi-đổi">Ba việc nhất định phải làm sau khi đổi</h3>
+<ol class="steps">
+<li class="haspic"><div class="row"><div class="txt"><p><strong>Về màn hình chính, xem hình ở góc trên bên trái.</strong> Các số 1, 2, 3 trong vòng tròn là thứ tự nhìn trước sau, dòng chữ màu vàng dưới “Đang theo dõi” cũng ghi thứ tự. Hình dưới đây là màn hình sau khi đổi thành “Trái→Phải→Giữa”.</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/main_lmr.png" alt="Màn hình chính sau khi đổi thành Trái→Phải→Giữa"><figcaption>Màn hình chính sau khi đổi thành Trái→Phải→Giữa</figcaption></figure></div></div></li>
+<li><p><strong>Nói cho người bệnh biết thứ tự mới</strong>, và nói cả cho những người khác cùng chăm sóc người bệnh. Có thể viết ra một tờ giấy dán ở cạnh giường.</p>
+</li>
+<li><p><strong>Nhờ người bệnh gọi thật một lần</strong>, để chắc là chuông reo. Khi lắp đặt lần đầu, việc này để dành làm chung với bước cuối cùng của phần lắp đặt.</p>
+</li>
+</ol>
+<h3 id="mỗi-đèn-phải-nhìn-bao-lâu-giữa-chừng-được-dừng-bao-lâu">Mỗi đèn phải nhìn bao lâu, giữa chừng được dừng bao lâu</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/call2.png" alt="Trang 2 của Cách gọi"><figcaption>Trang 2 của Cách gọi</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Ở đâu</th>
+<th>Dòng</th>
+<th>Ý nghĩa</th>
+<th>Mặc định</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Trang 1</td>
+<td data-label="Dòng">Sau một đèn, phải nhìn đèn tiếp theo trong bao nhiêu giây</td>
+<td data-label="Ý nghĩa">Nhìn xong một đèn, quá thời gian này mà chưa nhìn đèn kế thì coi như không định gọi người, phải làm lại từ đầu. Mắt người bệnh chuyển chậm thì chỉnh lớn lên, chỉnh được từ 3 đến 15 giây</td>
+<td data-label="Mặc định">5 giây</td>
+</tr>
+<tr>
+<td>Trang 2</td>
+<td data-label="Dòng">Chống chuông giả ban đêm</td>
+<td data-label="Ý nghĩa">“Giờ ban đêm” là chỉ từ 10 giờ tối đến 7 giờ sáng mới phải nhìn lâu hơn; “Cả ngày” là cả ngày đều phải nhìn lâu hơn; “Tắt” là cả ngày đều không cần</td>
+<td data-label="Mặc định">Giờ ban đêm</td>
+</tr>
+<tr>
+<td>Trang 2</td>
+<td data-label="Dòng">Ban ngày: giữ mỗi bước (giây)</td>
+<td data-label="Ý nghĩa">Ban ngày mỗi đèn phải nhìn liên tục mấy giây mới được tính. Chỉnh được từ 1 đến 3 giây</td>
+<td data-label="Mặc định">1 giây</td>
+</tr>
+<tr>
+<td>Trang 2</td>
+<td data-label="Dòng">Ban đêm: giữ mỗi bước (giây)</td>
+<td data-label="Ý nghĩa">Ban đêm mỗi đèn phải nhìn liên tục mấy giây mới được tính. Chỉnh được từ 1 đến 3 giây</td>
+<td data-label="Mặc định">2 giây</td>
+</tr>
+</tbody></table>
+<ul>
+<li>Hay bị reo dù không gọi: tăng “giữ mỗi bước” thêm 1 giây, hoặc đổi “Chống chuông giả ban đêm” thành “Cả ngày”.</li>
+<li>Người bệnh không nhìn được lâu như vậy, hay gọi không được: giảm “giữ mỗi bước” xuống.</li>
+<li>“Giờ ban đêm” cần máy chính nối được mạng, giờ đã chỉnh đúng thì mới phân biệt được ban ngày và ban đêm (xem Chương 8 “Kết nối mạng và điện thoại”).</li>
+</ul>
+<p>Mục “Độ nhạy nhận dạng đồng tử” ở trang 1 được giải thích trong Chương 7 “Các cài đặt khác”.</p>
+<h2 id="cài-đặt-loa"><span class="num">6</span><span>Cài đặt loa</span></h2>
+<p>Đây là chuông gọi người, loa không có tiếng thì người bệnh gọi cũng không ai biết. Loa xin tự chuẩn bị: chọn một trong hai, loa có dây (đầu cắm 3.5 mm) hoặc loa Bluetooth, cũng có thể nối cả hai, khi đó tiếng chuông phát ra từ cả hai loa cùng lúc. Khi lắp đặt mà nghe thử không có tiếng, tiếng quá nhỏ, hoặc cần ghép nối loa Bluetooth, đều xem phần này.</p>
+<h3 id="vào-âm-thanh-bằng-cách-nào">Vào “Âm thanh” bằng cách nào</h3>
+<ol>
+<li>Bấm “Cài đặt” trên màn hình chính.</li>
+<li>Bấm <code>&gt;</code> ở góc trên bên phải, đến trang có ghi “Cài đặt 2/5” ở chính giữa.</li>
+<li>Bấm “Âm thanh”.</li>
+</ol>
+<figure class="screen"><img src="../img/rpi4_user_guide/menu2.png" alt="Trang 2 của Cài đặt"><figcaption>Trang 2 của Cài đặt</figcaption></figure>
+<p>“Âm thanh” có tổng cộng 3 trang, dùng <code>&lt;</code> và <code>&gt;</code> ở góc trên bên phải để đổi trang. Dòng “Âm thanh 1/3” ở chính giữa cho biết đang ở trang 1.</p>
+<table>
+<thead>
+<tr>
+<th>Trang</th>
+<th>Trên đó có gì</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td data-label="Trên đó có gì">Kiểu chuông, âm lượng, nghe thử</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="Trên đó có gì">Trạng thái loa Bluetooth, tìm loa, chọn loa</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="Trên đó có gì">Ghép nối, nghe thử loa Bluetooth, hủy ghép nối</td>
+</tr>
+</tbody></table>
+<h3 id="loa-có-dây">Loa có dây</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/sound1.png" alt="Trang 1 của Âm thanh"><figcaption>Trang 1 của Âm thanh</figcaption></figure>
+<ol>
+<li>Kiểm tra dây loa đã cắm vào lỗ tròn của máy chính (ở cùng phía với cổng nguồn), cắm hết cỡ.</li>
+<li>Kiểm tra loa đã bật, có điện, âm lượng trên chính chiếc loa đã vặn to.</li>
+<li>Vào trang 1 của “Âm thanh”, bấm “Nghe thử”, loa sẽ phát lặp lại kiểu chuông đang chọn; bấm lần nữa (dòng đó sẽ đổi thành “■ Dừng”) thì dừng. Bấm “Nghe thử” trên trang điện thoại cũng là cùng một việc: tiếng vẫn phát ra từ loa của máy (điện thoại cũng tự kêu), nút ở cả hai bên cùng đổi thành “Dừng”, bấm ở bên nào cũng dừng được. Nếu quên bấm dừng, năm phút sau sẽ tự dừng.</li>
+<li>Tiếng quá nhỏ: ở dòng giữa “Âm lượng” bấm + để tăng, rồi nghe thử lần nữa. Hãy đi tới những chỗ bạn thường có mặt (bếp, phòng khách, phòng khác) để nghe xem đã đủ to chưa.</li>
+<li>Muốn đổi kiểu chuông: ở dòng trên cùng bấm − hoặc + để đổi, tổng cộng mười hai kiểu. Đổi xong bấm “Nghe thử”, tiếng nghe được chính là kiểu chuông mới chọn. Đừng chọn “Im lặng”, chọn thì chuông không có tiếng, và cũng không nghe thử được.</li>
+</ol>
+<h3 id="loa-bluetooth">Loa Bluetooth</h3>
+<p>Có thể chỉ dùng loa Bluetooth, cũng có thể dùng cùng với loa có dây (ví dụ đặt thêm một chiếc ở phòng khác). Khi nối cả hai, tiếng chuông phát ra từ cả hai loa cùng lúc.</p>
+<blockquote class="caution">
+<p><strong class="tag">Chú ý</strong> Loa Bluetooth có thể hết pin, có thể mất kết nối. Nếu chỉ dùng loa Bluetooth, xin luôn cắm sạc cho loa, đặt loa gần máy chính, và mỗi ngày khi gọi thử hãy kiểm tra là loa có kêu. Nếu được, hãy nối thêm một loa có dây để dự phòng.</p>
+</blockquote>
+<ol>
+<li><p>Bật loa Bluetooth, cho loa vào chế độ ghép nối. Thường là bấm giữ nút Bluetooth trên loa cho đến khi đèn nháy nhanh hoặc nghe thấy tiếng báo (mỗi loa một khác, xin xem hướng dẫn của loa). Đặt loa cạnh máy chính.</p>
+</li>
+<li><p>Vào “Âm thanh”, bấm <code>&gt;</code> ở góc trên bên phải để sang trang 2.</p>
+</li>
+<li><p>Bấm “Tìm” ở giữa, chờ khoảng 15 giây.</p>
+</li>
+<li class="haspic"><div class="row"><div class="txt"><p>Ở dòng dưới cùng của trang này, bấm − hoặc + để chuyển tới tên chiếc loa của bạn.</p>
+
+<p>“JBL GO 3” trong hình chỉ là ví dụ, bạn sẽ thấy tên chiếc loa của mình.</p>
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/sound2.png" alt="Trang 2 của Âm thanh, sau khi tìm thấy loa"><figcaption>Trang 2 của Âm thanh, sau khi tìm thấy loa</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p>Bấm <code>&gt;</code> để sang trang 3, bấm “Ghép nối”, chờ khoảng 30 giây.</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/sound3.png" alt="Trang 3 của Âm thanh"><figcaption>Trang 3 của Âm thanh</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p>Bấm <code>&lt;</code> để về trang 2. Dòng trên cùng lúc đầu ghi “Chưa ghép đôi loa Bluetooth”, đổi thành tên loa là đã ghép nối xong.</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/sound2_paired.png" alt="Ghép nối xong, dòng trên cùng đổi thành tên loa"><figcaption>Ghép nối xong, dòng trên cùng đổi thành tên loa</figcaption></figure></div></div></li>
+<li><p>Sang trang 3 bấm “Nghe thử”, loa Bluetooth sẽ kêu bíp ba tiếng (bấm xong phải chờ một hai giây mới có tiếng), nghĩa là đã kết nối. Rồi về trang 1 bấm “Nghe thử”, nghe xem tiếng chuông từ loa Bluetooth đã đủ to chưa.</p>
+</li>
+<li><p>Nhờ người bệnh gọi thật một lần, để chắc là cả hai loa đều kêu.</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Tình huống</th>
+<th>Cách xử lý</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Không tìm thấy loa</td>
+<td data-label="Cách xử lý">Có thể loa đã thoát khỏi chế độ ghép nối. Cho loa vào lại chế độ ghép nối, rồi bấm “Tìm” lần nữa</td>
+</tr>
+<tr>
+<td>Ghi “Không thành công”</td>
+<td data-label="Cách xử lý">Kiểm tra loa có điện, đang ở chế độ ghép nối, đặt cạnh máy chính, rồi làm lại từ bước 3</td>
+</tr>
+<tr>
+<td>Đã ghép nối nhưng loa Bluetooth không có tiếng</td>
+<td data-label="Cách xử lý">Loa đã tắt, hết pin hoặc ở quá xa. Bật loa, đưa lại gần hơn, máy sẽ tự kết nối lại; rồi bấm “Nghe thử” để kiểm tra</td>
+</tr>
+<tr>
+<td>Không muốn dùng nữa, muốn đổi loa khác</td>
+<td data-label="Cách xử lý">Ở trang 3 bấm “Hủy ghép đôi”, nút sẽ chuyển màu đỏ và ghi “Nhấn lần nữa để xác nhận”, bấm thêm lần nữa</td>
+</tr>
+</tbody></table>
+<p>Chỉ cần ghép nối một lần. Về sau khi loa bật, máy sẽ tự kết nối. Loa Bluetooth xin vừa cắm sạc vừa dùng; mỗi ngày khi gọi thử, tiện thể nghe xem loa có kêu không.</p>
+<h2 id="các-cài-đặt-khác"><span class="num">7</span><span>Các cài đặt khác</span></h2>
+<p>Mọi thứ chỉnh được đều nằm trong “Cài đặt” trên màn hình chính. Danh mục cài đặt dùng <code>&lt;</code> và <code>&gt;</code> ở góc trên bên phải để đổi trang, bấm “Quay lại” để về cấp trên. Mọi dòng trong đó đều dùng cùng một cách: − bên trái và + bên phải để đổi, ở giữa là cài đặt hiện tại.</p>
+<p><strong>Đổi xong nhất định phải nhờ người bệnh gọi thật một lần</strong>, để chắc là vẫn gọi được.</p>
+<p>Những mục không được giải thích trong sổ tay này là để bảo trì, xin đừng tự đổi. Gặp nút bấm vào thì chuyển màu đỏ và ghi “Nhấn lần nữa để xác nhận”, nếu không chắc thì đừng bấm lần thứ hai.</p>
+<h3 id="gặp-trường-hợp-nào-thì-chỉnh-ở-đâu">Gặp trường hợp nào thì chỉnh ở đâu</h3>
+<table>
+<thead>
+<tr>
+<th>Trường hợp</th>
+<th>Chỉnh ở đâu</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Muốn đổi thứ tự nhìn đèn nhỏ, mỗi đèn phải nhìn bao lâu</td>
+<td data-label="Chỉnh ở đâu">Xem Chương 5 “Chọn cách gọi”</td>
+</tr>
+<tr>
+<td>Hay gọi không được</td>
+<td data-label="Chỉnh ở đâu">Trước hết kiểm tra cảm biến đã hướng đúng, ở giữa không có vật gì che. Rồi vào trang 1 của “Cách gọi”, bấm + ở “Độ nhạy nhận dạng đồng tử” để tăng một nấc. Vẫn không được thì đổi kiểu khác theo Chương 5 “Chọn cách gọi”, hoặc liên hệ người bảo trì</td>
+</tr>
+<tr>
+<td>Hay bị reo dù không gọi</td>
+<td data-label="Chỉnh ở đâu">Bấm − ở “Độ nhạy nhận dạng đồng tử” để giảm một nấc, hoặc theo Chương 5 “Chọn cách gọi” đổi sang kiểu nhiều bước hơn, chỉnh thời gian phải nhìn mỗi đèn dài ra</td>
+</tr>
+<tr>
+<td>Chuông quá nhỏ, muốn đổi kiểu chuông, muốn nối loa Bluetooth</td>
+<td data-label="Chỉnh ở đâu">“Âm thanh”, cách làm ở Chương 6 “Cài đặt loa”</td>
+</tr>
+<tr>
+<td>Không đọc được ngôn ngữ đang hiện trên màn hình, đổi điện thoại, đổi Wi-Fi, chỉnh lung tung rồi muốn khôi phục</td>
+<td data-label="Chỉnh ở đâu">“系統” (Hệ thống) (trang 5 của Cài đặt), xem mục “系統 (Hệ thống)” bên dưới</td>
+</tr>
+<tr>
+<td>Ban đêm màn hình quá sáng</td>
+<td data-label="Chỉnh ở đâu">“Màn hình” (trang 2 của Cài đặt) cho phép chỉnh màn hình tối đi, đổi thời gian bao lâu thì tối đen</td>
+</tr>
+<tr>
+<td>Cảm biến bị lắp ngược (hình bị lộn ngược trên dưới)</td>
+<td data-label="Chỉnh ở đâu">Ở “Góc camera” trong “Camera” (trang 2 của Cài đặt) chọn 180</td>
+</tr>
+</tbody></table>
+<h3 id="trong-danh-mục-cài-đặt-có-gì">Trong danh mục cài đặt có gì</h3>
+<p>Tổng cộng 5 trang, 13 mục. Bạn chỉ dùng tới những mục có đánh dấu ✓, các mục khác dành cho người bảo trì và nghiên cứu.</p>
+<table>
+<thead>
+<tr>
+<th>Trang</th>
+<th>Mục</th>
+<th>Dùng để làm gì</th>
+<th>Bạn có dùng tới không</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td data-label="Mục">Cách sử dụng</td>
+<td data-label="Dùng để làm gì">Quét mã để xem sách hướng dẫn bằng điện thoại; cách kết nối mạng</td>
+<td data-label="Bạn có dùng tới không">✓</td>
+</tr>
+<tr>
+<td>1</td>
+<td data-label="Mục">Cách gọi</td>
+<td data-label="Dùng để làm gì">Thứ tự nhìn đèn nhỏ, mỗi đèn nhìn bao lâu, độ nhạy</td>
+<td data-label="Bạn có dùng tới không">✓</td>
+</tr>
+<tr>
+<td>1</td>
+<td data-label="Mục">Điều chỉnh theo người bệnh này</td>
+<td data-label="Dùng để làm gì">Kích thước đồng tử, việc nhận dạng điểm phản chiếu</td>
+<td data-label="Bạn có dùng tới không">Người bảo trì</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="Mục">Âm thanh</td>
+<td data-label="Dùng để làm gì">Kiểu chuông, âm lượng, loa Bluetooth</td>
+<td data-label="Bạn có dùng tới không">✓</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="Mục">Màn hình</td>
+<td data-label="Dùng để làm gì">Độ sáng, bao lâu thì tối đen</td>
+<td data-label="Bạn có dùng tới không">✓</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="Mục">Camera</td>
+<td data-label="Dùng để làm gì">Góc camera, phơi sáng</td>
+<td data-label="Bạn có dùng tới không">Chỉ dùng “Góc camera”</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="Mục">Hộp điều khiển (ESP32)</td>
+<td data-label="Dùng để làm gì">Kết nối và hiệu chỉnh cảm biến</td>
+<td data-label="Bạn có dùng tới không">Người bảo trì</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="Mục">“偵測參數” (Tham số nhận dạng)</td>
+<td data-label="Dùng để làm gì">Tham số nhận dạng hình ảnh</td>
+<td data-label="Bạn có dùng tới không">Người bảo trì</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="Mục">Hồ sơ môi trường</td>
+<td data-label="Dùng để làm gì">Lưu cả bộ cài đặt, sau này nạp lại</td>
+<td data-label="Bạn có dùng tới không">Người bảo trì</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="Mục">Phát lại bản ghi</td>
+<td data-label="Dùng để làm gì">Ghi một đoạn hình, sau này phát lại để kiểm tra</td>
+<td data-label="Bạn có dùng tới không">Người bảo trì</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="Mục">Thí nghiệm</td>
+<td data-label="Dùng để làm gì">Dùng để thu dữ liệu khi nghiên cứu</td>
+<td data-label="Bạn có dùng tới không">Người nghiên cứu</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="Mục">“進階參數” (Tham số nâng cao)</td>
+<td data-label="Dùng để làm gì">Tham số nhận dạng hình ảnh</td>
+<td data-label="Bạn có dùng tới không">Người bảo trì</td>
+</tr>
+<tr>
+<td>5</td>
+<td data-label="Mục">“系統” (Hệ thống)</td>
+<td data-label="Dùng để làm gì">Ngôn ngữ, ghép nối điện thoại, Wi-Fi, khôi phục cài đặt gốc</td>
+<td data-label="Bạn có dùng tới không">✓ (xem bên dưới)</td>
+</tr>
+</tbody></table>
+<figure class="screen"><img src="../img/rpi4_user_guide/menu3.png" alt="Trang 3 của Cài đặt"><figcaption>Trang 3 của Cài đặt</figcaption></figure>
+<p>Nếu lỡ bấm vào các mục ở trang 3 và 4, chỉ cần bấm “Quay lại” ở góc trên bên trái để ra, đừng đổi các con số bên trong.</p>
+<h3 id="độ-nhạy-nhận-dạng-đồng-tử">Độ nhạy nhận dạng đồng tử</h3>
+<p>Nằm ở dòng thứ hai trên trang 1 của “Cách gọi” (hình màn hình có trong Chương 5 “Chọn cách gọi”). Số càng lớn càng dễ gọi được, nhưng cũng càng dễ reo nhầm; càng nhỏ thì ngược lại. Mỗi lần chỉ chỉnh một nấc, chỉnh xong nhờ người bệnh gọi thử.</p>
+<h3 id="màn-hình">Màn hình</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/display1.png" alt="Màn hình"><figcaption>Màn hình</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Dòng</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tắt hình khi rảnh</td>
+<td data-label="Ý nghĩa">Không ai bấm vào màn hình thì sau bao lâu màn hình tự tối đen. Trong hình là 5 phút</td>
+</tr>
+<tr>
+<td>Độ sáng</td>
+<td data-label="Ý nghĩa">Màn hình sáng đến mức nào. Ban đêm quá sáng thì bấm − để giảm</td>
+</tr>
+<tr>
+<td>Màn hình hộp điều khiển cũng tắt</td>
+<td data-label="Ý nghĩa">Chọn ON thì khi màn hình máy chính tối đen, màn hình nhỏ trên cảm biến cũng tối theo, ban đêm ít chiếu vào người bệnh hơn</td>
+</tr>
+</tbody></table>
+<p>Màn hình tối đen không ảnh hưởng tới việc gọi người, máy vẫn theo dõi như thường.</p>
+<h3 id="camera">Camera</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/camera1.png" alt="Camera"><figcaption>Camera</figcaption></figure>
+<p>Chỉ có “Góc camera” ở trang 1 là dành cho bạn: khi hình ở màn hình lấy nét bị lộn ngược trên dưới, bấm − hoặc + để đổi thành 180°. “Góc nhìn người bệnh”, “Phơi sáng” và hai trang sau xin đừng động vào.</p>
+<h3 id="系統-hệ-thống">系統 (Hệ thống)</h3>
+<p>Mục “系統” (Hệ thống) nằm ở trang 5 của Cài đặt, bên trong có 3 trang.</p>
+<figure class="screen"><img src="../img/rpi4_user_guide/system1.png" alt="Trang 1 của 系統 (Hệ thống)"><figcaption>Trang 1 của 系統 (Hệ thống)</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Ở đâu</th>
+<th>Dòng</th>
+<th>Dùng để làm gì</th>
+<th>Dùng khi nào</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Trang 1</td>
+<td data-label="Dòng">Ngôn ngữ</td>
+<td data-label="Dùng để làm gì">Đổi chữ trên màn hình. Bấm − hoặc + để đổi, đổi là có hiệu lực ngay</td>
+<td data-label="Dùng khi nào">Khi người chăm sóc không đọc được ngôn ngữ đang hiện trên màn hình</td>
+</tr>
+<tr>
+<td>Trang 1</td>
+<td data-label="Dòng">Xóa tất cả ghép nối</td>
+<td data-label="Dùng để làm gì">Làm cho mọi điện thoại đã ghép nối đều hết hiệu lực, phải nhập lại mã ghép nối mới kết nối lại được</td>
+<td data-label="Dùng khi nào">Mất điện thoại, đổi người chăm sóc</td>
+</tr>
+<tr>
+<td>Trang 1</td>
+<td data-label="Dòng">Đã biết, tắt tiếng cảnh báo 10 phút</td>
+<td data-label="Dùng để làm gì">Tiếng của cảnh báo màu đỏ ngừng 10 phút. Màn hình cảnh báo vẫn còn, nếu sự cố chưa được giải quyết thì 10 phút sau lại kêu</td>
+<td data-label="Dùng khi nào">Đã biết sự cố, đang xử lý</td>
+</tr>
+<tr>
+<td>Trang 2</td>
+<td data-label="Dòng">Đặt lại FSA</td>
+<td data-label="Dùng để làm gì">Đưa “người bệnh đã nhìn tới bước thứ mấy” về số không</td>
+<td data-label="Dùng khi nào">Bình thường không dùng tới</td>
+</tr>
+<tr>
+<td>Trang 2</td>
+<td data-label="Dòng">Tự cập nhật</td>
+<td data-label="Dùng để làm gì">Xin đừng động vào</td>
+<td data-label="Dùng khi nào">—</td>
+</tr>
+<tr>
+<td>Trang 2</td>
+<td data-label="Dòng">Khôi phục cài đặt gốc</td>
+<td data-label="Dùng để làm gì">Đưa mọi cài đặt đã chỉnh về như lúc xuất xưởng</td>
+<td data-label="Dùng khi nào">Chỉnh lung tung, không biết chỉnh lại thế nào</td>
+</tr>
+<tr>
+<td>Trang 3</td>
+<td data-label="Dòng">Quên mọi Wi-Fi</td>
+<td data-label="Dùng để làm gì">Làm cho máy chính quên các Wi-Fi đã nhớ, trở về như lúc mới mở hộp</td>
+<td data-label="Dùng khi nào">Máy được chuyển sang nhà khác, đổi bộ định tuyến (router)</td>
+</tr>
+</tbody></table>
+<p>Dòng ngôn ngữ hiện bằng mã, đối chiếu như sau. Mặc định xuất xưởng là “Theo hệ thống”.</p>
+<table>
+<thead>
+<tr>
+<th>Trên màn hình ghi</th>
+<th>Ngôn ngữ</th>
+<th>Trên màn hình ghi</th>
+<th>Ngôn ngữ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>zh-TW</td>
+<td data-label="Ngôn ngữ">Tiếng Trung phồn thể</td>
+<td data-label="Trên màn hình ghi">fil</td>
+<td data-label="Ngôn ngữ">Tiếng Philippines</td>
+</tr>
+<tr>
+<td>en</td>
+<td data-label="Ngôn ngữ">Tiếng Anh</td>
+<td data-label="Trên màn hình ghi">th</td>
+<td data-label="Ngôn ngữ">Tiếng Thái</td>
+</tr>
+<tr>
+<td>vi</td>
+<td data-label="Ngôn ngữ">Tiếng Việt</td>
+<td data-label="Trên màn hình ghi">km</td>
+<td data-label="Ngôn ngữ">Tiếng Khmer</td>
+</tr>
+<tr>
+<td>id</td>
+<td data-label="Ngôn ngữ">Tiếng Indonesia</td>
+<td data-label="Trên màn hình ghi">my</td>
+<td data-label="Ngôn ngữ">Tiếng Miến Điện</td>
+</tr>
+<tr>
+<td>ms</td>
+<td data-label="Ngôn ngữ">Tiếng Mã Lai</td>
+<td data-label="Trên màn hình ghi">lo</td>
+<td data-label="Ngôn ngữ">Tiếng Lào</td>
+</tr>
+</tbody></table>
+<p>Đổi ngôn ngữ thì mọi chữ trên màn hình máy chính đều đổi theo; tên các nút viết trong sổ tay này là tên hiện ra khi chọn tiếng Việt, còn các hình trong sổ tay là màn hình tiếng Trung phồn thể. Ngôn ngữ của bảng điều khiển trên điện thoại thì tự chọn trên điện thoại, tách riêng với máy chính.</p>
+<p>“Xóa tất cả ghép nối”, “Khôi phục cài đặt gốc”, “Quên mọi Wi-Fi” khi bấm vào sẽ chuyển màu đỏ và ghi “Nhấn lần nữa để xác nhận”, phải bấm thêm lần nữa trong vòng 3 giây thì mới thực hiện; không bấm thì hủy.</p>
+<ul>
+<li><strong>Sau khi khôi phục cài đặt gốc</strong>: kiểu chuông, âm lượng, ngôn ngữ, phơi sáng, các tham số nhận dạng, thứ tự nhìn đèn nhỏ đều trở về như lúc xuất xưởng (thứ tự trở về “Phải→Trái”). Góc camera và Wi-Fi không đổi. Làm xong xin nghe thử loa lại, và nhờ người bệnh gọi thật một lần.</li>
+<li><strong>Sau khi quên mọi Wi-Fi</strong>: bấm “Điện thoại” trên màn hình chính, cài đặt lại theo bước một của Chương 8 “Kết nối mạng và điện thoại”. Nếu máy không làm được, màn hình sẽ ghi “Không làm được. Khởi động lại rồi thử lại”; hãy rút bộ nguồn, chờ 10 giây rồi cắm lại.</li>
+</ul>
+<h3 id="cách-sử-dụng-trên-máy">“Cách sử dụng” trên máy</h3>
+<p>Khi không có sổ tay bên cạnh, dùng điện thoại quét mã trên máy là mở được sách hướng dẫn trên trang web.</p>
+<p>Bấm “Cài đặt” trên màn hình chính, rồi bấm mục đầu tiên “Cách sử dụng”. Mục này có tổng cộng 2 trang, không có gì để chỉnh, không làm đổi bất cứ cài đặt nào.</p>
+<ul>
+<li><code>&gt;</code> ở góc trên bên phải để xem trang sau, <code>&lt;</code> để xem trang trước.</li>
+<li>Dòng “Cách sử dụng 1/2” ở chính giữa cho biết đang ở trang 1 trong 2 trang.</li>
+<li>“Quay lại” ở góc trên bên trái để về danh mục cài đặt, bấm “Quay lại” lần nữa để về màn hình chính.</li>
+<li>Đang xem dở mà chuông reo thì cả màn hình vẫn chuyển sang màu đỏ, bấm một lần là tắt được chuông.</li>
+</ul>
+<h4 id="trang-1-cách-sử-dụng">Trang 1: Cách sử dụng</h4>
+<figure class="screen"><img src="../img/rpi4_user_guide/help1.png" alt="Trang 1 của Cách sử dụng"><figcaption>Trang 1 của Cách sử dụng</figcaption></figure>
+<p>Hướng camera của điện thoại vào mã ở bên trái, sẽ mở trang web CRCL-Bell, trong đó có “Bắt đầu nhanh” và bản web của cuốn sổ tay này. Điện thoại dùng mạng của chính nó là mở được, máy chính không cần nối mạng.</p>
+<p>Nếu không quét được, hãy nhập dòng địa chỉ ghi trên màn hình vào trình duyệt của điện thoại: cychiang-ntpu.github.io/CRCL-Bell</p>
+<h4 id="trang-2-kết-nối-mạng">Trang 2: Kết nối mạng</h4>
+<figure class="screen"><img src="../img/rpi4_user_guide/help2.png" alt="Trang 2 của Cách sử dụng"><figcaption>Trang 2 của Cách sử dụng</figcaption></figure>
+<p>Nội dung trang này thay đổi theo tình trạng của máy chính, và là cùng một trang với trang hiện ra khi bấm “Điện thoại” trên màn hình chính:</p>
+<table>
+<thead>
+<tr>
+<th>Trang này ghi gì</th>
+<th>Ý nghĩa</th>
+<th>Cần làm gì</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>“Chưa có mạng”, không có mã hình vuông</td>
+<td data-label="Ý nghĩa">Máy vừa bật, hoặc vừa mất kết nối</td>
+<td data-label="Cần làm gì">Chờ khoảng 1 phút, trang này sẽ tự đổi</td>
+</tr>
+<tr>
+<td>Có mã hình vuông, ghi “vào Wi-Fi của máy này”</td>
+<td data-label="Ý nghĩa">Máy chính chưa nối Wi-Fi của nhà, đang chờ bạn cài đặt</td>
+<td data-label="Cần làm gì">Làm theo bước một của Chương 8 “Kết nối mạng và điện thoại”</td>
+</tr>
+<tr>
+<td>Có mã hình vuông, ghi “Cho điện thoại vào Wi-Fi…” (hình ở trên)</td>
+<td data-label="Ý nghĩa">Máy chính đã nối mạng</td>
+<td data-label="Cần làm gì">Làm theo bước hai của Chương 8 “Kết nối mạng và điện thoại”, dùng điện thoại kết nối để theo dõi</td>
+</tr>
+</tbody></table>
+<p>“MyHome” và mấy dãy chữ số trong hình chỉ là ví dụ, máy của bạn sẽ hiện tên Wi-Fi nhà bạn và số riêng của máy.</p>
+<p>Mã ở hai trang khác nhau: mã ở trang 1 mở sách hướng dẫn, mã ở trang 2 mở bảng điều khiển của chính chiếc máy này.</p>
+<h2 id="kết-nối-mạng-và-điện-thoại"><span class="num">8</span><span>Kết nối mạng và điện thoại</span></h2>
+<blockquote class="note">
+<p><strong class="tag">Gợi ý</strong> Chương này có thể không cần làm. Không nối mạng, máy vẫn gọi người được như thường.</p>
+</blockquote>
+<p>Sau khi máy chính nối được Wi-Fi của nhà, có thêm hai cái lợi:</p>
+<p><strong>Giờ sẽ tự chỉnh đúng.</strong> Trong máy chính không có pin cho đồng hồ, mỗi lần bật máy đều phải nhờ mạng để chỉnh giờ. Chỉnh giờ xong thì:</p>
+<ul>
+<li>Giờ trên màn hình chính mới đúng.</li>
+<li>Máy mới phân biệt được ban ngày và ban đêm. Ban đêm mỗi đèn nhỏ phải nhìn khoảng 2 giây chuông mới reo, ít bị reo nhầm hơn. Khi chưa chỉnh giờ, máy coi cả ngày đều là ban ngày.</li>
+<li>Các bản ghi được lưu lại mới có giờ chính xác.</li>
+</ul>
+<p><strong>Có thể dùng điện thoại kết nối để theo dõi.</strong> Dùng điện thoại xem hình của camera, tắt chuông, chỉnh cài đặt mà không cần đi tới trước máy chính. Trang mở ra trên điện thoại này, phần sau gọi là “bảng điều khiển trên điện thoại”.</p>
+<h3 id="bước-một-cho-máy-chính-nối-wi-fi-của-nhà">Bước một: cho máy chính nối Wi-Fi của nhà</h3>
+<ol>
+<li>Sau khi máy chính bật, chờ từ 1 phút trở lên, rồi bấm “Điện thoại” trên màn hình chính. Trên màn hình sẽ hiện một mã hình vuông. Nếu chỉ có chữ, không có mã, hãy chờ thêm 1 phút.</li>
+<li>Hướng camera điện thoại vào mã đó để vào Wi-Fi do chính máy phát ra. Nếu không quét được, hãy chọn trong danh sách Wi-Fi của điện thoại cái tên ghi trên màn hình (bắt đầu bằng CallBell), rồi nhập mật khẩu ghi trên màn hình.</li>
+<li>Điện thoại sẽ hiện ra trang cài đặt, chọn Wi-Fi của nhà và nhập mật khẩu.</li>
+<li>Chờ khoảng 1 phút. Khi bên phải màn hình chính hiện một dãy số (ví dụ 192.168.1.23), giờ chuyển sang màu trắng và không còn dấu “?”, là đã nối mạng và giờ cũng đã chỉnh đúng.</li>
+</ol>
+<figure class="screen"><img src="../img/rpi4_user_guide/wifi_setup.png" alt="Cài đặt Wi-Fi"><figcaption>Cài đặt Wi-Fi</figcaption></figure>
+<p>Chỉ cần làm một lần. Về sau khi bật máy, máy chính sẽ tự nối mạng và tự chỉnh giờ.</p>
+<p>Nhà đổi Wi-Fi hoặc đổi mật khẩu: sau khoảng 2 phút không nối được Wi-Fi cũ, máy chính sẽ lại phát Wi-Fi của riêng nó. Lúc đó làm lại các bước ở trên. Nếu không muốn chờ, hoặc Wi-Fi cũ vẫn còn nhưng muốn đổi sang cái khác: vào “系統” (Hệ thống) ở trang 5 của “Cài đặt”, sang trang 3 bấm “Quên mọi Wi-Fi” (cách làm ở mục “系統 (Hệ thống)” trong Chương 7 “Các cài đặt khác”).</p>
+<h3 id="bước-hai-dùng-điện-thoại-kết-nối-để-theo-dõi">Bước hai: dùng điện thoại kết nối để theo dõi</h3>
+<ol>
+<li>Cho điện thoại vào cùng Wi-Fi của nhà.</li>
+<li>Bấm “Điện thoại” trên màn hình chính, hướng camera điện thoại vào mã trên màn hình, điện thoại sẽ mở bảng điều khiển.</li>
+<li>Lần kết nối đầu tiên, điện thoại sẽ đòi một mã ghép nối gồm 6 chữ số. Trên điện thoại bấm “Hiện mã ghép nối trên màn hình nhỏ”, rồi đi tới cạnh giường, nhìn màn hình nhỏ ở phía dưới cảm biến, trên đó sẽ hiện 6 chữ số. Nhập mã đó vào điện thoại trong vòng 2 phút.</li>
+</ol>
+<figure class="screen"><img src="../img/rpi4_user_guide/phone_online.png" alt="Kết nối điện thoại"><figcaption>Kết nối điện thoại</figcaption></figure>
+<blockquote class="warn">
+<p><strong class="tag">Cảnh báo</strong> Không được coi điện thoại là cách báo duy nhất. Khi điện thoại đang khóa, hoặc trang bảng điều khiển không mở, điện thoại có thể không kêu. Tiếng chuông vẫn phải dựa vào loa.</p>
+</blockquote>
+<h3 id="dùng-điện-thoại-để-đổi-kiểu-chuông-chỉnh-âm-lượng-nghe-thử">Dùng điện thoại để đổi kiểu chuông, chỉnh âm lượng, nghe thử</h3>
+<p>Không cần đi tới trước máy chính, làm ngay trên bảng điều khiển trên điện thoại là được; đây là cùng một bộ cài đặt với trang 1 của “Âm thanh” trên máy chính:</p>
+<ol>
+<li>Trên bảng điều khiển trên điện thoại bấm “Cài đặt gọi”, kéo xuống tìm phần “Âm thanh”.</li>
+<li>Dùng danh sách chọn để đổi kiểu chuông, kéo thanh “Âm lượng” để chỉnh to nhỏ.</li>
+<li>Bấm “Nghe thử”. Tiếng phát ra từ loa của máy chính (nếu có ghép nối loa Bluetooth thì loa Bluetooth cũng kêu), điện thoại cũng tự phát cùng kiểu chuông đó. Nút sẽ đổi thành “Dừng” màu đỏ, bấm lần nữa là dừng.</li>
+</ol>
+<p>Những gì đổi trên điện thoại thì màn hình máy chính cũng đổi theo; những gì đổi trên máy chính thì điện thoại cũng đổi theo. Nghe thử cũng vậy: bắt đầu ở một bên thì nút ở bên kia cũng đổi thành “Dừng”, bấm ở bên nào cũng dừng được. Đang nghe thử mà đổi kiểu chuông hoặc âm lượng thì máy phát tiếp bằng kiểu mới. Nếu quên bấm dừng, năm phút sau sẽ tự dừng. Đang nghe thử mà người bệnh gọi người thật thì phần nghe thử sẽ nhường chỗ, chuông reo như thường.</p>
+<p>Nếu chọn “Im lặng” hoặc chỉnh âm lượng về 0, phía dưới phần này sẽ hiện lời nhắc: khi chuông reo sẽ không có tiếng.</p>
+<h3 id="chiều-trái-phải-của-hình-điện-thoại-và-máy-chính-cùng-đổi">Chiều trái phải của hình: điện thoại và máy chính cùng đổi</h3>
+<p>Nút ⇄ (Góc nhìn người bệnh) trên bảng điều khiển trên điện thoại và nút ⇄ ở góc trên bên trái màn hình lấy nét của máy chính là cùng một công tắc, chỉ lật hình theo chiều trái phải, không ảnh hưởng tới việc gọi người. Bấm trên điện thoại thì hình trên máy chính cũng lật theo, và ngược lại cũng vậy. Bình thường không cần bấm; lỡ bấm phải thì bấm lần nữa là trở lại.</p>
+<h2 id="chăm-sóc-máy-thường-ngày"><span class="num">9</span><span>Chăm sóc máy thường ngày</span></h2>
+<h3 id="vệ-sinh">Vệ sinh</h3>
+<ul>
+<li>Trước hết bấm giữ “DỪNG THEO DÕI” ít nhất 1 giây rồi thả ra, lau xong thì bấm “BẮT ĐẦU THEO DÕI”. Không cần rút điện.</li>
+<li>Dùng khăn mềm khô, hoặc khăn mềm thấm chút nước đã vắt kỹ, lau màn hình, camera ở giữa cảm biến và vỏ máy.</li>
+<li>Không xịt thẳng cồn, nước tẩy, chất tẩy rửa lên máy, không để nước chảy vào các lỗ, không dùng vật nhọn cạo camera.</li>
+<li>Lau xong bấm “Lấy nét”, kiểm tra cảm biến không bị đụng lệch.</li>
+</ul>
+<h3 id="đặt-ở-đâu">Đặt ở đâu</h3>
+<ul>
+<li>Dùng trong nhà. Đặt ở nơi thoáng khí, khô ráo, không che phủ, tránh xa nước, cửa gió của máy sưởi và cạnh cửa sổ có nắng chiếu thẳng.</li>
+<li>Ánh nắng hoặc đèn rất mạnh chiếu thẳng vào mặt người bệnh hoặc vào cảm biến có thể làm máy không nhận ra. Có thể kéo rèm lại, hoặc đổi góc.</li>
+</ul>
+<h3 id="nguồn-điện">Nguồn điện</h3>
+<ul>
+<li>Rút điện là tắt máy. Xin chỉ rút khi không cần gọi người.</li>
+<li>Chỉ dùng bộ nguồn kèm theo máy.</li>
+</ul>
+<h3 id="cất-đi-hoặc-di-chuyển">Cất đi hoặc di chuyển</h3>
+<ul>
+<li>Rút điện trước, rồi rút dây USB. Cuộn dây lỏng tay, không bẻ gập mạnh.</li>
+<li>Khóa chặt các khớp của giá đỡ rồi mới di chuyển, không xách bằng cảm biến hay bằng dây.</li>
+<li>Khi lắp lại, làm lại từ đầu theo Chương 3 “Lắp đặt lần đầu”, cuối cùng nhất định phải gọi thử.</li>
+</ul>
+<h3 id="các-điều-khác">Các điều khác</h3>
+<ul>
+<li>Việc cập nhật phần mềm không cần bạn làm gì.</li>
+<li>Nhãn dán ghi tên và mật khẩu Wi-Fi trên máy chính xin giữ lại, khi cài đặt Wi-Fi sẽ cần đến.</li>
+<li>Khi không dùng nữa, xin trả lại cho đơn vị đã cấp máy. Không vứt như rác thường; trong máy có lưu hình ảnh của người bệnh.</li>
+</ul>
+<h3 id="máy-lưu-lại-những-hình-ảnh-nào">Máy lưu lại những hình ảnh nào</h3>
+<p>Để về sau tra được “vì sao chuông reo” hoặc “vì sao chuông không reo”, máy sẽ lưu lại hình mà camera chụp được.</p>
+<blockquote class="caution">
+<p><strong class="tag">Chú ý</strong> Trong hình là khuôn mặt và mắt của người bệnh, xin cho người bệnh và người nhà đều biết việc này.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Lưu gì</th>
+<th>Lưu bao nhiêu</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Đoạn phim ngắn từ 10 giây trước đến 5 giây sau mỗi lần chuông reo</td>
+<td data-label="Lưu bao nhiêu">50 đoạn gần nhất, đoạn cũ tự động bị xóa</td>
+</tr>
+<tr>
+<td>Mỗi 5 giây một tấm ảnh</td>
+<td data-label="Lưu bao nhiêu">Khoảng 8 giờ gần nhất, ảnh cũ tự động bị xóa</td>
+</tr>
+</tbody></table>
+<ul>
+<li>Chỉ lưu trong chiếc máy này, không truyền lên mạng.</li>
+<li>Khi cần tra sự cố, người bảo trì có thể xin bạn đồng ý cho họ lấy hình ảnh ra xem.</li>
+<li>Không muốn lưu: dùng bảng điều khiển trên điện thoại, bấm “Cài đặt gọi” trước, rồi bấm “Chống chuông giả ban đêm”, rồi bấm “Cài đặt khác”, tắt mục “Lưu video quanh mỗi lần chuông”. Tắt rồi thì đoạn phim ngắn và ảnh đều không được lưu nữa. Trên màn hình cảm ứng không có công tắc này, nếu không dùng điện thoại thì xin tìm người bảo trì.</li>
+</ul>
+<h2 id="khi-có-trục-trặc"><span class="num">10</span><span>Khi có trục trặc</span></h2>
+<h3 id="màn-hình-hiện-cảnh-báo-màu-đỏ">Màn hình hiện cảnh báo màu đỏ</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/alarm.png" alt="Màn hình cảnh báo"><figcaption>Màn hình cảnh báo</figcaption></figure>
+<blockquote class="warn">
+<p><strong class="tag">Cảnh báo</strong> Khi nghe thấy tiếng báo động và màn hình chính hiện “Chuông gọi hiện KHÔNG hoạt động”, thì lúc đó người bệnh không gọi được người.</p>
+</blockquote>
+<ol>
+<li>Trước hết trông nom người bệnh bằng cách khác.</li>
+<li>Kiểm tra hai dây USB của cảm biến có bị lỏng không, phải xem cả hai dây. Màn hình có thể ghi “cáp USB màu đen” hoặc “cáp USB màu trắng”, nhưng ở máy này cả hai dây đều màu đen. Cắm lại là máy tự phục hồi.</li>
+<li>Cắm lại mà vẫn không được: liên hệ người bảo trì (cách liên hệ ở Chương 12 “Bảo trì và liên hệ”).</li>
+</ol>
+<p>Tiếng báo động quá ồn thì có thể bấm vào khối màu đỏ để nó ngừng 10 phút. Tiếng ngừng nhưng sự cố vẫn còn, người bệnh vẫn không gọi được người.</p>
+<h3 id="có-trục-trặc-thì-xem-ở-đây-trước">Có trục trặc thì xem ở đây trước</h3>
+<table>
+<thead>
+<tr>
+<th>Tình huống</th>
+<th>Cách xử lý</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Màn hình chính hiện cảnh báo màu đỏ, có tiếng báo động</td>
+<td data-label="Cách xử lý">Xem mục “Màn hình hiện cảnh báo màu đỏ” ở trên. Lúc này người bệnh không gọi được người</td>
+</tr>
+<tr>
+<td>Vừa mất điện xong</td>
+<td data-label="Cách xử lý">Có điện lại máy sẽ tự bật. Chờ 1 phút, kiểm tra màn hình ghi “Đang theo dõi”, nhờ người bệnh gọi thử một lần</td>
+</tr>
+<tr>
+<td>Màn hình không có hình</td>
+<td data-label="Cách xử lý">Có thể chỉ là màn hình đã tối đen, hãy bấm một lần trước. Vẫn không có thì chờ 1 phút; vẫn không có nữa thì rút điện, cắm điện lại</td>
+</tr>
+<tr>
+<td>Màn hình ghi “Đang kết nối...”</td>
+<td data-label="Cách xử lý">Chờ 1 phút. Nếu cứ như vậy mãi thì rút điện, cắm điện lại</td>
+</tr>
+<tr>
+<td>“Camera” hoặc “Hộp điều khiển” là đèn đỏ</td>
+<td data-label="Cách xử lý">Cắm lại thật chặt hai dây USB của cảm biến, hoặc đổi sang cổng USB khác. Khi đèn đỏ, người bệnh không gọi được người</td>
+</tr>
+<tr>
+<td>Bấm mà không có phản ứng</td>
+<td data-label="Cách xử lý">Bấm mạnh bằng móng tay. Nếu màn hình đang tối đen thì lần bấm đầu chỉ làm sáng màn hình, phải bấm thêm lần nữa. “DỪNG THEO DÕI” phải bấm giữ ít nhất 1 giây rồi thả ra</td>
+</tr>
+<tr>
+<td>Chuông reo (màn hình đổi màu) nhưng không có tiếng</td>
+<td data-label="Cách xử lý">Kiểm tra loa đã bật chưa, âm lượng, dây đã cắm chắc chưa (loa Bluetooth thì xem còn pin không, đã kết nối chưa), kiểu chuông có bị chọn thành “Im lặng” không. Cách làm ở Chương 6 “Cài đặt loa”</td>
+</tr>
+<tr>
+<td>Người bệnh đã nhìn đèn nhỏ mà chuông hay không reo</td>
+<td data-label="Cách xử lý">Trước hết xem đèn báo: nhìn mà không đèn nào nháy là máy chưa nhận ra; ba đèn hay cùng nháy nhanh là nhìn sai đèn hoặc để quá lâu. Rồi xem giữa cảm biến và mặt có vật gì che không, bấm “Lấy nét” để chắc là mắt vẫn nằm trong khung nét đứt. Ban đêm mỗi đèn phải nhìn khoảng 2 giây. Vẫn như vậy thì xem Chương 5 “Chọn cách gọi” và Chương 7 “Các cài đặt khác”</td>
+</tr>
+<tr>
+<td>Không gọi mà chuông reo</td>
+<td data-label="Cách xử lý">Xem Chương 5 “Chọn cách gọi” và Chương 7 “Các cài đặt khác”</td>
+</tr>
+<tr>
+<td>Người bệnh đang nhìn dở mà không muốn gọi nữa</td>
+<td data-label="Cách xử lý">Không nhìn đèn nhỏ nữa quá 5 giây, hoặc chuyển sang nhìn đèn khác, xem Chương 4 “Sử dụng hằng ngày”</td>
+</tr>
+<tr>
+<td>Không tắt được chuông</td>
+<td data-label="Cách xử lý">Nếu đã cài đặt điện thoại thì tắt bằng điện thoại; vẫn không được thì rút điện, cắm điện lại</td>
+</tr>
+<tr>
+<td>Màn hình lấy nét mãi không phóng to vào mắt</td>
+<td data-label="Cách xử lý">Kiểm tra màn hình chính ghi “Đang theo dõi”. Kiểm tra giữa cảm biến và mặt không có vật gì che. Rồi chỉnh giá đỡ để mắt nằm trong khung nét đứt, cách 40 đến 60 cm</td>
+</tr>
+<tr>
+<td>Khi đeo kính thì máy không nhận ra</td>
+<td data-label="Cách xử lý">Tròng kính bị phản chiếu ánh sáng. Thử đổi góc cảm biến một chút</td>
+</tr>
+<tr>
+<td>Giờ trên màn hình chính màu vàng, phía sau có dấu “?”</td>
+<td data-label="Cách xử lý">Máy chính chưa nối mạng, giờ chưa được chỉnh đúng. Vẫn gọi người được, chỉ là máy coi cả ngày đều là ban ngày, ban đêm dễ reo nhầm hơn. Xem Chương 8 “Kết nối mạng và điện thoại”</td>
+</tr>
+<tr>
+<td>Điện thoại không kết nối được</td>
+<td data-label="Cách xử lý">Kiểm tra điện thoại và máy chính ở cùng một Wi-Fi. Chuông vẫn reo như thường</td>
+</tr>
+</tbody></table>
+<p>Sau mỗi lần rút điện rồi cắm lại: chờ 1 phút, kiểm tra màn hình ghi “Đang theo dõi”, rồi nhờ người bệnh gọi thật một lần.</p>
+<p>Khi không tự xử lý được, hãy trông nom người bệnh bằng cách khác trước, rồi liên hệ người bảo trì (cách liên hệ ở Chương 12 “Bảo trì và liên hệ”).</p>
+<h3 id="trước-khi-liên-hệ-người-bảo-trì">Trước khi liên hệ người bảo trì</h3>
+<p>Xin chuẩn bị sẵn:</p>
+<ol>
+<li>Khi liên hệ, tốt nhất là bạn đang ở cạnh máy.</li>
+<li>Số phiên bản bắt đầu bằng <code>v</code>, nằm ở bên trái màn hình chính, phía dưới hình ba đèn; và số máy ghi trên nhãn dán ở máy chính.</li>
+<li>Màn hình đang ghi gì, đèn nào màu đỏ. Chụp được một tấm ảnh thì tốt nhất.</li>
+<li>Bắt đầu từ khi nào, trước đó đã động vào gì (di chuyển máy, mất điện, đổi cài đặt).</li>
+</ol>
+<h2 id="thông-số-kỹ-thuật"><span class="num">11</span><span>Thông số kỹ thuật</span></h2>
+<table>
+<thead>
+<tr>
+<th>Mục</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Khoảng cách từ cảm biến đến mắt</td>
+<td data-label="Nội dung">40 đến 60 cm. Không để gần hơn 40 cm</td>
+</tr>
+<tr>
+<td>Đèn nhỏ của cảm biến</td>
+<td data-label="Nội dung">LED cận hồng ngoại (850 nm), mắt chỉ thấy chấm đỏ mờ; ngoài ra có đèn báo nhìn thấy được, nháy hai lần khi máy nhận ra một bước</td>
+</tr>
+<tr>
+<td>Dây của cảm biến</td>
+<td data-label="Nội dung">Hai dây USB, mỗi dây dài khoảng 3 mét</td>
+</tr>
+<tr>
+<td>Màn hình máy chính</td>
+<td data-label="Nội dung">Màn hình cảm ứng 3.5 inch</td>
+</tr>
+<tr>
+<td>Nguồn điện</td>
+<td data-label="Nội dung">Bộ nguồn USB-C kèm theo máy, cắm vào ổ điện trong nhà. Không có pin</td>
+</tr>
+<tr>
+<td>Âm thanh</td>
+<td data-label="Nội dung">Loa có dây (lỗ tròn 3.5 mm) hoặc loa Bluetooth, chọn một hoặc nối cả hai (loa xin tự chuẩn bị)</td>
+</tr>
+<tr>
+<td>Mạng</td>
+<td data-label="Nội dung">Wi-Fi. Có thể không dùng; sau khi nối mạng máy sẽ tự chỉnh giờ, và có thể dùng điện thoại kết nối để theo dõi</td>
+</tr>
+<tr>
+<td>Hình ảnh lưu trong máy</td>
+<td data-label="Nội dung">50 đoạn phim ngắn gần nhất về các lần chuông reo; mỗi 5 giây một tấm ảnh, khoảng 8 giờ gần nhất</td>
+</tr>
+<tr>
+<td>Nơi sử dụng</td>
+<td data-label="Nội dung">Trong nhà</td>
+</tr>
+</tbody></table>
+<h2 id="bảo-trì-và-liên-hệ"><span class="num">12</span><span>Bảo trì và liên hệ</span></h2>
+<p><strong>Khi máy có vấn đề mà không tự xử lý được, hãy trông nom người bệnh bằng cách khác trước, rồi liên hệ người dưới đây.</strong></p>
+<table class="kv">
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Người bảo trì</td>
+<td>Assoc. Prof. Chen-Yu Chiang (Department of Communication Engineering, National Taipei University)</td>
+</tr>
+<tr>
+<td>Thư điện tử</td>
+<td><a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a></td>
+</tr>
+<tr>
+<td>Số máy</td>
+<td>(xin điền vào, hoặc xem nhãn dán trên máy chính)</td>
+</tr>
+<tr>
+<td>Ngày giao máy</td>
+<td>(xin điền vào)</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Việc gì</th>
+<th>Tìm ai</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Máy hỏng, không biết dùng, muốn điều chỉnh</td>
+<td data-label="Tìm ai">Người bảo trì nêu ở trên</td>
+</tr>
+<tr>
+<td>Đăng ký dùng thử, mượn và trả máy</td>
+<td data-label="Tìm ai">Taiwan Motor Neuron Disease Association (Hiệp hội MND Đài Loan)</td>
+</tr>
+<tr>
+<td>Báo lỗi phần mềm, kỹ thuật và hợp tác</td>
+<td data-label="Tìm ai">Người bảo trì nêu ở trên (SMSPL Lab, Department of Communication Engineering, National Taipei University)</td>
+</tr>
+</tbody></table>
+<p>Khi viết thư báo sự cố, xin kèm theo số máy, phiên bản ghi trên màn hình chính, thời gian và tình huống xảy ra; kèm được một tấm ảnh chụp màn hình thì tốt nhất.</p>
+<p>Máy này do “Dự án nghiên cứu phát triển chuông gọi người điều khiển bằng mắt của Hiệp hội MND Đài Loan” nghiên cứu phát triển (SMSPL Lab, Department of Communication Engineering, National Taipei University × Taiwan Motor Neuron Disease Association, 2026).</p>
+<p>Sổ tay này: bản 2026-12-17, dùng cho phần mềm 1.1.1.</p>
+</div>
+
+<script>
+window.__labels = {"toc": "Mục lục", "chapter": "Chương {n}", "count": "Chương {i} / {n}", "prev": "← Chương trước", "next": "Chương sau →", "subs": "Trong chương này", "menu": "Danh sách chương", "warn": "Cảnh báo", "caution": "Chú ý", "note": "Gợi ý", "edition": "Bản {date} · dùng cho phần mềm {version}", "page": "Trang {p} / {n}", "images_note": "Màn hình trong các hình là bản tiếng Trung phồn thể; chữ trên máy sẽ theo ngôn ngữ bạn đã chọn.", "sep": " ", "quote": ""};
+// 手機網頁版的導覽（make_pdf.py --web 會把這一段放進輸出的 HTML）。
+// 內容已經是排好的 HTML；這裡只做：一章一頁、上面的導覽列、章節清單、上一章／下一章。
+(function () {
+  // 介面上的字：中文是預設；其他語言由 make_pdf.py --lang 從 labels.json 帶進來（window.__labels）
+  const L = Object.assign({ toc: '目錄', chapter: '第 {n} 章', count: '第 {i} 章，共 {n} 章', prev: '← 上一章', next: '下一章 →',
+                            subs: '這一章有', sep: '　', quote: '(?:「[^」]+」)?' }, window.__labels || {});
+  const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const CH = reEsc(L.chapter).replace('\\{n\\}', '(\\d+)');          // 「第 N 章」在這個語言的寫法
+  const out = document.getElementById('out');
+  const bar = document.getElementById('bar');
+  const where = bar.querySelector('.where'), count = bar.querySelector('.count'), prog = document.querySelector('#prog i');
+  const docTitle = (out.querySelector('h1') || {}).textContent || document.title;
+  if (document.body.classList.contains('quick')) {          // 快速開始：只有一頁
+    where.textContent = docTitle; count.textContent = ''; bar.querySelector('button').style.display = 'none';
+    addEventListener('scroll', () => { const h = document.documentElement; prog.style.width = (100 * h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) + '%'; });
+    return;
+  }
+  // 依 h2 切成一章一個 section；第一個是封面與目錄
+  const secs = []; let cur = document.createElement('section'); secs.push(cur);
+  [...out.childNodes].forEach((n) => {
+    if (n.nodeType === 1 && n.tagName === 'H2') { cur = document.createElement('section'); secs.push(cur); }
+    cur.appendChild(n);
+  });
+  const titles = [L.toc];
+  secs.forEach((s, i) => { s.id = i ? 'ch' + i : 'home'; out.appendChild(s); if (i) titles.push(s.querySelector('h2 span:last-child').textContent); });
+  const total = secs.length - 1;
+
+  // 目錄與內文裡的「第 N 章」都變成可以點的連結
+  out.querySelectorAll('.toc li').forEach((li, i) => { const a = li.querySelector('a'); if (a) a.setAttribute('href', '#ch' + (i + 1)); });
+  const walker = document.createTreeWalker(out, NodeFilter.SHOW_TEXT);
+  const hits = []; while (walker.nextNode()) { const t = walker.currentNode; if (new RegExp(CH).test(t.nodeValue) && !t.parentNode.closest('a, h2, .toc')) hits.push(t); }
+  hits.forEach((t) => {
+    const frag = document.createDocumentFragment();
+    t.nodeValue.split(new RegExp('(' + CH.replace('(\\d+)', '\\d+') + L.quote + ')')).forEach((part) => {
+      const m = part.match(new RegExp('^' + CH));
+      if (m && +m[1] >= 1 && +m[1] <= total) { const a = document.createElement('a'); a.href = '#ch' + m[1]; a.textContent = part; frag.appendChild(a); }
+      else frag.appendChild(document.createTextNode(part));
+    });
+    t.replaceWith(frag);
+  });
+
+  // 每一章：開頭列出這一章有哪些小節，結尾放上一章／下一章
+  secs.forEach((s, i) => {
+    if (!i) return;
+    const h3 = [...s.querySelectorAll('h3')];
+    if (h3.length > 1) {
+      const box = document.createElement('div'); box.className = 'subs'; box.innerHTML = '<b></b>'; box.firstChild.textContent = L.subs;
+      h3.forEach((h, k) => { h.id = 'ch' + i + '-' + (k + 1); const a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.textContent; box.appendChild(a); });
+      s.querySelector('h2').after(box);
+    }
+    const p = document.createElement('div'); p.className = 'pager';
+    const link = (j, cls, label) => '<a class="' + cls + (j < 0 || j > total ? ' off' : '') + '" href="#' + (j > 0 ? 'ch' + j : 'home') + '"><small>' + label + '</small>' + (j >= 0 && j <= total ? (j ? j + L.sep : '') + titles[j] : '') + '</a>';
+    p.innerHTML = link(i - 1, 'prev', L.prev) + link(i + 1, 'next', L.next);
+    s.appendChild(p);
+  });
+
+  // 章節清單
+  const menu = document.getElementById('menu'), sheet = menu.querySelector('.sheet');
+  sheet.innerHTML = '<div class="mt"></div>'; sheet.firstChild.textContent = docTitle;
+  titles.forEach((t, i) => { const a = document.createElement('a'); a.href = '#' + (i ? 'ch' + i : 'home'); if (!i) a.className = 'home';
+    a.innerHTML = '<span class="n">' + (i || '≡') + '</span><span></span>'; a.lastChild.textContent = t; sheet.appendChild(a); });
+  bar.querySelector('button').addEventListener('click', () => menu.classList.toggle('open'));
+  menu.addEventListener('click', (e) => { if (e.target === menu || e.target.closest('a')) menu.classList.remove('open'); });
+
+  function show() {
+    const id = decodeURIComponent(location.hash.slice(1)) || 'home';
+    const m = id.match(/^ch(\d+)(-\d+)?$/);
+    const i = m ? Math.min(+m[1], total) : 0;
+    secs.forEach((s, k) => s.classList.toggle('on', k === i));
+    sheet.querySelectorAll('a').forEach((a, k) => a.classList.toggle('on', k === i));
+    where.textContent = i ? i + L.sep + titles[i] : docTitle;
+    count.textContent = i ? L.count.replace('{i}', i).replace('{n}', total) : '';
+    prog.style.width = (100 * i / total) + '%';
+    const target = m && m[2] ? document.getElementById(id) : null;
+    const go = () => { if (target) target.scrollIntoView(); else scrollTo(0, 0); };
+    go(); setTimeout(go, 60);          // 瀏覽器自己捲到錨點之後再捲一次，章名才不會被導覽列蓋住
+  }
+  addEventListener('hashchange', show); show();
+})();
+</script><style>
+/* 網站的外殼：和首頁同一份清單、同樣的字型與底色 */
+body.web { background: #fff; font-family: system-ui, "Segoe UI", "Noto Sans", "Leelawadee UI", "Noto Sans Thai", "Noto Sans Lao", "Khmer UI", "Noto Sans Khmer", "Myanmar Text", "Noto Sans Myanmar", sans-serif; }
+#bar .in { max-width: none; }
+#bar .where a { color: #fff; text-decoration: none; }
+@media (max-width: 520px) { #bar .count { display: none; } }
+#menu .sheet { display: flex; flex-direction: column; width: min(86vw, 360px); }
+#menu .sheet > * { flex: none; order: 2; }
+#menu .sheet > .mt, #menu .sheet > .s1 { order: 1; }
+#menu .sheet > .s3 { order: 3; }
+#menu .grp { font-size: .8rem; color: var(--mute); padding: 14px 8px 4px; letter-spacing: .05em; }
+#menu a { padding: 11px 8px; font-size: 1.03rem; line-height: 1.4; }
+#menu a.sub { padding: 8px 8px 8px 48px; font-size: .97rem; color: var(--accent); }
+#menu a.sub::before { content: "\21B3"; color: var(--mute); margin-right: -4px; }
+#menu a.sub.cur { background: var(--accent-soft); font-weight: 700; }
+#menu .sheet > a:not(.site) { padding: 7px 8px 7px 62px; font-size: .95rem; gap: 10px; }      /* 說明書的章節 */
+#menu .sheet > a:not(.site) .n { width: 24px; height: 24px; font-size: .8rem; background: none; color: var(--mute); border: 1px solid var(--line); }
+@media (min-width: 1000px) {
+  html { font-size: 18px; }
+  #bar button { display: none !important; }
+  #bar .in { padding-left: 20px; }
+  #menu { display: block; inset: 57px auto 0 0; width: 300px; background: none; z-index: 5; border-right: 1px solid #d5dbe2; }
+  #menu .sheet { width: 100%; }
+  #out { max-width: 760px; margin-left: calc(300px + max(24px, (100vw - 300px - 760px) / 2)); margin-right: 24px; }
+}
+@media print { #menu { display: none !important; } #out { margin: 0 auto; } }
+</style>
+<script>
+(function () {
+  var PAGES = [["home", "Trang ch\u1ee7"], ["manual", "C\u00e1ch d\u00f9ng (s\u00e1ch h\u01b0\u1edbng d\u1eabn)"], ["who", "L\u00e0m sao \u0111\u1ec3 c\u00f3"], ["download", "Ph\u1ea7n m\u1ec1m b\u1ea3n Windows"], ["what", "\u0110\u00e2y l\u00e0 g\u00ec"], ["how", "Nguy\u00ean l\u00fd ho\u1ea1t \u0111\u1ed9ng v\u00e0 an to\u00e0n"], ["team", "D\u1ef1 \u00e1n v\u00e0 nh\u00f3m th\u1ef1c hi\u1ec7n"], ["status", "Hi\u1ec7n tr\u1ea1ng v\u00e0 tuy\u00ean b\u1ed1"], ["support", "T\u00e0i tr\u1ee3 v\u00e0 h\u1ee3p t\u00e1c"], ["contact", "Li\u00ean h\u1ec7"]], GROUPS = {"manual": "S\u1eed d\u1ee5ng", "what": "T\u00ecm hi\u1ec3u CRCL-Bell", "support": "H\u1ed7 tr\u1ee3 v\u00e0 li\u00ean h\u1ec7"}, HERE = "user-guide", T = {"site": "CRCL-Bell Chu\u00f4ng g\u1ecdi ng\u01b0\u1eddi \u0111i\u1ec1u khi\u1ec3n b\u1eb1ng m\u1eaft", "quick": "B\u1eaft \u0111\u1ea7u nhanh", "guide": "S\u1ed5 tay s\u1eed d\u1ee5ng \u0111\u01a1n gi\u1ea3n", "home": "../../?lang=vi#", "font": "system-ui, \"Segoe UI\", \"Noto Sans\", \"Leelawadee UI\", \"Noto Sans Thai\", \"Noto Sans Lao\", \"Khmer UI\", \"Noto Sans Khmer\", \"Myanmar Text\", \"Noto Sans Myanmar\", sans-serif"};
+  var menu = document.getElementById('menu'), sheet = menu.querySelector('.sheet'), btn = document.querySelector('#bar button');
+  var quick = document.body.classList.contains('quick');
+  function add(tag, cls, html, href) {
+    var e = document.createElement(tag); e.className = cls; e.innerHTML = html; if (href) e.href = href; sheet.appendChild(e); return e;
+  }
+  var mt = sheet.querySelector('.mt') || add('div', 'mt', '');
+  mt.textContent = T.site;
+  var slot = 's1';
+  PAGES.forEach(function (p, i) {
+    if (GROUPS[p[0]]) add('div', 'grp ' + slot, GROUPS[p[0]]);
+    add('a', 'site ' + slot + (i ? '' : ' home'), '<span class="n">' + (i || '\u2261') + '</span><span>' + p[1] + '</span>', T.home + p[0]);
+    if (p[0] === 'manual') {
+      add('a', 'site sub ' + slot + (HERE === 'quick-start' ? ' cur' : ''), T.quick, 'quick-start.html');
+      add('a', 'site sub ' + slot + (HERE === 'user-guide' ? ' cur' : ''), T.guide, 'user-guide.html');
+      slot = 's3';          /* 說明書自己的章節（order 2）排在這裡 */
+    }
+  });
+  if (quick) {              /* 快速開始原本沒有清單：把按鈕接上 */
+    btn.style.display = '';
+    btn.addEventListener('click', function () { menu.classList.toggle('open'); });
+    menu.addEventListener('click', function (e) { if (e.target === menu || e.target.closest('a')) menu.classList.remove('open'); });
+  }
+})();
+</script>
+</body></html>

@@ -1,0 +1,1546 @@
+<!doctype html><html lang="lo"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ກະດິ່ງເອີ້ນຄົນຄວບຄຸມດ້ວຍສາຍຕາ ຄູ່ມືການໃຊ້ແບບງ່າຍ</title>
+<style>
+body { font-family: system-ui, "Segoe UI", "Noto Sans", "Leelawadee UI", "Noto Sans Thai", "Noto Sans Lao", "Khmer UI", "Noto Sans Khmer", "Myanmar Text", "Noto Sans Myanmar", sans-serif; }
+table { border-collapse: collapse; width: 100%; } img { max-width: 100%; } code { font-family: Consolas, monospace; }
+/* 使用說明書的版面（make_pdf.py --manual／--quick 才會載入）。
+ * 依據：對照十二份居家產品的快速開始與手冊後整理的做法 ——
+ * 章節編號加目錄、每章換頁、警告放進有圖示的框、圖片固定寬度並綁在步驟旁、
+ * 粗體只留給步驟標題、表格只用在排除問題與規格。 */
+:root { --accent: #0b5cab; --accent-soft: #e8f1fb; --ink: #1a1a1a; --mute: #5b6470; --line: #c9d1da;
+        --warn: #b3261e; --warn-soft: #fdecea; --caution: #8a5a00; --caution-soft: #fff4d6; }
+html { font-size: 11pt; }
+body { color: var(--ink); line-height: 1.62; }
+h1 { font-size: 24pt; text-align: left; margin: 0 0 4pt; padding-bottom: 8pt; border-bottom: 3px solid var(--accent); letter-spacing: .02em; }
+h2 { font-size: 17pt; border: 0; padding: 0; margin: 0 0 12pt; break-before: page; break-after: avoid;
+     display: flex; align-items: center; gap: 9pt; }
+h2 .num { flex: none; min-width: 27pt; height: 27pt; border-radius: 6pt; background: var(--accent); color: #fff;
+          font-size: 15pt; display: inline-flex; align-items: center; justify-content: center; padding: 0 3pt; box-sizing: border-box; }
+h3 { font-size: 12.5pt; margin: 18pt 0 7pt; padding-left: 8pt; border-left: 4px solid var(--accent); line-height: 1.35; }
+h4 { font-size: 11pt; margin: 13pt 0 4pt; color: var(--accent); }
+p { margin: 6pt 0; }
+ul, ol { padding-left: 17pt; margin: 6pt 0; }
+li { margin: 3pt 0; }
+li > p { margin: 3pt 0; }
+strong { font-weight: 700; }
+a { color: var(--accent); }
+
+/* 目錄 */
+.toc { margin: 16pt 0 0; padding: 12pt 16pt; border: 1px solid var(--line); border-radius: 8pt; }
+.toc .toc-title { font-weight: 700; font-size: 12.5pt; margin-bottom: 6pt; }
+.toc ol { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 20pt; }
+.toc li { margin: 0; padding: 3.5pt 0; break-inside: avoid; display: flex; gap: 8pt; align-items: baseline; }
+.toc li .n { flex: none; width: 17pt; height: 17pt; border-radius: 4pt; background: var(--accent); color: #fff; font-size: 9.5pt;
+             display: inline-flex; align-items: center; justify-content: center; }
+.toc li a { color: var(--ink); }
+
+/* 三種提示框：警告（可能叫不到人或受傷）、注意（可能弄壞機器或不舒服）、提示 */
+blockquote { margin: 10pt 0; padding: 8pt 12pt 8pt 40pt; border: 0; border-radius: 7pt; background: var(--accent-soft);
+             position: relative; break-inside: avoid; color: var(--ink); }
+blockquote::before { content: "i"; position: absolute; left: 11pt; top: 9pt; width: 19pt; height: 19pt; border-radius: 50%;
+                     background: var(--accent); color: #fff; font-weight: 700; font-size: 12pt; line-height: 19pt; text-align: center;
+                     font-family: Georgia, "Times New Roman", serif; }
+blockquote.warn { background: var(--warn-soft); }
+blockquote.warn::before { content: "!"; background: var(--warn); font-family: inherit; }
+blockquote.caution { background: var(--caution-soft); }
+blockquote.caution::before { content: "!"; background: var(--caution); font-family: inherit; }
+blockquote .tag { font-weight: 700; margin-right: 2pt; }
+blockquote.warn .tag { color: var(--warn); }
+blockquote.caution .tag { color: var(--caution); }
+blockquote.note .tag { color: var(--accent); }
+blockquote p { margin: 2pt 0; }
+blockquote ul { margin: 3pt 0; padding-left: 14pt; }
+blockquote.long { break-inside: auto; }
+
+/* 圖：固定寬度、有圖說；步驟裡的圖靠右，文字在左 */
+figure { margin: 9pt auto; text-align: center; break-inside: avoid; }
+figure img { display: block; margin: 0 auto; border: 1px solid var(--line); border-radius: 5pt; }
+figure.screen img { width: 66mm; }
+figure.photo img { width: 64mm; }
+figure.wide img { width: 120mm; }
+figcaption { font-size: 8.8pt; color: var(--mute); margin-top: 3pt; line-height: 1.4; }
+li.haspic > .row { display: grid; grid-template-columns: 1fr auto; column-gap: 12pt; align-items: start; }
+li.haspic .txt > :first-child { margin-top: 0; }
+li .pics figure { margin: 2pt 0 6pt; }
+li .pics figure img { width: 58mm; }
+li .pics figcaption { max-width: 58mm; }
+
+/* 步驟：大號的數字當錨點 */
+ol.steps { list-style: none; padding: 0; counter-reset: step; }
+ol.steps > li { counter-increment: step; position: relative; padding: 7pt 0 7pt 34pt; margin: 0; border-top: 1px solid var(--line);
+                break-inside: avoid; }
+ol.steps > li:first-child { border-top: 0; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 6pt; width: 24pt; height: 24pt; border-radius: 50%;
+                        background: var(--accent); color: #fff; font-weight: 700; font-size: 13pt; line-height: 24pt; text-align: center; }
+ol.steps > li.long { break-inside: auto; }
+
+/* 表格：只留橫線 */
+table { font-size: 9.6pt; line-height: 1.5; margin: 8pt 0 12pt; border-top: 2px solid var(--accent); }
+th, td { border: 0; border-bottom: 1px solid var(--line); padding: 5pt 7pt; }
+th { background: var(--accent-soft); text-align: left; color: var(--ink); }
+table.kv th { display: none; }
+table.kv td:first-child { font-weight: 700; width: 30%; background: #f6f8fa; }
+
+/* 燈號的色點 */
+.dot { display: inline-block; width: 9pt; height: 9pt; border-radius: 50%; vertical-align: -1pt; margin-right: 3pt; border: 1px solid rgba(0,0,0,.25); }
+.dot.g { background: #2faa4f; } .dot.r { background: #d93025; } .dot.y { background: #f2b600; } .dot.w { background: #fff; }
+.dot.k { background: #222; } .dot.b { background: #3b6fe0; }
+.key { display: inline-block; padding: 0 5pt; border: 1px solid #8b95a1; border-radius: 4pt; background: #f3f5f7; font-size: .93em; white-space: nowrap; }
+.pagebreak { break-before: page; height: 0; }
+.lead { font-size: 12pt; color: var(--mute); margin: 6pt 0 0; }
+.stamp { font-size: 9pt; color: var(--mute); margin-top: 14pt; }
+
+/* ---------- 快速開始：一張紙的正反兩面 ---------- */
+body.quick h1 { font-size: 22pt; margin-bottom: 2pt; }
+body.quick h2 { break-before: auto; font-size: 14pt; margin: 12pt 0 6pt; padding-left: 8pt; border-left: 5px solid var(--accent); display: block; }
+body.quick { line-height: 1.55; }
+body.quick ol.steps > li { padding: 2.5pt 0 2.5pt 40pt; }
+body.quick ol.steps > li::before { width: 30pt; height: 30pt; line-height: 30pt; font-size: 17pt; top: 7pt; }
+body.quick ol.steps > li .txt { font-size: 12pt; align-self: center; }
+body.quick li .pics figure { margin: 0; }
+body.quick li .pics figure img { width: 36mm; height: 22mm; object-fit: cover; }
+body.quick li .pics figcaption { display: none; }
+body.quick .box { display: grid; grid-template-columns: 50mm 1fr; gap: 12pt; align-items: center; margin: 6pt 0 2pt; }
+body.quick .box figure { margin: 0; }
+body.quick .box figure img { width: 50mm; }
+body.quick .box figure figcaption { display: none; }
+body.quick .box ol { margin: 0; columns: 2; column-gap: 14pt; font-size: 11pt; }
+body.quick table { font-size: 10.3pt; }
+body.quick blockquote { font-size: 11pt; }
+body.quick .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8pt; margin: 6pt 0; }
+body.quick .three > div { border: 1px solid var(--line); border-radius: 7pt; padding: 8pt 9pt; font-size: 10.5pt; line-height: 1.5; }
+body.quick .three b { display: block; color: var(--accent); font-size: 12pt; margin-bottom: 2pt; }
+body.quick .help { margin-top: 10pt; border: 2px solid var(--accent); border-radius: 8pt; padding: 9pt 12pt; display: grid;
+                   grid-template-columns: 1fr 1fr; gap: 6pt 16pt; font-size: 11pt; }
+body.quick .help .line { border-bottom: 1px solid var(--mute); min-height: 20pt; }
+body.quick .help .full { grid-column: 1 / -1; }
+/* 手機版（make_pdf.py --mobile，和 --manual 或 --quick 一起用）。
+ * 內容與 A4 版是同一份 Markdown，只換排版：頁面是手機螢幕的比例、單欄、字放大、
+ * 圖和步驟上下疊、表格拆成一張一張的卡片，不用放大縮小就能讀。 */
+
+html { font-size: 11.5pt; }
+body { line-height: 1.6; }
+h1 { font-size: 19pt; }
+h2 { font-size: 15.5pt; margin-bottom: 9pt; }
+h2 .num { min-width: 24pt; height: 24pt; font-size: 13.5pt; }
+h3 { font-size: 12.5pt; margin: 14pt 0 6pt; }
+h4 { font-size: 11.5pt; }
+.lead { font-size: 11.5pt; }
+.toc { padding: 9pt 11pt; }
+.toc ol { columns: 1; }
+.toc li { padding: 5pt 0; font-size: 12pt; }
+blockquote { padding: 7pt 9pt 7pt 33pt; }
+blockquote::before { left: 8pt; top: 8pt; width: 17pt; height: 17pt; line-height: 17pt; font-size: 11pt; }
+
+/* 圖：佔滿寬度；步驟裡的圖放到文字下面 */
+figure.screen img, figure.photo img, figure.wide img { width: 100%; max-width: 78mm; }
+li.haspic > .row { display: block; }
+li .pics figure { margin: 6pt 0 4pt; }
+li .pics figure img { width: 100%; max-width: 78mm; }
+li .pics figcaption { max-width: none; }
+ol.steps > li { padding: 8pt 0 8pt 30pt; break-inside: avoid; }
+ol.steps > li.long { break-inside: auto; }
+ol.steps > li::before { width: 22pt; height: 22pt; line-height: 22pt; font-size: 12pt; top: 8pt; }
+figure { break-inside: avoid; }
+
+/* 表格拆成卡片：每一列一張，欄名寫在每一格前面 */
+table, thead, tbody, tr, th, td { display: block; }
+table { border-top: 0; font-size: 10.8pt; margin: 6pt 0 10pt; }
+thead { display: none; }
+tr { border: 1px solid var(--line); border-radius: 6pt; padding: 5pt 8pt; margin: 0 0 6pt; break-inside: avoid; }
+td { border: 0; padding: 2pt 0; }
+td:empty { display: none; }
+td[data-label]::before { content: attr(data-label); display: block; font-size: 8.6pt; color: var(--mute); line-height: 1.3; }
+td:first-child { font-weight: 700; }
+table.kv td:first-child { width: auto; background: none; }
+th:first-child, td:first-child { min-width: 0; }
+
+/* 快速開始 */
+body.quick h1 { font-size: 19pt; }
+body.quick h2 { font-size: 13.5pt; }
+body.quick .box { display: block; }
+body.quick .box figure img { width: 100%; max-width: 78mm; }
+body.quick .box ol { columns: 2; margin-top: 6pt; font-size: 11pt; }
+/* 快速開始的步驟：一頁一步 —— 大號碼、一張大圖、一句話（像組裝說明書那樣） */
+body.quick h2 { break-before: page; margin-top: 0; }
+body.quick h2:first-of-type { break-before: auto; margin-top: 12pt; }
+body.quick ol.steps { margin: 0; }
+body.quick ol.steps > li { break-before: page; break-inside: avoid; border: 0; padding: 46pt 0 0; }
+body.quick ol.steps > li:first-child { break-before: auto; padding-top: 50pt; }
+body.quick ol.steps > li::before { left: 0; top: 0; width: 38pt; height: 38pt; line-height: 38pt; font-size: 22pt; }
+body.quick ol.steps > li:first-child::before { top: 4pt; }
+body.quick li.haspic > .row { display: flex; flex-direction: column-reverse; }
+body.quick ol.steps > li .txt { font-size: 12pt; line-height: 1.55; margin-top: 10pt; }
+body.quick ol.steps > li .txt strong { display: block; font-size: 15pt; line-height: 1.4; margin-bottom: 4pt; }
+body.quick li .pics figure { margin: 0; }
+body.quick li .pics figure img { width: 100%; max-width: none; height: 58mm; object-fit: cover; border-radius: 8pt; }
+body.quick li .pics figcaption { display: none; }
+body.quick ol.steps + p { margin-top: 14pt; font-size: 12pt; }
+body.quick .three { display: block; }
+body.quick .three > div { margin-bottom: 6pt; }
+body.quick .help { display: block; }
+body.quick .help > div { margin-bottom: 8pt; }
+body.quick table { font-size: 10.8pt; }
+body.quick .pagebreak { display: none; }
+body.quick li.haspic > .row { align-items: stretch; }
+body.quick li .pics, body.quick li .pics figure, body.quick ol.steps > li .txt { width: 100%; text-align: left; }
+body.quick ol.steps > li .txt p { margin: 0; }
+/* 手機網頁版（make_pdf.py --web）。接在 manual.css、mobile.css 後面：沿用它們的
+ * 提示框、步驟、卡片式表格，換成螢幕用的尺寸，並加上固定在上面的導覽列。 */
+html { font-size: 17px; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #eef1f4; }
+#out { max-width: 640px; margin: 0 auto; background: #fff; min-height: 100vh; padding: 68px 18px 40px; box-sizing: border-box; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.35rem; margin: 6px 0 14px; }
+h2 .num { min-width: 34px; height: 34px; font-size: 1.15rem; border-radius: 8px; }
+h3 { font-size: 1.12rem; margin: 26px 0 10px; scroll-margin-top: 66px; }
+h4 { font-size: 1rem; }
+.lead { font-size: 1rem; }
+figure.screen img, figure.photo img, figure.wide img, li .pics figure img { width: 100%; max-width: 420px; height: auto; }
+figcaption { font-size: .8rem; }
+table { font-size: .95rem; }
+td[data-label]::before { font-size: .74rem; }
+tr { padding: 8px 12px; margin-bottom: 8px; border-radius: 10px; }
+blockquote { padding: 10px 12px 10px 44px; border-radius: 10px; }
+blockquote::before { left: 11px; top: 11px; width: 23px; height: 23px; line-height: 23px; font-size: 15px; }
+ol.steps > li { padding: 12px 0 12px 42px; }
+ol.steps > li::before { width: 30px; height: 30px; line-height: 30px; font-size: 1rem; top: 12px; }
+a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* 上面固定的導覽列 */
+#bar { position: fixed; top: 0; left: 0; right: 0; z-index: 20; background: var(--accent); color: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.25); }
+#bar .in { max-width: 640px; margin: 0 auto; display: flex; align-items: center; gap: 10px; height: 54px; padding: 0 10px; box-sizing: border-box; }
+#bar button { flex: none; width: 44px; height: 44px; border: 0; border-radius: 10px; background: rgba(255,255,255,.16); color: #fff; font-size: 22px; line-height: 1; }
+#bar .where { flex: 1; min-width: 0; font-weight: 700; font-size: 1.02rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#bar .count { flex: none; font-size: .82rem; opacity: .9; }
+#prog { height: 3px; background: rgba(255,255,255,.3); }
+#prog i { display: block; height: 3px; background: #fff; width: 0; transition: width .2s; }
+
+/* 章節清單 */
+#menu { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,.45); display: none; }
+#menu.open { display: block; }
+#menu .sheet { position: absolute; top: 0; bottom: 0; left: 0; width: min(86vw, 380px); background: #fff; overflow-y: auto; padding: 14px 12px 30px; box-sizing: border-box; }
+#menu .mt { font-weight: 700; font-size: 1.1rem; padding: 8px 8px 12px; }
+#menu a { display: flex; gap: 12px; align-items: center; padding: 13px 8px; border-radius: 10px; color: var(--ink); text-decoration: none; font-size: 1.05rem; }
+#menu a.on { background: var(--accent-soft); font-weight: 700; }
+#menu a .n { flex: none; width: 28px; height: 28px; border-radius: 7px; background: var(--accent); color: #fff; font-size: .9rem; display: inline-flex; align-items: center; justify-content: center; }
+#menu a.home .n { background: var(--mute); }
+
+/* 一次只看一章 */
+section { display: none; scroll-margin-top: 70px; }
+section.on { display: block; }
+.toc { border-radius: 12px; padding: 12px 10px; }
+.toc li { padding: 0; }
+.toc li a { display: block; padding: 11px 0; flex: 1; text-decoration: none; font-size: 1.05rem; }
+.toc li .n { width: 26px; height: 26px; font-size: .85rem; align-self: center; }
+.subs { margin: 0 0 16px; padding: 10px 12px; background: #f6f8fa; border-radius: 10px; font-size: .93rem; }
+.subs b { display: block; font-size: .8rem; color: var(--mute); margin-bottom: 4px; }
+.subs a { display: block; padding: 6px 0; color: var(--accent); text-decoration: none; }
+.pager { display: flex; gap: 10px; margin-top: 34px; }
+.pager a { flex: 1; display: block; padding: 13px 12px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink); font-size: .95rem; line-height: 1.35; }
+.pager a small { display: block; color: var(--mute); font-size: .76rem; }
+.pager a.next { text-align: right; background: var(--accent); border-color: var(--accent); color: #fff; }
+.pager a.next small { color: rgba(255,255,255,.85); }
+.pager a.off { visibility: hidden; }
+
+/* 快速開始：一頁捲到底，每一步一張卡片 */
+body.quick #out { padding-top: 66px; }
+body.quick h2 { font-size: 1.2rem; margin: 30px 0 10px; }
+body.quick ol.steps > li, body.quick ol.steps > li:first-child { padding: 58px 14px 16px; margin: 0 0 14px; border: 1px solid var(--line); border-radius: 14px; }
+body.quick ol.steps > li::before, body.quick ol.steps > li:first-child::before { left: 14px; top: 12px; width: 38px; height: 38px; line-height: 38px; font-size: 1.3rem; }
+body.quick li .pics figure img { height: auto; max-height: 300px; object-fit: cover; max-width: none; }
+body.quick ol.steps > li .txt { font-size: 1rem; }
+body.quick ol.steps > li .txt strong { font-size: 1.15rem; }
+body.quick .box figure img { max-width: none; }
+body.quick .help .line { min-height: 28px; }
+
+</style></head><body class="web"><div id="bar"><div class="in"><button aria-label="ລາຍການບົດ">&#9776;</button><div class="where"></div><div class="count"></div></div><div id="prog"><i></i></div></div><div id="menu"><div class="sheet"></div></div>
+<div id="out"><h1 id="ກະດິ່ງເອີ້ນຄົນຄວບຄຸມດ້ວຍສາຍຕາ-ຄູ່ມືການໃຊ້ແບບງ່າຍ">ກະດິ່ງເອີ້ນຄົນຄວບຄຸມດ້ວຍສາຍຕາ ຄູ່ມືການໃຊ້ແບບງ່າຍ</h1>
+<p class="lead">ສຳລັບຄອບຄົວ ແລະ ຜູ້ດູແລໃຊ້ເປີດຄົ້ນເບິ່ງ. ຖ້າໃຊ້ຄັ້ງທຳອິດ ກະລຸນາອ່ານແຜ່ນ "ເລີ່ມຕົ້ນດ່ວນ" ອີກແຜ່ນໜຶ່ງກ່ອນ ເຮັດຕາມ 7 ຂັ້ນຕອນໃນນັ້ນກໍໃຊ້ໄດ້ແລ້ວ.</p>
+
+<blockquote class="note">
+<p><strong class="tag">ຄຳແນະນຳ</strong> ຄູ່ມືເຫຼັ້ມນີ້ບໍ່ຈຳເປັນຕ້ອງອ່ານຕັ້ງແຕ່ຕົ້ນຈົນຈົບ. ຢາກເຮັດຫຍັງ ກໍເປີດໄປບົດນັ້ນໄດ້ເລີຍ. "ເລີ່ມຕົ້ນດ່ວນ" ສະບັບເອເລັກໂຕຣນິກຢູ່ບ່ອນນີ້: <a href="quick-start.html">ເລີ່ມຕົ້ນດ່ວນ</a>.</p>
+</blockquote>
+<div class="toc"><div class="toc-title">ສາລະບານ</div><ol><li><span class="n">1</span><a href="#ຮູ້ຈັກເຄື່ອງ">ຮູ້ຈັກເຄື່ອງ</a></li><li><span class="n">2</span><a href="#ຂໍ້ຄວນລະວັງດ້ານຄວາມປອດໄພ">ຂໍ້ຄວນລະວັງດ້ານຄວາມປອດໄພ</a></li><li><span class="n">3</span><a href="#ການຕິດຕັ້ງຄັ້ງທຳອິດ">ການຕິດຕັ້ງຄັ້ງທຳອິດ</a></li><li><span class="n">4</span><a href="#ການໃຊ້ປະຈຳວັນ">ການໃຊ້ປະຈຳວັນ</a></li><li><span class="n">5</span><a href="#ເລືອກວິທີເອີ້ນຄົນ">ເລືອກວິທີເອີ້ນຄົນ</a></li><li><span class="n">6</span><a href="#ຕັ້ງຄ່າລຳໂພງ">ຕັ້ງຄ່າລຳໂພງ</a></li><li><span class="n">7</span><a href="#ການຕັ້ງຄ່າອື່ນໆ">ການຕັ້ງຄ່າອື່ນໆ</a></li><li><span class="n">8</span><a href="#ເຊື່ອມຕໍ່ເຄືອຂ່າຍ-ແລະ-ໂທລະສັບ">ເຊື່ອມຕໍ່ເຄືອຂ່າຍ ແລະ ໂທລະສັບ</a></li><li><span class="n">9</span><a href="#ການດູແລຮັກສາເຄື່ອງ">ການດູແລຮັກສາເຄື່ອງ</a></li><li><span class="n">10</span><a href="#ເມື່ອມີບັນຫາ">ເມື່ອມີບັນຫາ</a></li><li><span class="n">11</span><a href="#ຂໍ້ມູນຈຳເພາະ">ຂໍ້ມູນຈຳເພາະ</a></li><li><span class="n">12</span><a href="#ການສ້ອມແປງ-ແລະ-ການຕິດຕໍ່">ການສ້ອມແປງ ແລະ ການຕິດຕໍ່</a></li></ol></div><h2 id="ຮູ້ຈັກເຄື່ອງ"><span class="num">1</span><span>ຮູ້ຈັກເຄື່ອງ</span></h2>
+<h3 id="ໃນກ່ອງມີຫຍັງແດ່">ໃນກ່ອງມີຫຍັງແດ່</h3>
+<figure class="photo"><img src="../img/rpi4_user_guide/parts_labeled.jpg" alt="ສິ່ງຂອງໃນກ່ອງ. ຕົວເລກກົງກັບຄຳອະທິບາຍຂ້າງລຸ່ມ"><figcaption>ສິ່ງຂອງໃນກ່ອງ. ຕົວເລກກົງກັບຄຳອະທິບາຍຂ້າງລຸ່ມ</figcaption></figure>
+<ol class="steps">
+<li><strong>ເຊັນເຊີ.</strong> ແຜ່ນສີຂາວທີ່ມີໄຟດວງນ້ອຍຢູ່ສາມມຸມ ມຸມລະຊຸດ. ຫັນໃສ່ໃບໜ້າຂອງຄົນເຈັບ ເພື່ອເບິ່ງຕາຂອງຄົນເຈັບ.</li>
+<li><strong>ຂາຕັ້ງ.</strong> ແຂນສີດຳທີ່ມີຂໍ້ຕໍ່ ຕິດຢູ່ກັບເຊັນເຊີ ປາຍມີຕົວໜີບ ໃຊ້ໜີບໃສ່ຂອບຕຽງ ຫຼື ຂອບໂຕະ.</li>
+<li><strong>ສາຍ USB ສອງເສັ້ນ</strong> ແຕ່ລະເສັ້ນຍາວປະມານ 3 ແມັດ ອອກມາຈາກເຊັນເຊີ ແລະ ຕໍ່ໃສ່ເຄື່ອງຫຼັກ. ສາຍຍາວພໍ ຈຶ່ງວາງເຄື່ອງຫຼັກໄວ້ບ່ອນທີ່ທ່ານເບິ່ງ ແລະ ກົດໄດ້ສະດວກ.</li>
+<li><strong>ເຄື່ອງຫຼັກ.</strong> ກ່ອງນ້ອຍສີດຳ ດ້ານໜ້າເປັນຈໍສຳຜັດ ໃຊ້ເບິ່ງສະຖານະ ແລະ ສັ່ງງານ.</li>
+<li><strong>ໝໍ້ແປງໄຟ.</strong> ກ້ອນສີ່ຫຼ່ຽມສີຂາວກັບສາຍສີຂາວ. ສຽບແລ້ວເຄື່ອງກໍເປີດ ຖອດອອກເຄື່ອງກໍປິດ.</li>
+<li><strong>ລຳໂພງ</strong> (ກະລຸນາກຽມເອງ ບໍ່ມີໃນຮູບ). ໃຊ້ສົ່ງສຽງກະດິ່ງ. ລຳໂພງແບບສາຍໃຫ້ສຽບໃສ່ຊ່ອງສຽບມົນຂອງເຄື່ອງຫຼັກ ຫຼື ຈະໃຊ້ລຳໂພງບລູທູດກໍໄດ້.</li>
+</ol>
+<p>ເມື່ອເປີດກ່ອງ ກະລຸນາກວດນັບ: ເຊັນເຊີທີ່ຕິດກັບຂາຕັ້ງ ແລະ ສາຍ USB ສອງເສັ້ນ 1 ຊຸດ, ເຄື່ອງຫຼັກ 1 ເຄື່ອງ, ໝໍ້ແປງໄຟ 1 ອັນ, ຄູ່ມືເຫຼັ້ມນີ້ ແລະ "ເລີ່ມຕົ້ນດ່ວນ". ລຳໂພງບໍ່ໄດ້ແຖມມາ ກະລຸນາກຽມເອງໜຶ່ງໜ່ວຍ: ລຳໂພງແບບສາຍທີ່ມີຫົວສຽບ 3.5 mm ຫຼື ລຳໂພງບລູທູດ. ຖ້າມີຂອງຂາດ ຫຼື ເສຍຫາຍ ກະລຸນາຕິດຕໍ່ຊ່າງສ້ອມແປງກ່ອນ ຢ່າເພິ່ງໃຊ້.</p>
+<blockquote class="caution">
+<p><strong class="tag">ຂໍ້ຄວນລະວັງ</strong> ເຊັນເຊີ, ຂາຕັ້ງ ແລະ ສາຍ USB ສອງເສັ້ນ ຖືກປະກອບໄວ້ແລ້ວຕັ້ງແຕ່ອອກຈາກໂຮງງານ ບໍ່ຕ້ອງປະກອບເອງ ແລະ ກະລຸນາຢ່າແກະອອກ.</p>
+</blockquote>
+<h3 id="ເທິງເຊັນເຊີມີຫຍັງແດ່">ເທິງເຊັນເຊີມີຫຍັງແດ່</h3>
+<ul>
+<li>ຮູມົນຢູ່ກາງແມ່ນກ້ອງ.</li>
+<li>ສາມມຸມແມ່ນໄຟດວງນ້ອຍທີ່ຄົນເຈັບຕ້ອງເບິ່ງ. ແຕ່ລະມຸມມີໄຟສອງຊະນິດ: ຊະນິດໜຶ່ງແມ່ນໄຟອິນຟາເຣດ ເຊິ່ງຕິດຢູ່ຕະຫຼອດ ຕາເຫັນພຽງຈຸດແດງອ່ອນໆ; ອີກຊະນິດໜຶ່ງແມ່ນໄຟບອກສັນຍານທີ່ຕາເບິ່ງເຫັນໄດ້ ປົກກະຕິບໍ່ຕິດ ເມື່ອເຄື່ອງຈັບໄດ້ວ່າຄົນເຈັບເບິ່ງມຸມນີ້ແລ້ວ ມັນຈະກະພິບສອງເທື່ອ.</li>
+<li>ຊ່ອງສີດຳນ້ອຍໆຢູ່ຂ້າງລຸ່ມແມ່ນຈໍນ້ອຍ ຈະສະແດງວ່າຄົນເຈັບເບິ່ງໄປຮອດຂັ້ນຕອນທີເທົ່າໃດແລ້ວ.</li>
+</ul>
+<h3 id="ສອງເລື່ອງທີ່ຄວນຮູ້ກ່ອນ">ສອງເລື່ອງທີ່ຄວນຮູ້ກ່ອນ</h3>
+<ul>
+<li>"ຕິດຕາມ" (Monitoring) ໝາຍຄວາມວ່າ: ເຄື່ອງກຳລັງເບິ່ງຕາຂອງຄົນເຈັບຢູ່ ຄົນເຈັບສາມາດເອີ້ນຄົນໄດ້.</li>
+<li>ຈໍສຳຜັດຂອງເຄື່ອງຫຼັກຕ້ອງໃຊ້ເລັບມື (ຫຼື ປາກກາສຳຜັດ) ກົດແຮງໆ ຖ້າແຕະຄ່ອຍໆອາດບໍ່ມີປະຕິກິລິຍາ.</li>
+</ul>
+<h2 id="ຂໍ້ຄວນລະວັງດ້ານຄວາມປອດໄພ"><span class="num">2</span><span>ຂໍ້ຄວນລະວັງດ້ານຄວາມປອດໄພ</span></h2>
+<h3 id="ຄຳເຕືອນ">ຄຳເຕືອນ</h3>
+<blockquote class="warn">
+<p><strong class="tag">ຄຳເຕືອນ</strong> ຖ້າບໍ່ເຮັດຕາມພາກນີ້ ອາດເຮັດໃຫ້ຄົນເຈັບເອີ້ນຄົນບໍ່ໄດ້ ຫຼື ເຮັດໃຫ້ຄົນບາດເຈັບ.</p>
+</blockquote>
+<ul>
+<li><strong>ເຄື່ອງນີ້ບໍ່ສາມາດແທນການເຝົ້າເບິ່ງແຍງຂອງຄົນໄດ້.</strong> ມັນເປັນວິທີເອີ້ນຄົນເພີ່ມອີກວິທີໜຶ່ງ ບໍ່ແມ່ນອຸປະກອນຊ່ວຍຊີວິດ ແລະ ບໍ່ແມ່ນອຸປະກອນກູ້ໄພສຸກເສີນ. ການໄປເບິ່ງຄົນເຈັບເປັນປະຈຳຍັງຕ້ອງເຮັດຄືເກົ່າ ແລະ ກະລຸນາກຽມວິທີເອີ້ນຄົນອີກວິທີໜຶ່ງໄວ້ໃຫ້ຄົນເຈັບນຳ.</li>
+<li><strong>ໃນກໍລະນີຕໍ່ໄປນີ້ ກະດິ່ງຈະບໍ່ດັງ ແລະ ເຄື່ອງກໍອາດບໍ່ເຕືອນທ່ານ:</strong> ໄຟດັບ ຫຼື ສາຍໄຟຖືກຖອດອອກ, ລຳໂພງບໍ່ໄດ້ເປີດ ຫຼື ໄຟໝົດ ຫຼື ສຽງຄ່ອຍເກີນໄປ, ມີຄົນກົດ "STOP MONITORING" (ຢຸດຕິດຕາມ) ແລ້ວລືມກົດກັບຄືນ, ເຊັນເຊີຖືກຕຳຈົນງ່ຽງ ຫຼື ຄົນເຈັບຍ້າຍທ່າແລ້ວຕາບໍ່ຢູ່ໃນພາບ, ມີສິ່ງຂອງບັງລະຫວ່າງເຊັນເຊີກັບໃບໜ້າ, ສາຍ USB ຫຼົມ.</li>
+<li><strong>ເຄື່ອງບໍ່ມີແບັດເຕີຣີ.</strong> ເວລາໄຟດັບ ເຄື່ອງຈະບໍ່ເຮັດວຽກເລີຍ. ເມື່ອໄຟມາ ເຄື່ອງຈະເປີດເອງ ແລະ ກັບມາຕິດຕາມພາຍຫຼັງປະມານ 1 ນາທີ. ກະລຸນາກວດໃຫ້ແນ່ໃຈວ່າໜ້າຈໍຫຼັກຂຽນວ່າ "Monitoring" (ກຳລັງຕິດຕາມ) ແລ້ວໃຫ້ຄົນເຈັບລອງເອີ້ນໜຶ່ງເທື່ອ. ກະລຸນາຢ່າສຽບໝໍ້ແປງໄຟໃສ່ປລັກພ່ວງທີ່ມີສະວິດ ເຊິ່ງອາດຖືກປິດໂດຍບໍ່ຕັ້ງໃຈ.</li>
+<li><strong>ເຊັນເຊີຢູ່ຕໍ່ໜ້າໃບໜ້າຂອງຄົນເຈັບ ຕ້ອງໜີບໃຫ້ແໜ້ນ ແລະ ລັອກໃຫ້ແໜ້ນສະເໝີ.</strong> ໜີບແລ້ວໃຫ້ໃຊ້ມືດຶງເຊັນເຊີ ແລະ ຂາຕັ້ງຄ່ອຍໆ ເພື່ອໃຫ້ແນ່ໃຈວ່າບໍ່ຫຼຸດ, ບໍ່ຫ້ອຍລົງ ຫຼື ບໍ່ຕົກໃສ່ຕົວຄົນເຈັບ. ຢ່າໜີບຕົວໜີບໃສ່ບ່ອນທີ່ສັ່ນ ຫຼື ຂຶ້ນລົງໄດ້ (ຕົວຢ່າງ ຮາວຕຽງທີ່ເຄື່ອນໄດ້). ຖ້າຈຳເປັນຕ້ອງໜີບຢູ່ບ່ອນນັ້ນ ທຸກເທື່ອຫຼັງຈາກປັບຕຽງ ຕ້ອງກວດຄືນໃໝ່.</li>
+<li><strong>ລະຫວ່າງເຊັນເຊີກັບໃບໜ້າຂອງຄົນເຈັບ ຕ້ອງບໍ່ມີສິ່ງໃດບັງເລີຍ.</strong> ແສງອິນຟາເຣດຕ້ອງສ່ອງຮອດຕາ ເຄື່ອງຈຶ່ງຈັບໄດ້. ຖ້າຜ້າຫົ່ມດຶງຂຶ້ນສູງເກີນໄປ ຫຼື ມີຜ້າເຊັດໂຕ, ໝອນ, ຮາວຕຽງ, ທໍ່ເຄື່ອງຊ່ວຍຫາຍໃຈ ບັງຢູ່ລະຫວ່າງກາງ ເຄື່ອງຈະຈັບບໍ່ໄດ້ ແລະ ຈະບໍ່ເຕືອນທ່ານ. ຫຼັງຈາກຫົ່ມຜ້າ, ປິ່ນຕົວ ຫຼື ເຊັດໜ້າໃຫ້ຄົນເຈັບ ກະລຸນາເບິ່ງຄືນໜຶ່ງບາດ.</li>
+<li><strong>ຮັກສາໄລຍະຫ່າງລະຫວ່າງໃບໜ້າຂອງຄົນເຈັບກັບເຊັນເຊີໄວ້ທີ່ 40 ຫາ 60 ຊັງຕີແມັດ ຢ່າໃຫ້ໃກ້ກວ່າ 40 ຊັງຕີແມັດ.</strong> ໄຟດວງນ້ອຍປ່ອຍແສງອິນຟາເຣດໃກ້ ເຊິ່ງບໍ່ແຍງຕາ ຄົນຈຶ່ງບໍ່ຫຼົບໜີເອງ. ຕັ້ງແຕ່ 40 ຊັງຕີແມັດຂຶ້ນໄປ ຄົນເຈັບເບິ່ງໄຟດວງນ້ອຍເພື່ອເອີ້ນຄົນໄດ້; ໃກ້ກວ່າ 40 ຊັງຕີແມັດ ຍັງບໍ່ທັນໄດ້ຢືນຢັນວ່າປອດໄພ ການຈ້ອງເບິ່ງໂດຍກົງໃນໄລຍະໃກ້ເປັນເວລາດົນອາດທຳຮ້າຍຕາໄດ້. ຢ່າດຶງເຊັນເຊີເຂົ້າໃກ້ເພື່ອໃຫ້ເຄື່ອງຈັບໄດ້ງ່າຍຂຶ້ນ. ເວລາທ່ານປັບຂາຕັ້ງ ການເຂົ້າໃກ້ຊົ່ວຄາວບໍ່ເປັນຫຍັງ ແຕ່ຢ່າເອົາໜ້າເຂົ້າໄປໃກ້ແລ້ວຈ້ອງເບິ່ງໄຟດວງນ້ອຍ ແລະ ຢ່າໃຫ້ເດັກນ້ອຍເຮັດແບບນັ້ນ.</li>
+<li><strong>ຕ້ອງເກັບສາຍໃຫ້ຮຽບຮ້ອຍ.</strong> ສາຍ USB ແລະ ສາຍໄຟ ຢ່າໃຫ້ຜ່ານຄໍຂອງຄົນເຈັບ, ຜ່ານເທິງຕົວ ຫຼື ຂ້າງທໍ່ເຄື່ອງຊ່ວຍຫາຍໃຈ ແລະ ຢ່າໃຫ້ຂວາງທາງຍ່າງ ເພື່ອບໍ່ໃຫ້ສາຍພັນຄົນ ຫຼື ເຮັດໃຫ້ຄົນສະດຸດລົ້ມ.</li>
+<li><strong>ເວລາດູແລຄົນເຈັບ ຢ່າໃຫ້ເຄື່ອງຂວາງທາງ.</strong> ເມື່ອຕ້ອງຊ່ວຍຊີວິດສຸກເສີນ ຫຼື ຍ້າຍຄົນເຈັບ ໃຫ້ຍູ້ຂາຕັ້ງອອກ ຫຼື ຖອດອອກໄດ້ເລີຍ ບໍ່ຕ້ອງຫ່ວງເຄື່ອງ.</li>
+</ul>
+<h3 id="ຂໍ້ຄວນລະວັງ">ຂໍ້ຄວນລະວັງ</h3>
+<blockquote class="caution">
+<p><strong class="tag">ຂໍ້ຄວນລະວັງ</strong> ຖ້າບໍ່ເຮັດຕາມພາກນີ້ ອາດເຮັດໃຫ້ເຄື່ອງເສຍ ຫຼື ເຮັດໃຫ້ບໍ່ສະບາຍຕາ.</p>
+</blockquote>
+<ul>
+<li>ຖ້າຄົນເຈັບຕາແຫ້ງ, ຕາເມື່ອຍ ຫຼື ບໍ່ສະບາຍຕາ ໃຫ້ຢຸດໃຊ້ກ່ອນ ແລະ ແຈ້ງຊ່າງສ້ອມແປງກັບແພດພະຍາບານ.</li>
+<li>ຖ້າຄົນເຈັບມີປະຫວັດເປັນພະຍາດລົມບ້າໝູທີ່ໄວຕໍ່ແສງ ກະລຸນາຖາມແພດກ່ອນໃຊ້.</li>
+<li>ໃຊ້ສະເພາະໝໍ້ແປງໄຟທີ່ແຖມມາກັບເຄື່ອງເທົ່ານັ້ນ. ຢ່າແກະເຄື່ອງເອງ, ຢ່າດັດແປງ ຫຼື ເອົາສາຍໄປຕໍ່ໃສ່ອຸປະກອນອື່ນ.</li>
+<li>ເຄື່ອງ ແລະ ໝໍ້ແປງໄຟຢ້ານນ້ຳ ຢ່າວາງໄວ້ບ່ອນທີ່ອາດຖືກນ້ຳສາດ ຫຼື ຖືກນ້ຳຢອດໃສ່ ແລະ ຢ່າໃຊ້ມືປຽກສຽບ ຫຼື ຖອດໝໍ້ແປງໄຟ.</li>
+<li>ເຄື່ອງຈະຮ້ອນ ຕ້ອງວາງໄວ້ບ່ອນທີ່ອາກາດຖ່າຍເທໄດ້ ຢ່າເອົາຜ້າຫົ່ມ ຫຼື ເສື້ອຜ້າປົກໄວ້.</li>
+<li>ຢ່າໃຫ້ເດັກນ້ອຍ ແລະ ສັດລ້ຽງຫຼິ້ນສາຍ ແລະ ຂາຕັ້ງ.</li>
+</ul>
+<h2 id="ການຕິດຕັ້ງຄັ້ງທຳອິດ"><span class="num">3</span><span>ການຕິດຕັ້ງຄັ້ງທຳອິດ</span></h2>
+<p>ນີ້ແມ່ນສະບັບລະອຽດຂອງ "ເລີ່ມຕົ້ນດ່ວນ" ເພີ່ມການເລືອກວິທີເອີ້ນຄົນເຂົ້າມາ ລວມທັງໝົດ 8 ຂັ້ນຕອນ. ໃຫ້ເຮັດຕາມລຳດັບ.</p>
+<ol class="steps">
+<li class="haspic long"><div class="row"><div class="txt"><p><strong>ຍຶດຂາຕັ້ງໃຫ້ແໜ້ນ.</strong> ໃຊ້ຕົວໜີບຢູ່ປາຍຂາຕັ້ງໜີບໃສ່ຂອບຕຽງ ຫຼື ຂອບໂຕະ ໃຫ້ແໜ້ນ. ລູກບິດສີແດງເທິງຂາຕັ້ງໃຊ້ລັອກຂໍ້ຕໍ່: ຄາຍອອກເພື່ອປັບມຸມ ປັບແລ້ວໃຫ້ລັອກຄືນໃຫ້ແໜ້ນ.</p>
+<p>ວາງເຊັນເຊີໄວ້ຕໍ່ໜ້າຕາຂອງຄົນເຈັບ ຫ່າງ 40 ຫາ 60 ຊັງຕີແມັດ ຫັນໜ້າກົງໃສ່ໃບໜ້າ ຢ່າໃຫ້ໃກ້ກວ່າ 40 ຊັງຕີແມັດ. 40 ຫາ 60 ຊັງຕີແມັດ ຍາວປະມານແຂນທ່ອນລຸ່ມບວກຝາມືຂອງຜູ້ໃຫຍ່ ທ່ານສາມາດໃຊ້ໄມ້ບັນທັດວັດເບິ່ງໜຶ່ງເທື່ອ.</p>
+<p>ລະຫວ່າງເຊັນເຊີກັບໃບໜ້າຂອງຄົນເຈັບ ຕ້ອງບໍ່ມີສິ່ງຂອງບັງ. ຜ້າຫົ່ມ, ໝອນ, ຜ້າເຊັດໂຕ, ຮາວຕຽງ, ທໍ່ເຄື່ອງຊ່ວຍຫາຍໃຈ, ຕຸກກະຕາ, ຜົມທີ່ຫ້ອຍລົງມາ ລ້ວນແຕ່ນັບວ່າບັງ.</p>
+<p>ກວດໃຫ້ແນ່ໃຈວ່າເຊັນເຊີຈະບໍ່ຕົກໃສ່ຕົວຄົນເຈັບ ແລະ ສາຍຈະບໍ່ເຮັດໃຫ້ຄົນສະດຸດ.</p>
+
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_setup.jpg" alt="ລັກສະນະເມື່ອຕິດຕັ້ງແລ້ວ"><figcaption>ລັກສະນະເມື່ອຕິດຕັ້ງແລ້ວ</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p><strong>ສຽບສາຍ USB ທັງສອງເສັ້ນຂອງເຊັນເຊີໃສ່ເຄື່ອງຫຼັກ.</strong> ດ້ານຂ້າງຂອງເຄື່ອງຫຼັກມີຊ່ອງສຽບ USB ສີ່ຊ່ອງ ສຽບສອງຊ່ອງໃດກໍໄດ້.</p>
+<p>ເຄື່ອງຫຼັກວາງໄວ້ເທິງໂຕະໄດ້. ສາຍ USB ຍາວ 3 ແມັດ ໃຫ້ວາງໄວ້ບ່ອນທີ່ຜູ້ດູແລເບິ່ງ ແລະ ກົດໄດ້ສະດວກ ແລະ ບໍ່ຖືກຕຳຕົກ ກໍພໍແລ້ວ ບໍ່ຕ້ອງວາງໄວ້ເທິງຕຽງ.</p>
+
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_usb.jpg" alt="ຊ່ອງສຽບ USB"><figcaption>ຊ່ອງສຽບ USB</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p><strong>ສຽບໝໍ້ແປງໄຟ.</strong> ສາຍໄຟສີຂາວໃຫ້ສຽບໃສ່ຊ່ອງທີ່ຢູ່ແຄມສຸດຂອງເຄື່ອງຫຼັກ (ຊ່ອງສຽບມົນທີ່ຢູ່ຂ້າງໆແມ່ນສຳລັບຕໍ່ລຳໂພງແບບສາຍ). ລໍຖ້າປະມານ 1 ນາທີ ໜ້າຈໍຫຼັກຈະປາກົດຂຶ້ນ.</p>
+
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_power.jpg" alt="ສາຍໄຟສຽບໃສ່ຊ່ອງແຄມສຸດ ຊ່ອງສຽບມົນແມ່ນຂອງລຳໂພງ"><figcaption>ສາຍໄຟສຽບໃສ່ຊ່ອງແຄມສຸດ ຊ່ອງສຽບມົນແມ່ນຂອງລຳໂພງ</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p><strong>ເບິ່ງໜ້າຈໍຫຼັກ.</strong> ຖ້າຕໍ່ໜ້າ "Camera" (ກ້ອງ) ແລະ "Control box" (ກ່ອງຄວບຄຸມ) ເປັນໄຟຂຽວທັງສອງ ແລະ ຢູ່ກາງຂຽນວ່າ "Monitoring" (ກຳລັງຕິດຕາມ) ກໍແມ່ນປົກກະຕິ. "Control box" ໝາຍເຖິງໄຟດວງນ້ອຍ ແລະ ຈໍນ້ອຍທີ່ຢູ່ເທິງເຊັນເຊີ.</p>
+<p>ຖ້າບໍ່ແມ່ນໄຟຂຽວ ຫຼື ບໍ່ຂຶ້ນ "Monitoring": ໃຫ້ເບິ່ງ ບົດທີ 4 "ການໃຊ້ປະຈຳວັນ" ຫົວຂໍ້ "ໜ້າຈໍ ແລະ ໄຟສັນຍານໝາຍຄວາມວ່າແນວໃດ".</p>
+
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_main.jpg" alt="ໜ້າຈໍຫຼັກຂອງເຄື່ອງຈິງ"><figcaption>ໜ້າຈໍຫຼັກຂອງເຄື່ອງຈິງ</figcaption></figure></div></div></li>
+<li class="long"><p><strong>ຕໍ່ລຳໂພງ ແລ້ວທົດສອບສຽງ.</strong> ເລືອກລຳໂພງແບບສາຍ ຫຼື ລຳໂພງບລູທູດຢ່າງໃດຢ່າງໜຶ່ງ ຫຼື ຈະຕໍ່ທັງສອງຢ່າງກໍໄດ້.</p>
+<ul>
+<li>ລຳໂພງແບບສາຍ: ສຽບສາຍໃສ່ຊ່ອງສຽບມົນທີ່ຢູ່ຂ້າງຊ່ອງສຽບໄຟຂອງເຄື່ອງຫຼັກ ສຽບໃຫ້ສຸດ. ຖ້າລຳໂພງຕ້ອງສຽບໄຟ ຫຼື ສາກໄຟຕ່າງຫາກ ກະລຸນາຕໍ່ໃຫ້ຮຽບຮ້ອຍ. ເປີດລຳໂພງ ແລະ ເພີ່ມລະດັບສຽງຂອງຕົວລຳໂພງເອງໃຫ້ດັງ.</li>
+<li>ລຳໂພງບລູທູດ: ຈັບຄູ່ຕາມ ບົດທີ 6 "ຕັ້ງຄ່າລຳໂພງ" ຫົວຂໍ້ "ລຳໂພງບລູທູດ".</li>
+</ul>
+<p>ຕໍ່ແລ້ວໃຫ້ກົດ "Settings" (ຕັ້ງຄ່າ) ແລ້ວກົດ <code>&gt;</code> ຢູ່ມຸມຂວາເທິງເພື່ອໄປໜ້າທີ 2 ກົດ "Sound" (ສຽງ) ແລ້ວກົດ "Test" (ທົດສອບສຽງ) ລຳໂພງຈະເລີ່ມຫຼິ້ນສຽງກະດິ່ງທີ່ເລືອກໄວ້ ໄດ້ຍິນແລ້ວໃຫ້ກົດອີກເທື່ອໜຶ່ງເພື່ອໃຫ້ຢຸດ. ຖ້າເຄີຍຈັບຄູ່ລຳໂພງບລູທູດແລ້ວ ລຳໂພງແບບສາຍ ແລະ ລຳໂພງບລູທູດຈະດັງພ້ອມກັນ (ໜ້າທີ 3 ຂອງ "Sound" ມີອີກປຸ່ມໜຶ່ງຊື່ "Test sound" ເຊິ່ງໃຫ້ລຳໂພງບລູທູດດັງບີບສາມເທື່ອເທົ່ານັ້ນ ໃຊ້ເພື່ອກວດການເຊື່ອມຕໍ່). ໜ້າຈໍຂອງແຕ່ລະຂັ້ນຕອນຢູ່ໃນ ບົດທີ 6 "ຕັ້ງຄ່າລຳໂພງ".</p>
+<p>ຖ້າບໍ່ມີສຽງ ຫຼື ສຽງຄ່ອຍເກີນໄປ: ກໍໃຫ້ເບິ່ງ ບົດທີ 6 "ຕັ້ງຄ່າລຳໂພງ" ຄືກັນ. ຟັງແລ້ວໃຫ້ກົດ "Back" (ກັບຄືນ) ກົດຈົນກັບຮອດໜ້າຈໍຫຼັກ.</p>
+</li>
+<li class="long"><p><strong>ເລືອກວິທີເອີ້ນຄົນ.</strong> ຄ່າທີ່ຕັ້ງມາຈາກໂຮງງານແມ່ນ "Right→Left" (ຂວາ→ຊ້າຍ): ຄົນເຈັບເບິ່ງໄຟດວງນ້ອຍທີ່ຢູ່ເບື້ອງຂວາຂອງຕົນເອງກ່ອນ ແລ້ວຈຶ່ງເບິ່ງດວງເບື້ອງຊ້າຍ. ຕົວໜັງສືສີເຫຼືອງຢູ່ລຸ່ມ "Monitoring" ໃນໜ້າຈໍຫຼັກ ກໍແມ່ນລຳດັບທີ່ໃຊ້ຢູ່ຕອນນີ້.</p>
+<p>ລຳດັບນີ້ສາມາດປັບຕາມຄວາມຄຸ້ນເຄີຍຂອງຄົນເຈັບໄດ້. ໃຫ້ຖາມຄົນເຈັບ (ຫຼື ແພດພະຍາບານ) ກ່ອນວ່າ ຕາກອກໄປທາງໃດໄດ້ແດ່ ແລະ ເບິ່ງແບບໃດສະດວກທີ່ສຸດ:</p>
+<ul>
+<li>ຖ້າ "Right→Left" ຈາກໂຮງງານໃຊ້ໄດ້ດີຢູ່ແລ້ວ: ບໍ່ຕ້ອງປ່ຽນ ໄປຂັ້ນຕອນຕໍ່ໄປໄດ້ເລີຍ.</li>
+<li>ຖ້າມີເບື້ອງໜຶ່ງກອກຕາໄປບໍ່ຮອດ ຫຼື ຄົນເຈັບຄຸ້ນກັບລຳດັບອື່ນ: ປ່ຽນຕາມ ບົດທີ 5 "ເລືອກວິທີເອີ້ນຄົນ".</li>
+</ul>
+</li>
+<li class="haspic long"><div class="row"><div class="txt"><p><strong>ເລັງໃສ່ໃບໜ້າ.</strong> ກົດ "Focus" (ໂຟກັສ) ຢູ່ໜ້າຈໍຫຼັກ. ປຸ່ມນີ້ໃຊ້ເບິ່ງວ່າກ້ອງເລັງຖືກໃບໜ້າແລ້ວຫຼືບໍ່ ກ້ອງຈະປັບຄວາມຊັດເອງ ບໍ່ຕ້ອງໝຸນຫຍັງ.</p>
+<p>ຍ້າຍຂາຕັ້ງ ໃຫ້ຕາຂອງຄົນເຈັບຢ່າງໜ້ອຍໜຶ່ງຂ້າງ (ຫຼື ທັງໃບໜ້າ) ຢູ່ໃນກອບເສັ້ນຂີດ. ຂັ້ນຕອນນີ້ເຖິງຄົນເຈັບຫຼັບຕາຢູ່ ກໍຈັດຕຳແໜ່ງໄວ້ກ່ອນໄດ້.</p>
+
+<p>ເມື່ອຄົນເຈັບມືນຕາແລ້ວ ພາບຈະຂະຫຍາຍເຂົ້າຫາຕາເອງ. ເມື່ອເຫັນວົງມົນສີຂຽວ (ຮູມ່ານຕາ) ແລະ ສາມຫຼ່ຽມນ້ອຍສີເຫຼືອງ (ແສງສະທ້ອນຂອງໄຟດວງນ້ອຍສາມຊຸດ) ປາກົດຂຶ້ນ ກໍແມ່ນເລັງໄດ້ແລ້ວ.</p>
+
+<ul>
+<li>ພາບນ້ອຍຢູ່ແຈແມ່ນທັງໃບໜ້າ ເພື່ອໃຫ້ທ່ານຮູ້ວ່າຕອນນີ້ກຳລັງຂະຫຍາຍຕາຂ້າງໃດ.</li>
+<li>ໄອຄອນຢູ່ເບື້ອງຂວາບໍ່ຕ້ອງສົນໃຈ. ⇄ ຢູ່ມຸມຊ້າຍເທິງພຽງແຕ່ກັບພາບຊ້າຍເປັນຂວາ ບໍ່ຕ້ອງກົດ.</li>
+<li>ກົດ "Back" ເພື່ອກັບໄປໜ້າຈໍຫຼັກ.</li>
+</ul>
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_focus_face.jpg" alt="ໃຫ້ຕາຢ່າງໜ້ອຍໜຶ່ງຂ້າງຢູ່ໃນກອບເສັ້ນຂີດ"><figcaption>ໃຫ້ຕາຢ່າງໜ້ອຍໜຶ່ງຂ້າງຢູ່ໃນກອບເສັ້ນຂີດ</figcaption></figure><figure class="photo"><img src="../img/rpi4_user_guide/real_focus_eye.jpg" alt="ພາບຂະຫຍາຍເຂົ້າຫາຕາເອງ"><figcaption>ພາບຂະຫຍາຍເຂົ້າຫາຕາເອງ</figcaption></figure></div></div></li>
+<li class="haspic long"><div class="row"><div class="txt"><p><strong>ລອງເອີ້ນຈິງໜຶ່ງເທື່ອ.</strong> ຢູ່ມຸມຊ້າຍເທິງຂອງໜ້າຈໍຫຼັກມີຮູບໄຟສາມດວງ ເຊິ່ງແຕ້ມຕາມທິດທາງທີ່ຄົນເຈັບເຫັນ: ສອງດວງຢູ່ເທິງແມ່ນຊ້າຍ ແລະ ຂວາ ດວງຢູ່ລຸ່ມແມ່ນກາງ. ດວງທີ່ໃນວົງມົນຂຽນເລກ 1 ແມ່ນດວງທຳອິດທີ່ຕ້ອງເບິ່ງ ດວງທີ່ຂຽນເລກ 2 ແມ່ນດວງທີສອງ. ວິທີເອີ້ນຈາກໂຮງງານແມ່ນເບິ່ງດວງທີ່ຢູ່ເບື້ອງມືຂວາຂອງຄົນເຈັບເອງກ່ອນ ແລ້ວຈຶ່ງເບິ່ງດວງເບື້ອງມືຊ້າຍ; ຖ້າໄດ້ປ່ຽນໃນຂັ້ນຕອນທີ 6 ແລ້ວ ໃຫ້ເບິ່ງຕາມເລກ 1, 2, 3 ໃນຮູບ.</p>
+
+<p>ໃຫ້ຄົນເຈັບເບິ່ງດວງທຳອິດກ່ອນ ຄ້າງໄວ້ປະມານ 1 ວິນາທີ. ເມື່ອເຄື່ອງຈັບໄດ້ ໄຟບອກສັນຍານຂອງດວງນັ້ນຈະກະພິບສອງເທື່ອ. ເຫັນມັນກະພິບແລ້ວ ຈຶ່ງເບິ່ງດວງທີສອງ ຄ້າງໄວ້ປະມານ 1 ວິນາທີ ໄຟບອກສັນຍານຂອງດວງທີສອງກໍຈະກະພິບສອງເທື່ອ ແລ້ວກະດິ່ງກໍດັງ. ຖ້າມີດວງທີສາມ ກໍເບິ່ງຕໍ່ແບບດຽວກັນ.</p>
+<p>ເມື່ອກະດິ່ງດັງ ແລະ ທ່ານຢູ່ຫ້ອງອື່ນກໍໄດ້ຍິນ ກໍແມ່ນຕິດຕັ້ງສຳເລັດ. ກົດບ່ອນໃດກໍໄດ້ຢູ່ໜ້າຈໍໜຶ່ງເທື່ອ ກະດິ່ງກໍປິດ.</p>
+<p>ຖ້າບໍ່ດັງ: ເບິ່ງ ບົດທີ 10 "ເມື່ອມີບັນຫາ".</p>
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/main.png" alt="ໜ້າຈໍຫຼັກ"><figcaption>ໜ້າຈໍຫຼັກ</figcaption></figure></div></div></li>
+</ol>
+<h2 id="ການໃຊ້ປະຈຳວັນ"><span class="num">4</span><span>ການໃຊ້ປະຈຳວັນ</span></h2>
+<blockquote class="note">
+<p><strong class="tag">ຄຳແນະນຳ</strong> ຫຼັງຈາກເປີດເຄື່ອງ ໃຫ້ກວດພຽງເລື່ອງດຽວ: ໜ້າຈໍຫຼັກຂຽນວ່າ "Monitoring" (ກຳລັງຕິດຕາມ).</p>
+</blockquote>
+<h3 id="ຄົນເຈັບເອີ້ນຄົນແນວໃດ">ຄົນເຈັບເອີ້ນຄົນແນວໃດ</h3>
+<p>ເບິ່ງໄຟດວງນ້ອຍຕາມລຳດັບໃນຮູບທີ່ຢູ່ມຸມຊ້າຍເທິງຂອງໜ້າຈໍຫຼັກ (ຄ່າຈາກໂຮງງານແມ່ນເບິ່ງເບື້ອງຂວາກ່ອນ ແລ້ວເບິ່ງເບື້ອງຊ້າຍ) ແຕ່ລະດວງຄ້າງໄວ້ປະມານ 1 ວິນາທີ ກະດິ່ງກໍຈະດັງ. ຖ້າພຽງແຕ່ຫຼຽວຜ່ານ ຫຼື ເບິ່ງຜິດລຳດັບ ກະດິ່ງຈະບໍ່ດັງ. ຖ້າຢາກປ່ຽນລຳດັບ ໃຫ້ເບິ່ງ ບົດທີ 5 "ເລືອກວິທີເອີ້ນຄົນ".</p>
+<p>ແຕ່ລະມຸມຂອງເຊັນເຊີ ນອກຈາກໄຟດວງນ້ອຍທີ່ຕ້ອງເບິ່ງແລ້ວ ຍັງມີໄຟບອກສັນຍານທີ່ຕາເບິ່ງເຫັນໄດ້ອີກດວງໜຶ່ງ ເຊິ່ງປົກກະຕິບໍ່ຕິດ. ຄົນເຈັບເບິ່ງມັນເພື່ອຮູ້ວ່າເຄື່ອງຈັບໄດ້ແລ້ວຫຼືບໍ່:</p>
+<table>
+<thead>
+<tr>
+<th>ໄຟບອກສັນຍານ</th>
+<th>ຄວາມໝາຍ</th>
+<th>ຄົນເຈັບຕ້ອງເຮັດຫຍັງ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ດວງທີ່ຖືກເບິ່ງກະພິບສອງເທື່ອ</td>
+<td data-label="ຄວາມໝາຍ">ຂັ້ນຕອນນີ້ເຄື່ອງຈັບໄດ້ແລ້ວ</td>
+<td data-label="ຄົນເຈັບຕ້ອງເຮັດຫຍັງ">ເບິ່ງດວງຕໍ່ໄປ. ຖ້າເປັນດວງສຸດທ້າຍແລ້ວ ກະດິ່ງຈະດັງ</td>
+</tr>
+<tr>
+<td>ສາມດວງກະພິບໄວໆພ້ອມກັນສາມເທື່ອ</td>
+<td data-label="ຄວາມໝາຍ">ເທື່ອນີ້ບໍ່ນັບ (ເບິ່ງຜິດດວງ ຫຼື ປະໄວ້ດົນເກີນໄປບໍ່ເບິ່ງດວງຕໍ່ໄປ)</td>
+<td data-label="ຄົນເຈັບຕ້ອງເຮັດຫຍັງ">ເລີ່ມເບິ່ງໃໝ່ຕັ້ງແຕ່ດວງທຳອິດ</td>
+</tr>
+<tr>
+<td>ເບິ່ງແລ້ວແຕ່ບໍ່ກະພິບເລີຍ</td>
+<td data-label="ຄວາມໝາຍ">ເຄື່ອງຈັບບໍ່ໄດ້</td>
+<td data-label="ຄົນເຈັບຕ້ອງເຮັດຫຍັງ">ເບິ່ງດວງນັ້ນຕໍ່ໄປໃຫ້ດົນຂຶ້ນ. ຖ້າຍັງບໍ່ກະພິບ ໃຫ້ຜູ້ດູແລກົດ "Focus" (ໂຟກັສ) ເພື່ອກວດ</td>
+</tr>
+</tbody></table>
+<p>ຕອນກາງຄືນ (10 ໂມງກາງຄືນ ຫາ 7 ໂມງເຊົ້າ) ແຕ່ລະດວງຕ້ອງຄ້າງໄວ້ປະມານ 2 ວິນາທີ ກະດິ່ງຈຶ່ງດັງ ເພື່ອໃຫ້ກາງຄືນກະດິ່ງດັງຜິດໜ້ອຍລົງ. ເຄື່ອງຫຼັກຕ້ອງເຊື່ອມຕໍ່ເຄືອຂ່າຍຈຶ່ງຮູ້ວ່າເປັນຕອນກາງຄືນ (ວິທີເຮັດຢູ່ໃນ ບົດທີ 8 "ເຊື່ອມຕໍ່ເຄືອຂ່າຍ ແລະ ໂທລະສັບ"); ຖ້າບໍ່ໄດ້ເຊື່ອມຕໍ່ ໝົດມື້ຈະເປັນ 1 ວິນາທີ.</p>
+<h3 id="ເບິ່ງໄດ້ເຄິ່ງທາງແລ້ວບໍ່ຢາກເອີ້ນ-ຍົກເລີກແນວໃດ">ເບິ່ງໄດ້ເຄິ່ງທາງແລ້ວບໍ່ຢາກເອີ້ນ: ຍົກເລີກແນວໃດ</h3>
+<p>ຖ້າຄົນເຈັບເບິ່ງດວງທຳອິດແລ້ວ ແຕ່ຕໍ່ມາບໍ່ຢາກເອີ້ນ ຫຼື ເບິ່ງໂດຍບໍ່ຕັ້ງໃຈ ສາມາດຍົກເລີກໄດ້ທຸກເວລາກ່ອນເບິ່ງດວງສຸດທ້າຍຈົບ. ມີສອງວິທີ:</p>
+<table>
+<thead>
+<tr>
+<th>ວິທີ</th>
+<th>ຄົນເຈັບເຮັດແນວໃດ</th>
+<th>ຍົກເລີກພາຍໃນເວລາເທົ່າໃດ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ບໍ່ເບິ່ງໄຟດວງນ້ອຍອີກ</td>
+<td data-label="ຄົນເຈັບເຮັດແນວໃດ">ຫຼົບສາຍຕາອອກ ບໍ່ເບິ່ງໄຟດວງນ້ອຍດວງໃດເລີຍ ຈະຫຼັບຕາກໍໄດ້</td>
+<td data-label="ຍົກເລີກພາຍໃນເວລາເທົ່າໃດ">ເກີນ 5 ວິນາທີ (ຄ່າຈາກໂຮງງານ)</td>
+</tr>
+<tr>
+<td>ເບິ່ງດວງອື່ນ</td>
+<td data-label="ຄົນເຈັບເຮັດແນວໃດ">ໄປເບິ່ງໄຟດວງນ້ອຍທີ່ "ບໍ່ແມ່ນດວງຕໍ່ໄປ". ຕົວຢ່າງ "Right→Left" ຈາກໂຮງງານ ເບິ່ງເບື້ອງຂວາແລ້ວ ປ່ຽນໄປເບິ່ງດວງຢູ່ລຸ່ມ</td>
+<td data-label="ຍົກເລີກພາຍໃນເວລາເທົ່າໃດ">ປະມານ 1 ວິນາທີ ຍົກເລີກທັນທີ</td>
+</tr>
+</tbody></table>
+<p>ເວລາຍົກເລີກ ໄຟບອກສັນຍານທັງສາມດວງຈະກະພິບໄວໆພ້ອມກັນສາມເທື່ອ. ຫຼັງຈາກນັ້ນຖ້າຢາກເອີ້ນຄົນ ໃຫ້ເລີ່ມເບິ່ງໃໝ່ຕັ້ງແຕ່ດວງທຳອິດ.</p>
+<p>ມີບາງເລື່ອງທີ່ຂໍໃຫ້ຈື່ໄວ້:</p>
+<ul>
+<li>ຖ້າຈ້ອງເບິ່ງດວງທີ່ຫາກໍເບິ່ງຈົບຢູ່ບໍ່ຍ້າຍ ຈະບໍ່ຍົກເລີກທັນທີ ແຕ່ເວລາຍັງນັບຢູ່ ເກີນ 5 ວິນາທີກໍຍົກເລີກຄືກັນ.</li>
+<li>5 ວິນາທີນີ້ປ່ຽນໄດ້ (3 ຫາ 15 ວິນາທີ) ຢູ່ໜ້າທີ 1 ຂອງ "How to call" (ວິທີເອີ້ນຄົນ) ແຖວ "After one light, seconds allowed before the next" (ຫຼັງເບິ່ງດວງໜຶ່ງແລ້ວ ຕ້ອງເບິ່ງດວງຕໍ່ໄປພາຍໃນຈັກວິນາທີ) (ເບິ່ງ ບົດທີ 5 "ເລືອກວິທີເອີ້ນຄົນ"). ຖ້າຄົນເຈັບກອກຕາຊ້າ ໃຫ້ປັບໃຫ້ຍາວຂຶ້ນ; ຖ້າກະດິ່ງດັງຜິດເລື້ອຍໆ ໃຫ້ປັບໃຫ້ສັ້ນລົງ.</li>
+<li><strong>ເມື່ອກະດິ່ງດັງແລ້ວ ຄົນເຈັບບໍ່ສາມາດຍົກເລີກເອງໄດ້.</strong> ກະດິ່ງຈະດັງໄປເລື້ອຍໆ ຕ້ອງມີຄົນກົດໜ້າຈໍຂອງເຄື່ອງຫຼັກ (ຫຼື ໃຊ້ໂທລະສັບ) ຈຶ່ງຈະຢຸດ. ອັນນີ້ແມ່ນຕັ້ງໃຈເຮັດແບບນີ້: ກະດິ່ງດັງແລ້ວ ຕ້ອງມີຄົນມາເບິ່ງ.</li>
+</ul>
+<h3 id="ສິ່ງທີ່ຜູ້ດູແລຕ້ອງເຮັດ">ສິ່ງທີ່ຜູ້ດູແລຕ້ອງເຮັດ</h3>
+<table>
+<thead>
+<tr>
+<th>ສິ່ງທີ່ຢາກເຮັດ</th>
+<th>ເຮັດແນວໃດ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ປິດສຽງກະດິ່ງ</td>
+<td data-label="ເຮັດແນວໃດ">ເມື່ອກະດິ່ງດັງ ໜ້າຈໍທັງໝົດຈະປ່ຽນເປັນສີແດງ ຂຽນວ່າ "SILENCE THE BELL" (ປິດສຽງກະດິ່ງ). ກົດບ່ອນໃດກໍໄດ້ຢູ່ໜ້າຈໍໜຶ່ງເທື່ອ</td>
+</tr>
+<tr>
+<td>ບໍ່ໃຫ້ກະດິ່ງດັງຊົ່ວຄາວ (ຕົວຢ່າງ ເວລາເຊັດໜ້າໃຫ້ຄົນເຈັບ)</td>
+<td data-label="ເຮັດແນວໃດ">ກົດ "STOP MONITORING" (ຢຸດຕິດຕາມ) ຄ້າງໄວ້ຢ່າງໜ້ອຍ 1 ວິນາທີແລ້ວປ່ອຍ</td>
+</tr>
+<tr>
+<td>ກັບມາໃຊ້ຄືນ</td>
+<td data-label="ເຮັດແນວໃດ">ກົດ "START MONITORING" (ເລີ່ມຕິດຕາມ)</td>
+</tr>
+</tbody></table>
+<figure class="photo"><img src="../img/rpi4_user_guide/real_bell_tap.jpg" alt="ເມື່ອກະດິ່ງດັງ ໜ້າຈໍປ່ຽນສີ ກົດໜຶ່ງເທື່ອກໍປິດ"><figcaption>ເມື່ອກະດິ່ງດັງ ໜ້າຈໍປ່ຽນສີ ກົດໜຶ່ງເທື່ອກໍປິດ</figcaption></figure>
+<blockquote class="warn">
+<p><strong class="tag">ຄຳເຕືອນ</strong> ເວລາຢຸດຕິດຕາມ ຄົນເຈັບຈະເອີ້ນຄົນບໍ່ໄດ້. ເຮັດວຽກແລ້ວຕ້ອງກົດ "START MONITORING" ຄືນທຸກເທື່ອ.</p>
+</blockquote>
+<ul>
+<li><strong>ທຸກມື້ໃຫ້ຄົນເຈັບລອງເອີ້ນໜຶ່ງເທື່ອ.</strong> ລັກສະນະທີ່ຖືວ່າຜ່ານ: ໜ້າຈໍປ່ຽນສີ, ລຳໂພງດັງ, ທ່ານໄດ້ຍິນຢູ່ບ່ອນທີ່ທ່ານຢູ່ເປັນປະຈຳ ແລະ ກົດໜ້າຈໍໜຶ່ງເທື່ອກະດິ່ງກໍຢຸດ. ຖ້າມີຂໍ້ໃດບໍ່ຖືກ ໃຫ້ເບິ່ງ ບົດທີ 10 "ເມື່ອມີບັນຫາ".</li>
+<li>ໃນເວລາເຫຼົ່ານີ້ ຕ້ອງລອງເອີ້ນເພີ່ມອີກໜຶ່ງເທື່ອ: ຫຼັງຈາກໄຟດັບ ຫຼື ຖອດສາຍໄຟ, ຫຼັງຈາກຍ້າຍຂາຕັ້ງ ຫຼື ລຳໂພງ, ຫຼັງຈາກປ່ຽນການຕັ້ງຄ່າ, ຫຼັງຈາກຄົນເຈັບປ່ຽນທ່າ ຫຼື ປ່ຽນຕຽງ.</li>
+<li>ກະດິ່ງຈະດັງໄປຈົນກວ່າມີຄົນກົດປິດ. ຫຼັງຈາກກົດປິດແລ້ວ ເຄື່ອງຈະຕິດຕາມຕໍ່ ຄົນເຈັບສາມາດເອີ້ນໄດ້ອີກ.</li>
+<li>ຫຼັງຈາກຄົນເຈັບປິ່ນຕົວ, ຍ້າຍທ່າ ຫຼື ເຄື່ອງຖືກຕຳ ກະລຸນາກົດ "Focus" ອີກເທື່ອ ເພື່ອໃຫ້ແນ່ໃຈວ່າຕາຍັງຢູ່ໃນກອບເສັ້ນຂີດ ແລະ ລະຫວ່າງກາງບໍ່ມີຜ້າຫົ່ມ, ຜ້າເຊັດໂຕ ຫຼື ທໍ່ສາຍບັງ.</li>
+<li>ໜ້າຈໍຈະມືດເອງຫຼັງຈາກ 5 ນາທີ (ໄຟຫຼັງຈໍກໍຈະປິດນຳ ຕອນກາງຄືນຈຶ່ງບໍ່ສ່ອງໃສ່ຄົນເຈັບ) ອັນນີ້ເປັນເລື່ອງປົກກະຕິ ເຄື່ອງຍັງຕິດຕາມຢູ່. ກົດໜ້າຈໍໜຶ່ງເທື່ອກໍຈະສະຫວ່າງ; ການກົດເທື່ອນີ້ພຽງແຕ່ເຮັດໃຫ້ໜ້າຈໍສະຫວ່າງ ຖ້າຢາກກົດປຸ່ມ ກະລຸນາກົດອີກເທື່ອໜຶ່ງ.</li>
+</ul>
+<h3 id="ໜ້າຈໍ-ແລະ-ໄຟສັນຍານໝາຍຄວາມວ່າແນວໃດ">ໜ້າຈໍ ແລະ ໄຟສັນຍານໝາຍຄວາມວ່າແນວໃດ</h3>
+<table>
+<thead>
+<tr>
+<th>ສິ່ງທີ່ທ່ານເຫັນ</th>
+<th>ຄວາມໝາຍ</th>
+<th>ຕ້ອງເຮັດຫຍັງ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ກາງໜ້າຈໍຫຼັກຂຽນວ່າ "Monitoring"</td>
+<td data-label="ຄວາມໝາຍ">ປົກກະຕິ ຄົນເຈັບເອີ້ນຄົນໄດ້</td>
+<td data-label="ຕ້ອງເຮັດຫຍັງ">ບໍ່ຕ້ອງເຮັດຫຍັງ</td>
+</tr>
+<tr>
+<td>ກາງໜ້າຈໍຫຼັກຂຽນວ່າ "Standby (preview)" (ລໍຖ້າ)</td>
+<td data-label="ຄວາມໝາຍ">ມີຄົນກົດ "STOP MONITORING" ຄົນເຈັບເອີ້ນຄົນບໍ່ໄດ້</td>
+<td data-label="ຕ້ອງເຮັດຫຍັງ">ກົດ "START MONITORING"</td>
+</tr>
+<tr>
+<td><span class="dot g"></span>ຕໍ່ໜ້າ "Camera" (ກ້ອງ) ແລະ "Control box" (ກ່ອງຄວບຄຸມ) ເປັນໄຟຂຽວ</td>
+<td data-label="ຄວາມໝາຍ">ເຊັນເຊີຕໍ່ໄວ້ດີແລ້ວ</td>
+<td data-label="ຕ້ອງເຮັດຫຍັງ">ບໍ່ຕ້ອງເຮັດຫຍັງ</td>
+</tr>
+<tr>
+<td><span class="dot r"></span>ມີດວງໜຶ່ງເປັນໄຟແດງ</td>
+<td data-label="ຄວາມໝາຍ">ເຊັນເຊີຕໍ່ບໍ່ດີ ຄົນເຈັບເອີ້ນຄົນບໍ່ໄດ້</td>
+<td data-label="ຕ້ອງເຮັດຫຍັງ">ສຽບສາຍ USB ທັງສອງເສັ້ນຄືນໃໝ່ໃຫ້ແໜ້ນ ຫຼື ປ່ຽນຊ່ອງສຽບ USB</td>
+</tr>
+<tr>
+<td>ໜ້າຈໍທັງໝົດປ່ຽນເປັນສີແດງ ຂຽນວ່າ "SILENCE THE BELL"</td>
+<td data-label="ຄວາມໝາຍ">ຄົນເຈັບກຳລັງເອີ້ນຄົນ</td>
+<td data-label="ຕ້ອງເຮັດຫຍັງ">ໄປເບິ່ງຄົນເຈັບ ແລ້ວກົດໜ້າຈໍໜຶ່ງເທື່ອເພື່ອປິດກະດິ່ງ</td>
+</tr>
+<tr>
+<td>ໜ້າຈໍຫຼັກມີແຖບສີແດງ ຂຽນວ່າ "The call bell is NOT working right now" (ກະດິ່ງເອີ້ນຄົນບໍ່ເຮັດວຽກຢູ່ຕອນນີ້) ແລະ ມີສຽງເຕືອນໄພ</td>
+<td data-label="ຄວາມໝາຍ">ເຄື່ອງມີບັນຫາ ຄົນເຈັບເອີ້ນຄົນບໍ່ໄດ້</td>
+<td data-label="ຕ້ອງເຮັດຫຍັງ">ເບິ່ງ ບົດທີ 10 "ເມື່ອມີບັນຫາ" ຫົວຂໍ້ "ໜ້າຈໍຂຶ້ນຄຳເຕືອນສີແດງ"</td>
+</tr>
+<tr>
+<td><span class="dot w"></span>ເວລາຢູ່ໜ້າຈໍຫຼັກເປັນສີຂາວ</td>
+<td data-label="ຄວາມໝາຍ">ເຊື່ອມຕໍ່ເຄືອຂ່າຍແລ້ວ ແລະ ຕັ້ງເວລາຖືກແລ້ວ</td>
+<td data-label="ຕ້ອງເຮັດຫຍັງ">ບໍ່ຕ້ອງເຮັດຫຍັງ</td>
+</tr>
+<tr>
+<td><span class="dot y"></span>ເວລາຢູ່ໜ້າຈໍຫຼັກເປັນສີເຫຼືອງ ແລະ ມີ "?" ຢູ່ທາງຫຼັງ</td>
+<td data-label="ຄວາມໝາຍ">ບໍ່ໄດ້ເຊື່ອມຕໍ່ເຄືອຂ່າຍ ເວລາບໍ່ຖືກຕ້ອງ</td>
+<td data-label="ຕ້ອງເຮັດຫຍັງ">ຍັງເອີ້ນຄົນໄດ້ຄືເກົ່າ. ຖ້າຢາກຕັ້ງເວລາ ໃຫ້ເບິ່ງ ບົດທີ 8 "ເຊື່ອມຕໍ່ເຄືອຂ່າຍ ແລະ ໂທລະສັບ"</td>
+</tr>
+<tr>
+<td>ໜ້າຈໍຂຽນວ່າ "Connecting..." (ກຳລັງເຊື່ອມຕໍ່)</td>
+<td data-label="ຄວາມໝາຍ">ຫາກໍເປີດເຄື່ອງ ຍັງກຽມພ້ອມຢູ່</td>
+<td data-label="ຕ້ອງເຮັດຫຍັງ">ລໍຖ້າ 1 ນາທີ</td>
+</tr>
+<tr>
+<td><span class="dot k"></span>ໜ້າຈໍເປັນສີດຳ</td>
+<td data-label="ຄວາມໝາຍ">ມືດເອງຫຼັງຈາກ 5 ນາທີ ເຄື່ອງຍັງຕິດຕາມຢູ່</td>
+<td data-label="ຕ້ອງເຮັດຫຍັງ">ກົດໜຶ່ງເທື່ອກໍຈະສະຫວ່າງ; ຖ້າບໍ່ສະຫວ່າງ ໃຫ້ເບິ່ງ ບົດທີ 10 "ເມື່ອມີບັນຫາ"</td>
+</tr>
+<tr>
+<td>ຈໍນ້ອຍຂອງເຊັນເຊີມີຕົວເລກໜຶ່ງຕົວ</td>
+<td data-label="ຄວາມໝາຍ">ຄົນເຈັບເບິ່ງໄປຮອດຂັ້ນຕອນທີເທົ່າໃດ</td>
+<td data-label="ຕ້ອງເຮັດຫຍັງ">ບໍ່ຕ້ອງເຮັດຫຍັງ</td>
+</tr>
+<tr>
+<td>ຈໍນ້ອຍຂອງເຊັນເຊີຂຽນ WiFi ແລະ ຕົວໜັງສືອັງກິດ</td>
+<td data-label="ຄວາມໝາຍ">ເຄື່ອງຫຼັກຍັງບໍ່ໄດ້ເຊື່ອມຕໍ່ເຄືອຂ່າຍ ກຳລັງລໍຖ້າທ່ານຕັ້ງຄ່າ Wi-Fi</td>
+<td data-label="ຕ້ອງເຮັດຫຍັງ">ຍັງເອີ້ນຄົນໄດ້ຄືເກົ່າ. ຖ້າບໍ່ຢາກຕັ້ງຄ່າ ກໍບໍ່ຕ້ອງສົນໃຈມັນ</td>
+</tr>
+<tr>
+<td>ໄຟດວງນ້ອຍຂອງເຊັນເຊີມີຈຸດແດງອ່ອນໆ</td>
+<td data-label="ຄວາມໝາຍ">ໄຟອິນຟາເຣດຕິດຢູ່ຕາມປົກກະຕິ</td>
+<td data-label="ຕ້ອງເຮັດຫຍັງ">ບໍ່ຕ້ອງເຮັດຫຍັງ</td>
+</tr>
+<tr>
+<td>ໄຟບອກສັນຍານຢູ່ມຸມໃດມຸມໜຶ່ງຂອງເຊັນເຊີກະພິບສອງເທື່ອ</td>
+<td data-label="ຄວາມໝາຍ">ເຄື່ອງຈັບໄດ້ວ່າຄົນເຈັບເບິ່ງດວງນັ້ນແລ້ວ ສຳເລັດໜຶ່ງຂັ້ນຕອນ</td>
+<td data-label="ຕ້ອງເຮັດຫຍັງ">ບໍ່ຕ້ອງເຮັດຫຍັງ</td>
+</tr>
+<tr>
+<td>ໄຟບອກສັນຍານທັງສາມມຸມຂອງເຊັນເຊີກະພິບໄວໆພ້ອມກັນສາມເທື່ອ</td>
+<td data-label="ຄວາມໝາຍ">ຄົນເຈັບເບິ່ງຜິດດວງ ຫຼື ປະໄວ້ດົນເກີນໄປ ເທື່ອນີ້ບໍ່ນັບ</td>
+<td data-label="ຕ້ອງເຮັດຫຍັງ">ຄົນເຈັບເລີ່ມເບິ່ງໃໝ່ຕັ້ງແຕ່ດວງທຳອິດ</td>
+</tr>
+</tbody></table>
+<h2 id="ເລືອກວິທີເອີ້ນຄົນ"><span class="num">5</span><span>ເລືອກວິທີເອີ້ນຄົນ</span></h2>
+<p>"How to call" (ວິທີເອີ້ນຄົນ) ກໍຄືລຳດັບທີ່ຄົນເຈັບຕ້ອງເບິ່ງໄຟດວງນ້ອຍ ກະດິ່ງຈຶ່ງຈະດັງ.</p>
+<p><strong>ຄ່າທີ່ຕັ້ງມາຈາກໂຮງງານແມ່ນ "Right→Left" (ຂວາ→ຊ້າຍ)</strong>: ເບິ່ງດວງເບື້ອງຂວາກ່ອນ ແລ້ວຈຶ່ງເບິ່ງດວງເບື້ອງຊ້າຍ. ທ່ານສາມາດປັບຕາມຄວາມຄຸ້ນເຄີຍຂອງຄົນເຈັບ ໂດຍເລືອກໜຶ່ງໃນ 9 ແບບສຳເລັດຮູບ ຫຼື ຈັດລຳດັບເອງ.</p>
+<p>ໃນຕອນຕິດຕັ້ງ ໃຫ້ເລືອກແບບທີ່ເໝາະກັບຄົນເຈັບຄົນນີ້ໄວ້ກ່ອນເລີຍ. ຕໍ່ໄປຖ້າພົບກໍລະນີເຫຼົ່ານີ້ ກໍໃຫ້ກັບມາປ່ຽນຢູ່ບົດນີ້ຄືກັນ:</p>
+<ul>
+<li>ຕາຂອງຄົນເຈັບກອກໄປເບື້ອງໃດເບື້ອງໜຶ່ງບໍ່ໄດ້ ຫຼື ກອກໄປໄດ້ແຕ່ລຳບາກຫຼາຍ. ໃຫ້ປ່ຽນໄປໃຊ້ດວງທີ່ຍັງເບິ່ງໄດ້.</li>
+<li>ບໍ່ໄດ້ເອີ້ນແຕ່ກະດິ່ງດັງເລື້ອຍໆ. ໃຫ້ປ່ຽນເປັນແບບທີ່ມີຂັ້ນຕອນຫຼາຍຂຶ້ນ.</li>
+<li>ຄົນເຈັບຮູ້ສຶກວ່າຍາກເກີນໄປ ແລະ ເອີ້ນບໍ່ຕິດເລື້ອຍໆ. ໃຫ້ປ່ຽນເປັນແບບທີ່ມີຂັ້ນຕອນໜ້ອຍລົງ ແລະ ເປັນທິດທາງທີ່ກອກຕາໄດ້ງ່າຍ.</li>
+</ul>
+<p>"Left" (ຊ້າຍ) ແລະ "Right" (ຂວາ) ແມ່ນຊ້າຍ ແລະ ຂວາຕາມທີ່ຄົນເຈັບເອງເຫັນ ສ່ວນ "Middle" (ກາງ) ແມ່ນດວງທີ່ຢູ່ລຸ່ມ.</p>
+<h3 id="ເຂົ້າໄປແນວໃດ">ເຂົ້າໄປແນວໃດ</h3>
+<p>ກົດ "Settings" (ຕັ້ງຄ່າ) ຢູ່ໜ້າຈໍຫຼັກ ຈະເຫັນເມນູການຕັ້ງຄ່າ. ກົດລາຍການທີສອງ "How to call".</p>
+<figure class="screen"><img src="../img/rpi4_user_guide/menu.png" alt="ເມນູການຕັ້ງຄ່າ"><figcaption>ເມນູການຕັ້ງຄ່າ</figcaption></figure>
+<p>"How to call" ມີທັງໝົດ 4 ໜ້າ ໃຊ້ <code>&lt;</code> ແລະ <code>&gt;</code> ຢູ່ມຸມຂວາເທິງເພື່ອປ່ຽນໜ້າ ກົດ "Back" (ກັບຄືນ) ເພື່ອກັບໄປຊັ້ນກ່ອນ. "How to call 1/4" ທີ່ຢູ່ກາງພໍດີ ໝາຍຄວາມວ່າຕອນນີ້ຢູ່ໜ້າທີ 1 ຈາກທັງໝົດ 4 ໜ້າ.</p>
+<table>
+<thead>
+<tr>
+<th>ໜ້າ</th>
+<th>ໃນໜ້ານັ້ນມີຫຍັງ</th>
+<th>ໃຊ້ເຮັດຫຍັງ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td data-label="ໃນໜ້ານັ້ນມີຫຍັງ">"How to call", "Pupil-detection sensitivity" (ຄວາມໄວກວດຈັບຮູມ່ານຕາ), "After one light, seconds allowed before the next" (ຫຼັງເບິ່ງດວງໜຶ່ງແລ້ວ ຕ້ອງເບິ່ງດວງຕໍ່ໄປພາຍໃນຈັກວິນາທີ)</td>
+<td data-label="ໃຊ້ເຮັດຫຍັງ">ເລືອກລຳດັບສຳເລັດຮູບ</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="ໃນໜ້ານັ້ນມີຫຍັງ">"Night false-ring guard" (ປ້ອງກັນກະດິ່ງດັງຜິດຕອນກາງຄືນ), "Daytime: hold each step (s)" (ກາງເວັນ: ເບິ່ງຄ້າງແຕ່ລະຂັ້ນ ເປັນວິນາທີ), "Night: hold each step (s)" (ກາງຄືນ: ເບິ່ງຄ້າງແຕ່ລະຂັ້ນ ເປັນວິນາທີ)</td>
+<td data-label="ໃຊ້ເຮັດຫຍັງ">ແຕ່ລະດວງຕ້ອງເບິ່ງດົນປານໃດ</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="ໃນໜ້ານັ້ນມີຫຍັງ">ສາມປຸ່ມ "Left" (ຊ້າຍ), "Middle" (ກາງ), "Right" (ຂວາ)</td>
+<td data-label="ໃຊ້ເຮັດຫຍັງ">ຈັດລຳດັບເອງ</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="ໃນໜ້ານັ້ນມີຫຍັງ">"Your own order" (ຈັດເອງ), "Apply" (ນຳໃຊ້), "Clear" (ລ້າງ)</td>
+<td data-label="ໃຊ້ເຮັດຫຍັງ">ຈັດລຳດັບເອງ</td>
+</tr>
+</tbody></table>
+<h3 id="ວິທີທີໜຶ່ງ-ເລືອກລຳດັບສຳເລັດຮູບ-ແນະນຳໃຫ້ໃຊ້ວິທີນີ້ກ່ອນ">ວິທີທີໜຶ່ງ: ເລືອກລຳດັບສຳເລັດຮູບ (ແນະນຳໃຫ້ໃຊ້ວິທີນີ້ກ່ອນ)</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/call1.png" alt="ໜ້າທີ 1 ຂອງ How to call"><figcaption>ໜ້າທີ 1 ຂອງ How to call</figcaption></figure>
+<ol>
+<li>ຢູ່ໜ້າທີ 1 ສິ່ງທີ່ຂຽນຢູ່ກາງແຖວເທິງສຸດ ກໍແມ່ນລຳດັບທີ່ໃຊ້ຢູ່ຕອນນີ້ (ໃນຮູບແມ່ນ "Right→Left").</li>
+<li>ກົດ + ຢູ່ເບື້ອງຂວາເພື່ອປ່ຽນໄປແບບຕໍ່ໄປ ກົດ − ຢູ່ເບື້ອງຊ້າຍເພື່ອກັບໄປແບບກ່ອນ. ມີທັງໝົດ 9 ແບບ ເມື່ອກົດຮອດແບບສຸດທ້າຍ ຈະວົນກັບໄປແບບທຳອິດ.</li>
+<li>ເມື່ອຢູ່ກາງຂຽນລຳດັບທີ່ທ່ານຕ້ອງການແລ້ວ ກໍຢຸດໄດ້. ບໍ່ຕ້ອງກົດຢືນຢັນ ປ່ຽນແລ້ວມີຜົນທັນທີ.</li>
+<li>ກົດ "Back" ກົດຈົນກັບຮອດໜ້າຈໍຫຼັກ.</li>
+</ol>
+<p>ເມື່ອກົດ + ຈະປາກົດເທື່ອລະແບບຕາມລຳດັບຂ້າງລຸ່ມນີ້:</p>
+<table>
+<thead>
+<tr>
+<th>ແບບທີ</th>
+<th>ໜ້າຈໍຂຽນວ່າ</th>
+<th>ຄົນເຈັບຕ້ອງເບິ່ງແນວໃດ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td data-label="ໜ້າຈໍຂຽນວ່າ">Right→Left (ຄ່າຈາກໂຮງງານ)</td>
+<td data-label="ຄົນເຈັບຕ້ອງເບິ່ງແນວໃດ">ເບິ່ງເບື້ອງຂວາກ່ອນ ແລ້ວເບິ່ງເບື້ອງຊ້າຍ</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="ໜ້າຈໍຂຽນວ່າ">Left→Right</td>
+<td data-label="ຄົນເຈັບຕ້ອງເບິ່ງແນວໃດ">ເບິ່ງເບື້ອງຊ້າຍກ່ອນ ແລ້ວເບິ່ງເບື້ອງຂວາ</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="ໜ້າຈໍຂຽນວ່າ">Left→Left</td>
+<td data-label="ຄົນເຈັບຕ້ອງເບິ່ງແນວໃດ">ເບິ່ງສະເພາະດວງເບື້ອງຊ້າຍ ຈ້ອງໄວ້ຢ່າຫຼົບສາຍຕາ ປະມານ 2 ວິນາທີ</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="ໜ້າຈໍຂຽນວ່າ">Right→Right</td>
+<td data-label="ຄົນເຈັບຕ້ອງເບິ່ງແນວໃດ">ເບິ່ງສະເພາະດວງເບື້ອງຂວາ ຈ້ອງໄວ້ຢ່າຫຼົບສາຍຕາ ປະມານ 2 ວິນາທີ</td>
+</tr>
+<tr>
+<td>5</td>
+<td data-label="ໜ້າຈໍຂຽນວ່າ">Left→Right→Left→Right</td>
+<td data-label="ຄົນເຈັບຕ້ອງເບິ່ງແນວໃດ">ຊ້າຍ, ຂວາ, ຊ້າຍ, ຂວາ ສີ່ຂັ້ນຕອນ. ດັງຜິດຍາກທີ່ສຸດ ແຕ່ກໍເມື່ອຍທີ່ສຸດ</td>
+</tr>
+<tr>
+<td>6</td>
+<td data-label="ໜ້າຈໍຂຽນວ່າ">Middle→Middle→Middle→Middle→Middle</td>
+<td data-label="ຄົນເຈັບຕ້ອງເບິ່ງແນວໃດ">ເບິ່ງສະເພາະດວງຢູ່ລຸ່ມ ຈ້ອງໄວ້ຢ່າຫຼົບສາຍຕາ ປະມານ 5 ວິນາທີ</td>
+</tr>
+<tr>
+<td>7</td>
+<td data-label="ໜ້າຈໍຂຽນວ່າ">Left→Middle</td>
+<td data-label="ຄົນເຈັບຕ້ອງເບິ່ງແນວໃດ">ເບິ່ງເບື້ອງຊ້າຍກ່ອນ ແລ້ວເບິ່ງດວງຢູ່ລຸ່ມ</td>
+</tr>
+<tr>
+<td>8</td>
+<td data-label="ໜ້າຈໍຂຽນວ່າ">Right→Middle</td>
+<td data-label="ຄົນເຈັບຕ້ອງເບິ່ງແນວໃດ">ເບິ່ງເບື້ອງຂວາກ່ອນ ແລ້ວເບິ່ງດວງຢູ່ລຸ່ມ</td>
+</tr>
+<tr>
+<td>9</td>
+<td data-label="ໜ້າຈໍຂຽນວ່າ">Left→Right→Middle</td>
+<td data-label="ຄົນເຈັບຕ້ອງເບິ່ງແນວໃດ">ຊ້າຍ, ຂວາ, ລຸ່ມ ສາມຂັ້ນຕອນ</td>
+</tr>
+</tbody></table>
+<p>ເຄື່ອງນັບແບບນີ້:</p>
+<ul>
+<li><strong>ແຕ່ລະຂັ້ນຕອນ ກໍຄືການເບິ່ງດວງນັ້ນຕໍ່ເນື່ອງປະມານ 1 ວິນາທີ.</strong> ເບິ່ງຄົບແລ້ວຖືວ່າສຳເລັດໜຶ່ງຂັ້ນຕອນ ໄຟບອກສັນຍານຂອງດວງນັ້ນຈະກະພິບສອງເທື່ອ ແລ້ວຈຶ່ງນັບຂັ້ນຕອນຕໍ່ໄປ.</li>
+<li><strong>ດວງດຽວກັນຂຽນຈັກເທື່ອ ກໍຄືຕ້ອງຈ້ອງເບິ່ງມັນຕໍ່ເນື່ອງຫຼາຍວິນາທີເທົ່ານັ້ນ.</strong> ບໍ່ຕ້ອງຫຼົບສາຍຕາອອກແລ້ວກັບມາເບິ່ງໃໝ່. "Left→Left" ແມ່ນຈ້ອງດວງເບື້ອງຊ້າຍປະມານ 2 ວິນາທີ ໄຟບອກສັນຍານຈະກະພິບສອງຮອບ; "Middle→Middle→Middle→Middle→Middle" ແມ່ນຈ້ອງດວງຢູ່ລຸ່ມປະມານ 5 ວິນາທີ ໄຟບອກສັນຍານຈະກະພິບຫ້າຮອບ.</li>
+<li><strong>ຕອນກາງຄືນ ແຕ່ລະຂັ້ນຕອນຕ້ອງເບິ່ງປະມານ 2 ວິນາທີ</strong> ເວລາຂ້າງເທິງທັງໝົດຕ້ອງຄູນສອງ ("Left→Left" ປະມານ 4 ວິນາທີ). ເຄື່ອງຫຼັກຕ້ອງເຊື່ອມຕໍ່ເຄືອຂ່າຍຈຶ່ງຮູ້ວ່າເປັນຕອນກາງຄືນ ເບິ່ງ "ແຕ່ລະດວງຕ້ອງເບິ່ງດົນປານໃດ ແລະ ຢຸດລະຫວ່າງກາງໄດ້ດົນປານໃດ".</li>
+<li>ແບບທີ 3, 4, 6 ແມ່ນສຳລັບຄົນເຈັບທີ່ກອກຕາໄດ້ທິດທາງດຽວ. ແບບເຫຼົ່ານີ້ໃຊ້ໄຟພຽງດວງດຽວ ຈຶ່ງດັງຜິດງ່າຍກວ່າ ເມື່ອຄົນເຈັບບັງເອີນເບິ່ງໄປທາງນັ້ນພໍດີ; ໃນນັ້ນ "Middle" ຫ້າເທື່ອຕ້ອງເບິ່ງດົນທີ່ສຸດ ແລະ ດັງຜິດຍາກທີ່ສຸດ.</li>
+<li>ຕົວເລກຢູ່ຈໍນ້ອຍຂອງເຊັນເຊີແມ່ນ "ສຳເລັດໄປແລ້ວຈັກຂັ້ນຕອນ" ຄົນເຈັບ ແລະ ທ່ານເບິ່ງມັນໄດ້ ເພື່ອຮູ້ວ່າເຄື່ອງນັບແລ້ວຫຼືບໍ່.</li>
+</ul>
+<p>ວິທີເບິ່ງໄຟບອກສັນຍານ ແລະ ວິທີຍົກເລີກເມື່ອເບິ່ງໄດ້ເຄິ່ງທາງ ຢູ່ໃນ ບົດທີ 4 "ການໃຊ້ປະຈຳວັນ".</p>
+<h3 id="ວິທີທີສອງ-ຈັດລຳດັບເອງ">ວິທີທີສອງ: ຈັດລຳດັບເອງ</h3>
+<p>ຈຳເປັນກໍຕໍ່ເມື່ອ 9 ແບບສຳເລັດຮູບໃຊ້ບໍ່ໄດ້ຈັກແບບ. ຈັດໄດ້ສູງສຸດ 16 ຂັ້ນຕອນ.</p>
+<ol>
+<li class="haspic"><div class="row"><div class="txt"><p>ກົດ <code>&gt;</code> ໄປໜ້າທີ 3. ກົດ "Left", "Middle", "Right" ເທື່ອລະດວງຕາມລຳດັບທີ່ທ່ານຕ້ອງການ. ກົດແລ້ວໜ້າຈໍຈະບໍ່ປ່ຽນແປງ ອັນນີ້ເປັນເລື່ອງປົກກະຕິ.</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/call3.png" alt="ໜ້າທີ 3 ຂອງ How to call"><figcaption>ໜ້າທີ 3 ຂອງ How to call</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p>ກົດ <code>&gt;</code> ໄປໜ້າທີ 4. ແຖວເທິງສຸດ "Your own order" ຈະຂຽນລຳດັບທີ່ທ່ານຫາກໍກົດ (ໃນຮູບແມ່ນ "Left→Middle→Right").</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/call4.png" alt="ໜ້າທີ 4 ຂອງ How to call"><figcaption>ໜ້າທີ 4 ຂອງ How to call</figcaption></figure></div></div></li>
+<li><p>ຖ້າລຳດັບຖືກແລ້ວ ໃຫ້ກົດ "Apply". ຕ້ອງກົດຈຶ່ງຈະມີຜົນ.</p>
+</li>
+<li><p>ຖ້າກົດຜິດ: ກົດ "Clear" ແລ້ວກັບໄປໜ້າທີ 3 ກົດໃໝ່. "Clear" ພຽງແຕ່ລ້າງສິ່ງທີ່ທ່ານຫາກໍກົດ ຈະບໍ່ປ່ຽນລຳດັບທີ່ກຳລັງໃຊ້ຢູ່.</p>
+</li>
+<li><p>ຖ້າຢາກກັບໄປໃຊ້ລຳດັບສຳເລັດຮູບ: ກັບໄປໜ້າທີ 1 ແລ້ວໃຊ້ − ແລະ + ເລືອກ.</p>
+</li>
+</ol>
+<h3 id="ສາມຢ່າງທີ່ຕ້ອງເຮັດທຸກເທື່ອຫຼັງຈາກປ່ຽນ">ສາມຢ່າງທີ່ຕ້ອງເຮັດທຸກເທື່ອຫຼັງຈາກປ່ຽນ</h3>
+<ol class="steps">
+<li class="haspic"><div class="row"><div class="txt"><p><strong>ກັບໄປໜ້າຈໍຫຼັກ ແລ້ວເບິ່ງຮູບຢູ່ມຸມຊ້າຍເທິງ.</strong> ເລກ 1, 2, 3 ໃນວົງມົນແມ່ນລຳດັບກ່ອນຫຼັງຂອງການເບິ່ງ ຕົວໜັງສືສີເຫຼືອງຢູ່ລຸ່ມ "Monitoring" ກໍຂຽນລຳດັບໄວ້ຄືກັນ. ຮູບຂ້າງລຸ່ມນີ້ແມ່ນລັກສະນະຫຼັງຈາກປ່ຽນເປັນ "Left→Right→Middle".</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/main_lmr.png" alt="ໜ້າຈໍຫຼັກຫຼັງຈາກປ່ຽນເປັນ Left→Right→Middle"><figcaption>ໜ້າຈໍຫຼັກຫຼັງຈາກປ່ຽນເປັນ Left→Right→Middle</figcaption></figure></div></div></li>
+<li><p><strong>ບອກລຳດັບໃໝ່ໃຫ້ຄົນເຈັບຮູ້</strong> ແລະ ບອກຄົນອື່ນໆທີ່ດູແລຄົນເຈັບນຳ. ອາດຂຽນໃສ່ເຈ້ຍແລ້ວຕິດໄວ້ຂ້າງຕຽງ.</p>
+</li>
+<li><p><strong>ໃຫ້ຄົນເຈັບລອງເອີ້ນຈິງໜຶ່ງເທື່ອ</strong> ເພື່ອໃຫ້ແນ່ໃຈວ່າກະດິ່ງດັງ. ໃນການຕິດຕັ້ງຄັ້ງທຳອິດ ຂັ້ນຕອນນີ້ໃຫ້ປະໄວ້ເຮັດພ້ອມກັບຂັ້ນຕອນສຸດທ້າຍຂອງການຕິດຕັ້ງ.</p>
+</li>
+</ol>
+<h3 id="ແຕ່ລະດວງຕ້ອງເບິ່ງດົນປານໃດ-ແລະ-ຢຸດລະຫວ່າງກາງໄດ້ດົນປານໃດ">ແຕ່ລະດວງຕ້ອງເບິ່ງດົນປານໃດ ແລະ ຢຸດລະຫວ່າງກາງໄດ້ດົນປານໃດ</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/call2.png" alt="ໜ້າທີ 2 ຂອງ How to call"><figcaption>ໜ້າທີ 2 ຂອງ How to call</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>ຢູ່ໃສ</th>
+<th>ແຖວ</th>
+<th>ຄວາມໝາຍ</th>
+<th>ຄ່າຈາກໂຮງງານ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ໜ້າທີ 1</td>
+<td data-label="ແຖວ">"After one light, seconds allowed before the next" (ຫຼັງເບິ່ງດວງໜຶ່ງແລ້ວ ຕ້ອງເບິ່ງດວງຕໍ່ໄປພາຍໃນຈັກວິນາທີ)</td>
+<td data-label="ຄວາມໝາຍ">ຫຼັງຈາກເບິ່ງດວງໜຶ່ງຈົບແລ້ວ ຖ້າເກີນເວລານີ້ຍັງບໍ່ເບິ່ງດວງຕໍ່ໄປ ຈະຖືວ່າບໍ່ໄດ້ຕັ້ງໃຈເອີ້ນຄົນ ຕ້ອງເລີ່ມໃໝ່ແຕ່ຕົ້ນ. ຖ້າຄົນເຈັບກອກຕາຊ້າ ໃຫ້ປັບໃຫ້ຫຼາຍຂຶ້ນ ປັບໄດ້ 3 ຫາ 15 ວິນາທີ</td>
+<td data-label="ຄ່າຈາກໂຮງງານ">5 ວິນາທີ</td>
+</tr>
+<tr>
+<td>ໜ້າທີ 2</td>
+<td data-label="ແຖວ">"Night false-ring guard" (ປ້ອງກັນກະດິ່ງດັງຜິດຕອນກາງຄືນ)</td>
+<td data-label="ຄວາມໝາຍ">"Night hours" (ຊ່ວງກາງຄືນ) ແມ່ນຕ້ອງເບິ່ງດົນຂຶ້ນສະເພາະແຕ່ 10 ໂມງກາງຄືນ ຫາ 7 ໂມງເຊົ້າ; "All day" (ໝົດມື້) ແມ່ນຕ້ອງເບິ່ງດົນຂຶ້ນຕະຫຼອດມື້; "Off" (ປິດ) ແມ່ນບໍ່ຕ້ອງເບິ່ງດົນຂຶ້ນຕະຫຼອດມື້</td>
+<td data-label="ຄ່າຈາກໂຮງງານ">Night hours</td>
+</tr>
+<tr>
+<td>ໜ້າທີ 2</td>
+<td data-label="ແຖວ">"Daytime: hold each step (s)" (ກາງເວັນ: ເບິ່ງຄ້າງແຕ່ລະຂັ້ນ ເປັນວິນາທີ)</td>
+<td data-label="ຄວາມໝາຍ">ຕອນກາງເວັນ ແຕ່ລະດວງຕ້ອງເບິ່ງຕໍ່ເນື່ອງຈັກວິນາທີຈຶ່ງນັບ. ປັບໄດ້ 1 ຫາ 3 ວິນາທີ</td>
+<td data-label="ຄ່າຈາກໂຮງງານ">1 ວິນາທີ</td>
+</tr>
+<tr>
+<td>ໜ້າທີ 2</td>
+<td data-label="ແຖວ">"Night: hold each step (s)" (ກາງຄືນ: ເບິ່ງຄ້າງແຕ່ລະຂັ້ນ ເປັນວິນາທີ)</td>
+<td data-label="ຄວາມໝາຍ">ຕອນກາງຄືນ ແຕ່ລະດວງຕ້ອງເບິ່ງຕໍ່ເນື່ອງຈັກວິນາທີຈຶ່ງນັບ. ປັບໄດ້ 1 ຫາ 3 ວິນາທີ</td>
+<td data-label="ຄ່າຈາກໂຮງງານ">2 ວິນາທີ</td>
+</tr>
+</tbody></table>
+<ul>
+<li>ບໍ່ໄດ້ເອີ້ນແຕ່ກະດິ່ງດັງເລື້ອຍໆ: ປັບ "hold each step" ໃຫ້ຫຼາຍຂຶ້ນ 1 ວິນາທີ ຫຼື ປ່ຽນ "Night false-ring guard" ເປັນ "All day".</li>
+<li>ຄົນເຈັບເບິ່ງດົນປານນັ້ນບໍ່ໄຫວ ແລະ ເອີ້ນບໍ່ຕິດເລື້ອຍໆ: ປັບ "hold each step" ໃຫ້ໜ້ອຍລົງ.</li>
+<li>"Night hours" ຕ້ອງໃຫ້ເຄື່ອງຫຼັກເຊື່ອມຕໍ່ເຄືອຂ່າຍ ແລະ ຕັ້ງເວລາຖືກແລ້ວ ຈຶ່ງແຍກກາງເວັນກັບກາງຄືນໄດ້ (ເບິ່ງ ບົດທີ 8 "ເຊື່ອມຕໍ່ເຄືອຂ່າຍ ແລະ ໂທລະສັບ").</li>
+</ul>
+<p>"Pupil-detection sensitivity" ຢູ່ໜ້າທີ 1 ມີຄຳອະທິບາຍຢູ່ໃນ ບົດທີ 7 "ການຕັ້ງຄ່າອື່ນໆ".</p>
+<h2 id="ຕັ້ງຄ່າລຳໂພງ"><span class="num">6</span><span>ຕັ້ງຄ່າລຳໂພງ</span></h2>
+<p>ນີ້ແມ່ນກະດິ່ງເອີ້ນຄົນ ຖ້າລຳໂພງບໍ່ມີສຽງ ຄົນເຈັບເອີ້ນແລ້ວກໍບໍ່ມີໃຜຮູ້. ລຳໂພງກະລຸນາກຽມເອງ: ເລືອກລຳໂພງແບບສາຍ (ຫົວສຽບ 3.5 mm) ຫຼື ລຳໂພງບລູທູດຢ່າງໃດຢ່າງໜຶ່ງ ຫຼື ຈະຕໍ່ທັງສອງຢ່າງກໍໄດ້ ສຽງກະດິ່ງຈະອອກຈາກທັງສອງບ່ອນພ້ອມກັນ. ຖ້າຕອນຕິດຕັ້ງທົດສອບສຽງແລ້ວບໍ່ມີສຽງ, ສຽງຄ່ອຍເກີນໄປ ຫຼື ຕ້ອງການຈັບຄູ່ລຳໂພງບລູທູດ ລ້ວນແຕ່ໃຫ້ເບິ່ງບົດນີ້.</p>
+<h3 id="ເຂົ້າໄປ-sound-ແນວໃດ">ເຂົ້າໄປ "Sound" ແນວໃດ</h3>
+<ol>
+<li>ກົດ "Settings" (ຕັ້ງຄ່າ) ຢູ່ໜ້າຈໍຫຼັກ.</li>
+<li>ກົດ <code>&gt;</code> ຢູ່ມຸມຂວາເທິງ ໄປໜ້າທີ່ຢູ່ກາງພໍດີຂຽນວ່າ "Settings 2/5".</li>
+<li>ກົດ "Sound" (ສຽງ).</li>
+</ol>
+<figure class="screen"><img src="../img/rpi4_user_guide/menu2.png" alt="ໜ້າທີ 2 ຂອງ Settings"><figcaption>ໜ້າທີ 2 ຂອງ Settings</figcaption></figure>
+<p>"Sound" ມີທັງໝົດ 3 ໜ້າ ໃຊ້ <code>&lt;</code> ແລະ <code>&gt;</code> ຢູ່ມຸມຂວາເທິງເພື່ອປ່ຽນໜ້າ. "Sound 1/3" ທີ່ຢູ່ກາງພໍດີ ໝາຍຄວາມວ່າຕອນນີ້ຢູ່ໜ້າທີ 1.</p>
+<table>
+<thead>
+<tr>
+<th>ໜ້າ</th>
+<th>ໃນໜ້ານັ້ນມີຫຍັງ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td data-label="ໃນໜ້ານັ້ນມີຫຍັງ">"Sound" (ສຽງກະດິ່ງ), "Volume" (ລະດັບສຽງ), "Test" (ທົດສອບສຽງ)</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="ໃນໜ້ານັ້ນມີຫຍັງ">ສະຖານະຂອງລຳໂພງບລູທູດ, "Search" (ຄົ້ນຫາ), ເລືອກລຳໂພງ</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="ໃນໜ້ານັ້ນມີຫຍັງ">"Pair" (ຈັບຄູ່), "Test sound" (ທົດສອບສຽງລຳໂພງບລູທູດ), "Unpair" (ຍົກເລີກການຈັບຄູ່)</td>
+</tr>
+</tbody></table>
+<h3 id="ລຳໂພງແບບສາຍ">ລຳໂພງແບບສາຍ</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/sound1.png" alt="ໜ້າທີ 1 ຂອງ Sound"><figcaption>ໜ້າທີ 1 ຂອງ Sound</figcaption></figure>
+<ol>
+<li>ກວດໃຫ້ແນ່ໃຈວ່າສາຍລຳໂພງສຽບຢູ່ຊ່ອງສຽບມົນຂອງເຄື່ອງຫຼັກ (ຢູ່ດ້ານດຽວກັນກັບຊ່ອງສຽບໄຟ) ແລະ ສຽບສຸດແລ້ວ.</li>
+<li>ກວດໃຫ້ແນ່ໃຈວ່າລຳໂພງເປີດຢູ່, ມີໄຟ ແລະ ເພີ່ມລະດັບສຽງຂອງຕົວລຳໂພງເອງໃຫ້ດັງ.</li>
+<li>ເຂົ້າໄປໜ້າທີ 1 ຂອງ "Sound" ແລ້ວກົດ "Test" ລຳໂພງຈະຫຼິ້ນສຽງກະດິ່ງທີ່ເລືອກຢູ່ຕອນນີ້ຊ້ຳໄປເລື້ອຍໆ; ກົດອີກເທື່ອໜຶ່ງ (ແຖວນັ້ນຈະປ່ຽນເປັນ "■ Stop") ກໍຢຸດ. ການກົດ "ທົດສອບ" ຢູ່ໜ້າໂທລະສັບກໍເປັນເລື່ອງດຽວກັນ: ສຽງອອກຈາກລຳໂພງຂອງເຄື່ອງຄືກັນ (ໂທລະສັບເອງກໍຈະດັງນຳ) ປຸ່ມທັງສອງຝັ່ງຈະປ່ຽນເປັນ "ຢຸດ" ພ້ອມກັນ ຈະກົດຢຸດຢູ່ຝັ່ງໃດກໍໄດ້. ຖ້າລືມກົດຢຸດ ຫຼັງຈາກຫ້ານາທີມັນຈະຢຸດເອງ.</li>
+<li>ຖ້າສຽງຄ່ອຍເກີນໄປ: ແຖວກາງ "Volume" ໃຫ້ກົດ + ເພື່ອເພີ່ມສຽງ ແລ້ວທົດສອບສຽງອີກເທື່ອ. ຍ່າງໄປບ່ອນທີ່ທ່ານມັກຢູ່ເປັນປະຈຳ (ເຮືອນຄົວ, ຫ້ອງຮັບແຂກ, ຫ້ອງອື່ນ) ແລ້ວຟັງເບິ່ງວ່າດັງພໍຫຼືບໍ່.</li>
+<li>ຖ້າຢາກປ່ຽນສຽງກະດິ່ງ: ແຖວເທິງສຸດໃຫ້ກົດ − ຫຼື + ເພື່ອປ່ຽນ ມີທັງໝົດສິບສອງແບບ. ປ່ຽນແລ້ວກົດ "Test" ສຽງທີ່ໄດ້ຍິນກໍແມ່ນສຽງກະດິ່ງທີ່ເລືອກໃໝ່. ຢ່າເລືອກ "Silent" (ງຽບ) ຖ້າເລືອກແລ້ວກະດິ່ງຈະບໍ່ມີສຽງ ແລະ ທົດສອບສຽງກໍບໍ່ໄດ້.</li>
+</ol>
+<h3 id="ລຳໂພງບລູທູດ">ລຳໂພງບລູທູດ</h3>
+<p>ຈະໃຊ້ລຳໂພງບລູທູດຢ່າງດຽວກໍໄດ້ ຫຼື ໃຊ້ຮ່ວມກັບລຳໂພງແບບສາຍກໍໄດ້ (ຕົວຢ່າງ ວາງເພີ່ມອີກໜ່ວຍໜຶ່ງໄວ້ຫ້ອງອື່ນ). ເມື່ອຕໍ່ທັງສອງຢ່າງ ສຽງກະດິ່ງຈະອອກຈາກທັງສອງບ່ອນພ້ອມກັນ.</p>
+<blockquote class="caution">
+<p><strong class="tag">ຂໍ້ຄວນລະວັງ</strong> ລຳໂພງບລູທູດອາດໄຟໝົດ ແລະ ອາດຫຼຸດການເຊື່ອມຕໍ່. ຖ້າໃຊ້ລຳໂພງບລູທູດຢ່າງດຽວ ກະລຸນາສຽບສາກໄຟໄວ້ຕະຫຼອດ, ວາງໄວ້ໃກ້ເຄື່ອງຫຼັກ ແລະ ທຸກມື້ເວລາລອງເອີ້ນ ໃຫ້ກວດວ່າມັນດັງ. ຖ້າເປັນໄປໄດ້ ໃຫ້ຕໍ່ລຳໂພງແບບສາຍອີກໜ່ວຍໜຶ່ງໄວ້ເປັນຕົວສຳຮອງ.</p>
+</blockquote>
+<ol>
+<li><p>ເປີດລຳໂພງບລູທູດ ແລະ ໃຫ້ມັນເຂົ້າໂໝດຈັບຄູ່. ປົກກະຕິແມ່ນກົດປຸ່ມບລູທູດເທິງລຳໂພງຄ້າງໄວ້ ຈົນໄຟກະພິບໄວໆ ຫຼື ໄດ້ຍິນສຽງສັນຍານ (ລຳໂພງແຕ່ລະໜ່ວຍບໍ່ຄືກັນ ກະລຸນາເບິ່ງຄູ່ມືຂອງລຳໂພງ). ວາງລຳໂພງໄວ້ຂ້າງເຄື່ອງຫຼັກ.</p>
+</li>
+<li><p>ເຂົ້າໄປ "Sound" ແລ້ວກົດ <code>&gt;</code> ຢູ່ມຸມຂວາເທິງ ໄປໜ້າທີ 2.</p>
+</li>
+<li><p>ກົດ "Search" (ຄົ້ນຫາ) ທີ່ຢູ່ກາງ ແລ້ວລໍຖ້າປະມານ 15 ວິນາທີ.</p>
+</li>
+<li class="haspic"><div class="row"><div class="txt"><p>ແຖວລຸ່ມສຸດຂອງໜ້າດຽວກັນ ໃຫ້ກົດ − ຫຼື + ປ່ຽນໄປຈົນເຫັນຊື່ລຳໂພງຂອງທ່ານ.</p>
+
+<p>"JBL GO 3" ໃນຮູບເປັນພຽງຕົວຢ່າງ ທ່ານຈະເຫັນຊື່ລຳໂພງຂອງທ່ານເອງ.</p>
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/sound2.png" alt="ໜ້າທີ 2 ຂອງ Sound ຫຼັງຈາກພົບລຳໂພງແລ້ວ"><figcaption>ໜ້າທີ 2 ຂອງ Sound ຫຼັງຈາກພົບລຳໂພງແລ້ວ</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p>ກົດ <code>&gt;</code> ໄປໜ້າທີ 3 ກົດ "Pair" (ຈັບຄູ່) ແລ້ວລໍຖ້າປະມານ 30 ວິນາທີ.</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/sound3.png" alt="ໜ້າທີ 3 ຂອງ Sound"><figcaption>ໜ້າທີ 3 ຂອງ Sound</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p>ກົດ <code>&lt;</code> ກັບໄປໜ້າທີ 2. ແຖວເທິງສຸດທີ່ເຄີຍຂຽນວ່າ "No Bluetooth speaker paired yet" (ຍັງບໍ່ໄດ້ຈັບຄູ່ລຳໂພງບລູທູດ) ຖ້າປ່ຽນເປັນຊື່ລຳໂພງ ກໍແມ່ນຈັບຄູ່ສຳເລັດແລ້ວ.</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/sound2_paired.png" alt="ຫຼັງຈາກຈັບຄູ່ແລ້ວ ແຖວເທິງສຸດປ່ຽນເປັນຊື່ລຳໂພງ"><figcaption>ຫຼັງຈາກຈັບຄູ່ແລ້ວ ແຖວເທິງສຸດປ່ຽນເປັນຊື່ລຳໂພງ</figcaption></figure></div></div></li>
+<li><p>ໄປໜ້າທີ 3 ກົດ "Test sound" (ທົດສອບສຽງລຳໂພງບລູທູດ) ລຳໂພງບລູທູດຈະດັງບີບສາມເທື່ອ (ກົດແລ້ວຕ້ອງລໍຖ້າໜຶ່ງຫາສອງວິນາທີຈຶ່ງມີສຽງ) ສະແດງວ່າເຊື່ອມຕໍ່ໄດ້ແລ້ວ. ຈາກນັ້ນກັບໄປໜ້າທີ 1 ກົດ "Test" ແລ້ວຟັງເບິ່ງວ່າສຽງກະດິ່ງທີ່ອອກຈາກລຳໂພງບລູທູດດັງພໍຫຼືບໍ່.</p>
+</li>
+<li><p>ໃຫ້ຄົນເຈັບລອງເອີ້ນຈິງໜຶ່ງເທື່ອ ເພື່ອໃຫ້ແນ່ໃຈວ່າທັງສອງບ່ອນດັງ.</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>ສະພາບ</th>
+<th>ຕ້ອງເຮັດແນວໃດ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ຊອກບໍ່ເຫັນລຳໂພງ</td>
+<td data-label="ຕ້ອງເຮັດແນວໃດ">ລຳໂພງອາດອອກຈາກໂໝດຈັບຄູ່ແລ້ວ. ໃຫ້ມັນເຂົ້າໂໝດຈັບຄູ່ຄືນໃໝ່ ແລ້ວກົດ "Search" ອີກເທື່ອ</td>
+</tr>
+<tr>
+<td>ຂຽນວ່າ "That did not work" (ບໍ່ສຳເລັດ)</td>
+<td data-label="ຕ້ອງເຮັດແນວໃດ">ກວດໃຫ້ແນ່ໃຈວ່າລຳໂພງມີໄຟ, ຢູ່ໃນໂໝດຈັບຄູ່ ແລະ ວາງຢູ່ຂ້າງເຄື່ອງຫຼັກ ແລ້ວເຮັດຄືນໃໝ່ຕັ້ງແຕ່ຂັ້ນຕອນທີ 3</td>
+</tr>
+<tr>
+<td>ຈັບຄູ່ແລ້ວ ແຕ່ລຳໂພງບລູທູດບໍ່ມີສຽງ</td>
+<td data-label="ຕ້ອງເຮັດແນວໃດ">ລຳໂພງປິດຢູ່, ໄຟໝົດ ຫຼື ຢູ່ໄກເກີນໄປ. ເປີດລຳໂພງ ແລະ ເອົາມາໃກ້ຂຶ້ນ ເຄື່ອງຈະເຊື່ອມຕໍ່ຄືນເອງ; ແລ້ວກົດ "Test" ເພື່ອກວດອີກເທື່ອ</td>
+</tr>
+<tr>
+<td>ບໍ່ຢາກໃຊ້ແລ້ວ ຫຼື ຢາກປ່ຽນໜ່ວຍໃໝ່</td>
+<td data-label="ຕ້ອງເຮັດແນວໃດ">ຢູ່ໜ້າທີ 3 ກົດ "Unpair" (ຍົກເລີກການຈັບຄູ່) ປຸ່ມຈະປ່ຽນເປັນສີແດງ ແລະ ຂຽນວ່າ "Press again to confirm" (ກົດອີກຄັ້ງເພື່ອຢືນຢັນ) ໃຫ້ກົດອີກເທື່ອໜຶ່ງ</td>
+</tr>
+</tbody></table>
+<p>ການຈັບຄູ່ເຮັດພຽງເທື່ອດຽວກໍພໍ. ຕໍ່ໄປເມື່ອລຳໂພງເປີດ ເຄື່ອງຈະເຊື່ອມຕໍ່ເອງ. ລຳໂພງບລູທູດກະລຸນາສຽບສາກໄຟໄວ້ເວລາໃຊ້; ທຸກມື້ເວລາລອງເອີ້ນ ໃຫ້ຟັງໄປພ້ອມວ່າມັນດັງຫຼືບໍ່.</p>
+<h2 id="ການຕັ້ງຄ່າອື່ນໆ"><span class="num">7</span><span>ການຕັ້ງຄ່າອື່ນໆ</span></h2>
+<p>ສິ່ງທີ່ປັບໄດ້ທັງໝົດຢູ່ໃນ "Settings" (ຕັ້ງຄ່າ) ຂອງໜ້າຈໍຫຼັກ. ເມນູການຕັ້ງຄ່າໃຊ້ <code>&lt;</code> ແລະ <code>&gt;</code> ຢູ່ມຸມຂວາເທິງເພື່ອປ່ຽນໜ້າ ກົດ "Back" (ກັບຄືນ) ເພື່ອກັບໄປຊັ້ນກ່ອນ. ທຸກແຖວຢູ່ໃນນັ້ນໃຊ້ວິທີດຽວກັນ: − ຢູ່ເບື້ອງຊ້າຍ ແລະ + ຢູ່ເບື້ອງຂວາໃຊ້ສຳລັບປ່ຽນ ຢູ່ກາງແມ່ນຄ່າທີ່ຕັ້ງຢູ່ຕອນນີ້.</p>
+<p><strong>ປ່ຽນແລ້ວຕ້ອງໃຫ້ຄົນເຈັບລອງເອີ້ນຈິງໜຶ່ງເທື່ອທຸກຄັ້ງ</strong> ເພື່ອໃຫ້ແນ່ໃຈວ່າຍັງເອີ້ນໄດ້.</p>
+<p>ລາຍການທີ່ບໍ່ໄດ້ອະທິບາຍໃນຄູ່ມືເຫຼັ້ມນີ້ ແມ່ນສຳລັບການສ້ອມແປງ ກະລຸນາຢ່າປ່ຽນເອງ. ຖ້າກົດຖືກປຸ່ມທີ່ປ່ຽນເປັນສີແດງ ແລະ ຂຽນວ່າ "Press again to confirm" (ກົດອີກຄັ້ງເພື່ອຢືນຢັນ) ຖ້າບໍ່ແນ່ໃຈ ຢ່າກົດເທື່ອທີສອງ.</p>
+<h3 id="ພົບສະພາບແບບໃດ-ໄປປັບຢູ່ໃສ">ພົບສະພາບແບບໃດ ໄປປັບຢູ່ໃສ</h3>
+<table>
+<thead>
+<tr>
+<th>ສະພາບ</th>
+<th>ໄປປັບຢູ່ໃສ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ຢາກປ່ຽນລຳດັບການເບິ່ງໄຟດວງນ້ອຍ ຫຼື ເວລາທີ່ຕ້ອງເບິ່ງແຕ່ລະດວງ</td>
+<td data-label="ໄປປັບຢູ່ໃສ">ເບິ່ງ ບົດທີ 5 "ເລືອກວິທີເອີ້ນຄົນ"</td>
+</tr>
+<tr>
+<td>ເອີ້ນບໍ່ຕິດເລື້ອຍໆ</td>
+<td data-label="ໄປປັບຢູ່ໃສ">ກ່ອນອື່ນກວດວ່າເຊັນເຊີເລັງຖືກ ແລະ ລະຫວ່າງກາງບໍ່ມີສິ່ງຂອງບັງ. ຈາກນັ້ນໄປໜ້າທີ 1 ຂອງ "How to call" (ວິທີເອີ້ນຄົນ) ແລ້ວກົດ + ທີ່ "Pupil-detection sensitivity" (ຄວາມໄວກວດຈັບຮູມ່ານຕາ) ເພື່ອເພີ່ມຂຶ້ນໜຶ່ງຂັ້ນ. ຖ້າຍັງບໍ່ໄດ້ ໃຫ້ປ່ຽນແບບຕາມ ບົດທີ 5 "ເລືອກວິທີເອີ້ນຄົນ" ຫຼື ຕິດຕໍ່ຊ່າງສ້ອມແປງ</td>
+</tr>
+<tr>
+<td>ບໍ່ໄດ້ເອີ້ນແຕ່ກະດິ່ງດັງເລື້ອຍໆ</td>
+<td data-label="ໄປປັບຢູ່ໃສ">ກົດ − ທີ່ "Pupil-detection sensitivity" ເພື່ອຫຼຸດລົງໜຶ່ງຂັ້ນ ຫຼື ເຮັດຕາມ ບົດທີ 5 "ເລືອກວິທີເອີ້ນຄົນ" ເພື່ອປ່ຽນເປັນແບບທີ່ມີຂັ້ນຕອນຫຼາຍຂຶ້ນ ຫຼື ປັບເວລາທີ່ຕ້ອງເບິ່ງແຕ່ລະດວງໃຫ້ຍາວຂຶ້ນ</td>
+</tr>
+<tr>
+<td>ສຽງກະດິ່ງຄ່ອຍເກີນໄປ, ຢາກປ່ຽນສຽງກະດິ່ງ ຫຼື ຢາກຕໍ່ລຳໂພງບລູທູດ</td>
+<td data-label="ໄປປັບຢູ່ໃສ">"Sound" (ສຽງ) ວິທີເຮັດຢູ່ໃນ ບົດທີ 6 "ຕັ້ງຄ່າລຳໂພງ"</td>
+</tr>
+<tr>
+<td>ອ່ານພາສາທີ່ສະແດງຢູ່ໜ້າຈໍບໍ່ອອກ, ປ່ຽນໂທລະສັບ, ປ່ຽນ Wi-Fi ຫຼື ປັບຈົນສັບສົນແລ້ວຢາກກັບຄືນຄືເກົ່າ</td>
+<td data-label="ໄປປັບຢູ່ໃສ">"系統" (ລະບົບ) ຢູ່ໜ້າທີ 5 ຂອງ Settings; ເບິ່ງຫົວຂໍ້ "系統" (ລະບົບ) ຂ້າງລຸ່ມ</td>
+</tr>
+<tr>
+<td>ຕອນກາງຄືນໜ້າຈໍແຈ້ງເກີນໄປ</td>
+<td data-label="ໄປປັບຢູ່ໃສ">"Display" (ໜ້າຈໍ) (ໜ້າທີ 2 ຂອງ Settings) ສາມາດປັບພາບໃຫ້ມືດລົງ ແລະ ປ່ຽນເວລາກ່ອນທີ່ຈໍຈະມືດ</td>
+</tr>
+<tr>
+<td>ເຊັນເຊີຕິດຕັ້ງປີ້ນຫົວ (ພາບປີ້ນເທິງລົງລຸ່ມ)</td>
+<td data-label="ໄປປັບຢູ່ໃສ">"Camera" (ກ້ອງ) (ໜ້າທີ 2 ຂອງ Settings) ແຖວ "Camera angle" (ມຸມກ້ອງ) ໃຫ້ເລືອກ 180</td>
+</tr>
+</tbody></table>
+<h3 id="ໃນເມນູການຕັ້ງຄ່າມີຫຍັງແດ່">ໃນເມນູການຕັ້ງຄ່າມີຫຍັງແດ່</h3>
+<p>ມີທັງໝົດ 5 ໜ້າ 13 ລາຍການ. ທ່ານຈະໄດ້ໃຊ້ສະເພາະລາຍການທີ່ມີເຄື່ອງໝາຍຖືກເທົ່ານັ້ນ ສ່ວນທີ່ເຫຼືອແມ່ນສຳລັບຊ່າງສ້ອມແປງ ແລະ ການຄົ້ນຄວ້າ.</p>
+<table>
+<thead>
+<tr>
+<th>ໜ້າ</th>
+<th>ລາຍການ</th>
+<th>ໃຊ້ເຮັດຫຍັງ</th>
+<th>ທ່ານຈະໄດ້ໃຊ້ບໍ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td data-label="ລາຍການ">How to use (ວິທີໃຊ້)</td>
+<td data-label="ໃຊ້ເຮັດຫຍັງ">ສະແກນໂຄ້ດເພື່ອອ່ານຄູ່ມືໃນໂທລະສັບ; ວິທີເຊື່ອມຕໍ່ເຄືອຂ່າຍ</td>
+<td data-label="ທ່ານຈະໄດ້ໃຊ້ບໍ">✓</td>
+</tr>
+<tr>
+<td>1</td>
+<td data-label="ລາຍການ">How to call (ວິທີເອີ້ນຄົນ)</td>
+<td data-label="ໃຊ້ເຮັດຫຍັງ">ລຳດັບການເບິ່ງໄຟດວງນ້ອຍ, ເວລາທີ່ຕ້ອງເບິ່ງແຕ່ລະດວງ, ຄວາມໄວກວດຈັບ</td>
+<td data-label="ທ່ານຈະໄດ້ໃຊ້ບໍ">✓</td>
+</tr>
+<tr>
+<td>1</td>
+<td data-label="ລາຍການ">Adjust to this patient (ປັບຕາມຄົນເຈັບຄົນນີ້)</td>
+<td data-label="ໃຊ້ເຮັດຫຍັງ">ຂະໜາດຮູມ່ານຕາ, ການກວດຈັບຈຸດສະທ້ອນແສງ</td>
+<td data-label="ທ່ານຈະໄດ້ໃຊ້ບໍ">ຊ່າງສ້ອມແປງ</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="ລາຍການ">Sound (ສຽງ)</td>
+<td data-label="ໃຊ້ເຮັດຫຍັງ">ສຽງກະດິ່ງ, ລະດັບສຽງ, ລຳໂພງບລູທູດ</td>
+<td data-label="ທ່ານຈະໄດ້ໃຊ້ບໍ">✓</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="ລາຍການ">Display (ໜ້າຈໍ)</td>
+<td data-label="ໃຊ້ເຮັດຫຍັງ">ຄວາມສະຫວ່າງ, ເວລາກ່ອນທີ່ຈໍຈະມືດ</td>
+<td data-label="ທ່ານຈະໄດ້ໃຊ້ບໍ">✓</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="ລາຍການ">Camera (ກ້ອງ)</td>
+<td data-label="ໃຊ້ເຮັດຫຍັງ">ມຸມກ້ອງ, ການເປີດຮັບແສງ</td>
+<td data-label="ທ່ານຈະໄດ້ໃຊ້ບໍ">ໃຊ້ສະເພາະ "Camera angle"</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="ລາຍການ">Control box (ESP32) (ກ່ອງຄວບຄຸມ)</td>
+<td data-label="ໃຊ້ເຮັດຫຍັງ">ການເຊື່ອມຕໍ່ ແລະ ການປັບທຽບຂອງເຊັນເຊີ</td>
+<td data-label="ທ່ານຈະໄດ້ໃຊ້ບໍ">ຊ່າງສ້ອມແປງ</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="ລາຍການ">"偵測參數" (ພາຣາມິເຕີການກວດຈັບ)</td>
+<td data-label="ໃຊ້ເຮັດຫຍັງ">ພາຣາມິເຕີຂອງການຈຳແນກພາບ</td>
+<td data-label="ທ່ານຈະໄດ້ໃຊ້ບໍ">ຊ່າງສ້ອມແປງ</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="ລາຍການ">Environment profiles (ໂປຣໄຟລ໌ສະພາບແວດລ້ອມ)</td>
+<td data-label="ໃຊ້ເຮັດຫຍັງ">ບັນທຶກການຕັ້ງຄ່າທັງຊຸດໄວ້ ແລ້ວໂຫຼດຄືນພາຍຫຼັງ</td>
+<td data-label="ທ່ານຈະໄດ້ໃຊ້ບໍ">ຊ່າງສ້ອມແປງ</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="ລາຍການ">Replay a recording (ຫຼິ້ນການບັນທຶກຄືນ)</td>
+<td data-label="ໃຊ້ເຮັດຫຍັງ">ບັນທຶກພາບຊ່ວງໜຶ່ງ ແລ້ວຫຼິ້ນຄືນເພື່ອກວດພາຍຫຼັງ</td>
+<td data-label="ທ່ານຈະໄດ້ໃຊ້ບໍ">ຊ່າງສ້ອມແປງ</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="ລາຍການ">Experiment (ການທົດລອງ)</td>
+<td data-label="ໃຊ້ເຮັດຫຍັງ">ໃຊ້ເກັບຂໍ້ມູນເວລາຄົ້ນຄວ້າ</td>
+<td data-label="ທ່ານຈະໄດ້ໃຊ້ບໍ">ນັກຄົ້ນຄວ້າ</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="ລາຍການ">"進階參數" (ພາຣາມິເຕີຂັ້ນສູງ)</td>
+<td data-label="ໃຊ້ເຮັດຫຍັງ">ພາຣາມິເຕີຂອງການຈຳແນກພາບ</td>
+<td data-label="ທ່ານຈະໄດ້ໃຊ້ບໍ">ຊ່າງສ້ອມແປງ</td>
+</tr>
+<tr>
+<td>5</td>
+<td data-label="ລາຍການ">"系統" (ລະບົບ)</td>
+<td data-label="ໃຊ້ເຮັດຫຍັງ">ພາສາ, ການຈັບຄູ່ໂທລະສັບ, Wi-Fi, ຄືນຄ່າໂຮງງານ</td>
+<td data-label="ທ່ານຈະໄດ້ໃຊ້ບໍ">✓ (ເບິ່ງຂ້າງລຸ່ມ)</td>
+</tr>
+</tbody></table>
+<figure class="screen"><img src="../img/rpi4_user_guide/menu3.png" alt="ໜ້າທີ 3 ຂອງ Settings"><figcaption>ໜ້າທີ 3 ຂອງ Settings</figcaption></figure>
+<p>ຖ້າກົດເຂົ້າໄປໃນລາຍການຂອງໜ້າທີ 3 ຫຼື 4 ໂດຍບໍ່ຕັ້ງໃຈ ໃຫ້ກົດ "Back" ຢູ່ມຸມຊ້າຍເທິງເພື່ອອອກມາກໍພໍ ຢ່າປ່ຽນຕົວເລກຢູ່ໃນນັ້ນ.</p>
+<h3 id="pupil-detection-sensitivity-ຄວາມໄວກວດຈັບຮູມ່ານຕາ">Pupil-detection sensitivity (ຄວາມໄວກວດຈັບຮູມ່ານຕາ)</h3>
+<p>ຢູ່ແຖວທີສອງຂອງໜ້າທີ 1 ໃນ "How to call" (ຮູບໜ້າຈໍຢູ່ໃນ ບົດທີ 5 "ເລືອກວິທີເອີ້ນຄົນ"). ຕົວເລກຍິ່ງຫຼາຍ ຍິ່ງເອີ້ນຕິດງ່າຍ ແຕ່ກໍຍິ່ງດັງຜິດງ່າຍ; ຕົວເລກຍິ່ງໜ້ອຍ ກໍກົງກັນຂ້າມ. ປັບເທື່ອລະຂັ້ນດຽວ ປັບແລ້ວໃຫ້ຄົນເຈັບລອງເອີ້ນ.</p>
+<h3 id="display-ໜ້າຈໍ">Display (ໜ້າຈໍ)</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/display1.png" alt="Display"><figcaption>Display</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>ແຖວ</th>
+<th>ຄວາມໝາຍ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Blank when idle (ຈໍມືດເມື່ອບໍ່ໄດ້ໃຊ້)</td>
+<td data-label="ຄວາມໝາຍ">ເມື່ອບໍ່ມີໃຜກົດໜ້າຈໍ ດົນປານໃດຈໍຈຶ່ງມືດເອງ. ໃນຮູບແມ່ນ 5 ນາທີ</td>
+</tr>
+<tr>
+<td>Brightness (ຄວາມສະຫວ່າງ)</td>
+<td data-label="ຄວາມໝາຍ">ພາບແຈ້ງປານໃດ. ຖ້າກາງຄືນແຈ້ງເກີນໄປ ໃຫ້ກົດ − ເພື່ອປັບໃຫ້ມືດລົງ</td>
+</tr>
+<tr>
+<td>Control box display sleeps too (ຈໍນ້ອຍຂອງກ່ອງຄວບຄຸມມືດນຳ)</td>
+<td data-label="ຄວາມໝາຍ">ເລືອກ ON ເມື່ອໜ້າຈໍຂອງເຄື່ອງຫຼັກມືດ ຈໍນ້ອຍເທິງເຊັນເຊີກໍຈະມືດພ້ອມກັນ ຕອນກາງຄືນຈຶ່ງບໍ່ຄ່ອຍສ່ອງໃສ່ຄົນເຈັບ</td>
+</tr>
+</tbody></table>
+<p>ໜ້າຈໍມືດບໍ່ມີຜົນຕໍ່ການເອີ້ນຄົນ ເຄື່ອງຍັງຕິດຕາມຢູ່ຄືເກົ່າ.</p>
+<h3 id="camera-ກ້ອງ">Camera (ກ້ອງ)</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/camera1.png" alt="Camera"><figcaption>Camera</figcaption></figure>
+<p>ມີພຽງ "Camera angle" (ມຸມກ້ອງ) ຢູ່ໜ້າທີ 1 ເທົ່ານັ້ນທີ່ເປັນສຳລັບທ່ານ: ເມື່ອພາບໃນໜ້າຈໍ Focus ປີ້ນເທິງລົງລຸ່ມ ໃຫ້ກົດ − ຫຼື + ເພື່ອປ່ຽນເປັນ 180°. ສ່ວນ "Patient view" (ມຸມມອງຄົນເຈັບ), "Exposure" (ການເປີດຮັບແສງ) ແລະ ສອງໜ້າຕໍ່ໄປ ກະລຸນາຢ່າແຕະຕ້ອງ.</p>
+<h3 id="系統-ລະບົບ">"系統" (ລະບົບ)</h3>
+<p>ຢູ່ໜ້າທີ 5 ຂອງ Settings ຢູ່ໃນນັ້ນມີ 3 ໜ້າ.</p>
+<figure class="screen"><img src="../img/rpi4_user_guide/system1.png" alt="ໜ້າທີ 1 ຂອງ &quot;系統&quot; (ລະບົບ)"><figcaption>ໜ້າທີ 1 ຂອງ "系統" (ລະບົບ)</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>ຢູ່ໃສ</th>
+<th>ແຖວ</th>
+<th>ໃຊ້ເຮັດຫຍັງ</th>
+<th>ໃຊ້ເມື່ອໃດ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ໜ້າທີ 1</td>
+<td data-label="ແຖວ">Language (ພາສາ)</td>
+<td data-label="ໃຊ້ເຮັດຫຍັງ">ປ່ຽນຕົວໜັງສືໃນໜ້າຈໍ. ກົດ − ຫຼື + ເພື່ອປ່ຽນ ປ່ຽນແລ້ວມີຜົນທັນທີ</td>
+<td data-label="ໃຊ້ເມື່ອໃດ">ເມື່ອຜູ້ດູແລອ່ານພາສາທີ່ສະແດງຢູ່ໜ້າຈໍບໍ່ອອກ</td>
+</tr>
+<tr>
+<td>ໜ້າທີ 1</td>
+<td data-label="ແຖວ">Remove all pairings (ລຶບການຈັບຄູ່ທັງໝົດ)</td>
+<td data-label="ໃຊ້ເຮັດຫຍັງ">ເຮັດໃຫ້ໂທລະສັບທຸກເຄື່ອງທີ່ເຄີຍຈັບຄູ່ໃຊ້ບໍ່ໄດ້ ຕ້ອງປ້ອນລະຫັດຈັບຄູ່ໃໝ່ຈຶ່ງເຊື່ອມຕໍ່ໄດ້ອີກ</td>
+<td data-label="ໃຊ້ເມື່ອໃດ">ໂທລະສັບເສຍ ຫຼື ປ່ຽນຜູ້ດູແລ</td>
+</tr>
+<tr>
+<td>ໜ້າທີ 1</td>
+<td data-label="ແຖວ">OK, silence the alarm for 10 minutes (ຮູ້ແລ້ວ ຢຸດສຽງເຕືອນໄພຊົ່ວຄາວ)</td>
+<td data-label="ໃຊ້ເຮັດຫຍັງ">ສຽງຂອງຄຳເຕືອນສີແດງຈະຢຸດ 10 ນາທີ. ໜ້າຈໍຄຳເຕືອນຍັງຢູ່ ຖ້າບັນຫາຍັງບໍ່ໄດ້ແກ້ ຫຼັງຈາກ 10 ນາທີຈະດັງອີກ</td>
+<td data-label="ໃຊ້ເມື່ອໃດ">ຮູ້ບັນຫາແລ້ວ ແລະ ກຳລັງແກ້ໄຂຢູ່</td>
+</tr>
+<tr>
+<td>ໜ້າທີ 2</td>
+<td data-label="ແຖວ">Reset FSA</td>
+<td data-label="ໃຊ້ເຮັດຫຍັງ">ຕັ້ງ "ຄົນເຈັບເບິ່ງໄປຮອດຂັ້ນຕອນທີເທົ່າໃດ" ໃຫ້ກັບເປັນສູນ</td>
+<td data-label="ໃຊ້ເມື່ອໃດ">ປົກກະຕິບໍ່ໄດ້ໃຊ້</td>
+</tr>
+<tr>
+<td>ໜ້າທີ 2</td>
+<td data-label="ແຖວ">Auto update (ອັບເດດອັດຕະໂນມັດ)</td>
+<td data-label="ໃຊ້ເຮັດຫຍັງ">ກະລຸນາຢ່າແຕະຕ້ອງ</td>
+<td data-label="ໃຊ້ເມື່ອໃດ">—</td>
+</tr>
+<tr>
+<td>ໜ້າທີ 2</td>
+<td data-label="ແຖວ">Restore factory settings (ຄືນຄ່າໂຮງງານ)</td>
+<td data-label="ໃຊ້ເຮັດຫຍັງ">ປ່ຽນການຕັ້ງຄ່າທີ່ເຄີຍປັບທັງໝົດ ໃຫ້ກັບຄືນເປັນຄືຕອນອອກຈາກໂຮງງານ</td>
+<td data-label="ໃຊ້ເມື່ອໃດ">ປັບຈົນສັບສົນ ແລະ ບໍ່ຮູ້ວິທີປັບກັບຄືນ</td>
+</tr>
+<tr>
+<td>ໜ້າທີ 3</td>
+<td data-label="ແຖວ">Forget all Wi-Fi (ລືມ Wi-Fi ທັງໝົດ)</td>
+<td data-label="ໃຊ້ເຮັດຫຍັງ">ໃຫ້ເຄື່ອງຫຼັກລືມ Wi-Fi ທີ່ຈື່ໄວ້ ກັບຄືນເປັນຄືຕອນຫາກໍເປີດກ່ອງ</td>
+<td data-label="ໃຊ້ເມື່ອໃດ">ຍ້າຍເຄື່ອງໄປເຮືອນອື່ນ ຫຼື ປ່ຽນເຣົາເຕີ</td>
+</tr>
+</tbody></table>
+<p>ແຖວ Language ສະແດງເປັນລະຫັດ ເຊິ່ງທຽບໄດ້ດັ່ງລຸ່ມນີ້. ຄ່າຈາກໂຮງງານແມ່ນ "Follow system" (ຕາມລະບົບ).</p>
+<table>
+<thead>
+<tr>
+<th>ໜ້າຈໍຂຽນວ່າ</th>
+<th>ພາສາ</th>
+<th>ໜ້າຈໍຂຽນວ່າ</th>
+<th>ພາສາ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>zh-TW</td>
+<td data-label="ພາສາ">ຈີນຕົວເຕັມ</td>
+<td data-label="ໜ້າຈໍຂຽນວ່າ">fil</td>
+<td data-label="ພາສາ">ຟີລິບປິນ</td>
+</tr>
+<tr>
+<td>en</td>
+<td data-label="ພາສາ">ອັງກິດ</td>
+<td data-label="ໜ້າຈໍຂຽນວ່າ">th</td>
+<td data-label="ພາສາ">ໄທ</td>
+</tr>
+<tr>
+<td>vi</td>
+<td data-label="ພາສາ">ຫວຽດນາມ</td>
+<td data-label="ໜ້າຈໍຂຽນວ່າ">km</td>
+<td data-label="ພາສາ">ຂະເໝນ</td>
+</tr>
+<tr>
+<td>id</td>
+<td data-label="ພາສາ">ອິນໂດເນເຊຍ</td>
+<td data-label="ໜ້າຈໍຂຽນວ່າ">my</td>
+<td data-label="ພາສາ">ມຽນມາ</td>
+</tr>
+<tr>
+<td>ms</td>
+<td data-label="ພາສາ">ມາເລ</td>
+<td data-label="ໜ້າຈໍຂຽນວ່າ">lo</td>
+<td data-label="ພາສາ">ລາວ</td>
+</tr>
+</tbody></table>
+<p>ເມື່ອປ່ຽນພາສາ ຕົວໜັງສືທັງໝົດໃນໜ້າຈໍຂອງເຄື່ອງຫຼັກຈະປ່ຽນຕາມ. ຊື່ປຸ່ມຂອງຈໍສຳຜັດທີ່ຂຽນໃນຄູ່ມືເຫຼັ້ມນີ້ເປັນພາສາອັງກິດ ຊື່ປຸ່ມຂອງແຜງຄວບຄຸມໃນໂທລະສັບເປັນພາສາລາວ ສ່ວນຮູບໃນຄູ່ມືເປັນໜ້າຈໍພາສາຈີນ. ພາສາຂອງແຜງຄວບຄຸມໃນໂທລະສັບ ແມ່ນເລືອກເອງຢູ່ໃນໂທລະສັບ ແຍກຕ່າງຫາກຈາກເຄື່ອງຫຼັກ.</p>
+<p>"Remove all pairings", "Restore factory settings" ແລະ "Forget all Wi-Fi" ເມື່ອກົດແລ້ວຈະປ່ຽນເປັນສີແດງ ແລະ ຂຽນວ່າ "Press again to confirm" ຕ້ອງກົດອີກເທື່ອໜຶ່ງພາຍໃນ 3 ວິນາທີ ຈຶ່ງຈະເຮັດ; ຖ້າບໍ່ກົດກໍຍົກເລີກ.</p>
+<ul>
+<li><strong>ຫຼັງຈາກຄືນຄ່າໂຮງງານ</strong>: ສຽງກະດິ່ງ, ລະດັບສຽງ, ພາສາ, ການເປີດຮັບແສງ, ພາຣາມິເຕີການກວດຈັບ ແລະ ລຳດັບການເບິ່ງໄຟດວງນ້ອຍ ຈະກັບຄືນເປັນຄືຕອນອອກຈາກໂຮງງານທັງໝົດ (ລຳດັບກັບຄືນເປັນ "Right→Left"). ມຸມກ້ອງ ແລະ Wi-Fi ຈະບໍ່ປ່ຽນ. ເຮັດແລ້ວກະລຸນາທົດສອບສຽງລຳໂພງຄືນໃໝ່ ແລະ ໃຫ້ຄົນເຈັບລອງເອີ້ນຈິງໜຶ່ງເທື່ອ.</li>
+<li><strong>ຫຼັງຈາກລືມ Wi-Fi ທັງໝົດ</strong>: ກົດ "Phone" (ໂທລະສັບ) ຢູ່ໜ້າຈໍຫຼັກ ແລ້ວຕັ້ງຄ່າຄືນໃໝ່ຕາມຂັ້ນຕອນທີໜຶ່ງຂອງ ບົດທີ 8 "ເຊື່ອມຕໍ່ເຄືອຂ່າຍ ແລະ ໂທລະສັບ". ຖ້າເຮັດບໍ່ໄດ້ ໜ້າຈໍຈະຂຽນວ່າ "Restart and try again" (ເປີດເຄື່ອງໃໝ່ແລ້ວລອງອີກຄັ້ງ) ໃຫ້ຖອດສາຍໄຟອອກ ລໍຖ້າ 10 ວິນາທີ ແລ້ວສຽບຄືນ.</li>
+</ul>
+<h3 id="how-to-use-ຢູ່ໃນເຄື່ອງ">"How to use" ຢູ່ໃນເຄື່ອງ</h3>
+<p>ເມື່ອບໍ່ມີຄູ່ມືຢູ່ໃກ້ມື ໃຫ້ໃຊ້ໂທລະສັບສະແກນໂຄ້ດຢູ່ເຄື່ອງ ກໍເປີດຄູ່ມືຢູ່ເວັບໄຊໄດ້.</p>
+<p>ກົດ "Settings" ຢູ່ໜ້າຈໍຫຼັກ ແລ້ວກົດລາຍການທຳອິດ "How to use" (ວິທີໃຊ້). ມັນມີທັງໝົດ 2 ໜ້າ ບໍ່ມີຫຍັງໃຫ້ປັບ ແລະ ຈະບໍ່ປ່ຽນການຕັ້ງຄ່າໃດໆ.</p>
+<ul>
+<li><code>&gt;</code> ຢູ່ມຸມຂວາເທິງແມ່ນເບິ່ງໜ້າຕໍ່ໄປ <code>&lt;</code> ແມ່ນເບິ່ງໜ້າກ່ອນ.</li>
+<li>"How to use 1/2" ທີ່ຢູ່ກາງພໍດີ ໝາຍຄວາມວ່າຕອນນີ້ຢູ່ໜ້າທີ 1 ຈາກທັງໝົດ 2 ໜ້າ.</li>
+<li>"Back" ຢູ່ມຸມຊ້າຍເທິງແມ່ນກັບໄປເມນູການຕັ້ງຄ່າ ກົດ "Back" ອີກເທື່ອໜຶ່ງກໍກັບໄປໜ້າຈໍຫຼັກ.</li>
+<li>ຖ້າກຳລັງເບິ່ງຢູ່ແລ້ວກະດິ່ງດັງ ໜ້າຈໍທັງໝົດກໍຈະປ່ຽນເປັນສີແດງຄືກັນ ກົດໜຶ່ງເທື່ອກໍປິດກະດິ່ງໄດ້.</li>
+</ul>
+<h4 id="ໜ້າທີ-1-how-to-use-ວິທີໃຊ້">ໜ້າທີ 1: How to use (ວິທີໃຊ້)</h4>
+<figure class="screen"><img src="../img/rpi4_user_guide/help1.png" alt="ໜ້າທີ 1 ຂອງ How to use"><figcaption>ໜ້າທີ 1 ຂອງ How to use</figcaption></figure>
+<p>ໃຊ້ກ້ອງໂທລະສັບສ່ອງໃສ່ໂຄ້ດທີ່ຢູ່ເບື້ອງຊ້າຍ ຈະເປີດເວັບໄຊຂອງ CRCL-Bell ເຊິ່ງຢູ່ໃນນັ້ນມີ "ເລີ່ມຕົ້ນດ່ວນ" ແລະ ຄູ່ມືເຫຼັ້ມນີ້ສະບັບໜ້າເວັບ. ໂທລະສັບໃຊ້ອິນເຕີເນັດຂອງຕົນເອງກໍເປີດໄດ້ ເຄື່ອງຫຼັກບໍ່ຈຳເປັນຕ້ອງເຊື່ອມຕໍ່ເຄືອຂ່າຍ.</p>
+<p>ຖ້າສະແກນບໍ່ໄດ້ ໃຫ້ພິມທີ່ຢູ່ເວັບທີ່ຂຽນຢູ່ໜ້າຈໍໃສ່ບຣາວເຊີຂອງໂທລະສັບ: cychiang-ntpu.github.io/CRCL-Bell</p>
+<h4 id="ໜ້າທີ-2-connecting-to-the-internet-ວິທີເຊື່ອມຕໍ່ເຄືອຂ່າຍ">ໜ້າທີ 2: Connecting to the internet (ວິທີເຊື່ອມຕໍ່ເຄືອຂ່າຍ)</h4>
+<figure class="screen"><img src="../img/rpi4_user_guide/help2.png" alt="ໜ້າທີ 2 ຂອງ How to use"><figcaption>ໜ້າທີ 2 ຂອງ How to use</figcaption></figure>
+<p>ເນື້ອໃນຂອງໜ້ານີ້ຈະປ່ຽນໄປຕາມສະພາບຂອງເຄື່ອງຫຼັກ ແລະ ເປັນໜ້າດຽວກັນກັບທີ່ເຫັນເມື່ອກົດ "Phone" (ໂທລະສັບ) ຢູ່ໜ້າຈໍຫຼັກ:</p>
+<table>
+<thead>
+<tr>
+<th>ໜ້ານີ້ຂຽນວ່າແນວໃດ</th>
+<th>ຄວາມໝາຍ</th>
+<th>ຕ້ອງເຮັດຫຍັງ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>"Not connected yet" (ຍັງບໍ່ໄດ້ເຊື່ອມຕໍ່) ແລະ ບໍ່ມີໂຄ້ດຮູບສີ່ຫຼ່ຽມ</td>
+<td data-label="ຄວາມໝາຍ">ຫາກໍເປີດເຄື່ອງ ຫຼື ຫາກໍຫຼຸດການເຊື່ອມຕໍ່</td>
+<td data-label="ຕ້ອງເຮັດຫຍັງ">ລໍຖ້າປະມານ 1 ນາທີ ໜ້ານີ້ຈະປ່ຽນເອງ</td>
+</tr>
+<tr>
+<td>ມີໂຄ້ດຮູບສີ່ຫຼ່ຽມ ແລະ ຂຽນວ່າ "join this device's Wi-Fi" (ເຂົ້າ Wi-Fi ຂອງເຄື່ອງນີ້)</td>
+<td data-label="ຄວາມໝາຍ">ເຄື່ອງຫຼັກຍັງບໍ່ໄດ້ເຊື່ອມຕໍ່ Wi-Fi ຂອງເຮືອນ ກຳລັງລໍຖ້າທ່ານຕັ້ງຄ່າ</td>
+<td data-label="ຕ້ອງເຮັດຫຍັງ">ເຮັດຕາມຂັ້ນຕອນທີໜຶ່ງຂອງ ບົດທີ 8 "ເຊື່ອມຕໍ່ເຄືອຂ່າຍ ແລະ ໂທລະສັບ"</td>
+</tr>
+<tr>
+<td>ມີໂຄ້ດຮູບສີ່ຫຼ່ຽມ ແລະ ຂຽນວ່າ "Join the Wi-Fi…" (ຮູບຂ້າງເທິງ)</td>
+<td data-label="ຄວາມໝາຍ">ເຄື່ອງຫຼັກເຊື່ອມຕໍ່ເຄືອຂ່າຍແລ້ວ</td>
+<td data-label="ຕ້ອງເຮັດຫຍັງ">ເຮັດຕາມຂັ້ນຕອນທີສອງຂອງ ບົດທີ 8 "ເຊື່ອມຕໍ່ເຄືອຂ່າຍ ແລະ ໂທລະສັບ" ໃຊ້ໂທລະສັບເຊື່ອມຕໍ່ເພື່ອຕິດຕາມເບິ່ງ</td>
+</tr>
+</tbody></table>
+<p>"MyHome" ແລະ ຕົວໜັງສືສອງສາມແຖວນັ້ນໃນຮູບເປັນພຽງຕົວຢ່າງ ເຄື່ອງຂອງທ່ານຈະສະແດງຊື່ Wi-Fi ຂອງເຮືອນທ່ານ ແລະ ເລກໝາຍຂອງມັນເອງ.</p>
+<p>ໂຄ້ດຂອງສອງໜ້ານີ້ບໍ່ຄືກັນ: ໂຄ້ດຢູ່ໜ້າທີ 1 ເປີດຄູ່ມື ສ່ວນໂຄ້ດຢູ່ໜ້າທີ 2 ເປີດແຜງຄວບຄຸມຂອງເຄື່ອງນີ້.</p>
+<h2 id="ເຊື່ອມຕໍ່ເຄືອຂ່າຍ-ແລະ-ໂທລະສັບ"><span class="num">8</span><span>ເຊື່ອມຕໍ່ເຄືອຂ່າຍ ແລະ ໂທລະສັບ</span></h2>
+<blockquote class="note">
+<p><strong class="tag">ຄຳແນະນຳ</strong> ບົດນີ້ບໍ່ເຮັດກໍໄດ້. ເຖິງບໍ່ເຊື່ອມຕໍ່ເຄືອຂ່າຍ ເຄື່ອງກໍຍັງເອີ້ນຄົນໄດ້ຄືເກົ່າ.</p>
+</blockquote>
+<p>ຫຼັງຈາກເຄື່ອງຫຼັກເຊື່ອມຕໍ່ Wi-Fi ຂອງເຮືອນແລ້ວ ຈະໄດ້ປະໂຫຍດເພີ່ມສອງຢ່າງ:</p>
+<p><strong>ເວລາຈະຖືກຕັ້ງໃຫ້ຖືກເອງ.</strong> ໃນເຄື່ອງຫຼັກບໍ່ມີຖ່ານສຳລັບໂມງ ທຸກເທື່ອທີ່ເປີດເຄື່ອງຕ້ອງອາໄສເຄືອຂ່າຍເພື່ອຕັ້ງເວລາ. ເມື່ອຕັ້ງເວລາຖືກແລ້ວ:</p>
+<ul>
+<li>ເວລາຢູ່ໜ້າຈໍຫຼັກຈຶ່ງຈະຖືກຕ້ອງ.</li>
+<li>ເຄື່ອງຈຶ່ງແຍກກາງເວັນກັບກາງຄືນໄດ້. ຕອນກາງຄືນ ໄຟດວງນ້ອຍແຕ່ລະດວງຕ້ອງເບິ່ງປະມານ 2 ວິນາທີກະດິ່ງຈຶ່ງດັງ ຈຶ່ງດັງຜິດໜ້ອຍລົງ. ເມື່ອຍັງບໍ່ໄດ້ຕັ້ງເວລາ ເຄື່ອງຈະຖືວ່າໝົດມື້ເປັນກາງເວັນ.</li>
+<li>ບັນທຶກທີ່ເກັບໄວ້ ຈຶ່ງຈະມີເວລາທີ່ຖືກຕ້ອງ.</li>
+</ul>
+<p><strong>ສາມາດໃຊ້ໂທລະສັບເຊື່ອມຕໍ່ເພື່ອຕິດຕາມເບິ່ງ.</strong> ໃຊ້ໂທລະສັບເບິ່ງພາບຈາກກ້ອງ, ປິດກະດິ່ງ ແລະ ປັບການຕັ້ງຄ່າ ໂດຍບໍ່ຕ້ອງຍ່າງໄປຫາເຄື່ອງຫຼັກ. ໜ້າທີ່ເປີດຢູ່ໃນໂທລະສັບນີ້ ຕໍ່ໄປຈະເອີ້ນວ່າ "ແຜງຄວບຄຸມໃນໂທລະສັບ".</p>
+<h3 id="ຂັ້ນຕອນທີໜຶ່ງ-ໃຫ້ເຄື່ອງຫຼັກເຊື່ອມຕໍ່-wi-fi-ຂອງເຮືອນ">ຂັ້ນຕອນທີໜຶ່ງ: ໃຫ້ເຄື່ອງຫຼັກເຊື່ອມຕໍ່ Wi-Fi ຂອງເຮືອນ</h3>
+<ol>
+<li>ຫຼັງຈາກເປີດເຄື່ອງຫຼັກ ໃຫ້ລໍຖ້າ 1 ນາທີຂຶ້ນໄປ ແລ້ວຈຶ່ງກົດ "Phone" (ໂທລະສັບ) ຢູ່ໜ້າຈໍຫຼັກ. ໜ້າຈໍຈະປາກົດໂຄ້ດຮູບສີ່ຫຼ່ຽມ. ຖ້າມີແຕ່ຕົວໜັງສື ບໍ່ມີໂຄ້ດ ໃຫ້ລໍຖ້າອີກ 1 ນາທີ.</li>
+<li>ໃຊ້ກ້ອງໂທລະສັບສ່ອງໃສ່ໂຄ້ດນັ້ນ ເພື່ອເຂົ້າ Wi-Fi ທີ່ເຄື່ອງເປີດເອງ. ຖ້າສະແກນບໍ່ໄດ້ ໃຫ້ເລືອກຊື່ທີ່ຂຽນຢູ່ໜ້າຈໍ (ຂຶ້ນຕົ້ນດ້ວຍ CallBell) ໃນລາຍຊື່ Wi-Fi ຂອງໂທລະສັບ ແລ້ວປ້ອນລະຫັດຜ່ານທີ່ຂຽນຢູ່ໜ້າຈໍ.</li>
+<li>ໂທລະສັບຈະເດັ້ງໜ້າຕັ້ງຄ່າຂຶ້ນມາ ໃຫ້ເລືອກ Wi-Fi ຂອງເຮືອນ ແລ້ວປ້ອນລະຫັດຜ່ານ.</li>
+<li>ລໍຖ້າປະມານ 1 ນາທີ. ຖ້າເບື້ອງຂວາຂອງໜ້າຈໍຫຼັກປາກົດຕົວເລກຊຸດໜຶ່ງ (ຕົວຢ່າງ 192.168.1.23) ແລະ ເວລາປ່ຽນເປັນສີຂາວ ບໍ່ມີ "?" ກໍແມ່ນເຊື່ອມຕໍ່ໄດ້ແລ້ວ ແລະ ຕັ້ງເວລາຖືກແລ້ວ.</li>
+</ol>
+<figure class="screen"><img src="../img/rpi4_user_guide/wifi_setup.png" alt="ຕັ້ງຄ່າ Wi-Fi"><figcaption>ຕັ້ງຄ່າ Wi-Fi</figcaption></figure>
+<p>ເຮັດພຽງເທື່ອດຽວກໍພໍ. ຕໍ່ໄປເມື່ອເປີດເຄື່ອງ ເຄື່ອງຫຼັກຈະເຊື່ອມຕໍ່ເອງ ແລະ ຕັ້ງເວລາເອງ.</p>
+<p>ຖ້າເຮືອນປ່ຽນ Wi-Fi ຫຼື ປ່ຽນລະຫັດຜ່ານ: ເມື່ອເຄື່ອງຫຼັກເຊື່ອມຕໍ່ Wi-Fi ເດີມບໍ່ໄດ້ປະມານ 2 ນາທີ ມັນຈະເປີດ Wi-Fi ຂອງຕົນເອງຂຶ້ນມາອີກ. ຕອນນັ້ນໃຫ້ເຮັດຕາມຂັ້ນຕອນຂ້າງເທິງອີກເທື່ອໜຶ່ງ. ຖ້າບໍ່ຢາກລໍຖ້າ ຫຼື Wi-Fi ເກົ່າຍັງຢູ່ແຕ່ຢາກປ່ຽນອັນໃໝ່: ໄປ "系統" (ລະບົບ) ຢູ່ໜ້າທີ 5 ຂອງ "Settings" (ຕັ້ງຄ່າ) ແລ້ວຢູ່ໜ້າທີ 3 ກົດ "Forget all Wi-Fi" (ລືມ Wi-Fi ທັງໝົດ) (ວິທີເຮັດຢູ່ໃນ ບົດທີ 7 "ການຕັ້ງຄ່າອື່ນໆ" ຫົວຂໍ້ "系統" (ລະບົບ)).</p>
+<h3 id="ຂັ້ນຕອນທີສອງ-ໃຊ້ໂທລະສັບເຊື່ອມຕໍ່ເພື່ອຕິດຕາມເບິ່ງ">ຂັ້ນຕອນທີສອງ: ໃຊ້ໂທລະສັບເຊື່ອມຕໍ່ເພື່ອຕິດຕາມເບິ່ງ</h3>
+<ol>
+<li>ໃຫ້ໂທລະສັບເຊື່ອມຕໍ່ Wi-Fi ດຽວກັນຂອງເຮືອນ.</li>
+<li>ກົດ "Phone" ຢູ່ໜ້າຈໍຫຼັກ ແລ້ວໃຊ້ກ້ອງໂທລະສັບສ່ອງໃສ່ໂຄ້ດຢູ່ໜ້າຈໍ ໂທລະສັບຈະເປີດແຜງຄວບຄຸມ.</li>
+<li>ໃນການເຊື່ອມຕໍ່ຄັ້ງທຳອິດ ໂທລະສັບຈະຂໍລະຫັດຈັບຄູ່ 6 ຕົວເລກ. ຢູ່ໂທລະສັບໃຫ້ກົດ "ສະແດງລະຫັດຈັບຄູ່ຢູ່ໜ້າຈໍນ້ອຍ" ແລ້ວຍ່າງໄປຂ້າງຕຽງ ເບິ່ງຈໍນ້ອຍທີ່ຢູ່ລຸ່ມເຊັນເຊີ ຢູ່ໃນນັ້ນຈະປາກົດຕົວເລກ 6 ຕົວ. ໃຫ້ປ້ອນໃສ່ໂທລະສັບພາຍໃນ 2 ນາທີ.</li>
+</ol>
+<figure class="screen"><img src="../img/rpi4_user_guide/phone_online.png" alt="ການເຊື່ອມຕໍ່ຈາກໂທລະສັບ"><figcaption>ການເຊື່ອມຕໍ່ຈາກໂທລະສັບ</figcaption></figure>
+<blockquote class="warn">
+<p><strong class="tag">ຄຳເຕືອນ</strong> ໂທລະສັບບໍ່ສາມາດໃຊ້ເປັນການແຈ້ງເຕືອນພຽງຢ່າງດຽວໄດ້. ເມື່ອໂທລະສັບລັອກຢູ່ ຫຼື ໜ້າແຜງຄວບຄຸມບໍ່ໄດ້ເປີດໄວ້ ໂທລະສັບອາດບໍ່ດັງ. ສຽງກະດິ່ງຍັງຕ້ອງອາໄສລຳໂພງ.</p>
+</blockquote>
+<h3 id="ໃຊ້ໂທລະສັບປ່ຽນສຽງກະດິ່ງ-ປັບລະດັບສຽງ-ແລະ-ທົດສອບສຽງ">ໃຊ້ໂທລະສັບປ່ຽນສຽງກະດິ່ງ, ປັບລະດັບສຽງ ແລະ ທົດສອບສຽງ</h3>
+<p>ບໍ່ຕ້ອງຍ່າງໄປຫາເຄື່ອງຫຼັກ ເຮັດຢູ່ແຜງຄວບຄຸມໃນໂທລະສັບກໍໄດ້ ແລະ ເປັນການຕັ້ງຄ່າຊຸດດຽວກັນກັບໜ້າທີ 1 ຂອງ "Sound" (ສຽງ) ຢູ່ເຄື່ອງຫຼັກ:</p>
+<ol>
+<li>ຢູ່ແຜງຄວບຄຸມໃນໂທລະສັບ ໃຫ້ກົດ "ຕັ້ງຄ່າການເອີ້ນ" ແລ້ວເລື່ອນລົງໄປຫາສ່ວນ "ສຽງ".</li>
+<li>ໃຊ້ເມນູເລືອກເພື່ອປ່ຽນສຽງກະດິ່ງ ແລະ ລາກແຖບ "ລະດັບສຽງ" ເພື່ອປັບສຽງດັງຄ່ອຍ.</li>
+<li>ກົດ "ທົດສອບ". ສຽງຈະອອກຈາກລຳໂພງຂອງເຄື່ອງຫຼັກ (ຖ້າຈັບຄູ່ລຳໂພງບລູທູດໄວ້ ລຳໂພງບລູທູດກໍຈະດັງນຳ) ແລະ ໂທລະສັບເອງກໍຈະຫຼິ້ນສຽງກະດິ່ງດຽວກັນ. ປຸ່ມຈະປ່ຽນເປັນ "ຢຸດ" ສີແດງ ກົດອີກເທື່ອໜຶ່ງກໍຢຸດ.</li>
+</ol>
+<p>ສິ່ງທີ່ປ່ຽນຢູ່ໂທລະສັບ ໜ້າຈໍຂອງເຄື່ອງຫຼັກກໍຈະປ່ຽນຕາມ; ສິ່ງທີ່ປ່ຽນຢູ່ເຄື່ອງຫຼັກ ໂທລະສັບກໍຈະປ່ຽນຕາມຄືກັນ. ການທົດສອບສຽງກໍຄືກັນ: ເລີ່ມຢູ່ຝັ່ງໜຶ່ງ ປຸ່ມຂອງອີກຝັ່ງໜຶ່ງກໍຈະປ່ຽນເປັນ "ຢຸດ" ຈະກົດຢຸດຢູ່ຝັ່ງໃດກໍໄດ້. ຖ້າປ່ຽນສຽງກະດິ່ງ ຫຼື ລະດັບສຽງລະຫວ່າງທົດສອບ ມັນຈະຫຼິ້ນສຽງໃໝ່ຕໍ່ເລີຍ. ຖ້າລືມກົດຢຸດ ຫຼັງຈາກຫ້ານາທີມັນຈະຢຸດເອງ. ຖ້າລະຫວ່າງທົດສອບສຽງ ຄົນເຈັບເອີ້ນຄົນຈິງ ການທົດສອບຈະຫຼີກທາງໃຫ້ ແລະ ກະດິ່ງຈະດັງຕາມປົກກະຕິ.</p>
+<p>ຖ້າເລືອກ "ງຽບ" ຫຼື ປັບລະດັບສຽງເປັນ 0 ຢູ່ລຸ່ມສ່ວນນີ້ຈະປາກົດຄຳເຕືອນ: ເມື່ອກະດິ່ງດັງຈະບໍ່ມີສຽງ.</p>
+<h3 id="ທິດທາງຊ້າຍຂວາຂອງພາບ-ໂທລະສັບ-ແລະ-ເຄື່ອງຫຼັກປ່ຽນພ້ອມກັນ">ທິດທາງຊ້າຍຂວາຂອງພາບ: ໂທລະສັບ ແລະ ເຄື່ອງຫຼັກປ່ຽນພ້ອມກັນ</h3>
+<p>⇄ ("ມຸມມອງຄົນເຈັບ") ຢູ່ແຜງຄວບຄຸມໃນໂທລະສັບ ແລະ ⇄ ຢູ່ມຸມຊ້າຍເທິງຂອງໜ້າຈໍ Focus ຂອງເຄື່ອງຫຼັກ ແມ່ນສະວິດອັນດຽວກັນ ມັນພຽງແຕ່ກັບພາບຊ້າຍເປັນຂວາ ບໍ່ມີຜົນຕໍ່ການເອີ້ນຄົນ. ຖ້າກົດຢູ່ໂທລະສັບ ພາບຂອງເຄື່ອງຫຼັກກໍຈະກັບຕາມ ແລະ ກົງກັນຂ້າມກໍຄືກັນ. ປົກກະຕິບໍ່ຕ້ອງກົດ; ຖ້າກົດຖືກໂດຍບໍ່ຕັ້ງໃຈ ກົດອີກເທື່ອໜຶ່ງກໍກັບຄືນ.</p>
+<h2 id="ການດູແລຮັກສາເຄື່ອງ"><span class="num">9</span><span>ການດູແລຮັກສາເຄື່ອງ</span></h2>
+<h3 id="ການທຳຄວາມສະອາດ">ການທຳຄວາມສະອາດ</h3>
+<ul>
+<li>ກ່ອນອື່ນໃຫ້ກົດ "STOP MONITORING" (ຢຸດຕິດຕາມ) ຄ້າງໄວ້ຢ່າງໜ້ອຍ 1 ວິນາທີແລ້ວປ່ອຍ ເຊັດແລ້ວຈຶ່ງກົດ "START MONITORING" (ເລີ່ມຕິດຕາມ). ບໍ່ຕ້ອງຖອດສາຍໄຟ.</li>
+<li>ໃຊ້ຜ້ານຸ່ມທີ່ແຫ້ງ ຫຼື ຈຸ່ມນ້ຳໜ້ອຍໜຶ່ງແລ້ວບິດໃຫ້ໝາດ ເຊັດໜ້າຈໍ, ກ້ອງທີ່ຢູ່ກາງເຊັນເຊີ ແລະ ຕົວເຄື່ອງ.</li>
+<li>ຢ່າສີດເຫຼົ້າແອນກໍຮໍ, ນ້ຳຢາຟອກຂາວ ຫຼື ນ້ຳຢາທຳຄວາມສະອາດໃສ່ໂດຍກົງ, ຢ່າໃຫ້ນ້ຳໄຫຼເຂົ້າຮູ ແລະ ຢ່າໃຊ້ຂອງແຫຼມຂູດກ້ອງ.</li>
+<li>ເຊັດແລ້ວໃຫ້ກົດ "Focus" (ໂຟກັສ) ເພື່ອໃຫ້ແນ່ໃຈວ່າເຊັນເຊີບໍ່ໄດ້ຖືກຕຳຈົນງ່ຽງ.</li>
+</ul>
+<h3 id="ວາງໄວ້ບ່ອນໃດ">ວາງໄວ້ບ່ອນໃດ</h3>
+<ul>
+<li>ໃຊ້ພາຍໃນອາຄານ. ວາງໄວ້ບ່ອນທີ່ອາກາດຖ່າຍເທ ແລະ ແຫ້ງ, ຢ່າປົກໄວ້ ແລະ ໃຫ້ຢູ່ຫ່າງຈາກນ້ຳ, ຊ່ອງລົມຮ້ອນຂອງເຄື່ອງທຳຄວາມຮ້ອນ ແລະ ຂອບປ່ອງຢ້ຽມທີ່ແດດສ່ອງໂດຍກົງ.</li>
+<li>ຖ້າແສງແດດ ຫຼື ໄຟທີ່ແຈ້ງຫຼາຍສ່ອງໃສ່ໃບໜ້າຂອງຄົນເຈັບ ຫຼື ເຊັນເຊີໂດຍກົງ ເຄື່ອງອາດຈັບບໍ່ໄດ້. ສາມາດປິດຜ້າກັ້ງ ຫຼື ປ່ຽນມຸມ.</li>
+</ul>
+<h3 id="ໄຟຟ້າ">ໄຟຟ້າ</h3>
+<ul>
+<li>ຖອດສາຍໄຟກໍຄືປິດເຄື່ອງ. ກະລຸນາຖອດສະເພາະເວລາທີ່ບໍ່ຈຳເປັນຕ້ອງເອີ້ນຄົນເທົ່ານັ້ນ.</li>
+<li>ໃຊ້ສະເພາະໝໍ້ແປງໄຟທີ່ແຖມມາກັບເຄື່ອງເທົ່ານັ້ນ.</li>
+</ul>
+<h3 id="ການເກັບ-ຫຼື-ການຍ້າຍ">ການເກັບ ຫຼື ການຍ້າຍ</h3>
+<ul>
+<li>ຖອດສາຍໄຟກ່ອນ ແລ້ວຈຶ່ງຖອດສາຍ USB. ມ້ວນສາຍຫຼົມໆ ຢ່າພັບແຮງ.</li>
+<li>ລັອກຂໍ້ຕໍ່ຂອງຂາຕັ້ງໃຫ້ແໜ້ນກ່ອນຍ້າຍ ຢ່າຫິ້ວເຊັນເຊີ ຫຼື ສາຍ.</li>
+<li>ເມື່ອຕິດຕັ້ງຄືນ ໃຫ້ເຮັດຕາມ ບົດທີ 3 "ການຕິດຕັ້ງຄັ້ງທຳອິດ" ຄືນໃໝ່ຕັ້ງແຕ່ຕົ້ນ ແລະ ສຸດທ້າຍຕ້ອງລອງເອີ້ນທຸກຄັ້ງ.</li>
+</ul>
+<h3 id="ອື່ນໆ">ອື່ນໆ</h3>
+<ul>
+<li>ການອັບເດດຊອບແວ ທ່ານບໍ່ຕ້ອງເຮັດຫຍັງເລີຍ.</li>
+<li>ສະຕິກເກີຊື່ Wi-Fi ແລະ ລະຫັດຜ່ານທີ່ຕິດຢູ່ເຄື່ອງຫຼັກ ກະລຸນາເກັບໄວ້ ຈະໄດ້ໃຊ້ເວລາຕັ້ງຄ່າ Wi-Fi.</li>
+<li>ເມື່ອບໍ່ໃຊ້ອີກແລ້ວ ກະລຸນາສົ່ງຄືນໃຫ້ໜ່ວຍງານທີ່ສະໜອງເຄື່ອງ. ຢ່າຖິ້ມເປັນຂີ້ເຫຍື້ອທົ່ວໄປ; ໃນເຄື່ອງມີພາບຂອງຄົນເຈັບເກັບໄວ້.</li>
+</ul>
+<h3 id="ເຄື່ອງຈະເກັບພາບໃດໄວ້ແດ່">ເຄື່ອງຈະເກັບພາບໃດໄວ້ແດ່</h3>
+<p>ເພື່ອໃຫ້ກວດຄືນພາຍຫຼັງໄດ້ວ່າ "ເປັນຫຍັງກະດິ່ງຈຶ່ງດັງ" ຫຼື "ເປັນຫຍັງກະດິ່ງຈຶ່ງບໍ່ດັງ" ເຄື່ອງຈະເກັບພາບທີ່ກ້ອງຖ່າຍໄດ້ໄວ້.</p>
+<blockquote class="caution">
+<p><strong class="tag">ຂໍ້ຄວນລະວັງ</strong> ໃນພາບມີໃບໜ້າ ແລະ ຕາຂອງຄົນເຈັບ ກະລຸນາໃຫ້ຄົນເຈັບ ແລະ ຄອບຄົວຮູ້ເລື່ອງນີ້ທຸກຄົນ.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>ເກັບຫຍັງ</th>
+<th>ເກັບຫຼາຍປານໃດ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ວິດີໂອສັ້ນຂອງແຕ່ລະເທື່ອທີ່ກະດິ່ງດັງ ຕັ້ງແຕ່ 10 ວິນາທີກ່ອນດັງ ຈົນຮອດ 5 ວິນາທີຫຼັງດັງ</td>
+<td data-label="ເກັບຫຼາຍປານໃດ">50 ຕອນຫຼ້າສຸດ ອັນເກົ່າຈະຖືກລຶບອັດຕະໂນມັດ</td>
+</tr>
+<tr>
+<td>ຮູບຖ່າຍໜຶ່ງຮູບທຸກໆ 5 ວິນາທີ</td>
+<td data-label="ເກັບຫຼາຍປານໃດ">ປະມານ 8 ຊົ່ວໂມງຫຼ້າສຸດ ອັນເກົ່າຈະຖືກລຶບອັດຕະໂນມັດ</td>
+</tr>
+</tbody></table>
+<ul>
+<li>ເກັບໄວ້ໃນເຄື່ອງນີ້ເທົ່ານັ້ນ ຈະບໍ່ຖືກສົ່ງຂຶ້ນອິນເຕີເນັດ.</li>
+<li>ເມື່ອຕ້ອງກວດຫາບັນຫາ ຊ່າງສ້ອມແປງອາດຂໍຄວາມຍິນຍອມຈາກທ່ານ ເພື່ອເອົາພາບອອກມາເບິ່ງ.</li>
+<li>ຖ້າບໍ່ຢາກໃຫ້ເກັບ: ໃຊ້ແຜງຄວບຄຸມໃນໂທລະສັບ ກົດ "ຕັ້ງຄ່າການເອີ້ນ" ກ່ອນ ແລ້ວກົດ "ປ້ອງກັນກະດິ່ງດັງຜິດຕອນກາງຄືນ" ແລ້ວກົດ "ການຕັ້ງຄ່າອື່ນ" ແລະ ປິດ "ບັນທຶກວິດີໂອຊ່ວງທີ່ກະດິ່ງດັງ". ປິດແລ້ວ ທັງວິດີໂອສັ້ນ ແລະ ຮູບຖ່າຍຈະບໍ່ຖືກເກັບອີກ. ຢູ່ຈໍສຳຜັດບໍ່ມີສະວິດນີ້ ຖ້າບໍ່ໄດ້ໃຊ້ໂທລະສັບ ກະລຸນາຕິດຕໍ່ຊ່າງສ້ອມແປງ.</li>
+</ul>
+<h2 id="ເມື່ອມີບັນຫາ"><span class="num">10</span><span>ເມື່ອມີບັນຫາ</span></h2>
+<h3 id="ໜ້າຈໍຂຶ້ນຄຳເຕືອນສີແດງ">ໜ້າຈໍຂຶ້ນຄຳເຕືອນສີແດງ</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/alarm.png" alt="ໜ້າຈໍຄຳເຕືອນ"><figcaption>ໜ້າຈໍຄຳເຕືອນ</figcaption></figure>
+<blockquote class="warn">
+<p><strong class="tag">ຄຳເຕືອນ</strong> ເມື່ອໄດ້ຍິນສຽງເຕືອນໄພ ແລະ ໜ້າຈໍຫຼັກຂຶ້ນວ່າ "The call bell is NOT working right now" (ກະດິ່ງເອີ້ນຄົນບໍ່ເຮັດວຽກຢູ່ຕອນນີ້) ໃນເວລານັ້ນຄົນເຈັບເອີ້ນຄົນບໍ່ໄດ້.</p>
+</blockquote>
+<ol>
+<li>ກ່ອນອື່ນ ໃຫ້ໃຊ້ວິທີອື່ນເບິ່ງແຍງຄົນເຈັບ.</li>
+<li>ກວດວ່າສາຍ USB ສອງເສັ້ນຂອງເຊັນເຊີຫຼົມຫຼືບໍ່ ຕ້ອງເບິ່ງທັງສອງເສັ້ນ. ໜ້າຈໍອາດຂຽນວ່າ "black USB cable" (ສາຍ USB ສີດຳ) ຫຼື "white USB cable" (ສາຍ USB ສີຂາວ) ແຕ່ສາຍຂອງເຄື່ອງນີ້ເປັນສີດຳທັງສອງເສັ້ນ. ສຽບຄືນແລ້ວເຄື່ອງຈະກັບມາເຮັດວຽກເອງ.</li>
+<li>ຖ້າສຽບຄືນແລ້ວຍັງບໍ່ໄດ້: ຕິດຕໍ່ຊ່າງສ້ອມແປງ (ຂໍ້ມູນຕິດຕໍ່ຢູ່ໃນ ບົດທີ 12 "ການສ້ອມແປງ ແລະ ການຕິດຕໍ່").</li>
+</ol>
+<p>ຖ້າສຽງເຕືອນໄພດັງລົບກວນເກີນໄປ ສາມາດກົດແຖບສີແດງເພື່ອໃຫ້ມັນຢຸດ 10 ນາທີ. ສຽງຢຸດແລ້ວ ແຕ່ບັນຫາຍັງຢູ່ ຄົນເຈັບຍັງເອີ້ນຄົນບໍ່ໄດ້ຄືເກົ່າ.</p>
+<h3 id="ມີບັນຫາ-ໃຫ້ເບິ່ງບ່ອນນີ້ກ່ອນ">ມີບັນຫາ ໃຫ້ເບິ່ງບ່ອນນີ້ກ່ອນ</h3>
+<table>
+<thead>
+<tr>
+<th>ສະພາບ</th>
+<th>ຕ້ອງເຮັດແນວໃດ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ໜ້າຈໍຫຼັກຂຶ້ນຄຳເຕືອນສີແດງ ແລະ ມີສຽງເຕືອນໄພ</td>
+<td data-label="ຕ້ອງເຮັດແນວໃດ">ເບິ່ງ "ໜ້າຈໍຂຶ້ນຄຳເຕືອນສີແດງ" ຂ້າງເທິງ. ໃນເວລານີ້ຄົນເຈັບເອີ້ນຄົນບໍ່ໄດ້</td>
+</tr>
+<tr>
+<td>ໄຟຫາກໍດັບ</td>
+<td data-label="ຕ້ອງເຮັດແນວໃດ">ເມື່ອໄຟມາ ເຄື່ອງຈະເປີດເອງ. ລໍຖ້າ 1 ນາທີ ກວດວ່າຂຽນ "Monitoring" (ກຳລັງຕິດຕາມ) ແລ້ວໃຫ້ຄົນເຈັບລອງເອີ້ນໜຶ່ງເທື່ອ</td>
+</tr>
+<tr>
+<td>ໜ້າຈໍບໍ່ມີພາບ</td>
+<td data-label="ຕ້ອງເຮັດແນວໃດ">ອາດເປັນພຽງຈໍມືດ ໃຫ້ກົດໜຶ່ງເທື່ອກ່ອນ. ຖ້າຍັງບໍ່ມີ ໃຫ້ລໍຖ້າ 1 ນາທີ; ຖ້າຍັງບໍ່ມີອີກ ໃຫ້ຖອດສາຍໄຟ ແລ້ວສຽບຄືນໃໝ່</td>
+</tr>
+<tr>
+<td>ໜ້າຈໍຂຽນວ່າ "Connecting..." (ກຳລັງເຊື່ອມຕໍ່)</td>
+<td data-label="ຕ້ອງເຮັດແນວໃດ">ລໍຖ້າ 1 ນາທີ. ຖ້າເປັນແບບນີ້ຕະຫຼອດ ໃຫ້ຖອດສາຍໄຟ ແລ້ວສຽບຄືນໃໝ່</td>
+</tr>
+<tr>
+<td>"Camera" (ກ້ອງ) ຫຼື "Control box" (ກ່ອງຄວບຄຸມ) ເປັນໄຟແດງ</td>
+<td data-label="ຕ້ອງເຮັດແນວໃດ">ສຽບສາຍ USB ສອງເສັ້ນຂອງເຊັນເຊີຄືນໃໝ່ໃຫ້ແໜ້ນ ຫຼື ປ່ຽນຊ່ອງສຽບ USB. ເມື່ອເປັນໄຟແດງ ຄົນເຈັບເອີ້ນຄົນບໍ່ໄດ້</td>
+</tr>
+<tr>
+<td>ກົດແລ້ວບໍ່ມີປະຕິກິລິຍາ</td>
+<td data-label="ຕ້ອງເຮັດແນວໃດ">ໃຊ້ເລັບມືກົດແຮງໆ. ຖ້າໜ້າຈໍມືດຢູ່ກ່ອນ ການກົດເທື່ອທຳອິດພຽງແຕ່ເຮັດໃຫ້ຈໍສະຫວ່າງ ຕ້ອງກົດອີກເທື່ອໜຶ່ງ. "STOP MONITORING" ຕ້ອງກົດຄ້າງໄວ້ຢ່າງໜ້ອຍ 1 ວິນາທີແລ້ວປ່ອຍ</td>
+</tr>
+<tr>
+<td>ກະດິ່ງດັງແລ້ວ (ໜ້າຈໍປ່ຽນສີ) ແຕ່ບໍ່ມີສຽງ</td>
+<td data-label="ຕ້ອງເຮັດແນວໃດ">ກວດວ່າລຳໂພງເປີດຢູ່ຫຼືບໍ່, ລະດັບສຽງ, ສາຍສຽບດີຫຼືບໍ່ (ລຳໂພງບລູທູດ ໃຫ້ເບິ່ງວ່າມີໄຟຫຼືບໍ່ ແລະ ເຊື່ອມຕໍ່ຢູ່ຫຼືບໍ່) ແລະ ສຽງກະດິ່ງຖືກເລືອກເປັນ "Silent" (ງຽບ) ຫຼືບໍ່. ວິທີເຮັດຢູ່ໃນ ບົດທີ 6 "ຕັ້ງຄ່າລຳໂພງ"</td>
+</tr>
+<tr>
+<td>ຄົນເຈັບເບິ່ງໄຟດວງນ້ອຍແລ້ວ ແຕ່ກະດິ່ງບໍ່ດັງເລື້ອຍໆ</td>
+<td data-label="ຕ້ອງເຮັດແນວໃດ">ເບິ່ງໄຟບອກສັນຍານກ່ອນ: ຖ້າເບິ່ງແລ້ວບໍ່ກະພິບເລີຍ ແມ່ນເຄື່ອງຈັບບໍ່ໄດ້; ຖ້າສາມດວງກະພິບໄວໆພ້ອມກັນເລື້ອຍໆ ແມ່ນເບິ່ງຜິດດວງ ຫຼື ປະໄວ້ດົນເກີນໄປ. ຈາກນັ້ນເບິ່ງວ່າລະຫວ່າງເຊັນເຊີກັບໃບໜ້າມີສິ່ງຂອງບັງຫຼືບໍ່ ແລ້ວກົດ "Focus" ເພື່ອໃຫ້ແນ່ໃຈວ່າຕາຍັງຢູ່ໃນກອບເສັ້ນຂີດ. ຕອນກາງຄືນ ແຕ່ລະດວງຕ້ອງເບິ່ງປະມານ 2 ວິນາທີ. ຖ້າຍັງຄືເກົ່າ ໃຫ້ເບິ່ງ ບົດທີ 5 "ເລືອກວິທີເອີ້ນຄົນ" ແລະ ບົດທີ 7 "ການຕັ້ງຄ່າອື່ນໆ"</td>
+</tr>
+<tr>
+<td>ບໍ່ໄດ້ເອີ້ນແຕ່ກະດິ່ງດັງ</td>
+<td data-label="ຕ້ອງເຮັດແນວໃດ">ເບິ່ງ ບົດທີ 5 "ເລືອກວິທີເອີ້ນຄົນ" ແລະ ບົດທີ 7 "ການຕັ້ງຄ່າອື່ນໆ"</td>
+</tr>
+<tr>
+<td>ຄົນເຈັບເບິ່ງໄດ້ເຄິ່ງທາງແລ້ວບໍ່ຢາກເອີ້ນ</td>
+<td data-label="ຕ້ອງເຮັດແນວໃດ">ບໍ່ເບິ່ງໄຟດວງນ້ອຍອີກເກີນ 5 ວິນາທີ ຫຼື ປ່ຽນໄປເບິ່ງດວງອື່ນ ເບິ່ງ ບົດທີ 4 "ການໃຊ້ປະຈຳວັນ"</td>
+</tr>
+<tr>
+<td>ປິດກະດິ່ງບໍ່ໄດ້</td>
+<td data-label="ຕ້ອງເຮັດແນວໃດ">ຖ້າຕັ້ງຄ່າໂທລະສັບໄວ້ແລ້ວ ໃຫ້ໃຊ້ໂທລະສັບປິດ; ຖ້າຍັງບໍ່ໄດ້ ໃຫ້ຖອດສາຍໄຟ ແລ້ວສຽບຄືນໃໝ່</td>
+</tr>
+<tr>
+<td>ໜ້າຈໍ Focus ບໍ່ຂະຫຍາຍເຂົ້າຫາຕາຈັກເທື່ອ</td>
+<td data-label="ຕ້ອງເຮັດແນວໃດ">ກວດວ່າໜ້າຈໍຫຼັກເປັນ "Monitoring". ກວດວ່າລະຫວ່າງເຊັນເຊີກັບໃບໜ້າບໍ່ມີສິ່ງຂອງບັງ. ຈາກນັ້ນປັບຂາຕັ້ງ ໃຫ້ຕາຢູ່ໃນກອບເສັ້ນຂີດ ແລະ ໄລຍະຫ່າງ 40 ຫາ 60 ຊັງຕີແມັດ</td>
+</tr>
+<tr>
+<td>ຈັບບໍ່ໄດ້ເວລາໃສ່ແວ່ນຕາ</td>
+<td data-label="ຕ້ອງເຮັດແນວໃດ">ແກ້ວແວ່ນຈະສະທ້ອນແສງ. ລອງປ່ຽນມຸມຂອງເຊັນເຊີໜ້ອຍໜຶ່ງ</td>
+</tr>
+<tr>
+<td>ເວລາຢູ່ໜ້າຈໍຫຼັກເປັນສີເຫຼືອງ ແລະ ມີ "?" ຢູ່ທາງຫຼັງ</td>
+<td data-label="ຕ້ອງເຮັດແນວໃດ">ເຄື່ອງຫຼັກບໍ່ໄດ້ເຊື່ອມຕໍ່ເຄືອຂ່າຍ ເວລາຍັງບໍ່ໄດ້ຕັ້ງໃຫ້ຖືກ. ຍັງເອີ້ນຄົນໄດ້ຄືເກົ່າ ພຽງແຕ່ເຄື່ອງຈະຖືວ່າໝົດມື້ເປັນກາງເວັນ ຕອນກາງຄືນຈຶ່ງດັງຜິດງ່າຍກວ່າ. ເບິ່ງ ບົດທີ 8 "ເຊື່ອມຕໍ່ເຄືອຂ່າຍ ແລະ ໂທລະສັບ"</td>
+</tr>
+<tr>
+<td>ໂທລະສັບເຊື່ອມຕໍ່ບໍ່ໄດ້</td>
+<td data-label="ຕ້ອງເຮັດແນວໃດ">ກວດວ່າໂທລະສັບ ແລະ ເຄື່ອງຫຼັກຢູ່ໃນ Wi-Fi ດຽວກັນ. ກະດິ່ງຍັງດັງໄດ້ຄືເກົ່າ</td>
+</tr>
+</tbody></table>
+<p>ທຸກເທື່ອຫຼັງຈາກຖອດສາຍໄຟແລ້ວສຽບຄືນ: ລໍຖ້າ 1 ນາທີ ກວດວ່າຂຽນ "Monitoring" ແລ້ວໃຫ້ຄົນເຈັບລອງເອີ້ນຈິງໜຶ່ງເທື່ອ.</p>
+<p>ເມື່ອແກ້ໄຂບໍ່ໄດ້ ໃຫ້ໃຊ້ວິທີອື່ນເບິ່ງແຍງຄົນເຈັບກ່ອນ ແລ້ວຈຶ່ງຕິດຕໍ່ຊ່າງສ້ອມແປງ (ຂໍ້ມູນຕິດຕໍ່ຢູ່ໃນ ບົດທີ 12 "ການສ້ອມແປງ ແລະ ການຕິດຕໍ່").</p>
+<h3 id="ກ່ອນຕິດຕໍ່ຊ່າງສ້ອມແປງ">ກ່ອນຕິດຕໍ່ຊ່າງສ້ອມແປງ</h3>
+<p>ກະລຸນາກຽມສິ່ງເຫຼົ່ານີ້ໄວ້ກ່ອນ:</p>
+<ol>
+<li>ເວລາຕິດຕໍ່ ຄວນຢູ່ຂ້າງເຄື່ອງ.</li>
+<li>ລຸ້ນທີ່ຂຶ້ນຕົ້ນດ້ວຍ <code>v</code> ຢູ່ເບື້ອງຊ້າຍຂອງໜ້າຈໍຫຼັກ ລຸ່ມຮູບໄຟສາມດວງ; ແລະ ເລກໝາຍເຄື່ອງທີ່ຂຽນຢູ່ສະຕິກເກີເທິງເຄື່ອງຫຼັກ.</li>
+<li>ຕອນນີ້ໜ້າຈໍຂຽນວ່າແນວໃດ ແລະ ໄຟດວງໃດເປັນສີແດງ. ຖ້າຖ່າຍຮູບໄດ້ໜຶ່ງຮູບຈະດີທີ່ສຸດ.</li>
+<li>ເລີ່ມເປັນຕັ້ງແຕ່ເມື່ອໃດ ແລະ ກ່ອນນັ້ນໄດ້ເຮັດຫຍັງໄປແດ່ (ຍ້າຍເຄື່ອງ, ໄຟດັບ, ປ່ຽນການຕັ້ງຄ່າ).</li>
+</ol>
+<h2 id="ຂໍ້ມູນຈຳເພາະ"><span class="num">11</span><span>ຂໍ້ມູນຈຳເພາະ</span></h2>
+<table>
+<thead>
+<tr>
+<th>ລາຍການ</th>
+<th>ເນື້ອໃນ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ໄລຍະຫ່າງຈາກເຊັນເຊີຮອດຕາ</td>
+<td data-label="ເນື້ອໃນ">40 ຫາ 60 ຊັງຕີແມັດ. ຢ່າໃຫ້ໃກ້ກວ່າ 40 ຊັງຕີແມັດ</td>
+</tr>
+<tr>
+<td>ໄຟດວງນ້ອຍຂອງເຊັນເຊີ</td>
+<td data-label="ເນື້ອໃນ">LED ອິນຟາເຣດໃກ້ (850 nm) ຕາເຫັນພຽງຈຸດແດງອ່ອນໆ; ມີໄຟບອກສັນຍານທີ່ຕາເບິ່ງເຫັນໄດ້ອີກຕ່າງຫາກ ເຊິ່ງກະພິບສອງເທື່ອເມື່ອເຄື່ອງຈັບໄດ້ໜຶ່ງຂັ້ນຕອນ</td>
+</tr>
+<tr>
+<td>ສາຍຂອງເຊັນເຊີ</td>
+<td data-label="ເນື້ອໃນ">USB ສອງເສັ້ນ ແຕ່ລະເສັ້ນຍາວປະມານ 3 ແມັດ</td>
+</tr>
+<tr>
+<td>ໜ້າຈໍຂອງເຄື່ອງຫຼັກ</td>
+<td data-label="ເນື້ອໃນ">ຈໍສຳຜັດ 3.5 ນິ້ວ</td>
+</tr>
+<tr>
+<td>ໄຟຟ້າ</td>
+<td data-label="ເນື້ອໃນ">ໝໍ້ແປງໄຟ USB-C ທີ່ແຖມມາກັບເຄື່ອງ ສຽບໃສ່ປລັກໄຟໃນເຮືອນ. ບໍ່ມີແບັດເຕີຣີ</td>
+</tr>
+<tr>
+<td>ສຽງ</td>
+<td data-label="ເນື້ອໃນ">ລຳໂພງແບບສາຍ (ຊ່ອງສຽບມົນ 3.5 mm) ຫຼື ລຳໂພງບລູທູດ ເລືອກຢ່າງໃດຢ່າງໜຶ່ງ ຫຼື ຕໍ່ທັງສອງຢ່າງ (ລຳໂພງກະລຸນາກຽມເອງ)</td>
+</tr>
+<tr>
+<td>ເຄືອຂ່າຍ</td>
+<td data-label="ເນື້ອໃນ">Wi-Fi. ບໍ່ໃຊ້ກໍໄດ້; ເມື່ອເຊື່ອມຕໍ່ແລ້ວຈະຕັ້ງເວລາອັດຕະໂນມັດ ແລະ ສາມາດໃຊ້ໂທລະສັບເຊື່ອມຕໍ່ເພື່ອຕິດຕາມເບິ່ງ</td>
+</tr>
+<tr>
+<td>ພາບທີ່ເກັບໄວ້ໃນເຄື່ອງ</td>
+<td data-label="ເນື້ອໃນ">ວິດີໂອສັ້ນຕອນກະດິ່ງດັງ 50 ຕອນຫຼ້າສຸດ; ຮູບຖ່າຍໜຶ່ງຮູບທຸກໆ 5 ວິນາທີ ປະມານ 8 ຊົ່ວໂມງຫຼ້າສຸດ</td>
+</tr>
+<tr>
+<td>ສະຖານທີ່ໃຊ້ງານ</td>
+<td data-label="ເນື້ອໃນ">ພາຍໃນອາຄານ</td>
+</tr>
+</tbody></table>
+<h2 id="ການສ້ອມແປງ-ແລະ-ການຕິດຕໍ່"><span class="num">12</span><span>ການສ້ອມແປງ ແລະ ການຕິດຕໍ່</span></h2>
+<p><strong>ເມື່ອເຄື່ອງມີບັນຫາ ແລະ ແກ້ໄຂບໍ່ໄດ້ ໃຫ້ໃຊ້ວິທີອື່ນເບິ່ງແຍງຄົນເຈັບກ່ອນ ແລ້ວຈຶ່ງຕິດຕໍ່ບຸກຄົນຂ້າງລຸ່ມນີ້.</strong></p>
+<table class="kv">
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ຊ່າງສ້ອມແປງ</td>
+<td>ຮອງສາດສະດາຈານ Chen-Yu Chiang (Department of Communication Engineering, National Taipei University)</td>
+</tr>
+<tr>
+<td>ອີເມວ</td>
+<td><a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a></td>
+</tr>
+<tr>
+<td>ເລກໝາຍເຄື່ອງ</td>
+<td>(ກະລຸນາຕື່ມ ຫຼື ເບິ່ງສະຕິກເກີເທິງເຄື່ອງຫຼັກ)</td>
+</tr>
+<tr>
+<td>ວັນທີສົ່ງມອບ</td>
+<td>(ກະລຸນາຕື່ມ)</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>ເລື່ອງຫຍັງ</th>
+<th>ຕິດຕໍ່ໃຜ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ເຄື່ອງເສຍ, ໃຊ້ບໍ່ເປັນ ຫຼື ຢາກປັບ</td>
+<td data-label="ຕິດຕໍ່ໃຜ">ຊ່າງສ້ອມແປງຂ້າງເທິງ</td>
+</tr>
+<tr>
+<td>ການຂໍທົດລອງໃຊ້, ການຢືມ ແລະ ການສົ່ງຄືນ</td>
+<td data-label="ຕິດຕໍ່ໃຜ">Taiwan Motor Neuron Disease Association (ສະມາຄົມ MND ໄຕ້ຫວັນ)</td>
+</tr>
+<tr>
+<td>ການລາຍງານບັນຫາຊອບແວ, ເຕັກນິກ ແລະ ການຮ່ວມມື</td>
+<td data-label="ຕິດຕໍ່ໃຜ">ຊ່າງສ້ອມແປງຂ້າງເທິງ (SMSPL Lab, Department of Communication Engineering, National Taipei University)</td>
+</tr>
+</tbody></table>
+<p>ເມື່ອຂຽນອີເມວລາຍງານບັນຫາ ກະລຸນາແນບເລກໝາຍເຄື່ອງ, ລຸ້ນທີ່ສະແດງຢູ່ໜ້າຈໍຫຼັກ, ເວລາ ແລະ ສະພາບທີ່ເກີດຂຶ້ນ; ຖ້າແນບຮູບຖ່າຍໜ້າຈໍໄດ້ໜຶ່ງຮູບຈະດີທີ່ສຸດ.</p>
+<p>ເຄື່ອງນີ້ຄົ້ນຄວ້າພັດທະນາໂດຍ "ໂຄງການຄົ້ນຄວ້າພັດທະນາກະດິ່ງເອີ້ນຄົນຄວບຄຸມດ້ວຍສາຍຕາ ຂອງສະມາຄົມ MND ໄຕ້ຫວັນ" (SMSPL Lab, Department of Communication Engineering, National Taipei University × Taiwan Motor Neuron Disease Association, 2026).</p>
+<p>ຄູ່ມືສະບັບນີ້: ສະບັບ 2026-12-17, ສຳລັບຊອບແວ 1.1.1.</p>
+</div>
+
+<script>
+window.__labels = {"toc": "ສາລະບານ", "chapter": "ບົດທີ {n}", "count": "ບົດທີ {i} ຈາກທັງໝົດ {n} ບົດ", "prev": "← ບົດກ່ອນ", "next": "ບົດຕໍ່ໄປ →", "subs": "ໃນບົດນີ້ມີ", "menu": "ລາຍການບົດ", "warn": "ຄຳເຕືອນ", "caution": "ຂໍ້ຄວນລະວັງ", "note": "ຄຳແນະນຳ", "edition": "ສະບັບ {date} · ສຳລັບຊອບແວ {version}", "page": "ໜ້າ {p} ຈາກທັງໝົດ {n} ໜ້າ", "images_note": "ຮູບໜ້າຈໍໃນຄູ່ມືນີ້ເປັນໜ້າຈໍພາສາຈີນຕົວເຕັມ; ຈໍສຳຜັດຂອງເຄື່ອງຈະສະແດງເປັນພາສາອັງກິດ ຫຼື ພາສາທີ່ທ່ານເລືອກ.", "sep": " ", "quote": ""};
+// 手機網頁版的導覽（make_pdf.py --web 會把這一段放進輸出的 HTML）。
+// 內容已經是排好的 HTML；這裡只做：一章一頁、上面的導覽列、章節清單、上一章／下一章。
+(function () {
+  // 介面上的字：中文是預設；其他語言由 make_pdf.py --lang 從 labels.json 帶進來（window.__labels）
+  const L = Object.assign({ toc: '目錄', chapter: '第 {n} 章', count: '第 {i} 章，共 {n} 章', prev: '← 上一章', next: '下一章 →',
+                            subs: '這一章有', sep: '　', quote: '(?:「[^」]+」)?' }, window.__labels || {});
+  const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const CH = reEsc(L.chapter).replace('\\{n\\}', '(\\d+)');          // 「第 N 章」在這個語言的寫法
+  const out = document.getElementById('out');
+  const bar = document.getElementById('bar');
+  const where = bar.querySelector('.where'), count = bar.querySelector('.count'), prog = document.querySelector('#prog i');
+  const docTitle = (out.querySelector('h1') || {}).textContent || document.title;
+  if (document.body.classList.contains('quick')) {          // 快速開始：只有一頁
+    where.textContent = docTitle; count.textContent = ''; bar.querySelector('button').style.display = 'none';
+    addEventListener('scroll', () => { const h = document.documentElement; prog.style.width = (100 * h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) + '%'; });
+    return;
+  }
+  // 依 h2 切成一章一個 section；第一個是封面與目錄
+  const secs = []; let cur = document.createElement('section'); secs.push(cur);
+  [...out.childNodes].forEach((n) => {
+    if (n.nodeType === 1 && n.tagName === 'H2') { cur = document.createElement('section'); secs.push(cur); }
+    cur.appendChild(n);
+  });
+  const titles = [L.toc];
+  secs.forEach((s, i) => { s.id = i ? 'ch' + i : 'home'; out.appendChild(s); if (i) titles.push(s.querySelector('h2 span:last-child').textContent); });
+  const total = secs.length - 1;
+
+  // 目錄與內文裡的「第 N 章」都變成可以點的連結
+  out.querySelectorAll('.toc li').forEach((li, i) => { const a = li.querySelector('a'); if (a) a.setAttribute('href', '#ch' + (i + 1)); });
+  const walker = document.createTreeWalker(out, NodeFilter.SHOW_TEXT);
+  const hits = []; while (walker.nextNode()) { const t = walker.currentNode; if (new RegExp(CH).test(t.nodeValue) && !t.parentNode.closest('a, h2, .toc')) hits.push(t); }
+  hits.forEach((t) => {
+    const frag = document.createDocumentFragment();
+    t.nodeValue.split(new RegExp('(' + CH.replace('(\\d+)', '\\d+') + L.quote + ')')).forEach((part) => {
+      const m = part.match(new RegExp('^' + CH));
+      if (m && +m[1] >= 1 && +m[1] <= total) { const a = document.createElement('a'); a.href = '#ch' + m[1]; a.textContent = part; frag.appendChild(a); }
+      else frag.appendChild(document.createTextNode(part));
+    });
+    t.replaceWith(frag);
+  });
+
+  // 每一章：開頭列出這一章有哪些小節，結尾放上一章／下一章
+  secs.forEach((s, i) => {
+    if (!i) return;
+    const h3 = [...s.querySelectorAll('h3')];
+    if (h3.length > 1) {
+      const box = document.createElement('div'); box.className = 'subs'; box.innerHTML = '<b></b>'; box.firstChild.textContent = L.subs;
+      h3.forEach((h, k) => { h.id = 'ch' + i + '-' + (k + 1); const a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.textContent; box.appendChild(a); });
+      s.querySelector('h2').after(box);
+    }
+    const p = document.createElement('div'); p.className = 'pager';
+    const link = (j, cls, label) => '<a class="' + cls + (j < 0 || j > total ? ' off' : '') + '" href="#' + (j > 0 ? 'ch' + j : 'home') + '"><small>' + label + '</small>' + (j >= 0 && j <= total ? (j ? j + L.sep : '') + titles[j] : '') + '</a>';
+    p.innerHTML = link(i - 1, 'prev', L.prev) + link(i + 1, 'next', L.next);
+    s.appendChild(p);
+  });
+
+  // 章節清單
+  const menu = document.getElementById('menu'), sheet = menu.querySelector('.sheet');
+  sheet.innerHTML = '<div class="mt"></div>'; sheet.firstChild.textContent = docTitle;
+  titles.forEach((t, i) => { const a = document.createElement('a'); a.href = '#' + (i ? 'ch' + i : 'home'); if (!i) a.className = 'home';
+    a.innerHTML = '<span class="n">' + (i || '≡') + '</span><span></span>'; a.lastChild.textContent = t; sheet.appendChild(a); });
+  bar.querySelector('button').addEventListener('click', () => menu.classList.toggle('open'));
+  menu.addEventListener('click', (e) => { if (e.target === menu || e.target.closest('a')) menu.classList.remove('open'); });
+
+  function show() {
+    const id = decodeURIComponent(location.hash.slice(1)) || 'home';
+    const m = id.match(/^ch(\d+)(-\d+)?$/);
+    const i = m ? Math.min(+m[1], total) : 0;
+    secs.forEach((s, k) => s.classList.toggle('on', k === i));
+    sheet.querySelectorAll('a').forEach((a, k) => a.classList.toggle('on', k === i));
+    where.textContent = i ? i + L.sep + titles[i] : docTitle;
+    count.textContent = i ? L.count.replace('{i}', i).replace('{n}', total) : '';
+    prog.style.width = (100 * i / total) + '%';
+    const target = m && m[2] ? document.getElementById(id) : null;
+    const go = () => { if (target) target.scrollIntoView(); else scrollTo(0, 0); };
+    go(); setTimeout(go, 60);          // 瀏覽器自己捲到錨點之後再捲一次，章名才不會被導覽列蓋住
+  }
+  addEventListener('hashchange', show); show();
+})();
+</script><style>
+/* 網站的外殼：和首頁同一份清單、同樣的字型與底色 */
+body.web { background: #fff; font-family: system-ui, "Segoe UI", "Noto Sans", "Leelawadee UI", "Noto Sans Thai", "Noto Sans Lao", "Khmer UI", "Noto Sans Khmer", "Myanmar Text", "Noto Sans Myanmar", sans-serif; }
+#bar .in { max-width: none; }
+#bar .where a { color: #fff; text-decoration: none; }
+@media (max-width: 520px) { #bar .count { display: none; } }
+#menu .sheet { display: flex; flex-direction: column; width: min(86vw, 360px); }
+#menu .sheet > * { flex: none; order: 2; }
+#menu .sheet > .mt, #menu .sheet > .s1 { order: 1; }
+#menu .sheet > .s3 { order: 3; }
+#menu .grp { font-size: .8rem; color: var(--mute); padding: 14px 8px 4px; letter-spacing: .05em; }
+#menu a { padding: 11px 8px; font-size: 1.03rem; line-height: 1.4; }
+#menu a.sub { padding: 8px 8px 8px 48px; font-size: .97rem; color: var(--accent); }
+#menu a.sub::before { content: "\21B3"; color: var(--mute); margin-right: -4px; }
+#menu a.sub.cur { background: var(--accent-soft); font-weight: 700; }
+#menu .sheet > a:not(.site) { padding: 7px 8px 7px 62px; font-size: .95rem; gap: 10px; }      /* 說明書的章節 */
+#menu .sheet > a:not(.site) .n { width: 24px; height: 24px; font-size: .8rem; background: none; color: var(--mute); border: 1px solid var(--line); }
+@media (min-width: 1000px) {
+  html { font-size: 18px; }
+  #bar button { display: none !important; }
+  #bar .in { padding-left: 20px; }
+  #menu { display: block; inset: 57px auto 0 0; width: 300px; background: none; z-index: 5; border-right: 1px solid #d5dbe2; }
+  #menu .sheet { width: 100%; }
+  #out { max-width: 760px; margin-left: calc(300px + max(24px, (100vw - 300px - 760px) / 2)); margin-right: 24px; }
+}
+@media print { #menu { display: none !important; } #out { margin: 0 auto; } }
+</style>
+<script>
+(function () {
+  var PAGES = [["home", "\u0edc\u0ec9\u0eb2\u0eab\u0ebc\u0eb1\u0e81"], ["manual", "\u0ea7\u0eb4\u0e97\u0eb5\u0ec3\u0e8a\u0ec9 (\u0e84\u0eb9\u0ec8\u0ea1\u0eb7)"], ["who", "\u0e88\u0eb0\u0ec4\u0e94\u0ec9\u0eae\u0eb1\u0e9a\u0ec1\u0e99\u0ea7\u0ec3\u0e94"], ["download", "\u0e8a\u0ead\u0e9a\u0ec1\u0ea7\u0ea5\u0eb8\u0ec9\u0e99 Windows"], ["what", "\u0e99\u0eb5\u0ec9\u0ec1\u0ea1\u0ec8\u0e99\u0eab\u0e8d\u0eb1\u0e87"], ["how", "\u0eab\u0ebc\u0eb1\u0e81\u0e81\u0eb2\u0e99\u0ec0\u0eae\u0eb1\u0e94\u0ea7\u0ebd\u0e81 \u0ec1\u0ea5\u0eb0 \u0e84\u0ea7\u0eb2\u0ea1\u0e9b\u0ead\u0e94\u0ec4\u0e9e"], ["team", "\u0ec2\u0e84\u0e87\u0e81\u0eb2\u0e99 \u0ec1\u0ea5\u0eb0 \u0e97\u0eb5\u0ea1\u0e87\u0eb2\u0e99"], ["status", "\u0eaa\u0eb0\u0e96\u0eb2\u0e99\u0eb0\u0e9b\u0eb1\u0e94\u0e88\u0eb8\u0e9a\u0eb1\u0e99 \u0ec1\u0ea5\u0eb0 \u0e84\u0eb3\u0e8a\u0eb5\u0ec9\u0ec1\u0e88\u0e87"], ["support", "\u0e81\u0eb2\u0e99\u0eaa\u0eb0\u0edc\u0eb1\u0e9a\u0eaa\u0eb0\u0edc\u0eb9\u0e99 \u0ec1\u0ea5\u0eb0 \u0e81\u0eb2\u0e99\u0eae\u0ec8\u0ea7\u0ea1\u0ea1\u0eb7"], ["contact", "\u0e95\u0eb4\u0e94\u0e95\u0ecd\u0ec8"]], GROUPS = {"manual": "\u0e81\u0eb2\u0e99\u0ec3\u0e8a\u0ec9\u0e87\u0eb2\u0e99", "what": "\u0eae\u0eb9\u0ec9\u0e88\u0eb1\u0e81 CRCL-Bell", "support": "\u0eaa\u0eb0\u0edc\u0eb1\u0e9a\u0eaa\u0eb0\u0edc\u0eb9\u0e99 \u0ec1\u0ea5\u0eb0 \u0e95\u0eb4\u0e94\u0e95\u0ecd\u0ec8"}, HERE = "user-guide", T = {"site": "CRCL-Bell \u0e81\u0eb0\u0e94\u0eb4\u0ec8\u0e87\u0ec0\u0ead\u0eb5\u0ec9\u0e99\u0e84\u0ebb\u0e99\u0e84\u0ea7\u0e9a\u0e84\u0eb8\u0ea1\u0e94\u0ec9\u0ea7\u0e8d\u0eaa\u0eb2\u0e8d\u0e95\u0eb2", "quick": "\u0ec0\u0ea5\u0eb5\u0ec8\u0ea1\u0e95\u0ebb\u0ec9\u0e99\u0e94\u0ec8\u0ea7\u0e99", "guide": "\u0e84\u0eb9\u0ec8\u0ea1\u0eb7\u0e81\u0eb2\u0e99\u0ec3\u0e8a\u0ec9\u0ec1\u0e9a\u0e9a\u0e87\u0ec8\u0eb2\u0e8d", "home": "../../../?lang=lo#", "font": "system-ui, \"Segoe UI\", \"Noto Sans\", \"Leelawadee UI\", \"Noto Sans Thai\", \"Noto Sans Lao\", \"Khmer UI\", \"Noto Sans Khmer\", \"Myanmar Text\", \"Noto Sans Myanmar\", sans-serif"};
+  var menu = document.getElementById('menu'), sheet = menu.querySelector('.sheet'), btn = document.querySelector('#bar button');
+  var quick = document.body.classList.contains('quick');
+  function add(tag, cls, html, href) {
+    var e = document.createElement(tag); e.className = cls; e.innerHTML = html; if (href) e.href = href; sheet.appendChild(e); return e;
+  }
+  var mt = sheet.querySelector('.mt') || add('div', 'mt', '');
+  mt.textContent = T.site;
+  var slot = 's1';
+  PAGES.forEach(function (p, i) {
+    if (GROUPS[p[0]]) add('div', 'grp ' + slot, GROUPS[p[0]]);
+    add('a', 'site ' + slot + (i ? '' : ' home'), '<span class="n">' + (i || '\u2261') + '</span><span>' + p[1] + '</span>', T.home + p[0]);
+    if (p[0] === 'manual') {
+      add('a', 'site sub ' + slot + (HERE === 'quick-start' ? ' cur' : ''), T.quick, 'quick-start.html');
+      add('a', 'site sub ' + slot + (HERE === 'user-guide' ? ' cur' : ''), T.guide, 'user-guide.html');
+      slot = 's3';          /* 說明書自己的章節（order 2）排在這裡 */
+    }
+  });
+  if (quick) {              /* 快速開始原本沒有清單：把按鈕接上 */
+    btn.style.display = '';
+    btn.addEventListener('click', function () { menu.classList.toggle('open'); });
+    menu.addEventListener('click', function (e) { if (e.target === menu || e.target.closest('a')) menu.classList.remove('open'); });
+  }
+})();
+</script>
+<div style="position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff7d6;border-top:1px solid #d9b100;padding:8px 14px;font-size:.9rem;line-height:1.4;text-align:center">ນີ້ແມ່ນຄູ່ມືສະບັບເກັບຮັກສາໄວ້ສຳລັບຊອບແວ 1.1.1. <a href="../../lo/user-guide.html">ເບິ່ງເວີຊັນຫຼ້າສຸດ</a></div><div style="height:60px"></div></body></html>

@@ -1,0 +1,1546 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Eye-Gaze Call Bell Simple User Guide</title>
+<style>
+body { font-family: system-ui, "Segoe UI", "Noto Sans", "Leelawadee UI", "Noto Sans Thai", "Noto Sans Lao", "Khmer UI", "Noto Sans Khmer", "Myanmar Text", "Noto Sans Myanmar", sans-serif; }
+table { border-collapse: collapse; width: 100%; } img { max-width: 100%; } code { font-family: Consolas, monospace; }
+/* 使用說明書的版面（make_pdf.py --manual／--quick 才會載入）。
+ * 依據：對照十二份居家產品的快速開始與手冊後整理的做法 ——
+ * 章節編號加目錄、每章換頁、警告放進有圖示的框、圖片固定寬度並綁在步驟旁、
+ * 粗體只留給步驟標題、表格只用在排除問題與規格。 */
+:root { --accent: #0b5cab; --accent-soft: #e8f1fb; --ink: #1a1a1a; --mute: #5b6470; --line: #c9d1da;
+        --warn: #b3261e; --warn-soft: #fdecea; --caution: #8a5a00; --caution-soft: #fff4d6; }
+html { font-size: 11pt; }
+body { color: var(--ink); line-height: 1.62; }
+h1 { font-size: 24pt; text-align: left; margin: 0 0 4pt; padding-bottom: 8pt; border-bottom: 3px solid var(--accent); letter-spacing: .02em; }
+h2 { font-size: 17pt; border: 0; padding: 0; margin: 0 0 12pt; break-before: page; break-after: avoid;
+     display: flex; align-items: center; gap: 9pt; }
+h2 .num { flex: none; min-width: 27pt; height: 27pt; border-radius: 6pt; background: var(--accent); color: #fff;
+          font-size: 15pt; display: inline-flex; align-items: center; justify-content: center; padding: 0 3pt; box-sizing: border-box; }
+h3 { font-size: 12.5pt; margin: 18pt 0 7pt; padding-left: 8pt; border-left: 4px solid var(--accent); line-height: 1.35; }
+h4 { font-size: 11pt; margin: 13pt 0 4pt; color: var(--accent); }
+p { margin: 6pt 0; }
+ul, ol { padding-left: 17pt; margin: 6pt 0; }
+li { margin: 3pt 0; }
+li > p { margin: 3pt 0; }
+strong { font-weight: 700; }
+a { color: var(--accent); }
+
+/* 目錄 */
+.toc { margin: 16pt 0 0; padding: 12pt 16pt; border: 1px solid var(--line); border-radius: 8pt; }
+.toc .toc-title { font-weight: 700; font-size: 12.5pt; margin-bottom: 6pt; }
+.toc ol { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 20pt; }
+.toc li { margin: 0; padding: 3.5pt 0; break-inside: avoid; display: flex; gap: 8pt; align-items: baseline; }
+.toc li .n { flex: none; width: 17pt; height: 17pt; border-radius: 4pt; background: var(--accent); color: #fff; font-size: 9.5pt;
+             display: inline-flex; align-items: center; justify-content: center; }
+.toc li a { color: var(--ink); }
+
+/* 三種提示框：警告（可能叫不到人或受傷）、注意（可能弄壞機器或不舒服）、提示 */
+blockquote { margin: 10pt 0; padding: 8pt 12pt 8pt 40pt; border: 0; border-radius: 7pt; background: var(--accent-soft);
+             position: relative; break-inside: avoid; color: var(--ink); }
+blockquote::before { content: "i"; position: absolute; left: 11pt; top: 9pt; width: 19pt; height: 19pt; border-radius: 50%;
+                     background: var(--accent); color: #fff; font-weight: 700; font-size: 12pt; line-height: 19pt; text-align: center;
+                     font-family: Georgia, "Times New Roman", serif; }
+blockquote.warn { background: var(--warn-soft); }
+blockquote.warn::before { content: "!"; background: var(--warn); font-family: inherit; }
+blockquote.caution { background: var(--caution-soft); }
+blockquote.caution::before { content: "!"; background: var(--caution); font-family: inherit; }
+blockquote .tag { font-weight: 700; margin-right: 2pt; }
+blockquote.warn .tag { color: var(--warn); }
+blockquote.caution .tag { color: var(--caution); }
+blockquote.note .tag { color: var(--accent); }
+blockquote p { margin: 2pt 0; }
+blockquote ul { margin: 3pt 0; padding-left: 14pt; }
+blockquote.long { break-inside: auto; }
+
+/* 圖：固定寬度、有圖說；步驟裡的圖靠右，文字在左 */
+figure { margin: 9pt auto; text-align: center; break-inside: avoid; }
+figure img { display: block; margin: 0 auto; border: 1px solid var(--line); border-radius: 5pt; }
+figure.screen img { width: 66mm; }
+figure.photo img { width: 64mm; }
+figure.wide img { width: 120mm; }
+figcaption { font-size: 8.8pt; color: var(--mute); margin-top: 3pt; line-height: 1.4; }
+li.haspic > .row { display: grid; grid-template-columns: 1fr auto; column-gap: 12pt; align-items: start; }
+li.haspic .txt > :first-child { margin-top: 0; }
+li .pics figure { margin: 2pt 0 6pt; }
+li .pics figure img { width: 58mm; }
+li .pics figcaption { max-width: 58mm; }
+
+/* 步驟：大號的數字當錨點 */
+ol.steps { list-style: none; padding: 0; counter-reset: step; }
+ol.steps > li { counter-increment: step; position: relative; padding: 7pt 0 7pt 34pt; margin: 0; border-top: 1px solid var(--line);
+                break-inside: avoid; }
+ol.steps > li:first-child { border-top: 0; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 6pt; width: 24pt; height: 24pt; border-radius: 50%;
+                        background: var(--accent); color: #fff; font-weight: 700; font-size: 13pt; line-height: 24pt; text-align: center; }
+ol.steps > li.long { break-inside: auto; }
+
+/* 表格：只留橫線 */
+table { font-size: 9.6pt; line-height: 1.5; margin: 8pt 0 12pt; border-top: 2px solid var(--accent); }
+th, td { border: 0; border-bottom: 1px solid var(--line); padding: 5pt 7pt; }
+th { background: var(--accent-soft); text-align: left; color: var(--ink); }
+table.kv th { display: none; }
+table.kv td:first-child { font-weight: 700; width: 30%; background: #f6f8fa; }
+
+/* 燈號的色點 */
+.dot { display: inline-block; width: 9pt; height: 9pt; border-radius: 50%; vertical-align: -1pt; margin-right: 3pt; border: 1px solid rgba(0,0,0,.25); }
+.dot.g { background: #2faa4f; } .dot.r { background: #d93025; } .dot.y { background: #f2b600; } .dot.w { background: #fff; }
+.dot.k { background: #222; } .dot.b { background: #3b6fe0; }
+.key { display: inline-block; padding: 0 5pt; border: 1px solid #8b95a1; border-radius: 4pt; background: #f3f5f7; font-size: .93em; white-space: nowrap; }
+.pagebreak { break-before: page; height: 0; }
+.lead { font-size: 12pt; color: var(--mute); margin: 6pt 0 0; }
+.stamp { font-size: 9pt; color: var(--mute); margin-top: 14pt; }
+
+/* ---------- 快速開始：一張紙的正反兩面 ---------- */
+body.quick h1 { font-size: 22pt; margin-bottom: 2pt; }
+body.quick h2 { break-before: auto; font-size: 14pt; margin: 12pt 0 6pt; padding-left: 8pt; border-left: 5px solid var(--accent); display: block; }
+body.quick { line-height: 1.55; }
+body.quick ol.steps > li { padding: 2.5pt 0 2.5pt 40pt; }
+body.quick ol.steps > li::before { width: 30pt; height: 30pt; line-height: 30pt; font-size: 17pt; top: 7pt; }
+body.quick ol.steps > li .txt { font-size: 12pt; align-self: center; }
+body.quick li .pics figure { margin: 0; }
+body.quick li .pics figure img { width: 36mm; height: 22mm; object-fit: cover; }
+body.quick li .pics figcaption { display: none; }
+body.quick .box { display: grid; grid-template-columns: 50mm 1fr; gap: 12pt; align-items: center; margin: 6pt 0 2pt; }
+body.quick .box figure { margin: 0; }
+body.quick .box figure img { width: 50mm; }
+body.quick .box figure figcaption { display: none; }
+body.quick .box ol { margin: 0; columns: 2; column-gap: 14pt; font-size: 11pt; }
+body.quick table { font-size: 10.3pt; }
+body.quick blockquote { font-size: 11pt; }
+body.quick .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8pt; margin: 6pt 0; }
+body.quick .three > div { border: 1px solid var(--line); border-radius: 7pt; padding: 8pt 9pt; font-size: 10.5pt; line-height: 1.5; }
+body.quick .three b { display: block; color: var(--accent); font-size: 12pt; margin-bottom: 2pt; }
+body.quick .help { margin-top: 10pt; border: 2px solid var(--accent); border-radius: 8pt; padding: 9pt 12pt; display: grid;
+                   grid-template-columns: 1fr 1fr; gap: 6pt 16pt; font-size: 11pt; }
+body.quick .help .line { border-bottom: 1px solid var(--mute); min-height: 20pt; }
+body.quick .help .full { grid-column: 1 / -1; }
+/* 手機版（make_pdf.py --mobile，和 --manual 或 --quick 一起用）。
+ * 內容與 A4 版是同一份 Markdown，只換排版：頁面是手機螢幕的比例、單欄、字放大、
+ * 圖和步驟上下疊、表格拆成一張一張的卡片，不用放大縮小就能讀。 */
+
+html { font-size: 11.5pt; }
+body { line-height: 1.6; }
+h1 { font-size: 19pt; }
+h2 { font-size: 15.5pt; margin-bottom: 9pt; }
+h2 .num { min-width: 24pt; height: 24pt; font-size: 13.5pt; }
+h3 { font-size: 12.5pt; margin: 14pt 0 6pt; }
+h4 { font-size: 11.5pt; }
+.lead { font-size: 11.5pt; }
+.toc { padding: 9pt 11pt; }
+.toc ol { columns: 1; }
+.toc li { padding: 5pt 0; font-size: 12pt; }
+blockquote { padding: 7pt 9pt 7pt 33pt; }
+blockquote::before { left: 8pt; top: 8pt; width: 17pt; height: 17pt; line-height: 17pt; font-size: 11pt; }
+
+/* 圖：佔滿寬度；步驟裡的圖放到文字下面 */
+figure.screen img, figure.photo img, figure.wide img { width: 100%; max-width: 78mm; }
+li.haspic > .row { display: block; }
+li .pics figure { margin: 6pt 0 4pt; }
+li .pics figure img { width: 100%; max-width: 78mm; }
+li .pics figcaption { max-width: none; }
+ol.steps > li { padding: 8pt 0 8pt 30pt; break-inside: avoid; }
+ol.steps > li.long { break-inside: auto; }
+ol.steps > li::before { width: 22pt; height: 22pt; line-height: 22pt; font-size: 12pt; top: 8pt; }
+figure { break-inside: avoid; }
+
+/* 表格拆成卡片：每一列一張，欄名寫在每一格前面 */
+table, thead, tbody, tr, th, td { display: block; }
+table { border-top: 0; font-size: 10.8pt; margin: 6pt 0 10pt; }
+thead { display: none; }
+tr { border: 1px solid var(--line); border-radius: 6pt; padding: 5pt 8pt; margin: 0 0 6pt; break-inside: avoid; }
+td { border: 0; padding: 2pt 0; }
+td:empty { display: none; }
+td[data-label]::before { content: attr(data-label); display: block; font-size: 8.6pt; color: var(--mute); line-height: 1.3; }
+td:first-child { font-weight: 700; }
+table.kv td:first-child { width: auto; background: none; }
+th:first-child, td:first-child { min-width: 0; }
+
+/* 快速開始 */
+body.quick h1 { font-size: 19pt; }
+body.quick h2 { font-size: 13.5pt; }
+body.quick .box { display: block; }
+body.quick .box figure img { width: 100%; max-width: 78mm; }
+body.quick .box ol { columns: 2; margin-top: 6pt; font-size: 11pt; }
+/* 快速開始的步驟：一頁一步 —— 大號碼、一張大圖、一句話（像組裝說明書那樣） */
+body.quick h2 { break-before: page; margin-top: 0; }
+body.quick h2:first-of-type { break-before: auto; margin-top: 12pt; }
+body.quick ol.steps { margin: 0; }
+body.quick ol.steps > li { break-before: page; break-inside: avoid; border: 0; padding: 46pt 0 0; }
+body.quick ol.steps > li:first-child { break-before: auto; padding-top: 50pt; }
+body.quick ol.steps > li::before { left: 0; top: 0; width: 38pt; height: 38pt; line-height: 38pt; font-size: 22pt; }
+body.quick ol.steps > li:first-child::before { top: 4pt; }
+body.quick li.haspic > .row { display: flex; flex-direction: column-reverse; }
+body.quick ol.steps > li .txt { font-size: 12pt; line-height: 1.55; margin-top: 10pt; }
+body.quick ol.steps > li .txt strong { display: block; font-size: 15pt; line-height: 1.4; margin-bottom: 4pt; }
+body.quick li .pics figure { margin: 0; }
+body.quick li .pics figure img { width: 100%; max-width: none; height: 58mm; object-fit: cover; border-radius: 8pt; }
+body.quick li .pics figcaption { display: none; }
+body.quick ol.steps + p { margin-top: 14pt; font-size: 12pt; }
+body.quick .three { display: block; }
+body.quick .three > div { margin-bottom: 6pt; }
+body.quick .help { display: block; }
+body.quick .help > div { margin-bottom: 8pt; }
+body.quick table { font-size: 10.8pt; }
+body.quick .pagebreak { display: none; }
+body.quick li.haspic > .row { align-items: stretch; }
+body.quick li .pics, body.quick li .pics figure, body.quick ol.steps > li .txt { width: 100%; text-align: left; }
+body.quick ol.steps > li .txt p { margin: 0; }
+/* 手機網頁版（make_pdf.py --web）。接在 manual.css、mobile.css 後面：沿用它們的
+ * 提示框、步驟、卡片式表格，換成螢幕用的尺寸，並加上固定在上面的導覽列。 */
+html { font-size: 17px; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #eef1f4; }
+#out { max-width: 640px; margin: 0 auto; background: #fff; min-height: 100vh; padding: 68px 18px 40px; box-sizing: border-box; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.35rem; margin: 6px 0 14px; }
+h2 .num { min-width: 34px; height: 34px; font-size: 1.15rem; border-radius: 8px; }
+h3 { font-size: 1.12rem; margin: 26px 0 10px; scroll-margin-top: 66px; }
+h4 { font-size: 1rem; }
+.lead { font-size: 1rem; }
+figure.screen img, figure.photo img, figure.wide img, li .pics figure img { width: 100%; max-width: 420px; height: auto; }
+figcaption { font-size: .8rem; }
+table { font-size: .95rem; }
+td[data-label]::before { font-size: .74rem; }
+tr { padding: 8px 12px; margin-bottom: 8px; border-radius: 10px; }
+blockquote { padding: 10px 12px 10px 44px; border-radius: 10px; }
+blockquote::before { left: 11px; top: 11px; width: 23px; height: 23px; line-height: 23px; font-size: 15px; }
+ol.steps > li { padding: 12px 0 12px 42px; }
+ol.steps > li::before { width: 30px; height: 30px; line-height: 30px; font-size: 1rem; top: 12px; }
+a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* 上面固定的導覽列 */
+#bar { position: fixed; top: 0; left: 0; right: 0; z-index: 20; background: var(--accent); color: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.25); }
+#bar .in { max-width: 640px; margin: 0 auto; display: flex; align-items: center; gap: 10px; height: 54px; padding: 0 10px; box-sizing: border-box; }
+#bar button { flex: none; width: 44px; height: 44px; border: 0; border-radius: 10px; background: rgba(255,255,255,.16); color: #fff; font-size: 22px; line-height: 1; }
+#bar .where { flex: 1; min-width: 0; font-weight: 700; font-size: 1.02rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#bar .count { flex: none; font-size: .82rem; opacity: .9; }
+#prog { height: 3px; background: rgba(255,255,255,.3); }
+#prog i { display: block; height: 3px; background: #fff; width: 0; transition: width .2s; }
+
+/* 章節清單 */
+#menu { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,.45); display: none; }
+#menu.open { display: block; }
+#menu .sheet { position: absolute; top: 0; bottom: 0; left: 0; width: min(86vw, 380px); background: #fff; overflow-y: auto; padding: 14px 12px 30px; box-sizing: border-box; }
+#menu .mt { font-weight: 700; font-size: 1.1rem; padding: 8px 8px 12px; }
+#menu a { display: flex; gap: 12px; align-items: center; padding: 13px 8px; border-radius: 10px; color: var(--ink); text-decoration: none; font-size: 1.05rem; }
+#menu a.on { background: var(--accent-soft); font-weight: 700; }
+#menu a .n { flex: none; width: 28px; height: 28px; border-radius: 7px; background: var(--accent); color: #fff; font-size: .9rem; display: inline-flex; align-items: center; justify-content: center; }
+#menu a.home .n { background: var(--mute); }
+
+/* 一次只看一章 */
+section { display: none; scroll-margin-top: 70px; }
+section.on { display: block; }
+.toc { border-radius: 12px; padding: 12px 10px; }
+.toc li { padding: 0; }
+.toc li a { display: block; padding: 11px 0; flex: 1; text-decoration: none; font-size: 1.05rem; }
+.toc li .n { width: 26px; height: 26px; font-size: .85rem; align-self: center; }
+.subs { margin: 0 0 16px; padding: 10px 12px; background: #f6f8fa; border-radius: 10px; font-size: .93rem; }
+.subs b { display: block; font-size: .8rem; color: var(--mute); margin-bottom: 4px; }
+.subs a { display: block; padding: 6px 0; color: var(--accent); text-decoration: none; }
+.pager { display: flex; gap: 10px; margin-top: 34px; }
+.pager a { flex: 1; display: block; padding: 13px 12px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink); font-size: .95rem; line-height: 1.35; }
+.pager a small { display: block; color: var(--mute); font-size: .76rem; }
+.pager a.next { text-align: right; background: var(--accent); border-color: var(--accent); color: #fff; }
+.pager a.next small { color: rgba(255,255,255,.85); }
+.pager a.off { visibility: hidden; }
+
+/* 快速開始：一頁捲到底，每一步一張卡片 */
+body.quick #out { padding-top: 66px; }
+body.quick h2 { font-size: 1.2rem; margin: 30px 0 10px; }
+body.quick ol.steps > li, body.quick ol.steps > li:first-child { padding: 58px 14px 16px; margin: 0 0 14px; border: 1px solid var(--line); border-radius: 14px; }
+body.quick ol.steps > li::before, body.quick ol.steps > li:first-child::before { left: 14px; top: 12px; width: 38px; height: 38px; line-height: 38px; font-size: 1.3rem; }
+body.quick li .pics figure img { height: auto; max-height: 300px; object-fit: cover; max-width: none; }
+body.quick ol.steps > li .txt { font-size: 1rem; }
+body.quick ol.steps > li .txt strong { font-size: 1.15rem; }
+body.quick .box figure img { max-width: none; }
+body.quick .help .line { min-height: 28px; }
+
+</style></head><body class="web"><div id="bar"><div class="in"><button aria-label="List of chapters">&#9776;</button><div class="where"></div><div class="count"></div></div><div id="prog"><i></i></div></div><div id="menu"><div class="sheet"></div></div>
+<div id="out"><h1 id="eye-gaze-call-bell-simple-user-guide">Eye-Gaze Call Bell Simple User Guide</h1>
+<p class="lead">For families and caregivers to look things up. If this is your first time, please read the separate sheet "Quick Start" first; follow its 7 steps and you can start using the bell.</p>
+
+<blockquote class="note">
+<p><strong class="tag">Tip</strong> You do not need to read this guide from beginning to end. Turn to the chapter for what you want to do. The electronic copy of "Quick Start" is here: <a href="quick-start.html">Quick Start</a>.</p>
+</blockquote>
+<div class="toc"><div class="toc-title">Contents</div><ol><li><span class="n">1</span><a href="#getting-to-know-the-machine">Getting to know the machine</a></li><li><span class="n">2</span><a href="#safety-information">Safety information</a></li><li><span class="n">3</span><a href="#setting-up-for-the-first-time">Setting up for the first time</a></li><li><span class="n">4</span><a href="#daily-use">Daily use</a></li><li><span class="n">5</span><a href="#choosing-how-to-call">Choosing how to call</a></li><li><span class="n">6</span><a href="#setting-up-the-speaker">Setting up the speaker</a></li><li><span class="n">7</span><a href="#other-settings">Other settings</a></li><li><span class="n">8</span><a href="#connecting-to-the-network-and-a-phone">Connecting to the network and a phone</a></li><li><span class="n">9</span><a href="#everyday-care">Everyday care</a></li><li><span class="n">10</span><a href="#when-something-goes-wrong">When something goes wrong</a></li><li><span class="n">11</span><a href="#specifications">Specifications</a></li><li><span class="n">12</span><a href="#service-and-contact">Service and contact</a></li></ol></div><h2 id="getting-to-know-the-machine"><span class="num">1</span><span>Getting to know the machine</span></h2>
+<h3 id="what-is-in-the-box">What is in the box</h3>
+<figure class="photo"><img src="../img/rpi4_user_guide/parts_labeled.jpg" alt="What is in the box. The numbers match the list below"><figcaption>What is in the box. The numbers match the list below</figcaption></figure>
+<ol class="steps">
+<li><strong>Sensor.</strong> The white piece with a group of small lights at each of its three corners. It faces the patient's face and watches the patient's eyes.</li>
+<li><strong>Stand.</strong> The black jointed arm attached to the sensor. It has a clamp at the end, which clamps onto the edge of the bed or a table.</li>
+<li><strong>Two USB cables</strong>, each about 3 m long, running from the sensor to the main unit. The cables are long enough for the main unit to be placed where it is easy for you to see and press.</li>
+<li><strong>Main unit.</strong> A small black box with a touch screen on the front, for seeing the status and operating the machine.</li>
+<li><strong>Power adapter.</strong> The white block with a white cable. Plug it in and the machine turns on; unplug it and the machine turns off.</li>
+<li><strong>Speaker</strong> (please provide your own; not in the photo). It plays the bell sound. Connect a wired speaker to the round socket on the main unit, or use a Bluetooth speaker.</li>
+</ol>
+<p>When you open the box, please check that you have: 1 set of the sensor with its stand and two USB cables, 1 main unit, 1 power adapter, this guide and "Quick Start". A speaker is not included; please provide one of your own: a wired speaker with a 3.5 mm plug, or a Bluetooth speaker. If anything is missing or damaged, contact the service person first and do not use the machine.</p>
+<blockquote class="caution">
+<p><strong class="tag">Caution</strong> The sensor, the stand and the two USB cables are assembled at the factory. You do not need to assemble them, and please do not take them apart.</p>
+</blockquote>
+<h3 id="what-is-on-the-sensor">What is on the sensor</h3>
+<ul>
+<li>The round hole in the middle is the camera.</li>
+<li>The three corners are the small lights the patient looks at. Each corner has two kinds of light: one is an infrared light that is always on, which the eye sees only as a faint red dot; the other is a visible indicator light that is normally off. When the machine recognises that the patient has looked at that corner, the indicator light flashes twice.</li>
+<li>The small black window below is the small screen. It shows which step the patient has reached.</li>
+</ul>
+<h3 id="two-things-to-know-first">Two things to know first</h3>
+<ul>
+<li>"Monitoring" means: the machine is watching the patient's eyes, and the patient can call.</li>
+<li>Press the touch screen on the main unit firmly with a fingernail (or a stylus). A light touch may get no response.</li>
+</ul>
+<h2 id="safety-information"><span class="num">2</span><span>Safety information</span></h2>
+<h3 id="warnings">Warnings</h3>
+<blockquote class="warn">
+<p><strong class="tag">Warning</strong> If you do not follow this section, the patient may be unable to call anyone, or someone may be hurt.</p>
+</blockquote>
+<ul>
+<li><strong>This machine does not replace a person watching over the patient.</strong> It is one more way to call for help. It is not life-support equipment, and it is not emergency medical equipment. Keep making your usual rounds, and please keep another way for the patient to call.</li>
+<li><strong>In the following situations the bell will not ring, and the machine may not warn you either:</strong> a power cut, or the power being unplugged; the speaker switched off, out of battery or too quiet; someone pressed "STOP MONITORING" and forgot to start monitoring again; the sensor was knocked out of position, or the patient moved, so that the eyes are no longer in the picture; something is blocking the space between the sensor and the face; a USB cable has come loose.</li>
+<li><strong>The machine has no battery.</strong> It does not work at all during a power cut. When the power returns it turns on by itself and resumes monitoring after about 1 minute. Please check that the home screen says "Monitoring", then ask the patient to make a test call. Do not plug the power adapter into an extension lead that has a switch and could be switched off without thinking.</li>
+<li><strong>The sensor is in front of the patient's face, so it must be clamped and locked tightly.</strong> After clamping, pull gently on the sensor and the stand by hand to make sure they will not come loose, droop or fall onto the patient. Do not clamp onto anything that wobbles or moves up and down (for example a movable bed rail). If that is the only place you can clamp it, check again every time the bed is adjusted.</li>
+<li><strong>Nothing at all may block the space between the sensor and the patient's face.</strong> The infrared light must reach the eyes for the machine to recognise them. If a blanket pulled up too high, a towel, a pillow, a bed rail or a ventilator tube is in the way, the machine cannot recognise the eyes, and it will not warn you. Take a look after covering the patient with a blanket, turning the patient over or wiping the face.</li>
+<li><strong>Keep 40 to 60 cm between the patient's face and the sensor, and never closer than 40 cm.</strong> The small lights give off near-infrared light. It does not dazzle, so people do not turn away from it by themselves. At 40 cm or more, it is fine for the patient to look at the small lights to call. Closer than 40 cm, safety has not yet been confirmed, and looking straight at the lights at close range for a long time may harm the eyes. Do not move the sensor closer to make recognition easier. It does not matter if you come close for a short time while adjusting the stand, but do not put your eyes close to the small lights and stare at them, and do not let children do so.</li>
+<li><strong>Keep the cables tidy.</strong> The USB cables and the power cable must not pass over the patient's neck or body, or next to the ventilator tubing, and must not cross a walkway, so that nobody gets tangled in them or trips over them.</li>
+<li><strong>Do not let the machine get in the way when caring for the patient.</strong> If the patient needs emergency care or has to be moved, just push the stand aside or take it off. Do not worry about the machine.</li>
+</ul>
+<h3 id="cautions">Cautions</h3>
+<blockquote class="caution">
+<p><strong class="tag">Caution</strong> If you do not follow this section, the machine may be damaged, or the eyes may become uncomfortable.</p>
+</blockquote>
+<ul>
+<li>If the patient's eyes are dry, sore or uncomfortable, stop using the machine for now, and tell the service person and the medical staff.</li>
+<li>If the patient has a history of photosensitive epilepsy, ask a doctor before use.</li>
+<li>Use only the power adapter that came with the machine. Do not open the machine, modify it, or connect its cables to other equipment.</li>
+<li>The machine and the power adapter must be kept away from water. Do not place them where they could be splashed or rained on, and do not plug in or unplug the power with wet hands.</li>
+<li>The machine gets warm. Place it somewhere with good air flow, and do not cover it with blankets or clothes.</li>
+<li>Do not let children or pets play with the cables and the stand.</li>
+</ul>
+<h2 id="setting-up-for-the-first-time"><span class="num">3</span><span>Setting up for the first time</span></h2>
+<p>This is the detailed version of "Quick Start". It adds choosing how to call, which makes 8 steps in all. Do them in order.</p>
+<ol class="steps">
+<li class="haspic long"><div class="row"><div class="txt"><p><strong>Fix the stand in place.</strong> Use the clamp at the end of the stand to clamp it tightly onto the edge of the bed or a table. The red knobs on the stand lock the joints: loosen them to change the angle, then tighten them again when it is right.</p>
+<p>Place the sensor 40 to 60 cm in front of the patient's eyes, facing the face straight on, and no closer than 40 cm. 40 to 60 cm is about the length of an adult's forearm plus the hand. You can measure it once with a ruler.</p>
+<p>Nothing may block the space between the sensor and the patient's face. Blankets, pillows, towels, bed rails, ventilator tubes, soft toys and hair hanging down all count.</p>
+<p>Make sure the sensor cannot fall onto the patient and that nobody can trip over the cables.</p>
+
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_setup.jpg" alt="How it looks when set up"><figcaption>How it looks when set up</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p><strong>Plug the sensor's two USB cables into the main unit.</strong> There are four USB sockets on the side of the main unit. Any two will do.</p>
+<p>The main unit can sit on a table. The USB cables are 3 m long, so just put it where the caregiver can easily see and press it and where it will not be knocked off. It does not need to be on the bed.</p>
+
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_usb.jpg" alt="USB sockets"><figcaption>USB sockets</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p><strong>Plug in the power.</strong> The white power cable goes into the socket nearest the edge of the main unit (the round socket next to it is for a wired speaker). Wait about 1 minute and the home screen will appear.</p>
+
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_power.jpg" alt="The power goes into the socket nearest the edge; the round socket is for the speaker"><figcaption>The power goes into the socket nearest the edge; the round socket is for the speaker</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p><strong>Look at the home screen.</strong> Green lights in front of both "Camera" and "Control box", and "Monitoring" in the middle, mean everything is normal. "Control box" means the small lights and the small screen on the sensor.</p>
+<p>If a light is not green, or it does not say "Monitoring": see "What the screen and lights mean" in Chapter 4 "Daily use".</p>
+
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_main.jpg" alt="The home screen on the real machine"><figcaption>The home screen on the real machine</figcaption></figure></div></div></li>
+<li class="long"><p><strong>Connect the speaker and test it.</strong> Choose either a wired speaker or a Bluetooth speaker; you can also connect both.</p>
+<ul>
+<li>Wired speaker: push the plug all the way into the round socket next to the power socket on the main unit. If the speaker needs its own power or charging, connect that too. Switch the speaker on and turn up the speaker's own volume.</li>
+<li>Bluetooth speaker: pair it by following "Bluetooth speaker" in Chapter 6 "Setting up the speaker".</li>
+</ul>
+<p>Once it is connected, press "Settings", then press <code>&gt;</code> at the top right to go to page 2, press "Sound", then press "Test". The speaker starts playing the chosen ring tone; when you have heard it, press again to stop it. If a Bluetooth speaker has been paired, the wired speaker and the Bluetooth speaker sound together (page 3 of "Sound" has a separate "Test sound", which only makes the Bluetooth speaker beep three times, to check the connection). The screen for each step is shown in Chapter 6 "Setting up the speaker".</p>
+<p>No sound, or too quiet: again, see Chapter 6 "Setting up the speaker". When you have finished listening, press "Back" until you are at the home screen again.</p>
+</li>
+<li class="long"><p><strong>Choose how to call.</strong> The factory setting is "Right→Left": the patient first looks at the small light on their own right, then at the one on their left. The yellow words under "Monitoring" on the home screen show the current order.</p>
+<p>This order can be changed to suit the patient. First ask the patient (or the medical staff) which directions the eyes can turn to and which way of looking is easiest:</p>
+<ul>
+<li>The factory setting "Right→Left" suits the patient: no change is needed. Go straight to the next step.</li>
+<li>The eyes cannot turn to one side, or the patient is used to another order: change it by following Chapter 5 "Choosing how to call".</li>
+</ul>
+</li>
+<li class="haspic long"><div class="row"><div class="txt"><p><strong>Aim at the face.</strong> Press "Focus" on the home screen. This button is for checking whether the camera is aimed at the face. The camera focuses by itself; you do not need to turn anything.</p>
+<p>Move the stand until at least one of the patient's eyes (or the whole face) is inside the dashed frame. For this step the patient's eyes can be closed while you get the position right.</p>
+
+<p>After the patient opens their eyes, the picture zooms in on the eye by itself. When you see a green circle (the pupil) and small yellow triangles (the reflections of the three groups of small lights), it is aimed.</p>
+
+<ul>
+<li>The small picture in the corner shows the whole face, so that you know which eye is being enlarged.</li>
+<li>Ignore the icons on the right. The ⇄ at the top left only flips the picture left to right; you do not need to press it.</li>
+<li>Press "Back" to return to the home screen.</li>
+</ul>
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_focus_face.jpg" alt="At least one eye inside the dashed frame"><figcaption>At least one eye inside the dashed frame</figcaption></figure><figure class="photo"><img src="../img/rpi4_user_guide/real_focus_eye.jpg" alt="The picture zooms in on the eye by itself"><figcaption>The picture zooms in on the eye by itself</figcaption></figure></div></div></li>
+<li class="haspic long"><div class="row"><div class="txt"><p><strong>Make a real call.</strong> At the top left of the home screen there is a picture of three lights, drawn as the patient sees them: the upper two are left and right, and the lower one is the middle. The circle marked 1 is the first light to look at, and the one marked 2 is the second. The factory way of calling is to look first at the light on the patient's own right-hand side, then at the one on the left-hand side; if you changed it in step 6, look in the order 1, 2, 3 shown in the picture.</p>
+
+<p>Ask the patient to look at the first light and hold for about 1 second. When the machine recognises it, that light's indicator light flashes twice. On seeing it flash, the patient looks at the second light and holds for about 1 second; the second light's indicator light also flashes twice, and then the bell rings. If there is a third light, carry on in the same way.</p>
+<p>When the bell rings and you can hear it in another room too, setup is complete. Press anywhere on the screen once and the bell turns off.</p>
+<p>It did not ring: see Chapter 10 "When something goes wrong".</p>
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/main.png" alt="Home screen"><figcaption>Home screen</figcaption></figure></div></div></li>
+</ol>
+<h2 id="daily-use"><span class="num">4</span><span>Daily use</span></h2>
+<blockquote class="note">
+<p><strong class="tag">Tip</strong> After the machine turns on, you only need to check one thing: the home screen says "Monitoring".</p>
+</blockquote>
+<h3 id="how-the-patient-calls">How the patient calls</h3>
+<p>The patient looks at the small lights in the order shown in the picture at the top left of the home screen (the factory setting is right first, then left), holding about 1 second on each, and the bell rings. A casual glance, or the wrong order, will not ring it. To change the order, see Chapter 5 "Choosing how to call".</p>
+<p>Besides the small light to look at, each corner of the sensor has a visible indicator light, which is normally off. The patient can watch it to know whether the machine has recognised the look:</p>
+<table>
+<thead>
+<tr>
+<th>Indicator light</th>
+<th>Meaning</th>
+<th>What the patient should do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The one being looked at flashes twice</td>
+<td data-label="Meaning">This step was recognised</td>
+<td data-label="What the patient should do">Look at the next light. If it was already the last one, the bell rings</td>
+</tr>
+<tr>
+<td>All three flash quickly three times together</td>
+<td data-label="Meaning">This attempt does not count (wrong light, or too long before looking at the next one)</td>
+<td data-label="What the patient should do">Start again from the first light</td>
+</tr>
+<tr>
+<td>No flash at all after looking</td>
+<td data-label="Meaning">The machine did not recognise it</td>
+<td data-label="What the patient should do">Keep looking at that light a little longer. If it never flashes, ask the caregiver to press "Focus" and check</td>
+</tr>
+</tbody></table>
+<p>At night (10 p.m. to 7 a.m.) each light must be held for about 2 seconds before the bell rings, so that false rings are less likely during the night. The main unit must be connected to the network to tell when it is night (how to do this is in Chapter 8 "Connecting to the network and a phone"); if it is not connected, it is 1 second all day.</p>
+<h3 id="changing-your-mind-partway-how-to-cancel">Changing your mind partway: how to cancel</h3>
+<p>If the patient has looked at the first light and then no longer wants to call, or looked at it by accident, the call can be cancelled at any time before the last light has been looked at. There are two ways:</p>
+<table>
+<thead>
+<tr>
+<th>Way</th>
+<th>What the patient does</th>
+<th>How soon it cancels</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Stop looking at the small lights</td>
+<td data-label="What the patient does">Look away and do not look at any small light. Closing the eyes also works</td>
+<td data-label="How soon it cancels">After more than 5 seconds (factory setting)</td>
+</tr>
+<tr>
+<td>Look at another light</td>
+<td data-label="What the patient does">Look at a small light that is not the next one. For example, with the factory setting "Right→Left", after looking at the right light, look at the lower one instead</td>
+<td data-label="How soon it cancels">About 1 second; it cancels at once</td>
+</tr>
+</tbody></table>
+<p>When a call is cancelled, the three indicator lights flash quickly three times together. To call after that, start again from the first light.</p>
+<p>A few things to remember:</p>
+<ul>
+<li>Staring without moving at the light that was just looked at does not cancel at once, but the time still counts, and after more than 5 seconds the call is cancelled all the same.</li>
+<li>These 5 seconds can be changed (3 to 15 seconds) with "After one light, seconds allowed before the next" on page 1 of "How to call" (see Chapter 5 "Choosing how to call"). Make it longer if the patient's eyes move slowly; make it shorter if there are frequent false rings.</li>
+<li><strong>Once the bell is ringing, the patient cannot cancel it.</strong> The bell keeps ringing, and it stops only when someone presses the screen of the main unit (or uses the phone). This is on purpose: when the bell rings, someone must come and look.</li>
+</ul>
+<h3 id="what-the-caregiver-needs-to-do">What the caregiver needs to do</h3>
+<table>
+<thead>
+<tr>
+<th>What you want to do</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Turn off the bell</td>
+<td data-label="How">When the bell rings the whole screen turns red and says "SILENCE THE BELL". Press anywhere on the screen once</td>
+</tr>
+<tr>
+<td>Stop the bell from ringing for a while (for example while wiping the patient's face)</td>
+<td data-label="How">Press and hold "STOP MONITORING" for at least 1 second, then let go</td>
+</tr>
+<tr>
+<td>Resume</td>
+<td data-label="How">Press "START MONITORING"</td>
+</tr>
+</tbody></table>
+<figure class="photo"><img src="../img/rpi4_user_guide/real_bell_tap.jpg" alt="When the bell rings the screen changes colour; press once to turn it off"><figcaption>When the bell rings the screen changes colour; press once to turn it off</figcaption></figure>
+<blockquote class="warn">
+<p><strong class="tag">Warning</strong> While monitoring is stopped, the patient cannot call anyone. When you have finished what you were doing, you must press "START MONITORING" again.</p>
+</blockquote>
+<ul>
+<li><strong>Ask the patient to make a test call every day.</strong> A pass looks like this: the screen changes colour, the speaker sounds, you can hear it from where you usually are, and the bell stops when you press the screen once. If any one of these is not right, see Chapter 10 "When something goes wrong".</li>
+<li>Make an extra test call at these times: after a power cut or after the power was unplugged, after the stand or the speaker was moved, after settings were changed, and after the patient changed position or changed bed.</li>
+<li>The bell keeps ringing until someone turns it off. After it is turned off the machine goes on monitoring, and the patient can call again.</li>
+<li>After the patient has been turned or moved, or the machine has been bumped, press "Focus" again to check that the eyes are still inside the dashed frame and that no blanket, towel or tube is in the way.</li>
+<li>The screen goes black by itself after 5 minutes (the backlight is switched off too, so it does not shine on the patient at night). This is normal, and the machine is still monitoring. Press the screen once and it lights up; this press only lights the screen, so press again to use a button.</li>
+</ul>
+<h3 id="what-the-screen-and-lights-mean">What the screen and lights mean</h3>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Meaning</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>"Monitoring" in the middle of the home screen</td>
+<td data-label="Meaning">Normal; the patient can call</td>
+<td data-label="What to do">Nothing</td>
+</tr>
+<tr>
+<td>"Standby (preview)" in the middle of the home screen</td>
+<td data-label="Meaning">Someone pressed "STOP MONITORING"; the patient cannot call anyone</td>
+<td data-label="What to do">Press "START MONITORING"</td>
+</tr>
+<tr>
+<td><span class="dot g"></span>Green lights in front of "Camera" and "Control box"</td>
+<td data-label="Meaning">The sensor is properly connected</td>
+<td data-label="What to do">Nothing</td>
+</tr>
+<tr>
+<td><span class="dot r"></span>One of them is red</td>
+<td data-label="Meaning">The sensor is not properly connected; the patient cannot call anyone</td>
+<td data-label="What to do">Push both USB cables in firmly again, or try another USB socket</td>
+</tr>
+<tr>
+<td>The whole screen turns red and says "SILENCE THE BELL"</td>
+<td data-label="Meaning">The patient is calling</td>
+<td data-label="What to do">Go and check on the patient, then press the screen once to turn off the bell</td>
+</tr>
+<tr>
+<td>A red block on the home screen says "The call bell is NOT working right now", with an alarm sound</td>
+<td data-label="Meaning">The machine has a problem; the patient cannot call anyone</td>
+<td data-label="What to do">See "A red warning appears on the screen" in Chapter 10 "When something goes wrong"</td>
+</tr>
+<tr>
+<td><span class="dot w"></span>The time on the home screen is white</td>
+<td data-label="Meaning">Connected to the network, and the time is set</td>
+<td data-label="What to do">Nothing</td>
+</tr>
+<tr>
+<td><span class="dot y"></span>The time on the home screen is yellow, followed by "?"</td>
+<td data-label="Meaning">Not connected to the network; the time is not accurate</td>
+<td data-label="What to do">The patient can still call. To set the time, see Chapter 8 "Connecting to the network and a phone"</td>
+</tr>
+<tr>
+<td>The screen says "Connecting..."</td>
+<td data-label="Meaning">Just turned on and still getting ready</td>
+<td data-label="What to do">Wait 1 minute</td>
+</tr>
+<tr>
+<td><span class="dot k"></span>The screen is black</td>
+<td data-label="Meaning">It went black by itself after 5 minutes; the machine is still monitoring</td>
+<td data-label="What to do">Press once and it lights up; if it does not, see Chapter 10 "When something goes wrong"</td>
+</tr>
+<tr>
+<td>A number on the sensor's small screen</td>
+<td data-label="Meaning">Which step the patient has reached</td>
+<td data-label="What to do">Nothing</td>
+</tr>
+<tr>
+<td>The sensor's small screen shows WiFi and some words in English</td>
+<td data-label="Meaning">The main unit is not yet connected to the network and is waiting for you to set up Wi-Fi</td>
+<td data-label="What to do">The patient can still call. If you do not want to set it up, just ignore it</td>
+</tr>
+<tr>
+<td>Faint red dots in the sensor's small lights</td>
+<td data-label="Meaning">The infrared lights are on as normal</td>
+<td data-label="What to do">Nothing</td>
+</tr>
+<tr>
+<td>The indicator light at one corner of the sensor flashes twice</td>
+<td data-label="Meaning">The machine recognised that the patient looked at that light; one step is done</td>
+<td data-label="What to do">Nothing</td>
+</tr>
+<tr>
+<td>The indicator lights at all three corners of the sensor flash quickly three times together</td>
+<td data-label="Meaning">The patient looked at the wrong light or waited too long; this attempt does not count</td>
+<td data-label="What to do">The patient starts again from the first light</td>
+</tr>
+</tbody></table>
+<h2 id="choosing-how-to-call"><span class="num">5</span><span>Choosing how to call</span></h2>
+<p>"How to call" is the order in which the patient must look at the small lights for the bell to ring.</p>
+<p><strong>The factory setting is "Right→Left"</strong>: look at the right light first, then the left light. You can change it to suit the patient: choose one of the 9 ready-made orders, or put together an order of your own.</p>
+<p>Choose the one that suits this patient when you set up. Later, come back to this chapter to change it in these cases too:</p>
+<ul>
+<li>The patient's eyes cannot turn to one side, or turning there takes great effort. Change to the lights the patient can use.</li>
+<li>The bell often rings when the patient did not call. Change to an order with more steps.</li>
+<li>The patient finds it too hard and often fails to call. Change to an order with fewer steps, in directions that are easy to turn to.</li>
+</ul>
+<p>"Left" and "Right" always mean left and right as the patient sees them. "Middle" is the lower light.</p>
+<h3 id="how-to-get-there">How to get there</h3>
+<p>Press "Settings" on the home screen and you will see the settings menu. Press the second item, "How to call".</p>
+<figure class="screen"><img src="../img/rpi4_user_guide/menu.png" alt="Settings menu"><figcaption>Settings menu</figcaption></figure>
+<p>"How to call" has 4 pages in all. Use <code>&lt;</code> and <code>&gt;</code> at the top right to change page, and press "Back" to go up one level. "How to call 1/4" in the centre means you are on page 1 of the 4 pages.</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>What is on it</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td data-label="What is on it">How to call, Pupil-detection sensitivity, After one light, seconds allowed before the next</td>
+<td data-label="What it is for">Choosing a ready-made order</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="What is on it">Night false-ring guard, Daytime: hold each step, Night: hold each step</td>
+<td data-label="What it is for">How long to look at each light</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="What is on it">The three buttons Left, Middle and Right</td>
+<td data-label="What it is for">Making your own order</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="What is on it">Your own order, Apply, Clear</td>
+<td data-label="What it is for">Making your own order</td>
+</tr>
+</tbody></table>
+<h3 id="method-one-choose-a-ready-made-order-we-suggest-trying-this-first">Method one: choose a ready-made order (we suggest trying this first)</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/call1.png" alt="Page 1 of How to call"><figcaption>Page 1 of How to call</figcaption></figure>
+<ol>
+<li>On page 1, the middle of the top row shows the current order (in the picture it is "Right→Left").</li>
+<li>Press + on the right for the next one, or − on the left for the previous one. There are 9 in all; after the last one it goes round to the first again.</li>
+<li>Stop when the middle shows the order you want. There is no need to confirm; the change takes effect at once.</li>
+<li>Press "Back" until you are at the home screen again.</li>
+</ol>
+<p>Pressing + brings them up one at a time in the following order:</p>
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>On the screen</th>
+<th>How the patient looks</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td data-label="On the screen">Right→Left (factory setting)</td>
+<td data-label="How the patient looks">Right first, then left</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="On the screen">Left→Right</td>
+<td data-label="How the patient looks">Left first, then right</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="On the screen">Left→Left</td>
+<td data-label="How the patient looks">Only the left light; keep looking at it without looking away, about 2 seconds</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="On the screen">Right→Right</td>
+<td data-label="How the patient looks">Only the right light; keep looking at it without looking away, about 2 seconds</td>
+</tr>
+<tr>
+<td>5</td>
+<td data-label="On the screen">Left→Right→Left→Right</td>
+<td data-label="How the patient looks">Left, right, left, right: four steps. The least likely to give a false ring, and the most tiring</td>
+</tr>
+<tr>
+<td>6</td>
+<td data-label="On the screen">Middle→Middle→Middle→Middle→Middle</td>
+<td data-label="How the patient looks">Only the lower light; keep looking at it without looking away, about 5 seconds</td>
+</tr>
+<tr>
+<td>7</td>
+<td data-label="On the screen">Left→Middle</td>
+<td data-label="How the patient looks">Left first, then the lower light</td>
+</tr>
+<tr>
+<td>8</td>
+<td data-label="On the screen">Right→Middle</td>
+<td data-label="How the patient looks">Right first, then the lower light</td>
+</tr>
+<tr>
+<td>9</td>
+<td data-label="On the screen">Left→Right→Middle</td>
+<td data-label="How the patient looks">Left, right, lower light: three steps</td>
+</tr>
+</tbody></table>
+<p>This is how the machine counts:</p>
+<ul>
+<li><strong>Each step means looking steadily at that light for about 1 second.</strong> When the time is up the step is done, that light's indicator light flashes twice, and the next step begins.</li>
+<li><strong>If the same light is written several times, keep looking at it for that many seconds.</strong> Do not look away and then back. "Left→Left" means staring at the left light for about 2 seconds, and the indicator light gives its double flash two times; "Middle→Middle→Middle→Middle→Middle" means staring at the lower light for about 5 seconds, and the indicator light gives its double flash five times.</li>
+<li><strong>At night each step takes about 2 seconds</strong>, so all the times above are doubled ("Left→Left" takes about 4 seconds). The main unit must be connected to the network to tell when it is night; see "How long to look at each light, and how long a pause is allowed".</li>
+<li>Orders 3, 4 and 6 are for patients whose eyes can turn in only one direction. They use only one light, so a false ring is more likely when the patient just happens to be looking in that direction; of these, "Middle" five times needs the longest look and is the least likely to give a false ring.</li>
+<li>The number on the sensor's small screen is how many steps have been completed. Both the patient and you can look at it to see whether a step was counted.</li>
+</ul>
+<p>How to read the indicator lights, and how to cancel partway, are in Chapter 4 "Daily use".</p>
+<h3 id="method-two-make-your-own-order">Method two: make your own order</h3>
+<p>You need this only when none of the 9 ready-made orders suits the patient. You can set up to 16 steps.</p>
+<ol>
+<li class="haspic"><div class="row"><div class="txt"><p>Press <code>&gt;</code> to go to page 3. Press "Left", "Middle" and "Right" one light at a time, in the order you want. Nothing changes on the screen when you press; this is normal.</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/call3.png" alt="Page 3 of How to call"><figcaption>Page 3 of How to call</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p>Press <code>&gt;</code> to go to page 4. The top row, "Your own order", shows the order you have just pressed (in the picture it is "Left→Middle→Right").</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/call4.png" alt="Page 4 of How to call"><figcaption>Page 4 of How to call</figcaption></figure></div></div></li>
+<li><p>If the order is right, press "Apply". It takes effect only after you press it.</p>
+</li>
+<li><p>If you pressed the wrong one: press "Clear" and go back to page 3 to press again. "Clear" only clears what you have just pressed; it does not change the order that is in use.</p>
+</li>
+<li><p>To go back to a ready-made order: return to page 1 and choose with − and +.</p>
+</li>
+</ol>
+<h3 id="three-things-you-must-do-after-a-change">Three things you must do after a change</h3>
+<ol class="steps">
+<li class="haspic"><div class="row"><div class="txt"><p><strong>Go back to the home screen and look at the picture at the top left.</strong> The 1, 2, 3 in the circles show the order of looking, and the yellow words under "Monitoring" also give the order. The picture below shows how it looks after changing to "Left→Right→Middle".</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/main_lmr.png" alt="The home screen after changing to Left→Right→Middle"><figcaption>The home screen after changing to Left→Right→Middle</figcaption></figure></div></div></li>
+<li><p><strong>Tell the patient the new order</strong>, and tell everyone else who looks after the patient. You can write it on a piece of paper and stick it by the bed.</p>
+</li>
+<li><p><strong>Ask the patient to make a real call</strong> to check that the bell rings. During first-time setup, leave this for the last step of setup and do it then.</p>
+</li>
+</ol>
+<h3 id="how-long-to-look-at-each-light-and-how-long-a-pause-is-allowed">How long to look at each light, and how long a pause is allowed</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/call2.png" alt="Page 2 of How to call"><figcaption>Page 2 of How to call</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Row</th>
+<th>Meaning</th>
+<th>Factory setting</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Page 1</td>
+<td data-label="Row">After one light, seconds allowed before the next</td>
+<td data-label="Meaning">After one light has been looked at, if the next one has not been looked at within this time, the machine takes it that the patient is not calling, and the patient must start from the beginning. Make it larger if the patient's eyes move slowly. It can be set from 3 to 15 seconds</td>
+<td data-label="Factory setting">5 seconds</td>
+</tr>
+<tr>
+<td>Page 2</td>
+<td data-label="Row">Night false-ring guard</td>
+<td data-label="Meaning">"Night hours" means a longer look is needed only from 10 p.m. to 7 a.m.; "All day" means a longer look is needed all day; "Off" means a longer look is not needed at any time</td>
+<td data-label="Factory setting">Night hours</td>
+</tr>
+<tr>
+<td>Page 2</td>
+<td data-label="Row">Daytime: hold each step (s)</td>
+<td data-label="Meaning">How many seconds each light must be looked at without a break in the daytime to count. It can be set from 1 to 3 seconds</td>
+<td data-label="Factory setting">1 second</td>
+</tr>
+<tr>
+<td>Page 2</td>
+<td data-label="Row">Night: hold each step (s)</td>
+<td data-label="Meaning">How many seconds each light must be looked at without a break at night to count. It can be set from 1 to 3 seconds</td>
+<td data-label="Factory setting">2 seconds</td>
+</tr>
+</tbody></table>
+<ul>
+<li>The bell often rings when the patient did not call: raise "hold each step" by 1 second, or change "Night false-ring guard" to "All day".</li>
+<li>The patient cannot look for that long and often fails to call: lower "hold each step".</li>
+<li>"Night hours" can tell day from night only when the main unit is connected to the network and the time is set (see Chapter 8 "Connecting to the network and a phone").</li>
+</ul>
+<p>"Pupil-detection sensitivity" on page 1 is explained in Chapter 7 "Other settings".</p>
+<h2 id="setting-up-the-speaker"><span class="num">6</span><span>Setting up the speaker</span></h2>
+<p>This is a call bell: if the speaker makes no sound, nobody knows when the patient calls. Please provide your own speaker: either a wired speaker (3.5 mm plug) or a Bluetooth speaker. You can also connect both, and the bell will sound from both at the same time. If there was no sound or it was too quiet when you tested during setup, or you want to pair a Bluetooth speaker, see this chapter.</p>
+<h3 id="how-to-get-to-sound">How to get to "Sound"</h3>
+<ol>
+<li>Press "Settings" on the home screen.</li>
+<li>Press <code>&gt;</code> at the top right to go to the page that says "Settings 2/5" in the centre.</li>
+<li>Press "Sound".</li>
+</ol>
+<figure class="screen"><img src="../img/rpi4_user_guide/menu2.png" alt="Page 2 of Settings"><figcaption>Page 2 of Settings</figcaption></figure>
+<p>"Sound" has 3 pages in all. Use <code>&lt;</code> and <code>&gt;</code> at the top right to change page. "Sound 1/3" in the centre means you are on page 1.</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>What is on it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td data-label="What is on it">Ring tone, volume, Test</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="What is on it">Bluetooth speaker status, Search, choosing a speaker</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="What is on it">Pair, Test sound (tests the Bluetooth speaker), Unpair</td>
+</tr>
+</tbody></table>
+<h3 id="wired-speaker">Wired speaker</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/sound1.png" alt="Page 1 of Sound"><figcaption>Page 1 of Sound</figcaption></figure>
+<ol>
+<li>Check that the speaker's plug is in the round socket on the main unit (on the same side as the power socket), pushed all the way in.</li>
+<li>Check that the speaker is switched on and has power, and turn up the speaker's own volume.</li>
+<li>Go to page 1 of "Sound" and press "Test". The speaker plays the currently chosen ring tone over and over; press again (the row will have changed to "■ Stop") and it stops. Pressing "Test" on the phone page does the same thing: the sound still comes from the machine's speaker (the phone itself also rings), the buttons on both sides change to "Stop" together, and pressing on either side stops it. If you forget to stop it, it stops by itself after five minutes.</li>
+<li>Too quiet: on the middle row, "Volume", press + to turn it up, then test again. Walk to the places where you usually are (kitchen, living room, another room) and listen to check that it is loud enough.</li>
+<li>To change the ring tone: on the top row press − or + to change it. There are twelve in all. After changing, press "Test"; what you hear is the newly chosen ring tone. Do not choose "Silent": if you choose it the bell makes no sound, and it cannot be tested either.</li>
+</ol>
+<h3 id="bluetooth-speaker">Bluetooth speaker</h3>
+<p>You can use a Bluetooth speaker alone, or together with a wired speaker (for example an extra one in another room). When both are connected, the bell sounds from both at the same time.</p>
+<blockquote class="caution">
+<p><strong class="tag">Caution</strong> A Bluetooth speaker can run out of battery and can lose its connection. If you use only a Bluetooth speaker, please keep it plugged in and charging all the time, keep it near the main unit, and check that it sounds during the daily test call. If you can, also connect a wired speaker as a backup.</p>
+</blockquote>
+<ol>
+<li><p>Switch on the Bluetooth speaker and put it in pairing mode. Usually you press and hold the Bluetooth button on the speaker until the light flashes quickly or you hear a tone (every speaker is different; please see the speaker's instructions). Put the speaker next to the main unit.</p>
+</li>
+<li><p>Go to "Sound" and press <code>&gt;</code> at the top right to go to page 2.</p>
+</li>
+<li><p>Press "Search" in the middle and wait about 15 seconds.</p>
+</li>
+<li class="haspic"><div class="row"><div class="txt"><p>On the bottom row of the same page, press − or + until it shows the name of your speaker.</p>
+
+<p>"JBL GO 3" in the picture is only an example. You will see the name of your own speaker.</p>
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/sound2.png" alt="Page 2 of Sound, after a speaker has been found"><figcaption>Page 2 of Sound, after a speaker has been found</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p>Press <code>&gt;</code> to go to page 3, press "Pair", and wait about 30 seconds.</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/sound3.png" alt="Page 3 of Sound"><figcaption>Page 3 of Sound</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p>Press <code>&lt;</code> to go back to page 2. The top row used to say "No Bluetooth speaker paired yet"; when it changes to the name of the speaker, pairing is done.</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/sound2_paired.png" alt="After pairing, the top row changes to the name of the speaker"><figcaption>After pairing, the top row changes to the name of the speaker</figcaption></figure></div></div></li>
+<li><p>Go to page 3 and press "Test sound". The Bluetooth speaker beeps three times (after you press, it takes a second or two before the sound comes), which shows that it is connected. Then go back to page 1 and press "Test", and listen to check that the bell from the Bluetooth speaker is loud enough.</p>
+</li>
+<li><p>Ask the patient to make a real call, and check that both speakers sound.</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The speaker cannot be found</td>
+<td data-label="What to do">The speaker may have left pairing mode. Put it in pairing mode again, then press "Search" once more</td>
+</tr>
+<tr>
+<td>It says "That did not work"</td>
+<td data-label="What to do">Check that the speaker has power, is in pairing mode and is next to the main unit, then do it again from step 3</td>
+</tr>
+<tr>
+<td>Paired, but no sound from the Bluetooth speaker</td>
+<td data-label="What to do">The speaker is switched off, out of battery or too far away. Switch it on and bring it closer, and the machine will connect again by itself; then press "Test sound" to check</td>
+</tr>
+<tr>
+<td>You no longer want to use it, or want to change to another one</td>
+<td data-label="What to do">On page 3 press "Unpair". It turns red and says "Press again to confirm". Press once more</td>
+</tr>
+</tbody></table>
+<p>Pairing needs to be done only once. After that, when the speaker is switched on, the machine connects to it by itself. Please use the Bluetooth speaker plugged in and charging; during each daily test call, also listen for whether it sounds.</p>
+<h2 id="other-settings"><span class="num">7</span><span>Other settings</span></h2>
+<p>Everything that can be adjusted is under "Settings" on the home screen. In the settings menu, use <code>&lt;</code> and <code>&gt;</code> at the top right to change page, and press "Back" to go up one level. Every row inside works the same way: − on the left and + on the right change the setting, and the middle shows the current setting.</p>
+<p><strong>After any change, you must ask the patient to make a real call</strong> to check that calling still works.</p>
+<p>Items that are not explained in this guide are for servicing. Please do not change them yourself. If a button turns red and says "Press again to confirm" and you are not sure, do not press it a second time.</p>
+<h3 id="which-situation-where-to-adjust">Which situation, where to adjust</h3>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Where to adjust</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>You want to change the order of the small lights, or how long to look at each one</td>
+<td data-label="Where to adjust">See Chapter 5 "Choosing how to call"</td>
+</tr>
+<tr>
+<td>The patient often fails to call</td>
+<td data-label="Where to adjust">First check that the sensor is aimed properly and that nothing is in the way. Then go to page 1 of "How to call" and press + to raise "Pupil-detection sensitivity" by one notch. If it still does not work, change to another order by following Chapter 5 "Choosing how to call", or contact the service person</td>
+</tr>
+<tr>
+<td>The bell often rings when the patient did not call</td>
+<td data-label="Where to adjust">Press − to lower "Pupil-detection sensitivity" by one notch, or follow Chapter 5 "Choosing how to call" to change to an order with more steps or to lengthen the time each light must be looked at</td>
+</tr>
+<tr>
+<td>The bell is too quiet, you want another ring tone, or you want to connect a Bluetooth speaker</td>
+<td data-label="Where to adjust">"Sound"; how to do it is in Chapter 6 "Setting up the speaker"</td>
+</tr>
+<tr>
+<td>You cannot read the language on the screen, you have a new phone, the Wi-Fi was changed, or the settings are in a mess and you want to put them back</td>
+<td data-label="Where to adjust">"系統" (System), on page 5 of Settings; see "系統" (System) below</td>
+</tr>
+<tr>
+<td>The screen is too bright at night</td>
+<td data-label="Where to adjust">"Display" (page 2 of Settings) lets you dim the screen and change how soon it goes black</td>
+</tr>
+<tr>
+<td>The sensor is mounted upside down (the picture is upside down)</td>
+<td data-label="Where to adjust">Under "Camera" (page 2 of Settings), set "Camera angle" to 180</td>
+</tr>
+</tbody></table>
+<h3 id="what-is-in-the-settings-menu">What is in the settings menu</h3>
+<p>There are 5 pages and 13 items in all. You will use only the ticked ones; the others are for the service person and for research.</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Item</th>
+<th>What it does</th>
+<th>Will you use it?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td data-label="Item">How to use</td>
+<td data-label="What it does">Scan a code to read the manual on a phone; how to connect to the network</td>
+<td data-label="Will you use it?">✓</td>
+</tr>
+<tr>
+<td>1</td>
+<td data-label="Item">How to call</td>
+<td data-label="What it does">The order of the small lights, how long to look at each one, sensitivity</td>
+<td data-label="Will you use it?">✓</td>
+</tr>
+<tr>
+<td>1</td>
+<td data-label="Item">Adjust to this patient</td>
+<td data-label="What it does">Pupil size, detection of the reflections</td>
+<td data-label="Will you use it?">Service person</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="Item">Sound</td>
+<td data-label="What it does">Ring tone, volume, Bluetooth speaker</td>
+<td data-label="Will you use it?">✓</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="Item">Display</td>
+<td data-label="What it does">Brightness, how soon it goes black</td>
+<td data-label="Will you use it?">✓</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="Item">Camera</td>
+<td data-label="What it does">Camera angle, exposure</td>
+<td data-label="Will you use it?">Only "Camera angle"</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="Item">Control box (ESP32)</td>
+<td data-label="What it does">The sensor's connection and calibration</td>
+<td data-label="Will you use it?">Service person</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="Item">"偵測參數" (Detection parameters)</td>
+<td data-label="What it does">Image-recognition parameters</td>
+<td data-label="Will you use it?">Service person</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="Item">Environment profiles</td>
+<td data-label="What it does">Save the whole set of settings and load it again later</td>
+<td data-label="Will you use it?">Service person</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="Item">Replay a recording</td>
+<td data-label="What it does">Record a stretch of video and replay it later to check</td>
+<td data-label="Will you use it?">Service person</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="Item">Experiment</td>
+<td data-label="What it does">For collecting data in research</td>
+<td data-label="Will you use it?">Researchers</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="Item">"進階參數" (Advanced parameters)</td>
+<td data-label="What it does">Image-recognition parameters</td>
+<td data-label="Will you use it?">Service person</td>
+</tr>
+<tr>
+<td>5</td>
+<td data-label="Item">"系統" (System)</td>
+<td data-label="What it does">Language, phone pairing, Wi-Fi, restoring factory settings</td>
+<td data-label="Will you use it?">✓ (see below)</td>
+</tr>
+</tbody></table>
+<figure class="screen"><img src="../img/rpi4_user_guide/menu3.png" alt="Page 3 of Settings"><figcaption>Page 3 of Settings</figcaption></figure>
+<p>If you go into an item on page 3 or 4 by accident, just press "Back" at the top left to come out. Do not change the numbers inside.</p>
+<h3 id="pupil-detection-sensitivity">Pupil-detection sensitivity</h3>
+<p>It is on the second row of page 1 of "How to call" (the screen is shown in Chapter 5 "Choosing how to call"). The larger the number, the easier it is to call, and the more likely a false ring is; the smaller the number, the opposite. Change it only one notch at a time, and ask the patient to make a test call afterwards.</p>
+<h3 id="display">Display</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/display1.png" alt="Display"><figcaption>Display</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Blank when idle</td>
+<td data-label="Meaning">How long after nobody presses the screen it goes black by itself. In the picture it is 5 minutes</td>
+</tr>
+<tr>
+<td>Brightness</td>
+<td data-label="Meaning">How bright the screen is. If it is too bright at night, press − to dim it</td>
+</tr>
+<tr>
+<td>Control box display sleeps too</td>
+<td data-label="Meaning">Choose ON, and when the main unit's screen goes black, the small screen on the sensor goes black too, so that it is less likely to shine on the patient at night</td>
+</tr>
+</tbody></table>
+<p>The screen going black does not affect calling. The machine keeps monitoring as usual.</p>
+<h3 id="camera">Camera</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/camera1.png" alt="Camera"><figcaption>Camera</figcaption></figure>
+<p>Only "Camera angle" on page 1 is for you: if the picture on the Focus screen is upside down, press − or + to change it to 180°. Please do not touch "Patient view", "Exposure" or the two pages that follow.</p>
+<h3 id="系統-system">系統 (System)</h3>
+<p>"系統" (System) is on page 5 of Settings and has 3 pages inside.</p>
+<figure class="screen"><img src="../img/rpi4_user_guide/system1.png" alt="Page 1 of 系統 (System)"><figcaption>Page 1 of 系統 (System)</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Row</th>
+<th>What it does</th>
+<th>When to use it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Page 1</td>
+<td data-label="Row">Language</td>
+<td data-label="What it does">Changes the words on the screen. Press − or + to change; it takes effect at once</td>
+<td data-label="When to use it">When the caregiver cannot read the language on the screen</td>
+</tr>
+<tr>
+<td>Page 1</td>
+<td data-label="Row">Remove all pairings</td>
+<td data-label="What it does">Cancels the pairing of every phone that was paired; the pairing code must be entered again before a phone can connect</td>
+<td data-label="When to use it">A phone is lost, or a different person takes over care</td>
+</tr>
+<tr>
+<td>Page 1</td>
+<td data-label="Row">OK, silence the alarm for 10 minutes</td>
+<td data-label="What it does">Stops the sound of the red warning for 10 minutes. The warning stays on the screen, and if the problem is not solved the sound starts again after 10 minutes</td>
+<td data-label="When to use it">You already know about the problem and are dealing with it</td>
+</tr>
+<tr>
+<td>Page 2</td>
+<td data-label="Row">Reset FSA</td>
+<td data-label="What it does">Sets "which step the patient has reached" back to zero</td>
+<td data-label="When to use it">Not normally needed</td>
+</tr>
+<tr>
+<td>Page 2</td>
+<td data-label="Row">Auto update</td>
+<td data-label="What it does">Please do not touch</td>
+<td data-label="When to use it">—</td>
+</tr>
+<tr>
+<td>Page 2</td>
+<td data-label="Row">Restore factory settings</td>
+<td data-label="What it does">Puts every setting that was changed back to how it left the factory</td>
+<td data-label="When to use it">The settings are in a mess and you do not know how to put them back</td>
+</tr>
+<tr>
+<td>Page 3</td>
+<td data-label="Row">Forget all Wi-Fi</td>
+<td data-label="What it does">Makes the main unit forget the Wi-Fi it remembers and go back to how it was when first unpacked</td>
+<td data-label="When to use it">The machine has moved to another home, or the router was changed</td>
+</tr>
+</tbody></table>
+<p>The Language row shows codes. They mean the following. The factory setting is "Follow system".</p>
+<table>
+<thead>
+<tr>
+<th>On the screen</th>
+<th>Language</th>
+<th>On the screen</th>
+<th>Language</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>zh-TW</td>
+<td data-label="Language">Traditional Chinese</td>
+<td data-label="On the screen">fil</td>
+<td data-label="Language">Filipino</td>
+</tr>
+<tr>
+<td>en</td>
+<td data-label="Language">English</td>
+<td data-label="On the screen">th</td>
+<td data-label="Language">Thai</td>
+</tr>
+<tr>
+<td>vi</td>
+<td data-label="Language">Vietnamese</td>
+<td data-label="On the screen">km</td>
+<td data-label="Language">Khmer</td>
+</tr>
+<tr>
+<td>id</td>
+<td data-label="Language">Indonesian</td>
+<td data-label="On the screen">my</td>
+<td data-label="Language">Burmese</td>
+</tr>
+<tr>
+<td>ms</td>
+<td data-label="Language">Malay</td>
+<td data-label="On the screen">lo</td>
+<td data-label="Language">Lao</td>
+</tr>
+</tbody></table>
+<p>When you change the language, all the words on the main unit's screen change with it. The button names written in this manual are the ones shown when the language is English; the pictures show the Chinese screen. The language of the phone console is chosen on the phone itself, separately from the main unit.</p>
+<p>"Remove all pairings", "Restore factory settings" and "Forget all Wi-Fi" turn red and say "Press again to confirm" when pressed. They are carried out only if you press again within 3 seconds; if you do not press, they are cancelled.</p>
+<ul>
+<li><strong>After restoring factory settings</strong>: the ring tone, volume, language, exposure, detection parameters and the order of the small lights all go back to the factory settings (the order goes back to "Right→Left"). The camera angle and the Wi-Fi do not change. Afterwards, please test the speaker again and ask the patient to make a real call.</li>
+<li><strong>After forgetting all Wi-Fi</strong>: press "Phone" on the home screen and set it up again by following step one of Chapter 8 "Connecting to the network and a phone". If it cannot be done, the screen says "Restart and try again": unplug the power, wait 10 seconds and plug it in again.</li>
+</ul>
+<h3 id="how-to-use-on-the-machine">"How to use" on the machine</h3>
+<p>When the manual is not at hand, scan the code on the machine with a phone to open the manual on the website.</p>
+<p>Press "Settings" on the home screen, then press the first item, "How to use". It has 2 pages in all. There is nothing to adjust on them, and they will not change any setting.</p>
+<ul>
+<li><code>&gt;</code> at the top right goes to the next page, and <code>&lt;</code> goes to the previous page.</li>
+<li>"How to use 1/2" in the centre means you are on page 1 of the 2 pages.</li>
+<li>"Back" at the top left returns to the settings menu; press "Back" once more to return to the home screen.</li>
+<li>If the bell rings while you are reading, the whole screen still turns red, and pressing once turns off the bell.</li>
+</ul>
+<h4 id="page-1-how-to-use">Page 1: How to use</h4>
+<figure class="screen"><img src="../img/rpi4_user_guide/help1.png" alt="Page 1 of How to use"><figcaption>Page 1 of How to use</figcaption></figure>
+<p>Point the phone's camera at the code on the left to open the CRCL-Bell website, which has the web versions of "Quick Start" and of this guide. The phone opens it over its own network; the main unit does not need to be connected to the network.</p>
+<p>If it will not scan, type the address shown on the screen into the phone's browser: cychiang-ntpu.github.io/CRCL-Bell</p>
+<h4 id="page-2-connecting-to-the-internet">Page 2: Connecting to the internet</h4>
+<figure class="screen"><img src="../img/rpi4_user_guide/help2.png" alt="Page 2 of How to use"><figcaption>Page 2 of How to use</figcaption></figure>
+<p>What this page says changes with the state of the main unit. It is the same page you see when you press "Phone" on the home screen:</p>
+<table>
+<thead>
+<tr>
+<th>What this page says</th>
+<th>Meaning</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>"Not connected yet", with no square code</td>
+<td data-label="Meaning">Just turned on, or the connection was just lost</td>
+<td data-label="What to do">Wait about 1 minute and this page will change by itself</td>
+</tr>
+<tr>
+<td>A square code, and it says "join this device's Wi-Fi"</td>
+<td data-label="Meaning">The main unit is not yet connected to your home Wi-Fi and is waiting for you to set it up</td>
+<td data-label="What to do">Follow step one of Chapter 8 "Connecting to the network and a phone"</td>
+</tr>
+<tr>
+<td>A square code, and it says "Join the Wi-Fi ... on your phone" (the picture above)</td>
+<td data-label="Meaning">The main unit is already connected to the network</td>
+<td data-label="What to do">Follow step two of Chapter 8 "Connecting to the network and a phone" to connect with a phone and watch</td>
+</tr>
+</tbody></table>
+<p>"MyHome" and the strings of characters in the picture are only examples. Your machine will show the name of your home Wi-Fi and its own numbers.</p>
+<p>The codes on the two pages are different: the code on page 1 opens the manual, and the code on page 2 opens this machine's console.</p>
+<h2 id="connecting-to-the-network-and-a-phone"><span class="num">8</span><span>Connecting to the network and a phone</span></h2>
+<blockquote class="note">
+<p><strong class="tag">Tip</strong> You can skip this chapter. Without a network connection, the machine can still be used to call.</p>
+</blockquote>
+<p>Once the main unit is connected to your home Wi-Fi, there are two more benefits:</p>
+<p><strong>The time sets itself.</strong> The main unit has no clock battery, so it relies on the network to set the time each time it turns on. Once the time is set:</p>
+<ul>
+<li>The time on the home screen is correct.</li>
+<li>The machine can tell day from night. At night each small light must be looked at for about 2 seconds before the bell rings, so false rings are less likely. When the time is not set, the machine treats the whole day as daytime.</li>
+<li>The records it saves have the correct time.</li>
+</ul>
+<p><strong>You can connect with a phone and watch.</strong> Use the phone to see the camera picture, turn off the bell and change settings without walking to the main unit. The page that opens on the phone is called the "phone console" from here on.</p>
+<h3 id="step-one-connect-the-main-unit-to-your-home-wi-fi">Step one: connect the main unit to your home Wi-Fi</h3>
+<ol>
+<li>After the main unit turns on, wait at least 1 minute, then press "Phone" on the home screen. A square code appears on the screen. If there are only words and no code, wait 1 more minute.</li>
+<li>Point the phone's camera at the code to join the Wi-Fi that the machine itself has opened. If it will not scan, choose the name shown on the screen (it begins with CallBell) from the phone's Wi-Fi list and enter the password shown on the screen.</li>
+<li>A setup page pops up on the phone. Choose your home Wi-Fi and enter its password.</li>
+<li>Wait about 1 minute. When a string of numbers appears on the right of the home screen (for example 192.168.1.23) and the time turns white with no "?", the machine is connected and the time is set.</li>
+</ol>
+<figure class="screen"><img src="../img/rpi4_user_guide/wifi_setup.png" alt="Setting up Wi-Fi"><figcaption>Setting up Wi-Fi</figcaption></figure>
+<p>This needs to be done only once. After that, the main unit connects and sets the time by itself whenever it turns on.</p>
+<p>If your home Wi-Fi or its password has changed: about 2 minutes after the main unit fails to connect to the old Wi-Fi, it opens its own Wi-Fi again. Then do the steps above once more. If you do not want to wait, or the old Wi-Fi is still there but you want to change to another one: go to "系統" (System) on page 5 of "Settings" and press "Forget all Wi-Fi" on page 3 (how to do it is under "系統" (System) in Chapter 7 "Other settings").</p>
+<h3 id="step-two-connect-with-a-phone-and-watch">Step two: connect with a phone and watch</h3>
+<ol>
+<li>Connect the phone to the same home Wi-Fi.</li>
+<li>Press "Phone" on the home screen and point the phone's camera at the code on the screen. The phone opens the console.</li>
+<li>The first time it connects, the phone asks for a 6-digit pairing code. Press "Show the pairing code on the small screen" on the phone, then walk to the bedside and look at the small screen at the bottom of the sensor, where 6 digits will appear. Enter them on the phone within 2 minutes.</li>
+</ol>
+<figure class="screen"><img src="../img/rpi4_user_guide/phone_online.png" alt="Connecting a phone"><figcaption>Connecting a phone</figcaption></figure>
+<blockquote class="warn">
+<p><strong class="tag">Warning</strong> The phone must not be the only way you are alerted. When the phone is locked, or the console page is not open, the phone may not ring. You must still rely on the speaker for the bell sound.</p>
+</blockquote>
+<h3 id="changing-the-ring-tone-adjusting-the-volume-and-testing-from-the-phone">Changing the ring tone, adjusting the volume and testing from the phone</h3>
+<p>You can do this on the phone console without walking to the main unit. These are the same settings as on page 1 of "Sound" on the main unit:</p>
+<ol>
+<li>On the phone console press "Call settings" and scroll down to the "Sound" block.</li>
+<li>Use the drop-down list to change the ring tone, and drag the "Volume" slider to make it louder or quieter.</li>
+<li>Press "Test". The sound comes from the main unit's speaker (if a Bluetooth speaker is paired, the Bluetooth speaker sounds too), and the phone itself also plays the same ring tone. The button turns into a red "Stop"; press again and it stops.</li>
+</ol>
+<p>What you change on the phone also changes on the main unit's screen; what you change on the main unit also changes on the phone. Testing works the same way: start it on one side and the button on the other side also changes to "Stop", and pressing on either side stops it. If you change the ring tone or the volume during a test, it carries on with the new one. If you forget to stop it, it stops by itself after five minutes. If the patient really calls during a test, the test gives way and the bell rings as usual.</p>
+<p>If you choose "Silent" or set the volume to 0, a reminder appears below this block: there will be no sound when the bell rings.</p>
+<h3 id="left-right-direction-of-the-picture-the-phone-and-the-main-unit-change-together">Left-right direction of the picture: the phone and the main unit change together</h3>
+<p>The ⇄ (Patient view) on the phone console and the ⇄ at the top left of the Focus screen on the main unit are the same switch. It only flips the picture left to right and does not affect calling. Press it on the phone and the main unit's picture flips too, and the other way round. Normally you do not need to press it; if you press it by accident, press again and it changes back.</p>
+<h2 id="everyday-care"><span class="num">9</span><span>Everyday care</span></h2>
+<h3 id="cleaning">Cleaning</h3>
+<ul>
+<li>First press and hold "STOP MONITORING" for at least 1 second and let go; after wiping, press "START MONITORING". You do not need to unplug the power.</li>
+<li>Use a soft cloth, dry or slightly dampened and wrung out, to wipe the screen, the camera in the middle of the sensor, and the casing.</li>
+<li>Do not spray alcohol, bleach or cleaning products directly on it, do not let water run into the openings, and do not scrape the camera with anything sharp.</li>
+<li>After wiping, press "Focus" to check that the sensor has not been knocked out of position.</li>
+</ul>
+<h3 id="where-to-put-it">Where to put it</h3>
+<ul>
+<li>For indoor use. Put it somewhere dry with good air flow. Do not cover it, and keep it away from water, heater outlets and windows in direct sunlight.</li>
+<li>If sunlight or a very strong lamp shines directly on the patient's face or on the sensor, the machine may fail to recognise the eyes. You can draw the curtains or change the angle.</li>
+</ul>
+<h3 id="power">Power</h3>
+<ul>
+<li>Unplugging the power turns the machine off. Please unplug it only when the patient does not need to call.</li>
+<li>Use only the power adapter that came with the machine.</li>
+</ul>
+<h3 id="putting-it-away-or-moving-it">Putting it away or moving it</h3>
+<ul>
+<li>Unplug the power first, then the USB cables. Coil the cables loosely; do not bend them sharply.</li>
+<li>Tighten the joints of the stand before moving it. Do not carry it by the sensor or by the cables.</li>
+<li>When you set it up again, follow Chapter 3 "Setting up for the first time" from the beginning, and you must finish with a test call.</li>
+</ul>
+<h3 id="other-things">Other things</h3>
+<ul>
+<li>Software updates need nothing from you.</li>
+<li>Please keep the sticker on the main unit with the Wi-Fi name and password. You will need it when setting up Wi-Fi.</li>
+<li>When the machine is no longer used, please return it to the organisation that provided it. Do not throw it away as ordinary rubbish; images of the patient are stored inside the machine.</li>
+</ul>
+<h3 id="what-images-the-machine-stores">What images the machine stores</h3>
+<p>So that it is possible to find out afterwards "why did it ring" or "why did it not ring", the machine stores pictures taken by the camera.</p>
+<blockquote class="caution">
+<p><strong class="tag">Caution</strong> The pictures show the patient's face and eyes. Please make sure that the patient and the family all know about this.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>What is stored</th>
+<th>How much</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A short video from 10 seconds before to 5 seconds after each ring</td>
+<td data-label="How much">The latest 50 clips; older ones are deleted automatically</td>
+</tr>
+<tr>
+<td>One photo every 5 seconds</td>
+<td data-label="How much">About the latest 8 hours; older ones are deleted automatically</td>
+</tr>
+</tbody></table>
+<ul>
+<li>They are stored only inside this machine and are not sent to the internet.</li>
+<li>When a problem needs to be looked into, the service person may ask for your consent to take the images out and look at them.</li>
+<li>If you do not want them stored: on the phone console, press "Call settings", then "Night false-ring guard", then "More settings", and turn off "Save video around each ring". Once it is off, neither the short videos nor the photos are stored any more. The touch screen does not have this switch; if you do not use a phone, please ask the service person.</li>
+</ul>
+<h2 id="when-something-goes-wrong"><span class="num">10</span><span>When something goes wrong</span></h2>
+<h3 id="a-red-warning-appears-on-the-screen">A red warning appears on the screen</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/alarm.png" alt="Warning screen"><figcaption>Warning screen</figcaption></figure>
+<blockquote class="warn">
+<p><strong class="tag">Warning</strong> When you hear the alarm sound and "The call bell is NOT working right now" appears on the home screen, the patient cannot call anyone.</p>
+</blockquote>
+<ol>
+<li>First look after the patient in another way.</li>
+<li>Check whether the sensor's two USB cables have come loose. Check both. The screen may say "black USB cable" or "white USB cable"; on this machine both cables are black. Once they are plugged back in, the machine recovers by itself.</li>
+<li>If it still does not work after plugging them back in: contact the service person (contact details are in Chapter 12 "Service and contact").</li>
+</ol>
+<p>If the alarm sound is too loud, you can press the red block to stop it for 10 minutes. The sound stops but the problem is still there, and the patient still cannot call anyone.</p>
+<h3 id="look-here-first-when-something-goes-wrong">Look here first when something goes wrong</h3>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A red warning on the home screen, with an alarm sound</td>
+<td data-label="What to do">See "A red warning appears on the screen" above. At this time the patient cannot call anyone</td>
+</tr>
+<tr>
+<td>There has just been a power cut</td>
+<td data-label="What to do">When the power returns the machine turns on by itself. Wait 1 minute, check that it says "Monitoring", and ask the patient to make a test call</td>
+</tr>
+<tr>
+<td>Nothing on the screen</td>
+<td data-label="What to do">It may just have gone black; press it once first. If there is still nothing, wait 1 minute; if there is still nothing, unplug the power and plug it in again</td>
+</tr>
+<tr>
+<td>The screen says "Connecting..."</td>
+<td data-label="What to do">Wait 1 minute. If it stays like this, unplug the power and plug it in again</td>
+</tr>
+<tr>
+<td>"Camera" or "Control box" has a red light</td>
+<td data-label="What to do">Push the sensor's two USB cables in firmly again, or try another USB socket. While a light is red the patient cannot call anyone</td>
+</tr>
+<tr>
+<td>Nothing happens when you press</td>
+<td data-label="What to do">Press firmly with a fingernail. If the screen was black, the first press only lights it up, so press again. "STOP MONITORING" must be held for at least 1 second and then let go</td>
+</tr>
+<tr>
+<td>The bell rang (the screen changed colour) but there is no sound</td>
+<td data-label="What to do">Check whether the speaker is switched on, its volume, and whether its cable is plugged in properly (for a Bluetooth speaker, whether it has power and is connected), and whether the ring tone has been set to "Silent". How to do it is in Chapter 6 "Setting up the speaker"</td>
+</tr>
+<tr>
+<td>The patient looks at the small lights but the bell often does not ring</td>
+<td data-label="What to do">First watch the indicator lights: if none flashes after a look, the machine did not recognise it; if all three often flash quickly together, the patient looked at the wrong light or waited too long. Then check whether anything is in the way between the sensor and the face, and press "Focus" to check that the eyes are still inside the dashed frame. At night each light must be looked at for about 2 seconds. If it is still the same, see Chapter 5 "Choosing how to call" and Chapter 7 "Other settings"</td>
+</tr>
+<tr>
+<td>The bell rings when the patient did not call</td>
+<td data-label="What to do">See Chapter 5 "Choosing how to call" and Chapter 7 "Other settings"</td>
+</tr>
+<tr>
+<td>The patient changes their mind partway</td>
+<td data-label="What to do">Stop looking at the small lights for more than 5 seconds, or look at another light; see Chapter 4 "Daily use"</td>
+</tr>
+<tr>
+<td>The bell cannot be turned off</td>
+<td data-label="What to do">If a phone has been set up, turn it off from the phone; if that does not work either, unplug the power and plug it in again</td>
+</tr>
+<tr>
+<td>The Focus screen never zooms in on the eye</td>
+<td data-label="What to do">Check that the home screen says "Monitoring". Check that nothing is in the way between the sensor and the face. Then adjust the stand so that the eyes are inside the dashed frame, at a distance of 40 to 60 cm</td>
+</tr>
+<tr>
+<td>Not recognised when the patient wears glasses</td>
+<td data-label="What to do">The lenses reflect light. Try changing the angle of the sensor slightly</td>
+</tr>
+<tr>
+<td>The time on the home screen is yellow, followed by "?"</td>
+<td data-label="What to do">The main unit is not connected to the network and the time is not yet set. The patient can still call, but the machine treats the whole day as daytime, so false rings are more likely at night. See Chapter 8 "Connecting to the network and a phone"</td>
+</tr>
+<tr>
+<td>The phone cannot connect</td>
+<td data-label="What to do">Check that the phone and the main unit are on the same Wi-Fi. The bell still rings as usual</td>
+</tr>
+</tbody></table>
+<p>Every time after unplugging the power and plugging it in again: wait 1 minute, check that it says "Monitoring", then ask the patient to make a real call.</p>
+<p>If you cannot solve the problem, first look after the patient in another way, then contact the service person (contact details are in Chapter 12 "Service and contact").</p>
+<h3 id="before-you-contact-the-service-person">Before you contact the service person</h3>
+<p>Please have these ready:</p>
+<ol>
+<li>When you make contact, it is best to be beside the machine.</li>
+<li>The version beginning with <code>v</code>, on the left of the home screen below the picture of the three lights; and the machine number written on the sticker on the main unit.</li>
+<li>What the screen says now and which light is red. A photo is best if you can take one.</li>
+<li>When it started, and what was done before that (moving it, a power cut, changing settings).</li>
+</ol>
+<h2 id="specifications"><span class="num">11</span><span>Specifications</span></h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Distance from the sensor to the eyes</td>
+<td data-label="Details">40 to 60 cm. No closer than 40 cm</td>
+</tr>
+<tr>
+<td>Small lights on the sensor</td>
+<td data-label="Details">Near-infrared LEDs (850 nm); the eye sees only faint red dots. There are also visible indicator lights, which flash twice when a step is recognised</td>
+</tr>
+<tr>
+<td>Sensor cables</td>
+<td data-label="Details">Two USB cables, each about 3 m long</td>
+</tr>
+<tr>
+<td>Main unit screen</td>
+<td data-label="Details">3.5-inch touch screen</td>
+</tr>
+<tr>
+<td>Power</td>
+<td data-label="Details">The supplied USB-C power adapter, plugged into a household socket. No battery</td>
+</tr>
+<tr>
+<td>Sound</td>
+<td data-label="Details">Wired speaker (3.5 mm round socket) or Bluetooth speaker, either one or both (please provide your own speaker)</td>
+</tr>
+<tr>
+<td>Network</td>
+<td data-label="Details">Wi-Fi. Optional; once connected, the time is set automatically and you can connect with a phone and watch</td>
+</tr>
+<tr>
+<td>Images stored in the machine</td>
+<td data-label="Details">The latest 50 short videos of rings; one photo every 5 seconds, for about the latest 8 hours</td>
+</tr>
+<tr>
+<td>Place of use</td>
+<td data-label="Details">Indoors</td>
+</tr>
+</tbody></table>
+<h2 id="service-and-contact"><span class="num">12</span><span>Service and contact</span></h2>
+<p><strong>If the machine has a problem that you cannot solve, first look after the patient in another way, then contact the person below.</strong></p>
+<table class="kv">
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Service person</td>
+<td>Assoc. Prof. Chen-Yu Chiang (Department of Communication Engineering, National Taipei University)</td>
+</tr>
+<tr>
+<td>E-mail</td>
+<td><a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a></td>
+</tr>
+<tr>
+<td>Machine number</td>
+<td>(please fill in, or see the sticker on the main unit)</td>
+</tr>
+<tr>
+<td>Date of handover</td>
+<td>(please fill in)</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>What for</th>
+<th>Whom to contact</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The machine is faulty, you do not know how to use it, or you want an adjustment</td>
+<td data-label="Whom to contact">The service person above</td>
+</tr>
+<tr>
+<td>Applying for a trial, borrowing and returning</td>
+<td data-label="Whom to contact">Taiwan Motor Neuron Disease Association (the Association)</td>
+</tr>
+<tr>
+<td>Reporting software problems, technical matters and cooperation</td>
+<td data-label="Whom to contact">The service person above (SMSPL Lab, Department of Communication Engineering, National Taipei University)</td>
+</tr>
+</tbody></table>
+<p>When you write to report a problem, please include the machine number, the version shown on the home screen, and when and how it happened; a photo of the screen is best if you can attach one.</p>
+<p>This machine was developed under the "Taiwan MND Association Eye-Gaze Call Bell Development Project" (SMSPL Lab, Department of Communication Engineering, National Taipei University × Taiwan Motor Neuron Disease Association, 2026).</p>
+<p>This manual: 2026-12-17 edition, for software 1.1.1.</p>
+</div>
+
+<script>
+window.__labels = {"toc": "Contents", "chapter": "Chapter {n}", "count": "Chapter {i} of {n}", "prev": "← Previous chapter", "next": "Next chapter →", "subs": "In this chapter", "menu": "List of chapters", "warn": "Warning", "caution": "Caution", "note": "Tip", "edition": "{date} edition · for software {version}", "page": "Page {p} of {n}", "images_note": "The screens in the pictures are in Traditional Chinese; the text on your machine will be in the language you chose.", "sep": " ", "quote": ""};
+// 手機網頁版的導覽（make_pdf.py --web 會把這一段放進輸出的 HTML）。
+// 內容已經是排好的 HTML；這裡只做：一章一頁、上面的導覽列、章節清單、上一章／下一章。
+(function () {
+  // 介面上的字：中文是預設；其他語言由 make_pdf.py --lang 從 labels.json 帶進來（window.__labels）
+  const L = Object.assign({ toc: '目錄', chapter: '第 {n} 章', count: '第 {i} 章，共 {n} 章', prev: '← 上一章', next: '下一章 →',
+                            subs: '這一章有', sep: '　', quote: '(?:「[^」]+」)?' }, window.__labels || {});
+  const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const CH = reEsc(L.chapter).replace('\\{n\\}', '(\\d+)');          // 「第 N 章」在這個語言的寫法
+  const out = document.getElementById('out');
+  const bar = document.getElementById('bar');
+  const where = bar.querySelector('.where'), count = bar.querySelector('.count'), prog = document.querySelector('#prog i');
+  const docTitle = (out.querySelector('h1') || {}).textContent || document.title;
+  if (document.body.classList.contains('quick')) {          // 快速開始：只有一頁
+    where.textContent = docTitle; count.textContent = ''; bar.querySelector('button').style.display = 'none';
+    addEventListener('scroll', () => { const h = document.documentElement; prog.style.width = (100 * h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) + '%'; });
+    return;
+  }
+  // 依 h2 切成一章一個 section；第一個是封面與目錄
+  const secs = []; let cur = document.createElement('section'); secs.push(cur);
+  [...out.childNodes].forEach((n) => {
+    if (n.nodeType === 1 && n.tagName === 'H2') { cur = document.createElement('section'); secs.push(cur); }
+    cur.appendChild(n);
+  });
+  const titles = [L.toc];
+  secs.forEach((s, i) => { s.id = i ? 'ch' + i : 'home'; out.appendChild(s); if (i) titles.push(s.querySelector('h2 span:last-child').textContent); });
+  const total = secs.length - 1;
+
+  // 目錄與內文裡的「第 N 章」都變成可以點的連結
+  out.querySelectorAll('.toc li').forEach((li, i) => { const a = li.querySelector('a'); if (a) a.setAttribute('href', '#ch' + (i + 1)); });
+  const walker = document.createTreeWalker(out, NodeFilter.SHOW_TEXT);
+  const hits = []; while (walker.nextNode()) { const t = walker.currentNode; if (new RegExp(CH).test(t.nodeValue) && !t.parentNode.closest('a, h2, .toc')) hits.push(t); }
+  hits.forEach((t) => {
+    const frag = document.createDocumentFragment();
+    t.nodeValue.split(new RegExp('(' + CH.replace('(\\d+)', '\\d+') + L.quote + ')')).forEach((part) => {
+      const m = part.match(new RegExp('^' + CH));
+      if (m && +m[1] >= 1 && +m[1] <= total) { const a = document.createElement('a'); a.href = '#ch' + m[1]; a.textContent = part; frag.appendChild(a); }
+      else frag.appendChild(document.createTextNode(part));
+    });
+    t.replaceWith(frag);
+  });
+
+  // 每一章：開頭列出這一章有哪些小節，結尾放上一章／下一章
+  secs.forEach((s, i) => {
+    if (!i) return;
+    const h3 = [...s.querySelectorAll('h3')];
+    if (h3.length > 1) {
+      const box = document.createElement('div'); box.className = 'subs'; box.innerHTML = '<b></b>'; box.firstChild.textContent = L.subs;
+      h3.forEach((h, k) => { h.id = 'ch' + i + '-' + (k + 1); const a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.textContent; box.appendChild(a); });
+      s.querySelector('h2').after(box);
+    }
+    const p = document.createElement('div'); p.className = 'pager';
+    const link = (j, cls, label) => '<a class="' + cls + (j < 0 || j > total ? ' off' : '') + '" href="#' + (j > 0 ? 'ch' + j : 'home') + '"><small>' + label + '</small>' + (j >= 0 && j <= total ? (j ? j + L.sep : '') + titles[j] : '') + '</a>';
+    p.innerHTML = link(i - 1, 'prev', L.prev) + link(i + 1, 'next', L.next);
+    s.appendChild(p);
+  });
+
+  // 章節清單
+  const menu = document.getElementById('menu'), sheet = menu.querySelector('.sheet');
+  sheet.innerHTML = '<div class="mt"></div>'; sheet.firstChild.textContent = docTitle;
+  titles.forEach((t, i) => { const a = document.createElement('a'); a.href = '#' + (i ? 'ch' + i : 'home'); if (!i) a.className = 'home';
+    a.innerHTML = '<span class="n">' + (i || '≡') + '</span><span></span>'; a.lastChild.textContent = t; sheet.appendChild(a); });
+  bar.querySelector('button').addEventListener('click', () => menu.classList.toggle('open'));
+  menu.addEventListener('click', (e) => { if (e.target === menu || e.target.closest('a')) menu.classList.remove('open'); });
+
+  function show() {
+    const id = decodeURIComponent(location.hash.slice(1)) || 'home';
+    const m = id.match(/^ch(\d+)(-\d+)?$/);
+    const i = m ? Math.min(+m[1], total) : 0;
+    secs.forEach((s, k) => s.classList.toggle('on', k === i));
+    sheet.querySelectorAll('a').forEach((a, k) => a.classList.toggle('on', k === i));
+    where.textContent = i ? i + L.sep + titles[i] : docTitle;
+    count.textContent = i ? L.count.replace('{i}', i).replace('{n}', total) : '';
+    prog.style.width = (100 * i / total) + '%';
+    const target = m && m[2] ? document.getElementById(id) : null;
+    const go = () => { if (target) target.scrollIntoView(); else scrollTo(0, 0); };
+    go(); setTimeout(go, 60);          // 瀏覽器自己捲到錨點之後再捲一次，章名才不會被導覽列蓋住
+  }
+  addEventListener('hashchange', show); show();
+})();
+</script><style>
+/* 網站的外殼：和首頁同一份清單、同樣的字型與底色 */
+body.web { background: #fff; font-family: system-ui, "Segoe UI", "Noto Sans", "Leelawadee UI", "Noto Sans Thai", "Noto Sans Lao", "Khmer UI", "Noto Sans Khmer", "Myanmar Text", "Noto Sans Myanmar", sans-serif; }
+#bar .in { max-width: none; }
+#bar .where a { color: #fff; text-decoration: none; }
+@media (max-width: 520px) { #bar .count { display: none; } }
+#menu .sheet { display: flex; flex-direction: column; width: min(86vw, 360px); }
+#menu .sheet > * { flex: none; order: 2; }
+#menu .sheet > .mt, #menu .sheet > .s1 { order: 1; }
+#menu .sheet > .s3 { order: 3; }
+#menu .grp { font-size: .8rem; color: var(--mute); padding: 14px 8px 4px; letter-spacing: .05em; }
+#menu a { padding: 11px 8px; font-size: 1.03rem; line-height: 1.4; }
+#menu a.sub { padding: 8px 8px 8px 48px; font-size: .97rem; color: var(--accent); }
+#menu a.sub::before { content: "\21B3"; color: var(--mute); margin-right: -4px; }
+#menu a.sub.cur { background: var(--accent-soft); font-weight: 700; }
+#menu .sheet > a:not(.site) { padding: 7px 8px 7px 62px; font-size: .95rem; gap: 10px; }      /* 說明書的章節 */
+#menu .sheet > a:not(.site) .n { width: 24px; height: 24px; font-size: .8rem; background: none; color: var(--mute); border: 1px solid var(--line); }
+@media (min-width: 1000px) {
+  html { font-size: 18px; }
+  #bar button { display: none !important; }
+  #bar .in { padding-left: 20px; }
+  #menu { display: block; inset: 57px auto 0 0; width: 300px; background: none; z-index: 5; border-right: 1px solid #d5dbe2; }
+  #menu .sheet { width: 100%; }
+  #out { max-width: 760px; margin-left: calc(300px + max(24px, (100vw - 300px - 760px) / 2)); margin-right: 24px; }
+}
+@media print { #menu { display: none !important; } #out { margin: 0 auto; } }
+</style>
+<script>
+(function () {
+  var PAGES = [["home", "Home"], ["manual", "How to use it (manual)"], ["who", "How to get one"], ["download", "Windows software"], ["what", "What it is"], ["how", "How it works and safety"], ["team", "Project and team"], ["status", "Status and notices"], ["support", "Sponsorship and cooperation"], ["contact", "Contact"]], GROUPS = {"manual": "Using it", "what": "About CRCL-Bell", "support": "Support and contact"}, HERE = "user-guide", T = {"site": "CRCL-Bell eye-gaze call bell", "quick": "Quick Start", "guide": "Simple User Guide", "home": "../../../?lang=en#", "font": "system-ui, \"Segoe UI\", \"Noto Sans\", \"Leelawadee UI\", \"Noto Sans Thai\", \"Noto Sans Lao\", \"Khmer UI\", \"Noto Sans Khmer\", \"Myanmar Text\", \"Noto Sans Myanmar\", sans-serif"};
+  var menu = document.getElementById('menu'), sheet = menu.querySelector('.sheet'), btn = document.querySelector('#bar button');
+  var quick = document.body.classList.contains('quick');
+  function add(tag, cls, html, href) {
+    var e = document.createElement(tag); e.className = cls; e.innerHTML = html; if (href) e.href = href; sheet.appendChild(e); return e;
+  }
+  var mt = sheet.querySelector('.mt') || add('div', 'mt', '');
+  mt.textContent = T.site;
+  var slot = 's1';
+  PAGES.forEach(function (p, i) {
+    if (GROUPS[p[0]]) add('div', 'grp ' + slot, GROUPS[p[0]]);
+    add('a', 'site ' + slot + (i ? '' : ' home'), '<span class="n">' + (i || '\u2261') + '</span><span>' + p[1] + '</span>', T.home + p[0]);
+    if (p[0] === 'manual') {
+      add('a', 'site sub ' + slot + (HERE === 'quick-start' ? ' cur' : ''), T.quick, 'quick-start.html');
+      add('a', 'site sub ' + slot + (HERE === 'user-guide' ? ' cur' : ''), T.guide, 'user-guide.html');
+      slot = 's3';          /* 說明書自己的章節（order 2）排在這裡 */
+    }
+  });
+  if (quick) {              /* 快速開始原本沒有清單：把按鈕接上 */
+    btn.style.display = '';
+    btn.addEventListener('click', function () { menu.classList.toggle('open'); });
+    menu.addEventListener('click', function (e) { if (e.target === menu || e.target.closest('a')) menu.classList.remove('open'); });
+  }
+})();
+</script>
+<div style="position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff7d6;border-top:1px solid #d9b100;padding:8px 14px;font-size:.9rem;line-height:1.4;text-align:center">This is the archived manual for software 1.1.1. <a href="../../en/user-guide.html">See the latest version</a></div><div style="height:60px"></div></body></html>

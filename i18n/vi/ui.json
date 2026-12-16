@@ -20,7 +20,7 @@
   "footer": "SMSPL Lab, Department of Communication Engineering, National Taipei University × Taiwan Motor Neuron Disease Association · Hiệp hội MND Đài Loan tài trợ · Tệp cài đặt và ghi chú phát hành ở <a href=\"https://github.com/cychiang-ntpu/calling_bell-releases/releases\">GitHub</a>",
   "rev": "Trang web cập nhật lần cuối: {date} · Phiên bản phần mềm mới nhất {version}",
   "rev_log": "Nhật ký cập nhật trang web",
-  "manual_note": "Sách hướng dẫn hiện chỉ có bản tiếng Trung phồn thể; hình ảnh và tên các nút trong đó cũng bằng tiếng Trung.",
+  "manual_note": "Sách hướng dẫn đã được dịch sang tiếng Việt; các hình ảnh trong đó vẫn là màn hình tiếng Trung phồn thể.",
   "translation_note": "Bản dịch của trang này do nhóm phát triển thực hiện, chưa được người bản ngữ xem lại. Nếu thấy lỗi, xin gửi thư cho chúng tôi biết. Khi nội dung có chỗ khác nhau, lấy bản tiếng Trung phồn thể làm chuẩn.",
   "pages": {
     "home": {
@@ -62,5 +62,10 @@
       "title": "Liên hệ",
       "blurb": "Muốn dùng thử, muốn tìm hiểu, muốn hợp tác, đều xin cứ gửi thư"
     }
-  }
+  },
+  "manual_versions": "Sách hướng dẫn của các phiên bản khác",
+  "manual_versions_hint": "Sách hướng dẫn được cập nhật cùng với phần mềm. Nếu máy chưa được cập nhật, hãy xem bản có số phiên bản giống với số trên máy; số phiên bản nằm trên màn hình chính, bắt đầu bằng chữ v.",
+  "manual_current": "Phiên bản hiện tại",
+  "manual_archived": "Đây là sách hướng dẫn lưu trữ dành cho phần mềm {version}.",
+  "manual_latest": "Xem bản mới nhất"
 }

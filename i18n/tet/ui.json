@@ -20,7 +20,7 @@
   "footer": "SMSPL Lab, Department of Communication Engineering, National Taipei University × Taiwan Motor Neuron Disease Association · Asosiasaun MND Taiwan fó apoiu osan · Instaladór no nota lansamentu iha <a href=\"https://github.com/cychiang-ntpu/calling_bell-releases/releases\">GitHub</a>",
   "rev": "Website atualiza ikus: {date} · Software nia versaun foun liu {version}",
   "rev_log": "Rejistu atualizasaun website",
-  "manual_note": "Agora manuál iha de'it lian Xinés tradisionál; imajen no butaun sira-nia naran iha laran mós iha lian Xinés.",
+  "manual_note": "Manuál tradús ona ba lian Tetun; imajen sira iha laran sei hatudu ekrã iha lian Xinés tradisionál.",
   "translation_note": "Ekipa dezenvolvimentu mak tradús pájina ida-ne'e; ema ne'ebé ko'alia Tetun hanesan lian-inan seidauk haree fali. Se Ita hetan sala, favór hakerek email atu fó-hatene mai ami. Se konteúdu la hanesan, versaun Xinés tradisionál mak loos.",
   "pages": {
     "home": {
@@ -62,5 +62,10 @@
       "title": "Kontaktu",
       "blurb": "Hakarak koko, hakarak hatene liu, hakarak kolabora: favór hakerek mai ami"
     }
-  }
+  },
+  "manual_versions": "Manuál ba versaun seluk",
+  "manual_versions_hint": "Manuál sira atualiza hamutuk ho software. Se Ita-nia mákina seidauk atualiza, lee manuál ne'ebé iha númeru versaun hanesan ho mákina nian; númeru versaun iha ekrã prinsipál no hahú ho letra v.",
+  "manual_current": "Versaun atuál",
+  "manual_archived": "Ida-ne'e mak manuál arkivu ba software {version}.",
+  "manual_latest": "Haree versaun foun liu"
 }

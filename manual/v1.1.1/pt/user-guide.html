@@ -1,0 +1,1546 @@
+<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Campainha de chamada controlada pelo olhar — Guia simples de utilização</title>
+<style>
+body { font-family: system-ui, "Segoe UI", "Noto Sans", "Leelawadee UI", "Noto Sans Thai", "Noto Sans Lao", "Khmer UI", "Noto Sans Khmer", "Myanmar Text", "Noto Sans Myanmar", sans-serif; }
+table { border-collapse: collapse; width: 100%; } img { max-width: 100%; } code { font-family: Consolas, monospace; }
+/* 使用說明書的版面（make_pdf.py --manual／--quick 才會載入）。
+ * 依據：對照十二份居家產品的快速開始與手冊後整理的做法 ——
+ * 章節編號加目錄、每章換頁、警告放進有圖示的框、圖片固定寬度並綁在步驟旁、
+ * 粗體只留給步驟標題、表格只用在排除問題與規格。 */
+:root { --accent: #0b5cab; --accent-soft: #e8f1fb; --ink: #1a1a1a; --mute: #5b6470; --line: #c9d1da;
+        --warn: #b3261e; --warn-soft: #fdecea; --caution: #8a5a00; --caution-soft: #fff4d6; }
+html { font-size: 11pt; }
+body { color: var(--ink); line-height: 1.62; }
+h1 { font-size: 24pt; text-align: left; margin: 0 0 4pt; padding-bottom: 8pt; border-bottom: 3px solid var(--accent); letter-spacing: .02em; }
+h2 { font-size: 17pt; border: 0; padding: 0; margin: 0 0 12pt; break-before: page; break-after: avoid;
+     display: flex; align-items: center; gap: 9pt; }
+h2 .num { flex: none; min-width: 27pt; height: 27pt; border-radius: 6pt; background: var(--accent); color: #fff;
+          font-size: 15pt; display: inline-flex; align-items: center; justify-content: center; padding: 0 3pt; box-sizing: border-box; }
+h3 { font-size: 12.5pt; margin: 18pt 0 7pt; padding-left: 8pt; border-left: 4px solid var(--accent); line-height: 1.35; }
+h4 { font-size: 11pt; margin: 13pt 0 4pt; color: var(--accent); }
+p { margin: 6pt 0; }
+ul, ol { padding-left: 17pt; margin: 6pt 0; }
+li { margin: 3pt 0; }
+li > p { margin: 3pt 0; }
+strong { font-weight: 700; }
+a { color: var(--accent); }
+
+/* 目錄 */
+.toc { margin: 16pt 0 0; padding: 12pt 16pt; border: 1px solid var(--line); border-radius: 8pt; }
+.toc .toc-title { font-weight: 700; font-size: 12.5pt; margin-bottom: 6pt; }
+.toc ol { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 20pt; }
+.toc li { margin: 0; padding: 3.5pt 0; break-inside: avoid; display: flex; gap: 8pt; align-items: baseline; }
+.toc li .n { flex: none; width: 17pt; height: 17pt; border-radius: 4pt; background: var(--accent); color: #fff; font-size: 9.5pt;
+             display: inline-flex; align-items: center; justify-content: center; }
+.toc li a { color: var(--ink); }
+
+/* 三種提示框：警告（可能叫不到人或受傷）、注意（可能弄壞機器或不舒服）、提示 */
+blockquote { margin: 10pt 0; padding: 8pt 12pt 8pt 40pt; border: 0; border-radius: 7pt; background: var(--accent-soft);
+             position: relative; break-inside: avoid; color: var(--ink); }
+blockquote::before { content: "i"; position: absolute; left: 11pt; top: 9pt; width: 19pt; height: 19pt; border-radius: 50%;
+                     background: var(--accent); color: #fff; font-weight: 700; font-size: 12pt; line-height: 19pt; text-align: center;
+                     font-family: Georgia, "Times New Roman", serif; }
+blockquote.warn { background: var(--warn-soft); }
+blockquote.warn::before { content: "!"; background: var(--warn); font-family: inherit; }
+blockquote.caution { background: var(--caution-soft); }
+blockquote.caution::before { content: "!"; background: var(--caution); font-family: inherit; }
+blockquote .tag { font-weight: 700; margin-right: 2pt; }
+blockquote.warn .tag { color: var(--warn); }
+blockquote.caution .tag { color: var(--caution); }
+blockquote.note .tag { color: var(--accent); }
+blockquote p { margin: 2pt 0; }
+blockquote ul { margin: 3pt 0; padding-left: 14pt; }
+blockquote.long { break-inside: auto; }
+
+/* 圖：固定寬度、有圖說；步驟裡的圖靠右，文字在左 */
+figure { margin: 9pt auto; text-align: center; break-inside: avoid; }
+figure img { display: block; margin: 0 auto; border: 1px solid var(--line); border-radius: 5pt; }
+figure.screen img { width: 66mm; }
+figure.photo img { width: 64mm; }
+figure.wide img { width: 120mm; }
+figcaption { font-size: 8.8pt; color: var(--mute); margin-top: 3pt; line-height: 1.4; }
+li.haspic > .row { display: grid; grid-template-columns: 1fr auto; column-gap: 12pt; align-items: start; }
+li.haspic .txt > :first-child { margin-top: 0; }
+li .pics figure { margin: 2pt 0 6pt; }
+li .pics figure img { width: 58mm; }
+li .pics figcaption { max-width: 58mm; }
+
+/* 步驟：大號的數字當錨點 */
+ol.steps { list-style: none; padding: 0; counter-reset: step; }
+ol.steps > li { counter-increment: step; position: relative; padding: 7pt 0 7pt 34pt; margin: 0; border-top: 1px solid var(--line);
+                break-inside: avoid; }
+ol.steps > li:first-child { border-top: 0; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 6pt; width: 24pt; height: 24pt; border-radius: 50%;
+                        background: var(--accent); color: #fff; font-weight: 700; font-size: 13pt; line-height: 24pt; text-align: center; }
+ol.steps > li.long { break-inside: auto; }
+
+/* 表格：只留橫線 */
+table { font-size: 9.6pt; line-height: 1.5; margin: 8pt 0 12pt; border-top: 2px solid var(--accent); }
+th, td { border: 0; border-bottom: 1px solid var(--line); padding: 5pt 7pt; }
+th { background: var(--accent-soft); text-align: left; color: var(--ink); }
+table.kv th { display: none; }
+table.kv td:first-child { font-weight: 700; width: 30%; background: #f6f8fa; }
+
+/* 燈號的色點 */
+.dot { display: inline-block; width: 9pt; height: 9pt; border-radius: 50%; vertical-align: -1pt; margin-right: 3pt; border: 1px solid rgba(0,0,0,.25); }
+.dot.g { background: #2faa4f; } .dot.r { background: #d93025; } .dot.y { background: #f2b600; } .dot.w { background: #fff; }
+.dot.k { background: #222; } .dot.b { background: #3b6fe0; }
+.key { display: inline-block; padding: 0 5pt; border: 1px solid #8b95a1; border-radius: 4pt; background: #f3f5f7; font-size: .93em; white-space: nowrap; }
+.pagebreak { break-before: page; height: 0; }
+.lead { font-size: 12pt; color: var(--mute); margin: 6pt 0 0; }
+.stamp { font-size: 9pt; color: var(--mute); margin-top: 14pt; }
+
+/* ---------- 快速開始：一張紙的正反兩面 ---------- */
+body.quick h1 { font-size: 22pt; margin-bottom: 2pt; }
+body.quick h2 { break-before: auto; font-size: 14pt; margin: 12pt 0 6pt; padding-left: 8pt; border-left: 5px solid var(--accent); display: block; }
+body.quick { line-height: 1.55; }
+body.quick ol.steps > li { padding: 2.5pt 0 2.5pt 40pt; }
+body.quick ol.steps > li::before { width: 30pt; height: 30pt; line-height: 30pt; font-size: 17pt; top: 7pt; }
+body.quick ol.steps > li .txt { font-size: 12pt; align-self: center; }
+body.quick li .pics figure { margin: 0; }
+body.quick li .pics figure img { width: 36mm; height: 22mm; object-fit: cover; }
+body.quick li .pics figcaption { display: none; }
+body.quick .box { display: grid; grid-template-columns: 50mm 1fr; gap: 12pt; align-items: center; margin: 6pt 0 2pt; }
+body.quick .box figure { margin: 0; }
+body.quick .box figure img { width: 50mm; }
+body.quick .box figure figcaption { display: none; }
+body.quick .box ol { margin: 0; columns: 2; column-gap: 14pt; font-size: 11pt; }
+body.quick table { font-size: 10.3pt; }
+body.quick blockquote { font-size: 11pt; }
+body.quick .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8pt; margin: 6pt 0; }
+body.quick .three > div { border: 1px solid var(--line); border-radius: 7pt; padding: 8pt 9pt; font-size: 10.5pt; line-height: 1.5; }
+body.quick .three b { display: block; color: var(--accent); font-size: 12pt; margin-bottom: 2pt; }
+body.quick .help { margin-top: 10pt; border: 2px solid var(--accent); border-radius: 8pt; padding: 9pt 12pt; display: grid;
+                   grid-template-columns: 1fr 1fr; gap: 6pt 16pt; font-size: 11pt; }
+body.quick .help .line { border-bottom: 1px solid var(--mute); min-height: 20pt; }
+body.quick .help .full { grid-column: 1 / -1; }
+/* 手機版（make_pdf.py --mobile，和 --manual 或 --quick 一起用）。
+ * 內容與 A4 版是同一份 Markdown，只換排版：頁面是手機螢幕的比例、單欄、字放大、
+ * 圖和步驟上下疊、表格拆成一張一張的卡片，不用放大縮小就能讀。 */
+
+html { font-size: 11.5pt; }
+body { line-height: 1.6; }
+h1 { font-size: 19pt; }
+h2 { font-size: 15.5pt; margin-bottom: 9pt; }
+h2 .num { min-width: 24pt; height: 24pt; font-size: 13.5pt; }
+h3 { font-size: 12.5pt; margin: 14pt 0 6pt; }
+h4 { font-size: 11.5pt; }
+.lead { font-size: 11.5pt; }
+.toc { padding: 9pt 11pt; }
+.toc ol { columns: 1; }
+.toc li { padding: 5pt 0; font-size: 12pt; }
+blockquote { padding: 7pt 9pt 7pt 33pt; }
+blockquote::before { left: 8pt; top: 8pt; width: 17pt; height: 17pt; line-height: 17pt; font-size: 11pt; }
+
+/* 圖：佔滿寬度；步驟裡的圖放到文字下面 */
+figure.screen img, figure.photo img, figure.wide img { width: 100%; max-width: 78mm; }
+li.haspic > .row { display: block; }
+li .pics figure { margin: 6pt 0 4pt; }
+li .pics figure img { width: 100%; max-width: 78mm; }
+li .pics figcaption { max-width: none; }
+ol.steps > li { padding: 8pt 0 8pt 30pt; break-inside: avoid; }
+ol.steps > li.long { break-inside: auto; }
+ol.steps > li::before { width: 22pt; height: 22pt; line-height: 22pt; font-size: 12pt; top: 8pt; }
+figure { break-inside: avoid; }
+
+/* 表格拆成卡片：每一列一張，欄名寫在每一格前面 */
+table, thead, tbody, tr, th, td { display: block; }
+table { border-top: 0; font-size: 10.8pt; margin: 6pt 0 10pt; }
+thead { display: none; }
+tr { border: 1px solid var(--line); border-radius: 6pt; padding: 5pt 8pt; margin: 0 0 6pt; break-inside: avoid; }
+td { border: 0; padding: 2pt 0; }
+td:empty { display: none; }
+td[data-label]::before { content: attr(data-label); display: block; font-size: 8.6pt; color: var(--mute); line-height: 1.3; }
+td:first-child { font-weight: 700; }
+table.kv td:first-child { width: auto; background: none; }
+th:first-child, td:first-child { min-width: 0; }
+
+/* 快速開始 */
+body.quick h1 { font-size: 19pt; }
+body.quick h2 { font-size: 13.5pt; }
+body.quick .box { display: block; }
+body.quick .box figure img { width: 100%; max-width: 78mm; }
+body.quick .box ol { columns: 2; margin-top: 6pt; font-size: 11pt; }
+/* 快速開始的步驟：一頁一步 —— 大號碼、一張大圖、一句話（像組裝說明書那樣） */
+body.quick h2 { break-before: page; margin-top: 0; }
+body.quick h2:first-of-type { break-before: auto; margin-top: 12pt; }
+body.quick ol.steps { margin: 0; }
+body.quick ol.steps > li { break-before: page; break-inside: avoid; border: 0; padding: 46pt 0 0; }
+body.quick ol.steps > li:first-child { break-before: auto; padding-top: 50pt; }
+body.quick ol.steps > li::before { left: 0; top: 0; width: 38pt; height: 38pt; line-height: 38pt; font-size: 22pt; }
+body.quick ol.steps > li:first-child::before { top: 4pt; }
+body.quick li.haspic > .row { display: flex; flex-direction: column-reverse; }
+body.quick ol.steps > li .txt { font-size: 12pt; line-height: 1.55; margin-top: 10pt; }
+body.quick ol.steps > li .txt strong { display: block; font-size: 15pt; line-height: 1.4; margin-bottom: 4pt; }
+body.quick li .pics figure { margin: 0; }
+body.quick li .pics figure img { width: 100%; max-width: none; height: 58mm; object-fit: cover; border-radius: 8pt; }
+body.quick li .pics figcaption { display: none; }
+body.quick ol.steps + p { margin-top: 14pt; font-size: 12pt; }
+body.quick .three { display: block; }
+body.quick .three > div { margin-bottom: 6pt; }
+body.quick .help { display: block; }
+body.quick .help > div { margin-bottom: 8pt; }
+body.quick table { font-size: 10.8pt; }
+body.quick .pagebreak { display: none; }
+body.quick li.haspic > .row { align-items: stretch; }
+body.quick li .pics, body.quick li .pics figure, body.quick ol.steps > li .txt { width: 100%; text-align: left; }
+body.quick ol.steps > li .txt p { margin: 0; }
+/* 手機網頁版（make_pdf.py --web）。接在 manual.css、mobile.css 後面：沿用它們的
+ * 提示框、步驟、卡片式表格，換成螢幕用的尺寸，並加上固定在上面的導覽列。 */
+html { font-size: 17px; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #eef1f4; }
+#out { max-width: 640px; margin: 0 auto; background: #fff; min-height: 100vh; padding: 68px 18px 40px; box-sizing: border-box; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.35rem; margin: 6px 0 14px; }
+h2 .num { min-width: 34px; height: 34px; font-size: 1.15rem; border-radius: 8px; }
+h3 { font-size: 1.12rem; margin: 26px 0 10px; scroll-margin-top: 66px; }
+h4 { font-size: 1rem; }
+.lead { font-size: 1rem; }
+figure.screen img, figure.photo img, figure.wide img, li .pics figure img { width: 100%; max-width: 420px; height: auto; }
+figcaption { font-size: .8rem; }
+table { font-size: .95rem; }
+td[data-label]::before { font-size: .74rem; }
+tr { padding: 8px 12px; margin-bottom: 8px; border-radius: 10px; }
+blockquote { padding: 10px 12px 10px 44px; border-radius: 10px; }
+blockquote::before { left: 11px; top: 11px; width: 23px; height: 23px; line-height: 23px; font-size: 15px; }
+ol.steps > li { padding: 12px 0 12px 42px; }
+ol.steps > li::before { width: 30px; height: 30px; line-height: 30px; font-size: 1rem; top: 12px; }
+a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* 上面固定的導覽列 */
+#bar { position: fixed; top: 0; left: 0; right: 0; z-index: 20; background: var(--accent); color: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.25); }
+#bar .in { max-width: 640px; margin: 0 auto; display: flex; align-items: center; gap: 10px; height: 54px; padding: 0 10px; box-sizing: border-box; }
+#bar button { flex: none; width: 44px; height: 44px; border: 0; border-radius: 10px; background: rgba(255,255,255,.16); color: #fff; font-size: 22px; line-height: 1; }
+#bar .where { flex: 1; min-width: 0; font-weight: 700; font-size: 1.02rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#bar .count { flex: none; font-size: .82rem; opacity: .9; }
+#prog { height: 3px; background: rgba(255,255,255,.3); }
+#prog i { display: block; height: 3px; background: #fff; width: 0; transition: width .2s; }
+
+/* 章節清單 */
+#menu { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,.45); display: none; }
+#menu.open { display: block; }
+#menu .sheet { position: absolute; top: 0; bottom: 0; left: 0; width: min(86vw, 380px); background: #fff; overflow-y: auto; padding: 14px 12px 30px; box-sizing: border-box; }
+#menu .mt { font-weight: 700; font-size: 1.1rem; padding: 8px 8px 12px; }
+#menu a { display: flex; gap: 12px; align-items: center; padding: 13px 8px; border-radius: 10px; color: var(--ink); text-decoration: none; font-size: 1.05rem; }
+#menu a.on { background: var(--accent-soft); font-weight: 700; }
+#menu a .n { flex: none; width: 28px; height: 28px; border-radius: 7px; background: var(--accent); color: #fff; font-size: .9rem; display: inline-flex; align-items: center; justify-content: center; }
+#menu a.home .n { background: var(--mute); }
+
+/* 一次只看一章 */
+section { display: none; scroll-margin-top: 70px; }
+section.on { display: block; }
+.toc { border-radius: 12px; padding: 12px 10px; }
+.toc li { padding: 0; }
+.toc li a { display: block; padding: 11px 0; flex: 1; text-decoration: none; font-size: 1.05rem; }
+.toc li .n { width: 26px; height: 26px; font-size: .85rem; align-self: center; }
+.subs { margin: 0 0 16px; padding: 10px 12px; background: #f6f8fa; border-radius: 10px; font-size: .93rem; }
+.subs b { display: block; font-size: .8rem; color: var(--mute); margin-bottom: 4px; }
+.subs a { display: block; padding: 6px 0; color: var(--accent); text-decoration: none; }
+.pager { display: flex; gap: 10px; margin-top: 34px; }
+.pager a { flex: 1; display: block; padding: 13px 12px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink); font-size: .95rem; line-height: 1.35; }
+.pager a small { display: block; color: var(--mute); font-size: .76rem; }
+.pager a.next { text-align: right; background: var(--accent); border-color: var(--accent); color: #fff; }
+.pager a.next small { color: rgba(255,255,255,.85); }
+.pager a.off { visibility: hidden; }
+
+/* 快速開始：一頁捲到底，每一步一張卡片 */
+body.quick #out { padding-top: 66px; }
+body.quick h2 { font-size: 1.2rem; margin: 30px 0 10px; }
+body.quick ol.steps > li, body.quick ol.steps > li:first-child { padding: 58px 14px 16px; margin: 0 0 14px; border: 1px solid var(--line); border-radius: 14px; }
+body.quick ol.steps > li::before, body.quick ol.steps > li:first-child::before { left: 14px; top: 12px; width: 38px; height: 38px; line-height: 38px; font-size: 1.3rem; }
+body.quick li .pics figure img { height: auto; max-height: 300px; object-fit: cover; max-width: none; }
+body.quick ol.steps > li .txt { font-size: 1rem; }
+body.quick ol.steps > li .txt strong { font-size: 1.15rem; }
+body.quick .box figure img { max-width: none; }
+body.quick .help .line { min-height: 28px; }
+
+</style></head><body class="web"><div id="bar"><div class="in"><button aria-label="Lista de capítulos">&#9776;</button><div class="where"></div><div class="count"></div></div><div id="prog"><i></i></div></div><div id="menu"><div class="sheet"></div></div>
+<div id="out"><h1 id="campainha-de-chamada-controlada-pelo-olhar--guia-simples-de-utilização">Campainha de chamada controlada pelo olhar — Guia simples de utilização</h1>
+<p class="lead">Para consulta da família e dos cuidadores. Na primeira utilização, leia primeiro a outra folha, o «Início rápido»: basta seguir os 7 passos que lá estão para começar a usar.</p>
+
+<blockquote class="note">
+<p><strong class="tag">Nota</strong> Não é preciso ler este guia do princípio ao fim. Vá diretamente ao capítulo que trata do que quer fazer. A versão eletrónica do «Início rápido» está aqui: <a href="quick-start.html">Início rápido</a>.</p>
+</blockquote>
+<div class="toc"><div class="toc-title">Índice</div><ol><li><span class="n">1</span><a href="#conhecer-o-aparelho">Conhecer o aparelho</a></li><li><span class="n">2</span><a href="#avisos-de-segurança">Avisos de segurança</a></li><li><span class="n">3</span><a href="#primeira-montagem">Primeira montagem</a></li><li><span class="n">4</span><a href="#utilização-diária">Utilização diária</a></li><li><span class="n">5</span><a href="#escolher-a-maneira-de-chamar">Escolher a maneira de chamar</a></li><li><span class="n">6</span><a href="#configurar-o-altifalante">Configurar o altifalante</a></li><li><span class="n">7</span><a href="#outras-definições">Outras definições</a></li><li><span class="n">8</span><a href="#ligar-à-rede-e-ao-telemóvel">Ligar à rede e ao telemóvel</a></li><li><span class="n">9</span><a href="#cuidados-do-dia-a-dia">Cuidados do dia a dia</a></li><li><span class="n">10</span><a href="#quando-há-um-problema">Quando há um problema</a></li><li><span class="n">11</span><a href="#especificações">Especificações</a></li><li><span class="n">12</span><a href="#manutenção-e-contacto">Manutenção e contacto</a></li></ol></div><h2 id="conhecer-o-aparelho"><span class="num">1</span><span>Conhecer o aparelho</span></h2>
+<h3 id="o-que-vem-na-caixa">O que vem na caixa</h3>
+<figure class="photo"><img src="../img/rpi4_user_guide/parts_labeled.jpg" alt="O que vem na caixa. Os números correspondem à explicação abaixo"><figcaption>O que vem na caixa. Os números correspondem à explicação abaixo</figcaption></figure>
+<ol class="steps">
+<li><strong>Sensor.</strong> A peça branca que tem um grupo de pequenas luzes em cada um dos três cantos. Fica virado para a cara do doente e observa os olhos do doente.</li>
+<li><strong>Suporte.</strong> O braço articulado preto que está ligado ao sensor. Na ponta tem um grampo, que se prende à beira da cama ou da mesa.</li>
+<li><strong>Dois cabos USB</strong>, cada um com cerca de 3 metros, que saem do sensor e se ligam à unidade principal. Os cabos são compridos, por isso a unidade principal pode ficar num sítio onde lhe seja fácil ver e carregar.</li>
+<li><strong>Unidade principal.</strong> A pequena caixa preta. Na frente tem um ecrã tátil, que serve para ver o estado e para fazer as operações.</li>
+<li><strong>Alimentador.</strong> O bloco branco com o cabo branco. Ao ligá-lo, o aparelho arranca; ao desligá-lo, o aparelho apaga-se.</li>
+<li><strong>Altifalante</strong> (arranje o seu; não aparece na fotografia). É ele que faz soar a campainha. Um altifalante com fio liga-se à entrada redonda da unidade principal; ou use um altifalante Bluetooth.</li>
+</ol>
+<p>Ao abrir a caixa, confira: 1 conjunto de sensor com suporte e dois cabos USB, 1 unidade principal, 1 alimentador, este guia e o «Início rápido». O altifalante não vem incluído; arranje um: um altifalante com fio com ficha de 3.5 mm, ou um altifalante Bluetooth. Se faltar alguma coisa ou houver algo partido, contacte primeiro o técnico de manutenção e não use o aparelho.</p>
+<blockquote class="caution">
+<p><strong class="tag">Atenção</strong> O sensor, o suporte e os dois cabos USB já vêm montados de fábrica. Não é preciso montá-los e, por favor, não os desmonte.</p>
+</blockquote>
+<h3 id="o-que-há-no-sensor">O que há no sensor</h3>
+<ul>
+<li>O orifício redondo no meio é a câmara.</li>
+<li>Nos três cantos estão as pequenas luzes para onde o doente tem de olhar. Cada canto tem dois tipos de luz: uma é a luz de infravermelhos, que está sempre acesa e de que os olhos só veem um ponto vermelho fraco; a outra é a luz indicadora, que se vê bem, que normalmente está apagada e que pisca duas vezes quando o aparelho reconhece que o doente olhou para esse canto.</li>
+<li>A pequena janela preta em baixo é o pequeno ecrã, que mostra em que passo o doente vai.</li>
+</ul>
+<h3 id="duas-coisas-a-saber-antes-de-começar">Duas coisas a saber antes de começar</h3>
+<ul>
+<li>«Monitoring» (monitorização) quer dizer: o aparelho está a observar os olhos do doente e o doente pode chamar alguém.</li>
+<li>No ecrã tátil da unidade principal é preciso carregar com força, com a unha (ou com uma caneta para ecrã tátil). Um toque leve pode não ter efeito.</li>
+</ul>
+<h2 id="avisos-de-segurança"><span class="num">2</span><span>Avisos de segurança</span></h2>
+<h3 id="avisos">Avisos</h3>
+<blockquote class="warn">
+<p><strong class="tag">Aviso</strong> Se não cumprir o que está nesta parte, o doente pode ficar sem conseguir chamar ninguém, ou alguém pode ficar ferido.</p>
+</blockquote>
+<ul>
+<li><strong>Este aparelho não substitui a vigilância por uma pessoa.</strong> É mais uma maneira de chamar alguém; não é um equipamento de suporte de vida nem um equipamento de socorro de emergência. As rondas habituais têm de continuar a ser feitas e, por favor, mantenha para o doente outra maneira de chamar alguém.</li>
+<li><strong>Nas situações seguintes a campainha não toca, e o aparelho também pode não o avisar:</strong> falta de luz ou alimentador desligado da tomada; altifalante desligado, sem bateria ou com o volume demasiado baixo; alguém carregou em «STOP MONITORING» (parar a monitorização) e esqueceu-se de voltar a ligar; o sensor foi empurrado e ficou torto, ou o doente mudou de posição e os olhos já não estão na imagem; há alguma coisa a tapar entre o sensor e a cara; um cabo USB ficou solto.</li>
+<li><strong>O aparelho não tem bateria.</strong> Quando falta a luz, não funciona de todo. Quando a luz volta, arranca sozinho e, cerca de 1 minuto depois, retoma a monitorização. Confirme que o ecrã principal diz «Monitoring» (a monitorizar) e peça ao doente para fazer uma chamada de teste. Não ligue o alimentador a uma extensão com interruptor, que alguém possa desligar sem pensar.</li>
+<li><strong>O sensor fica à frente da cara do doente: tem de ficar bem preso e bem apertado.</strong> Depois de o prender, puxe ligeiramente o sensor e o suporte com a mão e confirme que não se soltam, não descaem e não caem em cima do doente. Não prenda o grampo num sítio que abane ou que suba e desça (por exemplo, uma grade de cama que se mexe). Se só o puder prender aí, volte a confirmar sempre que ajustar a cama.</li>
+<li><strong>Entre o sensor e a cara do doente não pode haver nada a tapar.</strong> A luz de infravermelhos tem de chegar aos olhos para o aparelho os reconhecer. Se um cobertor puxado demasiado para cima, uma toalha, uma almofada, a grade da cama ou o tubo do ventilador ficarem no meio, o aparelho deixa de reconhecer os olhos e não o avisa. Dê uma vista de olhos depois de tapar o doente, de o virar ou de lhe limpar a cara.</li>
+<li><strong>Mantenha 40 a 60 centímetros entre a cara do doente e o sensor; nunca menos de 40 centímetros.</strong> As pequenas luzes emitem infravermelho próximo, que não encandeia, e por isso as pessoas não se desviam por si. A 40 centímetros ou mais, o doente pode olhar para as pequenas luzes para chamar alguém; a menos de 40 centímetros, a segurança ainda não foi confirmada, e olhar diretamente de perto durante muito tempo pode fazer mal aos olhos. Não aproxime o sensor para que reconheça melhor. Não faz mal que se aproxime por pouco tempo ao ajustar o suporte, mas não aproxime os olhos das pequenas luzes para olhar fixamente para elas, e não deixe as crianças fazê-lo.</li>
+<li><strong>Arrume bem os cabos.</strong> Os cabos USB e o cabo do alimentador não podem passar pelo pescoço do doente, por cima do corpo nem junto aos tubos do ventilador, e também não podem atravessar a passagem, para não se enrolarem em ninguém nem fazerem ninguém tropeçar.</li>
+<li><strong>Ao cuidar do doente, não deixe que o aparelho estorve.</strong> Se for preciso socorrer ou mudar o doente de sítio, afaste ou retire logo o suporte, sem se preocupar com o aparelho.</li>
+</ul>
+<h3 id="atenção">Atenção</h3>
+<blockquote class="caution">
+<p><strong class="tag">Atenção</strong> Se não cumprir o que está nesta parte, o aparelho pode avariar, ou os olhos podem ficar incomodados.</p>
+</blockquote>
+<ul>
+<li>Se o doente tiver os olhos secos, doridos ou incomodados, pare primeiro de usar o aparelho e avise o técnico de manutenção e o pessoal de saúde.</li>
+<li>Se o doente tiver antecedentes de epilepsia fotossensível, pergunte primeiro ao médico antes de usar.</li>
+<li>Use apenas o alimentador que veio com o aparelho. Não abra o aparelho, não o modifique e não ligue os cabos a outros equipamentos.</li>
+<li>O aparelho e o alimentador não podem apanhar água. Não os ponha onde possam ser salpicados ou molhados, e não ligue nem desligue o alimentador com as mãos molhadas.</li>
+<li>O aparelho aquece. Ponha-o num sítio arejado e não o tape com cobertores nem roupa.</li>
+<li>Não deixe crianças nem animais de estimação brincar com os cabos e com o suporte.</li>
+</ul>
+<h2 id="primeira-montagem"><span class="num">3</span><span>Primeira montagem</span></h2>
+<p>Esta é a versão pormenorizada do «Início rápido», com mais um passo, o de escolher a maneira de chamar: são 8 passos ao todo. Faça-os pela ordem.</p>
+<ol class="steps">
+<li class="haspic long"><div class="row"><div class="txt"><p><strong>Fixe bem o suporte.</strong> Prenda o grampo da ponta do suporte à beira da cama ou da mesa e aperte-o bem. Os botões vermelhos de rodar que há no suporte servem para travar as articulações: desapertando, pode ajustar o ângulo; depois de ajustar, volte a apertar bem.</p>
+<p>Ponha o sensor 40 a 60 centímetros à frente dos olhos do doente, virado de frente para a cara, e nunca a menos de 40 centímetros. 40 a 60 centímetros é mais ou menos o comprimento do antebraço e da mão de um adulto; pode medir uma vez com uma régua.</p>
+<p>Entre o sensor e a cara do doente não pode haver nada a tapar. Cobertores, almofadas, toalhas, a grade da cama, o tubo do ventilador, bonecos e cabelo caído, tudo isso conta.</p>
+<p>Confirme que o sensor não pode cair em cima do doente e que ninguém tropeça nos cabos.</p>
+
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_setup.jpg" alt="Como fica depois de montado"><figcaption>Como fica depois de montado</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p><strong>Ligue os dois cabos USB do sensor à unidade principal.</strong> Na parte lateral da unidade principal há quatro entradas USB; pode usar quaisquer duas.</p>
+<p>A unidade principal pode ficar em cima de uma mesa. Os cabos USB têm 3 metros: basta pô-la num sítio onde o cuidador a veja e lhe carregue com facilidade e onde ninguém a deite ao chão. Não é preciso pô-la em cima da cama.</p>
+
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_usb.jpg" alt="As entradas USB"><figcaption>As entradas USB</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p><strong>Ligue o alimentador.</strong> O cabo branco do alimentador liga-se na entrada da unidade principal que fica mais junto à borda (a entrada redonda ao lado é para o altifalante com fio). Espere cerca de 1 minuto e o ecrã principal aparece.</p>
+
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_power.jpg" alt="O alimentador liga-se na entrada mais junto à borda; a entrada redonda é a do altifalante"><figcaption>O alimentador liga-se na entrada mais junto à borda; a entrada redonda é a do altifalante</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p><strong>Veja o ecrã principal.</strong> Luz verde antes de «Camera» (câmara) e antes de «Control box» (caixa de controlo) e, no meio, a palavra «Monitoring» (a monitorizar): está tudo normal. «Control box» refere-se às pequenas luzes e ao pequeno ecrã que estão no sensor.</p>
+<p>Se as luzes não estiverem verdes, ou se não disser «Monitoring»: veja «O que significam o ecrã e as luzes», no Capítulo 4, «Utilização diária».</p>
+
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_main.jpg" alt="O ecrã principal no aparelho real"><figcaption>O ecrã principal no aparelho real</figcaption></figure></div></div></li>
+<li class="long"><p><strong>Ligue o altifalante e faça o teste de som.</strong> Escolha entre um altifalante com fio e um altifalante Bluetooth; também pode ligar os dois.</p>
+<ul>
+<li>Altifalante com fio: ligue o cabo à entrada redonda que fica ao lado da entrada do alimentador, na unidade principal, e empurre até ao fundo. Se o altifalante precisar de ser ligado à corrente ou carregado, trate disso. Ligue o altifalante e aumente o volume do próprio altifalante.</li>
+<li>Altifalante Bluetooth: emparelhe-o como se explica em «Altifalante Bluetooth», no Capítulo 6, «Configurar o altifalante».</li>
+</ul>
+<p>Depois de ligar, carregue em «Settings» (definições), depois no <code>&gt;</code> do canto superior direito para ir para a página 2, carregue em «Sound» (som) e depois em «Test» (testar): o altifalante começa a tocar o toque escolhido; quando o ouvir, carregue outra vez para parar. Se já emparelhou um altifalante Bluetooth, o altifalante com fio e o altifalante Bluetooth tocam ao mesmo tempo (na página 3 de «Sound» há outro botão, «Test sound» (testar o som), que só faz o altifalante Bluetooth dar três bipes, para confirmar a ligação). Os ecrãs de cada passo estão no Capítulo 6, «Configurar o altifalante».</p>
+<p>Não há som ou está demasiado baixo: veja também o Capítulo 6, «Configurar o altifalante». Depois de ouvir, carregue em «Back» (voltar) as vezes que forem precisas até chegar ao ecrã principal.</p>
+</li>
+<li class="long"><p><strong>Escolha a maneira de chamar.</strong> A definição de fábrica é «Right→Left» (direita→esquerda): o doente olha primeiro para a pequena luz que fica à sua direita e depois para a que fica à sua esquerda. As letras amarelas por baixo de «Monitoring», no ecrã principal, indicam a ordem que está a ser usada.</p>
+<p>Esta ordem pode ser ajustada aos hábitos do doente. Pergunte primeiro ao doente (ou ao pessoal de saúde) para que lados consegue virar os olhos e qual é a maneira de olhar que lhe custa menos:</p>
+<ul>
+<li>A ordem de fábrica, «Right→Left», serve: não mude nada e passe ao passo seguinte.</li>
+<li>Não consegue virar os olhos para um dos lados, ou o doente está habituado a outra ordem: mude-a como se explica no Capítulo 5, «Escolher a maneira de chamar».</li>
+</ul>
+</li>
+<li class="haspic long"><div class="row"><div class="txt"><p><strong>Aponte para a cara.</strong> Carregue em «Focus» (focar), no ecrã principal. Este botão serve para ver se a câmara está apontada para a cara; a câmara foca sozinha e não é preciso rodar nada.</p>
+<p>Mexa o suporte até que pelo menos um olho do doente (ou a cara toda) fique dentro da moldura tracejada. Neste passo, o doente pode estar de olhos fechados enquanto acerta a posição.</p>
+
+<p>Quando o doente abre os olhos, a imagem aproxima-se sozinha do olho. Quando aparecem o círculo verde (a pupila) e os pequenos triângulos amarelos (os reflexos dos três grupos de pequenas luzes), está pronto.</p>
+
+<ul>
+<li>A pequena imagem no canto mostra a cara toda, para saber qual é o olho que está ampliado.</li>
+<li>Não ligue aos ícones do lado direito. O ⇄ no canto superior esquerdo só inverte a imagem da esquerda para a direita; não é preciso carregar.</li>
+<li>Carregue em «Back» para voltar ao ecrã principal.</li>
+</ul>
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_focus_face.jpg" alt="Pelo menos um olho dentro da moldura tracejada"><figcaption>Pelo menos um olho dentro da moldura tracejada</figcaption></figure><figure class="photo"><img src="../img/rpi4_user_guide/real_focus_eye.jpg" alt="A imagem aproxima-se sozinha do olho"><figcaption>A imagem aproxima-se sozinha do olho</figcaption></figure></div></div></li>
+<li class="haspic long"><div class="row"><div class="txt"><p><strong>Faça uma chamada a sério.</strong> No canto superior esquerdo do ecrã principal há um desenho com três luzes, que mostra as direções tal como o doente as vê: as duas de cima são a esquerda e a direita, a de baixo é a do meio. A que tem um 1 dentro do círculo é a primeira para onde se olha, a que tem um 2 é a segunda. A maneira de fábrica é olhar primeiro para a luz que fica do lado da mão direita do próprio doente e depois para a que fica do lado da mão esquerda; se mudou a ordem no passo 6, olhe pela ordem 1, 2, 3 do desenho.</p>
+
+<p>Peça ao doente para olhar para a primeira luz e ficar a olhar cerca de 1 segundo. Quando o aparelho reconhece, a luz indicadora dessa luz pisca duas vezes. Ao vê-la piscar, o doente olha para a segunda luz e fica a olhar cerca de 1 segundo; a luz indicadora da segunda também pisca duas vezes e, logo a seguir, a campainha toca. Se houver uma terceira luz, continua da mesma maneira.</p>
+<p>Se a campainha tocar e a ouvir também noutra divisão da casa, a montagem está concluída. Carregue uma vez em qualquer ponto do ecrã e a campainha desliga-se.</p>
+<p>Não tocou: veja o Capítulo 10, «Quando há um problema».</p>
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/main.png" alt="O ecrã principal"><figcaption>O ecrã principal</figcaption></figure></div></div></li>
+</ol>
+<h2 id="utilização-diária"><span class="num">4</span><span>Utilização diária</span></h2>
+<blockquote class="note">
+<p><strong class="tag">Nota</strong> Depois de o aparelho arrancar, só é preciso confirmar uma coisa: o ecrã principal diz «Monitoring» (a monitorizar).</p>
+</blockquote>
+<h3 id="como-é-que-o-doente-chama-alguém">Como é que o doente chama alguém</h3>
+<p>O doente olha para as pequenas luzes pela ordem do desenho que está no canto superior esquerdo do ecrã principal (de fábrica: primeiro a da direita, depois a da esquerda), fica cerca de 1 segundo em cada uma, e a campainha toca. Olhar de relance, ou pela ordem errada, não a faz tocar. Para mudar a ordem, veja o Capítulo 5, «Escolher a maneira de chamar».</p>
+<p>Em cada canto do sensor, além da pequena luz para onde se olha, há uma luz indicadora, que se vê bem e que normalmente está apagada. O doente pode olhar para ela para saber se o aparelho o reconheceu:</p>
+<table>
+<thead>
+<tr>
+<th>Luz indicadora</th>
+<th>O que significa</th>
+<th>O que o doente deve fazer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A da luz para onde olhou pisca duas vezes</td>
+<td data-label="O que significa">Este passo foi reconhecido</td>
+<td data-label="O que o doente deve fazer">Olhar a seguir para a luz seguinte. Se já era a última, a campainha toca</td>
+</tr>
+<tr>
+<td>As três piscam juntas, muito depressa, três vezes</td>
+<td data-label="O que significa">Esta tentativa não conta (olhou para a luz errada, ou demorou demasiado a olhar para a seguinte)</td>
+<td data-label="O que o doente deve fazer">Recomeçar pela primeira luz</td>
+</tr>
+<tr>
+<td>Olhou e nenhuma piscou</td>
+<td data-label="O que significa">O aparelho não reconheceu</td>
+<td data-label="O que o doente deve fazer">Continuar a olhar para essa luz mais algum tempo. Se nunca piscar, peça ao cuidador para carregar em «Focus» (focar) e verificar</td>
+</tr>
+</tbody></table>
+<p>De noite (das 10 da noite às 7 da manhã) é preciso ficar cerca de 2 segundos em cada luz para a campainha tocar; assim há menos toques por engano durante a noite. A unidade principal só distingue a noite se estiver ligada à rede (como fazer: Capítulo 8, «Ligar à rede e ao telemóvel»); se não estiver ligada, é 1 segundo durante todo o dia.</p>
+<h3 id="a-meio-já-não-quer-chamar-como-cancelar">A meio, já não quer chamar: como cancelar</h3>
+<p>Se o doente olhou para a primeira luz e depois já não quer chamar, ou se olhou sem querer, pode cancelar em qualquer momento antes de acabar de olhar para a última luz. Há duas maneiras:</p>
+<table>
+<thead>
+<tr>
+<th>Maneira</th>
+<th>O que o doente faz</th>
+<th>Ao fim de quanto tempo cancela</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Deixar de olhar para as pequenas luzes</td>
+<td data-label="O que o doente faz">Desvia o olhar e não olha para nenhuma das pequenas luzes; também pode fechar os olhos</td>
+<td data-label="Ao fim de quanto tempo cancela">Passados mais de 5 segundos (definição de fábrica)</td>
+</tr>
+<tr>
+<td>Olhar para outra luz</td>
+<td data-label="O que o doente faz">Olha para uma pequena luz que «não é a seguinte». Por exemplo, com a ordem de fábrica «Right→Left» (direita→esquerda), depois de olhar para a da direita, olha para a de baixo</td>
+<td data-label="Ao fim de quanto tempo cancela">Cerca de 1 segundo; cancela logo</td>
+</tr>
+</tbody></table>
+<p>Quando cancela, as três luzes indicadoras piscam juntas, muito depressa, três vezes. Depois disso, para chamar alguém, é preciso recomeçar pela primeira luz.</p>
+<p>Algumas coisas a lembrar:</p>
+<ul>
+<li>Ficar a olhar fixamente, sem desviar, para a luz para onde acabou de olhar não cancela logo, mas o tempo continua a contar: passados mais de 5 segundos, cancela na mesma.</li>
+<li>Estes 5 segundos podem ser alterados (de 3 a 15 segundos), em «After one light, seconds allowed before the next» (depois de uma luz, segundos permitidos até à seguinte), na página 1 de «How to call» (maneira de chamar); veja o Capítulo 5, «Escolher a maneira de chamar». Se o doente vira os olhos devagar, aumente; se há muitos toques por engano, diminua.</li>
+<li><strong>Depois de a campainha tocar, o próprio doente não a consegue cancelar.</strong> A campainha continua a tocar e só deixa de tocar quando alguém carrega no ecrã da unidade principal (ou usa o telemóvel). É de propósito: se a campainha tocou, alguém tem de vir ver.</li>
+</ul>
+<h3 id="o-que-o-cuidador-tem-de-fazer">O que o cuidador tem de fazer</h3>
+<table>
+<thead>
+<tr>
+<th>O que quer fazer</th>
+<th>Como se faz</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Desligar a campainha</td>
+<td data-label="Como se faz">Quando a campainha toca, o ecrã fica todo vermelho e diz «SILENCE THE BELL» (silenciar a campainha). Carregue uma vez em qualquer ponto do ecrã</td>
+</tr>
+<tr>
+<td>Impedir a campainha de tocar durante algum tempo (por exemplo, para limpar a cara ao doente)</td>
+<td data-label="Como se faz">Mantenha «STOP MONITORING» (parar a monitorização) carregado durante pelo menos 1 segundo e depois largue</td>
+</tr>
+<tr>
+<td>Retomar</td>
+<td data-label="Como se faz">Carregue em «START MONITORING» (iniciar a monitorização)</td>
+</tr>
+</tbody></table>
+<figure class="photo"><img src="../img/rpi4_user_guide/real_bell_tap.jpg" alt="Quando a campainha toca, o ecrã muda de cor; carregue uma vez para a desligar"><figcaption>Quando a campainha toca, o ecrã muda de cor; carregue uma vez para a desligar</figcaption></figure>
+<blockquote class="warn">
+<p><strong class="tag">Aviso</strong> Enquanto a monitorização está parada, o doente não consegue chamar ninguém. Quando acabar o que estava a fazer, carregue sempre em «START MONITORING» para a voltar a ligar.</p>
+</blockquote>
+<ul>
+<li><strong>Todos os dias, peça ao doente para fazer uma chamada de teste.</strong> Está bem quando: o ecrã muda de cor, o altifalante toca, ouve-o no sítio onde costuma estar e, ao carregar uma vez no ecrã, a campainha para. Se alguma destas coisas falhar, veja o Capítulo 10, «Quando há um problema».</li>
+<li>Faça mais uma chamada de teste nestas alturas: depois de faltar a luz ou de desligar o alimentador, depois de mexer no suporte ou no altifalante, depois de alterar definições, depois de o doente mudar de posição ou de cama.</li>
+<li>A campainha toca sem parar até alguém a desligar. Depois de a desligar, o aparelho continua a monitorizar e o doente pode voltar a chamar.</li>
+<li>Depois de o doente ser virado ou mudado de posição, ou de alguém tocar no aparelho, carregue outra vez em «Focus» e confirme que os olhos continuam dentro da moldura tracejada e que não há cobertores, toalhas nem tubos a tapar no meio.</li>
+<li>Ao fim de 5 minutos o ecrã fica preto sozinho (a luz de fundo também se apaga, para não iluminar o doente de noite). É normal; o aparelho continua a monitorizar. Carregue uma vez no ecrã e ele acende; esse toque serve só para acender o ecrã: para carregar num botão, carregue outra vez.</li>
+</ul>
+<h3 id="o-que-significam-o-ecrã-e-as-luzes">O que significam o ecrã e as luzes</h3>
+<table>
+<thead>
+<tr>
+<th>O que vê</th>
+<th>O que significa</th>
+<th>O que fazer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>No meio do ecrã principal diz «Monitoring»</td>
+<td data-label="O que significa">Normal; o doente pode chamar alguém</td>
+<td data-label="O que fazer">Não é preciso fazer nada</td>
+</tr>
+<tr>
+<td>No meio do ecrã principal diz «Standby (preview)» (em espera (pré-visualização))</td>
+<td data-label="O que significa">Alguém carregou em «STOP MONITORING»; o doente não consegue chamar ninguém</td>
+<td data-label="O que fazer">Carregue em «START MONITORING»</td>
+</tr>
+<tr>
+<td><span class="dot g"></span>Luz verde antes de «Camera» (câmara) e de «Control box» (caixa de controlo)</td>
+<td data-label="O que significa">O sensor está bem ligado</td>
+<td data-label="O que fazer">Não é preciso fazer nada</td>
+</tr>
+<tr>
+<td><span class="dot r"></span>Uma delas está vermelha</td>
+<td data-label="O que significa">O sensor não está bem ligado; o doente não consegue chamar ninguém</td>
+<td data-label="O que fazer">Volte a encaixar bem os dois cabos USB, ou mude para outra entrada USB</td>
+</tr>
+<tr>
+<td>O ecrã fica todo vermelho e diz «SILENCE THE BELL»</td>
+<td data-label="O que significa">O doente está a chamar</td>
+<td data-label="O que fazer">Vá ver o doente e carregue uma vez no ecrã para desligar a campainha</td>
+</tr>
+<tr>
+<td>No ecrã principal há uma zona vermelha que diz «The call bell is NOT working right now» (a campainha de chamada NÃO está a funcionar neste momento), e há som de alarme</td>
+<td data-label="O que significa">O aparelho tem um problema; o doente não consegue chamar ninguém</td>
+<td data-label="O que fazer">Veja «Aparece um aviso vermelho no ecrã», no Capítulo 10, «Quando há um problema»</td>
+</tr>
+<tr>
+<td><span class="dot w"></span>A hora no ecrã principal está a branco</td>
+<td data-label="O que significa">Já está ligado à rede e a hora está certa</td>
+<td data-label="O que fazer">Não é preciso fazer nada</td>
+</tr>
+<tr>
+<td><span class="dot y"></span>A hora no ecrã principal está a amarelo e tem «?» a seguir</td>
+<td data-label="O que significa">Não está ligado à rede; a hora não está certa</td>
+<td data-label="O que fazer">Pode chamar-se na mesma. Para acertar a hora, veja o Capítulo 8, «Ligar à rede e ao telemóvel»</td>
+</tr>
+<tr>
+<td>O ecrã diz «Connecting...» (a ligar...)</td>
+<td data-label="O que significa">Acabou de arrancar e ainda se está a preparar</td>
+<td data-label="O que fazer">Espere 1 minuto</td>
+</tr>
+<tr>
+<td><span class="dot k"></span>O ecrã está preto</td>
+<td data-label="O que significa">Ficou preto sozinho ao fim de 5 minutos; o aparelho continua a monitorizar</td>
+<td data-label="O que fazer">Carregue uma vez e ele acende; se não acender, veja o Capítulo 10, «Quando há um problema»</td>
+</tr>
+<tr>
+<td>No pequeno ecrã do sensor há um número</td>
+<td data-label="O que significa">Em que passo o doente vai</td>
+<td data-label="O que fazer">Não é preciso fazer nada</td>
+</tr>
+<tr>
+<td>No pequeno ecrã do sensor diz WiFi e há letras em inglês</td>
+<td data-label="O que significa">A unidade principal ainda não está ligada à rede e está à espera de que configure o Wi-Fi</td>
+<td data-label="O que fazer">Pode chamar-se na mesma. Se não quiser configurar, não ligue a isso</td>
+</tr>
+<tr>
+<td>As pequenas luzes do sensor têm um ponto vermelho fraco</td>
+<td data-label="O que significa">As luzes de infravermelhos estão acesas normalmente</td>
+<td data-label="O que fazer">Não é preciso fazer nada</td>
+</tr>
+<tr>
+<td>A luz indicadora de um dos cantos do sensor pisca duas vezes</td>
+<td data-label="O que significa">O aparelho reconheceu que o doente olhou para essa luz; um passo concluído</td>
+<td data-label="O que fazer">Não é preciso fazer nada</td>
+</tr>
+<tr>
+<td>As luzes indicadoras dos três cantos do sensor piscam juntas, depressa, três vezes</td>
+<td data-label="O que significa">O doente olhou para a luz errada ou demorou demasiado; esta tentativa não conta</td>
+<td data-label="O que fazer">O doente recomeça pela primeira luz</td>
+</tr>
+</tbody></table>
+<h2 id="escolher-a-maneira-de-chamar"><span class="num">5</span><span>Escolher a maneira de chamar</span></h2>
+<p>A «maneira de chamar», que no ecrã aparece como «How to call», é a ordem pela qual o doente tem de olhar para as pequenas luzes para a campainha tocar.</p>
+<p><strong>A definição de fábrica é «Right→Left» (direita→esquerda)</strong>: primeiro olha-se para a luz da direita, depois para a da esquerda. Pode ajustá-la aos hábitos do doente, escolhendo uma das 9 ordens já prontas ou fazendo a sua própria ordem.</p>
+<p>Escolha logo na montagem a que melhor serve a este doente. Mais tarde, nas situações seguintes, é também a esta parte que deve voltar para mudar:</p>
+<ul>
+<li>O doente não consegue virar os olhos para um dos lados, ou custa-lhe muito. Mude para uma ordem que use só as luzes a que ele chega.</li>
+<li>A campainha toca muitas vezes sem o doente ter chamado. Mude para uma ordem com mais passos.</li>
+<li>O doente acha difícil e muitas vezes não consegue chamar. Mude para uma ordem com menos passos e em direções fáceis para ele.</li>
+</ul>
+<p>«Left» (esquerda) e «Right» (direita) são sempre a esquerda e a direita tal como o próprio doente as vê; «Middle» (meio) é a luz de baixo.</p>
+<h3 id="como-entrar">Como entrar</h3>
+<p>Carregue em «Settings» (definições), no ecrã principal, e aparece o menu de definições. Carregue no segundo item, «How to call».</p>
+<figure class="screen"><img src="../img/rpi4_user_guide/menu.png" alt="O menu de definições"><figcaption>O menu de definições</figcaption></figure>
+<p>«How to call» tem 4 páginas ao todo. Mude de página com <code>&lt;</code> e <code>&gt;</code>, no canto superior direito, e carregue em «Back» (voltar) para voltar ao nível anterior. «How to call 1/4», bem no meio, quer dizer que está na página 1 de 4.</p>
+<table>
+<thead>
+<tr>
+<th>Página</th>
+<th>O que lá está</th>
+<th>Para que serve</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td data-label="O que lá está">«How to call», «Pupil-detection sensitivity» (sensibilidade da deteção da pupila), «After one light, seconds allowed before the next» (depois de uma luz, segundos permitidos até à seguinte)</td>
+<td data-label="Para que serve">Escolher uma ordem já pronta</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="O que lá está">«Night false-ring guard» (proteção contra toques por engano de noite), «Daytime: hold each step» (de dia: tempo seguido em cada passo), «Night: hold each step» (de noite: tempo seguido em cada passo)</td>
+<td data-label="Para que serve">Quanto tempo olhar para cada luz</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="O que lá está">Os três botões «Left», «Middle» e «Right»</td>
+<td data-label="Para que serve">Fazer a sua própria ordem</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="O que lá está">«Your own order» (a sua própria ordem), «Apply» (aplicar), «Clear» (limpar)</td>
+<td data-label="Para que serve">Fazer a sua própria ordem</td>
+</tr>
+</tbody></table>
+<h3 id="primeira-maneira-escolher-uma-ordem-já-pronta-recomendamos-começar-por-esta">Primeira maneira: escolher uma ordem já pronta (recomendamos começar por esta)</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/call1.png" alt="A página 1 de «How to call»"><figcaption>A página 1 de «How to call»</figcaption></figure>
+<ol>
+<li>Na página 1, o que está escrito no meio da primeira linha de cima é a ordem atual (na imagem é «Right→Left»).</li>
+<li>Carregue no + da direita para passar à ordem seguinte e no − da esquerda para voltar à anterior. São 9 ao todo; depois da última, volta à primeira.</li>
+<li>Quando o que está escrito no meio for a ordem que quer, pare. Não é preciso carregar em confirmar: a mudança fica logo a valer.</li>
+<li>Carregue em «Back» as vezes que forem precisas até chegar ao ecrã principal.</li>
+</ol>
+<p>Ao carregar em +, as ordens aparecem uma a uma, pela ordem seguinte:</p>
+<table>
+<thead>
+<tr>
+<th>N.º</th>
+<th>O que diz o ecrã</th>
+<th>Como o doente tem de olhar</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td data-label="O que diz o ecrã">Right→Left (de fábrica)</td>
+<td data-label="Como o doente tem de olhar">Primeiro para a direita, depois para a esquerda</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="O que diz o ecrã">Left→Right</td>
+<td data-label="Como o doente tem de olhar">Primeiro para a esquerda, depois para a direita</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="O que diz o ecrã">Left→Left</td>
+<td data-label="Como o doente tem de olhar">Só para a luz da esquerda, sempre a olhar para ela sem desviar, cerca de 2 segundos</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="O que diz o ecrã">Right→Right</td>
+<td data-label="Como o doente tem de olhar">Só para a luz da direita, sempre a olhar para ela sem desviar, cerca de 2 segundos</td>
+</tr>
+<tr>
+<td>5</td>
+<td data-label="O que diz o ecrã">Left→Right→Left→Right</td>
+<td data-label="Como o doente tem de olhar">Esquerda, direita, esquerda, direita: quatro passos. É a que menos toca por engano e a que mais custa</td>
+</tr>
+<tr>
+<td>6</td>
+<td data-label="O que diz o ecrã">Middle→Middle→Middle→Middle→Middle</td>
+<td data-label="Como o doente tem de olhar">Só para a luz de baixo, sempre a olhar para ela sem desviar, cerca de 5 segundos</td>
+</tr>
+<tr>
+<td>7</td>
+<td data-label="O que diz o ecrã">Left→Middle</td>
+<td data-label="Como o doente tem de olhar">Primeiro para a esquerda, depois para baixo</td>
+</tr>
+<tr>
+<td>8</td>
+<td data-label="O que diz o ecrã">Right→Middle</td>
+<td data-label="Como o doente tem de olhar">Primeiro para a direita, depois para baixo</td>
+</tr>
+<tr>
+<td>9</td>
+<td data-label="O que diz o ecrã">Left→Right→Middle</td>
+<td data-label="Como o doente tem de olhar">Esquerda, direita, baixo: três passos</td>
+</tr>
+</tbody></table>
+<p>O aparelho conta assim:</p>
+<ul>
+<li><strong>Cada passo é olhar para essa luz sem interrupção durante cerca de 1 segundo.</strong> Cumprido esse tempo, o passo fica concluído, a luz indicadora dessa luz pisca duas vezes e começa a contar o passo seguinte.</li>
+<li><strong>Se a mesma luz aparece escrita várias vezes, é para ficar a olhar para ela esse número de segundos.</strong> Não é preciso desviar o olhar e voltar. «Left→Left» é fixar a luz da esquerda cerca de 2 segundos, e a luz indicadora pisca em dois momentos; «Middle→Middle→Middle→Middle→Middle» é fixar a luz de baixo cerca de 5 segundos, e a luz indicadora pisca em cinco momentos.</li>
+<li><strong>De noite, em cada passo é preciso olhar cerca de 2 segundos</strong>, e todos os tempos acima passam para o dobro («Left→Left» fica em cerca de 4 segundos). A unidade principal só distingue a noite se estiver ligada à rede; veja «Quanto tempo olhar para cada luz e quanto tempo se pode parar entre elas».</li>
+<li>As ordens 3, 4 e 6 são para os doentes que só conseguem virar os olhos para um lado. Usam uma só luz, e por isso é mais fácil tocarem por engano quando o doente está por acaso a olhar nessa direção; dessas, a de «Middle» cinco vezes é a que exige olhar mais tempo e a que menos toca por engano.</li>
+<li>O número no pequeno ecrã do sensor é «quantos passos já estão concluídos»; o doente e o cuidador podem olhar para ele para saber se o passo contou.</li>
+</ul>
+<p>Como ler as luzes indicadoras e como cancelar a meio: veja o Capítulo 4, «Utilização diária».</p>
+<h3 id="segunda-maneira-fazer-a-sua-própria-ordem">Segunda maneira: fazer a sua própria ordem</h3>
+<p>Só é preciso quando nenhuma das 9 ordens já prontas serve. Pode ter no máximo 16 passos.</p>
+<ol>
+<li class="haspic"><div class="row"><div class="txt"><p>Carregue em <code>&gt;</code> para ir para a página 3. Carregue em «Left», «Middle» e «Right», uma luz de cada vez, pela ordem que quer. Ao carregar, o ecrã não muda; é normal.</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/call3.png" alt="A página 3 de «How to call»"><figcaption>A página 3 de «How to call»</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p>Carregue em <code>&gt;</code> para ir para a página 4. Na primeira linha de cima, «Your own order», está escrita a ordem em que acabou de carregar (na imagem é «Left→Middle→Right»).</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/call4.png" alt="A página 4 de «How to call»"><figcaption>A página 4 de «How to call»</figcaption></figure></div></div></li>
+<li><p>Se a ordem estiver certa, carregue em «Apply». Só fica a valer depois de carregar.</p>
+</li>
+<li><p>Enganou-se: carregue em «Clear» e volte à página 3 para carregar de novo. «Clear» só apaga aquilo em que acabou de carregar; não altera a ordem que está a ser usada.</p>
+</li>
+<li><p>Quer voltar a uma ordem já pronta: volte à página 1 e escolha com − e +.</p>
+</li>
+</ol>
+<h3 id="três-coisas-a-fazer-sempre-depois-de-mudar">Três coisas a fazer sempre depois de mudar</h3>
+<ol class="steps">
+<li class="haspic"><div class="row"><div class="txt"><p><strong>Volte ao ecrã principal e veja o desenho do canto superior esquerdo.</strong> Os números 1, 2, 3 dentro dos círculos são a ordem de olhar, e as letras amarelas por baixo de «Monitoring» (a monitorizar) também indicam a ordem. A imagem abaixo mostra como fica depois de mudar para «Left→Right→Middle».</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/main_lmr.png" alt="O ecrã principal depois de mudar para «Left→Right→Middle»"><figcaption>O ecrã principal depois de mudar para «Left→Right→Middle»</figcaption></figure></div></div></li>
+<li><p><strong>Diga ao doente qual é a nova ordem</strong>, e diga-o também às outras pessoas que cuidam do doente. Pode escrevê-la num papel e colá-lo junto à cama.</p>
+</li>
+<li><p><strong>Peça ao doente para fazer uma chamada a sério</strong>, para confirmar que a campainha toca. Na primeira montagem, este passo fica para o fim e faz-se juntamente com o último passo da montagem.</p>
+</li>
+</ol>
+<h3 id="quanto-tempo-olhar-para-cada-luz-e-quanto-tempo-se-pode-parar-entre-elas">Quanto tempo olhar para cada luz e quanto tempo se pode parar entre elas</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/call2.png" alt="A página 2 de «How to call»"><figcaption>A página 2 de «How to call»</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Onde</th>
+<th>Linha</th>
+<th>O que significa</th>
+<th>De fábrica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Página 1</td>
+<td data-label="Linha">«After one light, seconds allowed before the next»</td>
+<td data-label="O que significa">Depois de olhar para uma luz, se passar este tempo sem olhar para a seguinte, o aparelho considera que não se quer chamar ninguém e é preciso recomeçar do princípio. Se o doente vira os olhos devagar, aumente; pode ir de 3 a 15 segundos</td>
+<td data-label="De fábrica">5 segundos</td>
+</tr>
+<tr>
+<td>Página 2</td>
+<td data-label="Linha">«Night false-ring guard»</td>
+<td data-label="O que significa">«Night hours» (horas da noite): só é preciso olhar mais tempo das 10 da noite às 7 da manhã; «All day» (todo o dia): é preciso olhar mais tempo durante todo o dia; «Off» (desligado): nunca é preciso</td>
+<td data-label="De fábrica">«Night hours»</td>
+</tr>
+<tr>
+<td>Página 2</td>
+<td data-label="Linha">«Daytime: hold each step (s)»</td>
+<td data-label="O que significa">De dia, quantos segundos seguidos é preciso olhar para cada luz para contar. Pode ir de 1 a 3 segundos</td>
+<td data-label="De fábrica">1 segundo</td>
+</tr>
+<tr>
+<td>Página 2</td>
+<td data-label="Linha">«Night: hold each step (s)»</td>
+<td data-label="O que significa">De noite, quantos segundos seguidos é preciso olhar para cada luz para contar. Pode ir de 1 a 3 segundos</td>
+<td data-label="De fábrica">2 segundos</td>
+</tr>
+</tbody></table>
+<ul>
+<li>A campainha toca muitas vezes sem o doente ter chamado: aumente 1 segundo em «hold each step», ou mude «Night false-ring guard» para «All day».</li>
+<li>O doente não consegue olhar tanto tempo e muitas vezes não consegue chamar: diminua «hold each step».</li>
+<li>Com «Night hours», a unidade principal só distingue o dia da noite se estiver ligada à rede e com a hora certa (veja o Capítulo 8, «Ligar à rede e ao telemóvel»).</li>
+</ul>
+<p>«Pupil-detection sensitivity», na página 1, é explicada no Capítulo 7, «Outras definições».</p>
+<h2 id="configurar-o-altifalante"><span class="num">6</span><span>Configurar o altifalante</span></h2>
+<p>Isto é uma campainha de chamada: se o altifalante não der som, o doente chama e ninguém fica a saber. Arranje o seu próprio altifalante: escolha entre um altifalante com fio (ficha de 3.5 mm) e um altifalante Bluetooth; também pode ligar os dois, e o toque sai pelos dois ao mesmo tempo. Se no teste de som da montagem não houver som ou estiver demasiado baixo, ou se quiser emparelhar um altifalante Bluetooth, veja esta parte.</p>
+<h3 id="como-chegar-a-sound">Como chegar a «Sound»</h3>
+<ol>
+<li>Carregue em «Settings» (definições), no ecrã principal.</li>
+<li>Carregue no <code>&gt;</code> do canto superior direito, até à página que tem «Settings 2/5» bem no meio.</li>
+<li>Carregue em «Sound» (som).</li>
+</ol>
+<figure class="screen"><img src="../img/rpi4_user_guide/menu2.png" alt="A página 2 das definições"><figcaption>A página 2 das definições</figcaption></figure>
+<p>«Sound» tem 3 páginas ao todo. Mude de página com <code>&lt;</code> e <code>&gt;</code>, no canto superior direito. «Sound 1/3», bem no meio, quer dizer que está na página 1.</p>
+<table>
+<thead>
+<tr>
+<th>Página</th>
+<th>O que lá está</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td data-label="O que lá está">Toque, «Volume» (volume), «Test» (testar)</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="O que lá está">Estado do altifalante Bluetooth, «Search» (procurar), escolha do altifalante</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="O que lá está">«Pair» (emparelhar), «Test sound» (testar o som) do altifalante Bluetooth, «Unpair» (desemparelhar)</td>
+</tr>
+</tbody></table>
+<h3 id="altifalante-com-fio">Altifalante com fio</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/sound1.png" alt="A página 1 de «Sound»"><figcaption>A página 1 de «Sound»</figcaption></figure>
+<ol>
+<li>Confirme que o cabo do altifalante está ligado à entrada redonda da unidade principal (do lado da entrada do alimentador), empurrado até ao fundo.</li>
+<li>Confirme que o altifalante está ligado e tem bateria, e aumente o volume do próprio altifalante.</li>
+<li>Vá à página 1 de «Sound» e carregue em «Test»: o altifalante toca repetidamente o toque que está escolhido; carregue outra vez (essa linha passa a dizer «■ Stop» (parar)) e o toque para. Carregar em «Test» na página do telemóvel faz a mesma coisa: o som sai na mesma pelo altifalante do aparelho (o próprio telemóvel também toca), os botões dos dois lados passam ao mesmo tempo a dizer «Stop», e pode pará-lo carregando em qualquer dos lados. Se se esquecer de o parar, para sozinho ao fim de cinco minutos.</li>
+<li>Está demasiado baixo: na linha do meio, «Volume», carregue em + para aumentar e faça outra vez o teste. Vá até aos sítios onde costuma estar (cozinha, sala, outro quarto) e ouça se é suficientemente alto.</li>
+<li>Quer mudar de toque: na primeira linha de cima, carregue em − ou + para mudar; são doze ao todo. Depois de mudar, carregue em «Test»: o que ouve é o toque acabado de escolher. Não escolha «Silent» (silêncio): com ele a campainha fica sem som e também não se pode fazer o teste.</li>
+</ol>
+<h3 id="altifalante-bluetooth">Altifalante Bluetooth</h3>
+<p>Pode usar só o altifalante Bluetooth, ou usá-lo juntamente com o altifalante com fio (por exemplo, para ter mais um noutro quarto). Quando estão os dois ligados, o toque sai pelos dois ao mesmo tempo.</p>
+<blockquote class="caution">
+<p><strong class="tag">Atenção</strong> Um altifalante Bluetooth pode ficar sem bateria e pode perder a ligação. Se usar só o altifalante Bluetooth, deixe-o sempre ligado ao carregador e perto da unidade principal, e confirme que ele toca na chamada de teste de todos os dias. Se puder, ligue também um altifalante com fio como reserva.</p>
+</blockquote>
+<ol>
+<li><p>Ligue o altifalante Bluetooth e ponha-o em modo de emparelhamento. Normalmente carrega-se sem largar no botão Bluetooth do altifalante até a luz piscar depressa ou se ouvir um som de aviso (cada altifalante é diferente; veja as instruções do altifalante). Ponha o altifalante ao lado da unidade principal.</p>
+</li>
+<li><p>Vá a «Sound» e carregue no <code>&gt;</code> do canto superior direito para ir para a página 2.</p>
+</li>
+<li><p>Carregue em «Search», no meio, e espere cerca de 15 segundos.</p>
+</li>
+<li class="haspic"><div class="row"><div class="txt"><p>Na última linha de baixo da mesma página, carregue em − ou + até aparecer o nome do seu altifalante.</p>
+
+<p>«JBL GO 3», na imagem, é só um exemplo; vai ver o nome do seu próprio altifalante.</p>
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/sound2.png" alt="A página 2 de «Sound», depois de encontrar o altifalante"><figcaption>A página 2 de «Sound», depois de encontrar o altifalante</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p>Carregue em <code>&gt;</code> para ir para a página 3, carregue em «Pair» e espere cerca de 30 segundos.</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/sound3.png" alt="A página 3 de «Sound»"><figcaption>A página 3 de «Sound»</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p>Carregue em <code>&lt;</code> para voltar à página 2. A primeira linha de cima dizia «No Bluetooth speaker paired yet» (ainda não há nenhum altifalante Bluetooth emparelhado); quando passa a mostrar o nome do altifalante, o emparelhamento está feito.</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/sound2_paired.png" alt="Depois de emparelhar, a primeira linha de cima passa a mostrar o nome do altifalante"><figcaption>Depois de emparelhar, a primeira linha de cima passa a mostrar o nome do altifalante</figcaption></figure></div></div></li>
+<li><p>Vá à página 3 e carregue em «Test sound»: o altifalante Bluetooth dá três bipes (depois de carregar, é preciso esperar um ou dois segundos até se ouvir), o que quer dizer que está ligado. Volte depois à página 1 e carregue em «Test», para ouvir se o toque sai suficientemente alto pelo altifalante Bluetooth.</p>
+</li>
+<li><p>Peça ao doente para fazer uma chamada a sério e confirme que os dois altifalantes tocam.</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>O que fazer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Não encontra o altifalante</td>
+<td data-label="O que fazer">O altifalante pode já ter saído do modo de emparelhamento. Volte a pô-lo em modo de emparelhamento e carregue outra vez em «Search»</td>
+</tr>
+<tr>
+<td>Diz «That did not work» (não resultou)</td>
+<td data-label="O que fazer">Confirme que o altifalante tem bateria, está em modo de emparelhamento e está ao lado da unidade principal, e repita a partir do passo 3</td>
+</tr>
+<tr>
+<td>Está emparelhado mas o altifalante Bluetooth não dá som</td>
+<td data-label="O que fazer">O altifalante está desligado, sem bateria ou demasiado longe. Ligue o altifalante e aproxime-o; o aparelho volta a ligar-se sozinho. Carregue outra vez em «Test» para confirmar</td>
+</tr>
+<tr>
+<td>Já não o quer usar, ou quer trocar por outro</td>
+<td data-label="O que fazer">Na página 3, carregue em «Unpair»; o botão fica vermelho e diz «Press again to confirm» (carregue outra vez para confirmar); carregue outra vez</td>
+</tr>
+</tbody></table>
+<p>O emparelhamento só se faz uma vez. Depois disso, quando o altifalante se liga, o aparelho liga-se a ele sozinho. Use o altifalante Bluetooth ligado ao carregador; na chamada de teste de todos os dias, aproveite para ouvir se ele toca.</p>
+<h2 id="outras-definições"><span class="num">7</span><span>Outras definições</span></h2>
+<p>Tudo o que se pode ajustar está em «Settings» (definições), no ecrã principal. No menu de definições, mude de página com <code>&lt;</code> e <code>&gt;</code>, no canto superior direito, e carregue em «Back» (voltar) para voltar ao nível anterior. Lá dentro, todas as linhas se usam da mesma maneira: o − da esquerda e o + da direita servem para mudar, e no meio está a definição atual.</p>
+<p><strong>Depois de mudar, peça sempre ao doente para fazer uma chamada a sério</strong>, para confirmar que continua a conseguir chamar.</p>
+<p>Os itens que não estão explicados neste guia são para a manutenção; por favor, não os altere. Nos botões que ficam vermelhos e dizem «Press again to confirm» (carregue outra vez para confirmar), se não tiver a certeza, não carregue a segunda vez.</p>
+<h3 id="em-cada-situação-onde-ajustar">Em cada situação, onde ajustar</h3>
+<table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>Onde ajustar</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Quer mudar a ordem de olhar para as pequenas luzes, ou o tempo de olhar para cada uma</td>
+<td data-label="Onde ajustar">Veja o Capítulo 5, «Escolher a maneira de chamar»</td>
+</tr>
+<tr>
+<td>Muitas vezes não consegue chamar</td>
+<td data-label="Onde ajustar">Confirme primeiro que o sensor está bem apontado e que não há nada a tapar no meio. Depois, na página 1 de «How to call» (maneira de chamar), carregue em + para subir um nível em «Pupil-detection sensitivity» (sensibilidade da deteção da pupila). Se continuar na mesma, mude para outra ordem, como se explica no Capítulo 5, «Escolher a maneira de chamar», ou contacte o técnico de manutenção</td>
+</tr>
+<tr>
+<td>A campainha toca muitas vezes sem o doente ter chamado</td>
+<td data-label="Onde ajustar">Carregue em − para descer um nível em «Pupil-detection sensitivity», ou, como se explica no Capítulo 5, «Escolher a maneira de chamar», mude para uma ordem com mais passos ou aumente o tempo de olhar para cada luz</td>
+</tr>
+<tr>
+<td>O toque está demasiado baixo, quer mudar de toque, quer ligar um altifalante Bluetooth</td>
+<td data-label="Onde ajustar">«Sound» (som); como fazer: Capítulo 6, «Configurar o altifalante»</td>
+</tr>
+<tr>
+<td>Não consegue ler a língua que aparece no ecrã, mudou de telemóvel, mudou de Wi-Fi, desregulou tudo e quer repor</td>
+<td data-label="Onde ajustar">«系統» (sistema), na página 5 das definições; veja «系統» (sistema), mais abaixo</td>
+</tr>
+<tr>
+<td>De noite o ecrã está demasiado claro</td>
+<td data-label="Onde ajustar">Em «Display» (ecrã), na página 2 das definições, pode escurecer a imagem e mudar o tempo até o ecrã ficar preto</td>
+</tr>
+<tr>
+<td>O sensor está montado ao contrário (a imagem aparece de pernas para o ar)</td>
+<td data-label="Onde ajustar">Em «Camera» (câmara), na página 2 das definições, escolha 180 em «Camera angle» (ângulo da câmara)</td>
+</tr>
+</tbody></table>
+<h3 id="o-que-há-no-menu-de-definições">O que há no menu de definições</h3>
+<p>São 5 páginas e 13 itens ao todo. Só vai usar os que estão assinalados com um visto; os outros são para o técnico de manutenção e para a investigação.</p>
+<table>
+<thead>
+<tr>
+<th>Página</th>
+<th>Item</th>
+<th>Para que serve</th>
+<th>Vai usá-lo?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td data-label="Item">«How to use» (como se usa)</td>
+<td data-label="Para que serve">Ler o manual no telemóvel através do código; como ligar à rede</td>
+<td data-label="Vai usá-lo?">✓</td>
+</tr>
+<tr>
+<td>1</td>
+<td data-label="Item">«How to call»</td>
+<td data-label="Para que serve">A ordem de olhar para as pequenas luzes, o tempo em cada uma, a sensibilidade</td>
+<td data-label="Vai usá-lo?">✓</td>
+</tr>
+<tr>
+<td>1</td>
+<td data-label="Item">«Adjust to this patient» (ajustar a este doente)</td>
+<td data-label="Para que serve">Tamanho da pupila, deteção dos pontos de reflexo</td>
+<td data-label="Vai usá-lo?">Técnico de manutenção</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="Item">«Sound»</td>
+<td data-label="Para que serve">Toque, volume, altifalante Bluetooth</td>
+<td data-label="Vai usá-lo?">✓</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="Item">«Display»</td>
+<td data-label="Para que serve">Brilho, tempo até ficar preto</td>
+<td data-label="Vai usá-lo?">✓</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="Item">«Camera»</td>
+<td data-label="Para que serve">Ângulo da câmara, exposição</td>
+<td data-label="Vai usá-lo?">Só «Camera angle»</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="Item">«Control box (ESP32)» (caixa de controlo)</td>
+<td data-label="Para que serve">Ligação e calibração do sensor</td>
+<td data-label="Vai usá-lo?">Técnico de manutenção</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="Item">«偵測參數» (parâmetros de deteção)</td>
+<td data-label="Para que serve">Parâmetros do reconhecimento de imagem</td>
+<td data-label="Vai usá-lo?">Técnico de manutenção</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="Item">«Environment profiles» (perfis de ambiente)</td>
+<td data-label="Para que serve">Guardar todo o conjunto de definições e voltar a carregá-lo mais tarde</td>
+<td data-label="Vai usá-lo?">Técnico de manutenção</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="Item">«Replay a recording» (reproduzir uma gravação)</td>
+<td data-label="Para que serve">Gravar um bocado de imagem e reproduzi-lo depois para verificar</td>
+<td data-label="Vai usá-lo?">Técnico de manutenção</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="Item">«Experiment» (experiência)</td>
+<td data-label="Para que serve">Recolha de dados para a investigação</td>
+<td data-label="Vai usá-lo?">Investigadores</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="Item">«進階參數» (parâmetros avançados)</td>
+<td data-label="Para que serve">Parâmetros do reconhecimento de imagem</td>
+<td data-label="Vai usá-lo?">Técnico de manutenção</td>
+</tr>
+<tr>
+<td>5</td>
+<td data-label="Item">«系統» (sistema)</td>
+<td data-label="Para que serve">Língua, emparelhamento do telemóvel, Wi-Fi, repor as definições de fábrica</td>
+<td data-label="Vai usá-lo?">✓ (veja abaixo)</td>
+</tr>
+</tbody></table>
+<figure class="screen"><img src="../img/rpi4_user_guide/menu3.png" alt="A página 3 das definições"><figcaption>A página 3 das definições</figcaption></figure>
+<p>Se entrar sem querer num item das páginas 3 e 4, basta carregar em «Back», no canto superior esquerdo, para sair; não altere os números que lá estão.</p>
+<h3 id="pupil-detection-sensitivity-sensibilidade-da-deteção-da-pupila">«Pupil-detection sensitivity» (sensibilidade da deteção da pupila)</h3>
+<p>Está na segunda linha da página 1 de «How to call» (o ecrã está no Capítulo 5, «Escolher a maneira de chamar»). Quanto maior o número, mais fácil é conseguir chamar e também mais fácil é tocar por engano; quanto menor, o contrário. Mude só um nível de cada vez e, depois de mudar, peça ao doente para fazer uma chamada de teste.</p>
+<h3 id="display-ecrã">«Display» (ecrã)</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/display1.png" alt="Display"><figcaption>Display</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Linha</th>
+<th>O que significa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>«Blank when idle» (ecrã preto quando parado)</td>
+<td data-label="O que significa">Quanto tempo depois de ninguém carregar no ecrã é que ele fica preto sozinho. Na imagem são 5 minutos</td>
+</tr>
+<tr>
+<td>«Brightness» (brilho)</td>
+<td data-label="O que significa">Quão clara é a imagem. Se de noite estiver demasiado clara, carregue em − para escurecer</td>
+</tr>
+<tr>
+<td>«Control box display sleeps too» (o pequeno ecrã da caixa de controlo também fica preto)</td>
+<td data-label="O que significa">Escolhendo ON, quando o ecrã da unidade principal fica preto, o pequeno ecrã do sensor também fica preto, e assim ilumina menos o doente de noite</td>
+</tr>
+</tbody></table>
+<p>O ecrã ficar preto não afeta a chamada; o aparelho continua a monitorizar na mesma.</p>
+<h3 id="camera-câmara">«Camera» (câmara)</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/camera1.png" alt="Camera"><figcaption>Camera</figcaption></figure>
+<p>Só «Camera angle», na página 1, é para si: quando a imagem do ecrã de focagem aparece de pernas para o ar, carregue em − ou + para mudar para 180°. Por favor, não mexa em «Patient view» (vista do doente), em «Exposure» (exposição) nem nas duas páginas seguintes.</p>
+<h3 id="系統-sistema">«系統» (sistema)</h3>
+<p>Está na página 5 das definições e tem 3 páginas.</p>
+<figure class="screen"><img src="../img/rpi4_user_guide/system1.png" alt="A página 1 de «系統» (sistema)"><figcaption>A página 1 de «系統» (sistema)</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Onde</th>
+<th>Linha</th>
+<th>Para que serve</th>
+<th>Quando se usa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Página 1</td>
+<td data-label="Linha">«Language» (língua)</td>
+<td data-label="Para que serve">Muda o texto do ecrã. Carregue em − e + para mudar; a mudança fica logo a valer</td>
+<td data-label="Quando se usa">Quando quem cuida não consegue ler a língua que aparece no ecrã</td>
+</tr>
+<tr>
+<td>Página 1</td>
+<td data-label="Linha">«Remove all pairings» (remover todos os emparelhamentos)</td>
+<td data-label="Para que serve">Faz com que todos os telemóveis já emparelhados deixem de ter acesso; para voltarem a ligar-se é preciso introduzir de novo o código de emparelhamento</td>
+<td data-label="Quando se usa">Perdeu-se um telemóvel; mudou a pessoa que cuida</td>
+</tr>
+<tr>
+<td>Página 1</td>
+<td data-label="Linha">«OK, silence the alarm for 10 minutes» (percebi, calar o som de alarme durante 10 minutos)</td>
+<td data-label="Para que serve">O som do aviso vermelho fica calado durante 10 minutos. O ecrã de aviso continua lá; se o problema não estiver resolvido, volta a tocar passados 10 minutos</td>
+<td data-label="Quando se usa">Já sabe qual é o problema e está a tratar dele</td>
+</tr>
+<tr>
+<td>Página 2</td>
+<td data-label="Linha">«Reset FSA» (repor FSA)</td>
+<td data-label="Para que serve">Põe a zero «o passo em que o doente vai»</td>
+<td data-label="Quando se usa">Normalmente não é preciso</td>
+</tr>
+<tr>
+<td>Página 2</td>
+<td data-label="Linha">«Auto update» (atualização automática)</td>
+<td data-label="Para que serve">Por favor, não mexa</td>
+<td data-label="Quando se usa">—</td>
+</tr>
+<tr>
+<td>Página 2</td>
+<td data-label="Linha">«Restore factory settings» (repor as definições de fábrica)</td>
+<td data-label="Para que serve">Põe todas as definições alteradas outra vez como vieram de fábrica</td>
+<td data-label="Quando se usa">Desregulou tudo e não sabe como voltar atrás</td>
+</tr>
+<tr>
+<td>Página 3</td>
+<td data-label="Linha">«Forget all Wi-Fi» (esquecer todas as redes Wi-Fi)</td>
+<td data-label="Para que serve">Faz a unidade principal esquecer as redes Wi-Fi que tinha guardadas e voltar ao estado em que saiu da caixa</td>
+<td data-label="Quando se usa">O aparelho foi levado para outra casa; mudou-se de router</td>
+</tr>
+</tbody></table>
+<p>Na linha da língua aparecem códigos, que correspondem ao seguinte. De fábrica está «Follow system» (seguir o sistema).</p>
+<table>
+<thead>
+<tr>
+<th>O que diz o ecrã</th>
+<th>Língua</th>
+<th>O que diz o ecrã</th>
+<th>Língua</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>zh-TW</td>
+<td data-label="Língua">Chinês tradicional</td>
+<td data-label="O que diz o ecrã">fil</td>
+<td data-label="Língua">Filipino</td>
+</tr>
+<tr>
+<td>en</td>
+<td data-label="Língua">Inglês</td>
+<td data-label="O que diz o ecrã">th</td>
+<td data-label="Língua">Tailandês</td>
+</tr>
+<tr>
+<td>vi</td>
+<td data-label="Língua">Vietnamita</td>
+<td data-label="O que diz o ecrã">km</td>
+<td data-label="Língua">Khmer</td>
+</tr>
+<tr>
+<td>id</td>
+<td data-label="Língua">Indonésio</td>
+<td data-label="O que diz o ecrã">my</td>
+<td data-label="Língua">Birmanês</td>
+</tr>
+<tr>
+<td>ms</td>
+<td data-label="Língua">Malaio</td>
+<td data-label="O que diz o ecrã">lo</td>
+<td data-label="Língua">Laosiano</td>
+</tr>
+</tbody></table>
+<p>Ao mudar de língua, todo o texto do ecrã da unidade principal muda também; os nomes dos botões escritos neste guia são os do ecrã em inglês (com a tradução em português entre parênteses), e as imagens mostram o ecrã em chinês tradicional. A língua da consola do telemóvel escolhe-se no próprio telemóvel, separadamente da unidade principal.</p>
+<p>Ao carregar em «Remove all pairings», «Restore factory settings» ou «Forget all Wi-Fi», o botão fica vermelho e diz «Press again to confirm»; só é feito se carregar outra vez dentro de 3 segundos; se não carregar, fica cancelado.</p>
+<ul>
+<li><strong>Depois de repor as definições de fábrica</strong>: o toque, o volume, a língua, a exposição, os parâmetros de deteção e a ordem de olhar para as pequenas luzes voltam a ficar como vieram de fábrica (a ordem volta a «Right→Left» (direita→esquerda)). O ângulo da câmara e o Wi-Fi não mudam. No fim, faça outra vez o teste de som do altifalante e peça ao doente para fazer uma chamada a sério.</li>
+<li><strong>Depois de esquecer todas as redes Wi-Fi</strong>: carregue em «Phone» (telemóvel), no ecrã principal, e configure de novo como se explica no primeiro passo do Capítulo 8, «Ligar à rede e ao telemóvel». Se o aparelho não conseguir, o ecrã diz «Restart and try again» (reinicie e tente outra vez): desligue o alimentador, espere 10 segundos e volte a ligar.</li>
+</ul>
+<h3 id="how-to-use-no-aparelho">«How to use» no aparelho</h3>
+<p>Quando não tem o manual à mão, leia com o telemóvel o código que aparece no aparelho e abre-se o manual que está no site.</p>
+<p>Carregue em «Settings», no ecrã principal, e depois no primeiro item, «How to use». Tem 2 páginas ao todo, não tem nada que se possa ajustar e não altera nenhuma definição.</p>
+<ul>
+<li>O <code>&gt;</code> do canto superior direito mostra a página seguinte e o <code>&lt;</code> a página anterior.</li>
+<li>«How to use 1/2», bem no meio, quer dizer que está na página 1 de 2.</li>
+<li>«Back», no canto superior esquerdo, volta ao menu de definições; carregando outra vez em «Back», volta ao ecrã principal.</li>
+<li>Se a campainha tocar enquanto está a ler, o ecrã fica todo vermelho na mesma, e basta carregar uma vez para desligar a campainha.</li>
+</ul>
+<h4 id="página-1-how-to-use-como-se-usa">Página 1: «How to use» (como se usa)</h4>
+<figure class="screen"><img src="../img/rpi4_user_guide/help1.png" alt="A página 1 de «How to use»"><figcaption>A página 1 de «How to use»</figcaption></figure>
+<p>Aponte a câmara do telemóvel para o código da esquerda e abre-se o site do CRCL-Bell, onde estão o «Início rápido» e a versão web deste guia. O telemóvel abre-o com a sua própria internet; a unidade principal não precisa de estar ligada à rede.</p>
+<p>Se não conseguir ler o código, escreva no navegador do telemóvel o endereço que aparece no ecrã: cychiang-ntpu.github.io/CRCL-Bell</p>
+<h4 id="página-2-connecting-to-the-internet-como-ligar-à-rede">Página 2: «Connecting to the internet» (como ligar à rede)</h4>
+<figure class="screen"><img src="../img/rpi4_user_guide/help2.png" alt="A página 2 de «How to use»"><figcaption>A página 2 de «How to use»</figcaption></figure>
+<p>O conteúdo desta página muda conforme o estado da unidade principal, e é a mesma página que se vê ao carregar em «Phone», no ecrã principal:</p>
+<table>
+<thead>
+<tr>
+<th>O que diz esta página</th>
+<th>O que significa</th>
+<th>O que fazer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>«Not connected yet» (ainda não está ligado à rede), sem código quadrado</td>
+<td data-label="O que significa">Acabou de arrancar, ou acabou de perder a ligação</td>
+<td data-label="O que fazer">Espere cerca de 1 minuto; esta página muda sozinha</td>
+</tr>
+<tr>
+<td>Tem um código quadrado e diz «join this device's Wi-Fi» (entrar no Wi-Fi deste aparelho)</td>
+<td data-label="O que significa">A unidade principal ainda não está ligada ao Wi-Fi de casa e está à espera de que o configure</td>
+<td data-label="O que fazer">Faça o primeiro passo do Capítulo 8, «Ligar à rede e ao telemóvel»</td>
+</tr>
+<tr>
+<td>Tem um código quadrado e diz «Join the Wi-Fi…» (ligue primeiro o telemóvel ao Wi-Fi…), como na imagem acima</td>
+<td data-label="O que significa">A unidade principal já está ligada à rede</td>
+<td data-label="O que fazer">Faça o segundo passo do Capítulo 8, «Ligar à rede e ao telemóvel», para ligar o telemóvel e acompanhar por ele</td>
+</tr>
+</tbody></table>
+<p>«MyHome» e as outras sequências de letras e números da imagem são só exemplos; o seu aparelho mostra o nome do Wi-Fi da sua casa e os seus próprios números.</p>
+<p>Os códigos das duas páginas são diferentes: o código da página 1 abre o manual, e o código da página 2 abre a consola deste aparelho.</p>
+<h2 id="ligar-à-rede-e-ao-telemóvel"><span class="num">8</span><span>Ligar à rede e ao telemóvel</span></h2>
+<blockquote class="note">
+<p><strong class="tag">Nota</strong> Este capítulo é opcional. Sem ligação à rede, o aparelho serve na mesma para chamar alguém.</p>
+</blockquote>
+<p>Depois de a unidade principal estar ligada ao Wi-Fi de casa, há mais duas vantagens:</p>
+<p><strong>A hora acerta-se sozinha.</strong> A unidade principal não tem pilha para o relógio e, de cada vez que arranca, precisa da rede para acertar a hora. Depois de a hora estar certa:</p>
+<ul>
+<li>Só então a hora do ecrã principal está certa.</li>
+<li>Só então o aparelho distingue o dia da noite. De noite é preciso olhar cerca de 2 segundos para cada pequena luz para a campainha tocar, e assim há menos toques por engano. Enquanto a hora não está acertada, o aparelho trata o dia todo como se fosse dia.</li>
+<li>Só então os registos guardados ficam com a hora certa.</li>
+</ul>
+<p><strong>Pode ligar o telemóvel e acompanhar por ele.</strong> Com o telemóvel pode ver a imagem da câmara, desligar a campainha e ajustar definições, sem ter de ir até à unidade principal. À página que se abre no telemóvel chamamos, daqui em diante, «consola do telemóvel».</p>
+<h3 id="primeiro-passo-ligar-a-unidade-principal-ao-wi-fi-de-casa">Primeiro passo: ligar a unidade principal ao Wi-Fi de casa</h3>
+<ol>
+<li>Depois de a unidade principal arrancar, espere pelo menos 1 minuto e só então carregue em «Phone» (telemóvel), no ecrã principal. No ecrã aparece um código quadrado. Se só houver texto e nenhum código, espere mais 1 minuto.</li>
+<li>Aponte a câmara do telemóvel para esse código e entre no Wi-Fi que o próprio aparelho criou. Se não conseguir ler o código, escolha na lista de Wi-Fi do telemóvel o nome que aparece no ecrã (começa por CallBell) e introduza a palavra-passe que aparece no ecrã.</li>
+<li>No telemóvel abre-se uma página de configuração: escolha o Wi-Fi de casa e introduza a palavra-passe.</li>
+<li>Espere cerca de 1 minuto. Quando, do lado direito do ecrã principal, aparece uma sequência de números (por exemplo, 192.168.1.23) e a hora fica a branco, sem «?», está ligado e a hora já está certa.</li>
+</ol>
+<figure class="screen"><img src="../img/rpi4_user_guide/wifi_setup.png" alt="Configurar o Wi-Fi"><figcaption>Configurar o Wi-Fi</figcaption></figure>
+<p>Só é preciso fazer isto uma vez. Depois, ao arrancar, a unidade principal liga-se sozinha e acerta a hora sozinha.</p>
+<p>Mudou o Wi-Fi de casa ou a palavra-passe: cerca de 2 minutos depois de deixar de conseguir ligar-se ao Wi-Fi anterior, a unidade principal volta a criar o seu próprio Wi-Fi. Nessa altura, repita os passos acima. Se não quiser esperar, ou se o Wi-Fi antigo ainda existir mas quiser mudar para outro: vá a «系統» (sistema), na página 5 de «Settings» (definições), e na página 3 carregue em «Forget all Wi-Fi» (esquecer todas as redes Wi-Fi); como fazer: «系統» (sistema), no Capítulo 7, «Outras definições».</p>
+<h3 id="segundo-passo-ligar-o-telemóvel-e-acompanhar-por-ele">Segundo passo: ligar o telemóvel e acompanhar por ele</h3>
+<ol>
+<li>Ligue o telemóvel ao mesmo Wi-Fi de casa.</li>
+<li>Carregue em «Phone», no ecrã principal, e aponte a câmara do telemóvel para o código que aparece no ecrã; o telemóvel abre a consola.</li>
+<li>Na primeira ligação, o telemóvel pede um código de emparelhamento de 6 algarismos. No telemóvel, carregue em «Show the pairing code on the small screen» (mostrar o código de emparelhamento no pequeno ecrã); depois vá até junto da cama e veja o pequeno ecrã por baixo do sensor, onde aparecem 6 algarismos. Introduza-os no telemóvel dentro de 2 minutos.</li>
+</ol>
+<figure class="screen"><img src="../img/rpi4_user_guide/phone_online.png" alt="Ligação do telemóvel"><figcaption>Ligação do telemóvel</figcaption></figure>
+<blockquote class="warn">
+<p><strong class="tag">Aviso</strong> O telemóvel não pode ser o único aviso. Quando o telemóvel está bloqueado, ou quando a página da consola não está aberta, o telemóvel pode não tocar. O toque da campainha continua a depender do altifalante.</p>
+</blockquote>
+<h3 id="mudar-de-toque-ajustar-o-volume-e-fazer-o-teste-de-som-pelo-telemóvel">Mudar de toque, ajustar o volume e fazer o teste de som pelo telemóvel</h3>
+<p>Não é preciso ir até à unidade principal: faz-se na consola do telemóvel, e são as mesmas definições da página 1 de «Sound» (som) da unidade principal:</p>
+<ol>
+<li>Na consola do telemóvel, carregue em «Call settings» (definições de chamada) e desça até encontrar o bloco «Sound».</li>
+<li>Mude de toque no menu e arraste a barra «Volume» (volume) para o pôr mais alto ou mais baixo.</li>
+<li>Carregue em «Test» (testar). O som sai pelo altifalante da unidade principal (se houver um altifalante Bluetooth emparelhado, ele também toca), e o próprio telemóvel toca também o mesmo toque. O botão passa a ser um «Stop» (parar) vermelho; carregue outra vez e o toque para.</li>
+</ol>
+<p>O que se muda no telemóvel muda também no ecrã da unidade principal; o que se muda na unidade principal muda também no telemóvel. Com o teste de som é igual: começando num dos lados, o botão do outro lado também passa a «Stop», e pode pará-lo carregando em qualquer dos lados. Se mudar de toque ou de volume durante o teste, ele continua com o novo. Se se esquecer de o parar, para sozinho ao fim de cinco minutos. Se o doente chamar mesmo alguém durante o teste, o teste dá a vez e a campainha toca como de costume.</p>
+<p>Se escolher «Silent» (silêncio) ou puser o volume em 0, aparece um aviso por baixo deste bloco: quando a campainha tocar, não haverá som.</p>
+<h3 id="esquerda-e-direita-da-imagem-o-telemóvel-e-a-unidade-principal-mudam-juntos">Esquerda e direita da imagem: o telemóvel e a unidade principal mudam juntos</h3>
+<p>O ⇄ («Patient view», vista do doente) da consola do telemóvel e o ⇄ do canto superior esquerdo do ecrã de focagem da unidade principal são o mesmo interruptor: só inverte a imagem da esquerda para a direita e não afeta a chamada. Se carregar no telemóvel, a imagem da unidade principal também se inverte, e o contrário também é verdade. Normalmente não é preciso carregar; se carregar sem querer, carregue outra vez e volta ao que estava.</p>
+<h2 id="cuidados-do-dia-a-dia"><span class="num">9</span><span>Cuidados do dia a dia</span></h2>
+<h3 id="limpeza">Limpeza</h3>
+<ul>
+<li>Primeiro mantenha «STOP MONITORING» (parar a monitorização) carregado durante pelo menos 1 segundo e depois largue; quando acabar de limpar, carregue em «START MONITORING» (iniciar a monitorização). Não é preciso desligar da corrente.</li>
+<li>Com um pano macio, seco ou ligeiramente molhado em água e bem torcido, limpe o ecrã, a câmara que está no meio do sensor e a caixa exterior.</li>
+<li>Não borrife diretamente álcool, lixívia nem detergente, não deixe entrar água nos orifícios e não raspe a câmara com objetos pontiagudos.</li>
+<li>Quando acabar de limpar, carregue em «Focus» (focar) e confirme que o sensor não ficou torto.</li>
+</ul>
+<h3 id="onde-pôr">Onde pôr</h3>
+<ul>
+<li>Para usar dentro de casa. Ponha-o num sítio arejado e seco, sem o tapar, longe de água, de saídas de ar quente e de janelas onde bata o sol.</li>
+<li>Se a luz do sol ou uma lâmpada muito forte bater diretamente na cara do doente ou no sensor, o aparelho pode não reconhecer os olhos. Pode fechar as cortinas ou mudar o ângulo.</li>
+</ul>
+<h3 id="alimentador">Alimentador</h3>
+<ul>
+<li>Desligar o alimentador é desligar o aparelho. Faça-o só quando não for preciso chamar ninguém.</li>
+<li>Use apenas o alimentador que veio com o aparelho.</li>
+</ul>
+<h3 id="guardar-ou-mudar-de-sítio">Guardar ou mudar de sítio</h3>
+<ul>
+<li>Desligue primeiro o alimentador e depois os cabos USB. Enrole os cabos sem apertar e não os dobre com força.</li>
+<li>Aperte bem as articulações do suporte antes de o transportar, e não pegue nele pelo sensor nem pelos cabos.</li>
+<li>Ao voltar a montar, faça tudo desde o princípio como se explica no Capítulo 3, «Primeira montagem», e no fim faça sempre uma chamada de teste.</li>
+</ul>
+<h3 id="outros">Outros</h3>
+<ul>
+<li>As atualizações do software não exigem que faça nada.</li>
+<li>Guarde o autocolante com o nome e a palavra-passe do Wi-Fi que está colado na unidade principal; vai ser preciso para configurar o Wi-Fi.</li>
+<li>Quando deixar de o usar, devolva-o à entidade que forneceu o aparelho. Não o deite fora como lixo comum; dentro do aparelho estão guardadas imagens do doente.</li>
+</ul>
+<h3 id="que-imagens-o-aparelho-guarda">Que imagens o aparelho guarda</h3>
+<p>Para se poder verificar mais tarde «porque tocou» ou «porque não tocou», o aparelho guarda imagens captadas pela câmara.</p>
+<blockquote class="caution">
+<p><strong class="tag">Atenção</strong> Nas imagens aparecem a cara e os olhos do doente. Por favor, dê conhecimento disto ao doente e à família.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>O que guarda</th>
+<th>Quanto guarda</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Um pequeno vídeo de cada vez que a campainha toca, dos 10 segundos antes aos 5 segundos depois</td>
+<td data-label="Quanto guarda">Os 50 mais recentes; os antigos são apagados automaticamente</td>
+</tr>
+<tr>
+<td>Uma fotografia a cada 5 segundos</td>
+<td data-label="Quanto guarda">Cerca das últimas 8 horas; as antigas são apagadas automaticamente</td>
+</tr>
+</tbody></table>
+<ul>
+<li>Ficam guardadas só neste aparelho e não são enviadas para a internet.</li>
+<li>Quando for preciso investigar um problema, o técnico de manutenção pode pedir-lhe autorização para retirar as imagens e vê-las.</li>
+<li>Não quer que guarde: na consola do telemóvel, carregue primeiro em «Call settings» (definições de chamada), depois em «Night false-ring guard» (proteção contra toques por engano de noite), depois em «More settings» (mais definições), e desligue «Save video around each ring» (guardar vídeo à volta de cada toque). Depois de desligar, deixam de ser guardados tanto os vídeos como as fotografias. No ecrã tátil não existe este interruptor; se não usar o telemóvel, fale com o técnico de manutenção.</li>
+</ul>
+<h2 id="quando-há-um-problema"><span class="num">10</span><span>Quando há um problema</span></h2>
+<h3 id="aparece-um-aviso-vermelho-no-ecrã">Aparece um aviso vermelho no ecrã</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/alarm.png" alt="O ecrã de aviso"><figcaption>O ecrã de aviso</figcaption></figure>
+<blockquote class="warn">
+<p><strong class="tag">Aviso</strong> Quando se ouve o som de alarme e no ecrã principal aparece «The call bell is NOT working right now» (a campainha de chamada NÃO está a funcionar neste momento), o doente não consegue chamar ninguém.</p>
+</blockquote>
+<ol>
+<li>Primeiro cuide do doente de outra maneira.</li>
+<li>Verifique se algum dos dois cabos USB do sensor está solto; veja os dois. O ecrã pode dizer «black USB cable» (cabo USB preto) ou «white USB cable» (cabo USB branco); neste aparelho os dois cabos são pretos. Ao voltar a encaixar, o aparelho recupera sozinho.</li>
+<li>Voltou a encaixar e continua na mesma: contacte o técnico de manutenção (os contactos estão no Capítulo 12, «Manutenção e contacto»).</li>
+</ol>
+<p>Se o som de alarme incomodar muito, pode carregar na zona vermelha para o parar durante 10 minutos. O som para, mas o problema continua e o doente continua sem conseguir chamar ninguém.</p>
+<h3 id="quando-há-um-problema-veja-primeiro-aqui">Quando há um problema, veja primeiro aqui</h3>
+<table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>O que fazer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>No ecrã principal aparece um aviso vermelho e há som de alarme</td>
+<td data-label="O que fazer">Veja «Aparece um aviso vermelho no ecrã», acima. Nesta altura o doente não consegue chamar ninguém</td>
+</tr>
+<tr>
+<td>Acabou de faltar a luz</td>
+<td data-label="O que fazer">Quando a luz volta, o aparelho arranca sozinho. Espere 1 minuto, confirme que diz «Monitoring» (a monitorizar) e peça ao doente para fazer uma chamada de teste</td>
+</tr>
+<tr>
+<td>O ecrã não mostra nada</td>
+<td data-label="O que fazer">Pode só ter ficado preto; primeiro carregue uma vez. Se continuar sem nada, espere 1 minuto; se ainda assim nada, desligue o alimentador e volte a ligá-lo</td>
+</tr>
+<tr>
+<td>O ecrã diz «Connecting...» (a ligar...)</td>
+<td data-label="O que fazer">Espere 1 minuto. Se continuar assim, desligue o alimentador e volte a ligá-lo</td>
+</tr>
+<tr>
+<td>«Camera» (câmara) ou «Control box» (caixa de controlo) tem luz vermelha</td>
+<td data-label="O que fazer">Volte a encaixar bem os dois cabos USB do sensor, ou mude para outra entrada USB. Com luz vermelha, o doente não consegue chamar ninguém</td>
+</tr>
+<tr>
+<td>Carrega e não acontece nada</td>
+<td data-label="O que fazer">Carregue com força, com a unha. Se o ecrã estava preto, o primeiro toque só o acende e é preciso carregar outra vez. «STOP MONITORING» (parar a monitorização) tem de ficar carregado durante pelo menos 1 segundo antes de largar</td>
+</tr>
+<tr>
+<td>A campainha tocou (o ecrã mudou de cor) mas não há som</td>
+<td data-label="O que fazer">Verifique se o altifalante está ligado, o volume e se o cabo está bem encaixado (no altifalante Bluetooth, veja se tem bateria e se está ligado ao aparelho), e se o toque escolhido não é «Silent» (silêncio). Como fazer: Capítulo 6, «Configurar o altifalante»</td>
+</tr>
+<tr>
+<td>O doente olha para as pequenas luzes e muitas vezes a campainha não toca</td>
+<td data-label="O que fazer">Veja primeiro as luzes indicadoras: se olha e nenhuma pisca, o aparelho não reconheceu; se as três piscam muitas vezes juntas e depressa, olhou para a luz errada ou demorou demasiado. Veja depois se há alguma coisa a tapar entre o sensor e a cara, e carregue em «Focus» (focar) para confirmar que os olhos continuam dentro da moldura tracejada. De noite é preciso olhar cerca de 2 segundos para cada luz. Se continuar na mesma, veja o Capítulo 5, «Escolher a maneira de chamar», e o Capítulo 7, «Outras definições»</td>
+</tr>
+<tr>
+<td>A campainha toca sem o doente ter chamado</td>
+<td data-label="O que fazer">Veja o Capítulo 5, «Escolher a maneira de chamar», e o Capítulo 7, «Outras definições»</td>
+</tr>
+<tr>
+<td>A meio, o doente já não quer chamar</td>
+<td data-label="O que fazer">Deixa de olhar para as pequenas luzes durante mais de 5 segundos, ou olha para outra luz; veja o Capítulo 4, «Utilização diária»</td>
+</tr>
+<tr>
+<td>Não se consegue desligar a campainha</td>
+<td data-label="O que fazer">Se configurou o telemóvel, desligue-a pelo telemóvel; se mesmo assim não der, desligue o alimentador e volte a ligá-lo</td>
+</tr>
+<tr>
+<td>A imagem do ecrã de focagem nunca se aproxima do olho</td>
+<td data-label="O que fazer">Confirme que o ecrã principal diz «Monitoring». Confirme que não há nada a tapar entre o sensor e a cara. Depois ajuste o suporte para que o olho fique dentro da moldura tracejada, a uma distância de 40 a 60 centímetros</td>
+</tr>
+<tr>
+<td>Com óculos, o aparelho não reconhece</td>
+<td data-label="O que fazer">As lentes fazem reflexo. Experimente mudar ligeiramente o ângulo do sensor</td>
+</tr>
+<tr>
+<td>A hora no ecrã principal está a amarelo e tem «?» a seguir</td>
+<td data-label="O que fazer">A unidade principal não está ligada à rede e a hora ainda não está certa. Pode chamar-se na mesma, mas o aparelho trata o dia todo como se fosse dia e de noite é mais fácil tocar por engano. Veja o Capítulo 8, «Ligar à rede e ao telemóvel»</td>
+</tr>
+<tr>
+<td>O telemóvel não se consegue ligar</td>
+<td data-label="O que fazer">Confirme que o telemóvel e a unidade principal estão no mesmo Wi-Fi. A campainha toca na mesma</td>
+</tr>
+</tbody></table>
+<p>Sempre que desligar e voltar a ligar o alimentador: espere 1 minuto, confirme que diz «Monitoring» e peça ao doente para fazer uma chamada a sério.</p>
+<p>Quando não conseguir resolver, cuide primeiro do doente de outra maneira e depois contacte o técnico de manutenção (os contactos estão no Capítulo 12, «Manutenção e contacto»).</p>
+<h3 id="antes-de-contactar-o-técnico-de-manutenção">Antes de contactar o técnico de manutenção</h3>
+<p>Prepare primeiro o seguinte:</p>
+<ol>
+<li>Ao contactar, o melhor é estar junto do aparelho.</li>
+<li>A versão que começa por <code>v</code>, do lado esquerdo do ecrã principal, por baixo do desenho das três luzes; e também o número do aparelho, escrito no autocolante da unidade principal.</li>
+<li>O que diz o ecrã neste momento e qual é a luz que está vermelha. Se puder tirar uma fotografia, melhor ainda.</li>
+<li>Quando começou, e em que se mexeu antes (mudança de sítio, falta de luz, alteração de definições).</li>
+</ol>
+<h2 id="especificações"><span class="num">11</span><span>Especificações</span></h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Distância do sensor aos olhos</td>
+<td data-label="Descrição">40 a 60 centímetros. Nunca menos de 40 centímetros</td>
+</tr>
+<tr>
+<td>Pequenas luzes do sensor</td>
+<td data-label="Descrição">LED de infravermelho próximo (850 nm), de que os olhos só veem um ponto vermelho fraco; há também luzes indicadoras, que se veem bem e piscam duas vezes quando um passo é reconhecido</td>
+</tr>
+<tr>
+<td>Cabos do sensor</td>
+<td data-label="Descrição">Dois cabos USB, cada um com cerca de 3 metros</td>
+</tr>
+<tr>
+<td>Ecrã da unidade principal</td>
+<td data-label="Descrição">Ecrã tátil de 3.5 polegadas</td>
+</tr>
+<tr>
+<td>Alimentação</td>
+<td data-label="Descrição">Alimentador USB-C fornecido com o aparelho, ligado a uma tomada doméstica. Não tem bateria</td>
+</tr>
+<tr>
+<td>Som</td>
+<td data-label="Descrição">Altifalante com fio (entrada redonda de 3.5 mm) ou altifalante Bluetooth, um deles ou os dois (arranje o seu próprio altifalante)</td>
+</tr>
+<tr>
+<td>Rede</td>
+<td data-label="Descrição">Wi-Fi. Não é obrigatória; depois de ligada, a hora acerta-se automaticamente e pode ligar o telemóvel e acompanhar por ele</td>
+</tr>
+<tr>
+<td>Imagens guardadas no aparelho</td>
+<td data-label="Descrição">Os 50 vídeos mais recentes dos toques da campainha; uma fotografia a cada 5 segundos, cerca das últimas 8 horas</td>
+</tr>
+<tr>
+<td>Local de utilização</td>
+<td data-label="Descrição">Dentro de casa</td>
+</tr>
+</tbody></table>
+<h2 id="manutenção-e-contacto"><span class="num">12</span><span>Manutenção e contacto</span></h2>
+<p><strong>Quando o aparelho tiver um problema e não o conseguir resolver, cuide primeiro do doente de outra maneira e depois contacte as pessoas abaixo.</strong></p>
+<table class="kv">
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Técnico de manutenção</td>
+<td>Prof. Associado Chen-Yu Chiang (Department of Communication Engineering, National Taipei University)</td>
+</tr>
+<tr>
+<td>Correio eletrónico</td>
+<td><a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a></td>
+</tr>
+<tr>
+<td>Número do aparelho</td>
+<td>(preencha, ou veja o autocolante da unidade principal)</td>
+</tr>
+<tr>
+<td>Data de entrega</td>
+<td>(preencha)</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Assunto</th>
+<th>A quem se dirigir</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Avaria do aparelho, não sabe usar, quer ajustar</td>
+<td data-label="A quem se dirigir">O técnico de manutenção indicado acima</td>
+</tr>
+<tr>
+<td>Pedir para experimentar, empréstimo e devolução</td>
+<td data-label="A quem se dirigir">Taiwan Motor Neuron Disease Association (Associação MND de Taiwan)</td>
+</tr>
+<tr>
+<td>Comunicar problemas do software, questões técnicas e colaboração</td>
+<td data-label="A quem se dirigir">O técnico de manutenção indicado acima (SMSPL Lab, Department of Communication Engineering, National Taipei University)</td>
+</tr>
+</tbody></table>
+<p>Ao escrever para comunicar um problema, indique o número do aparelho, a versão que aparece no ecrã principal, e quando e como aconteceu; se puder juntar uma fotografia do ecrã, melhor ainda.</p>
+<p>Este aparelho foi desenvolvido pelo «Projeto de investigação e desenvolvimento da campainha de chamada controlada pelo olhar da Associação MND de Taiwan» (SMSPL Lab, Department of Communication Engineering, National Taipei University × Taiwan Motor Neuron Disease Association, 2026).</p>
+<p>Este manual: edição de 2026-12-17, para o software 1.1.1.</p>
+</div>
+
+<script>
+window.__labels = {"toc": "Índice", "chapter": "Capítulo {n}", "count": "Capítulo {i} de {n}", "prev": "← Capítulo anterior", "next": "Capítulo seguinte →", "subs": "Neste capítulo", "menu": "Lista de capítulos", "warn": "Aviso", "caution": "Atenção", "note": "Nota", "edition": "Edição de {date} · para o software {version}", "page": "Página {p} de {n}", "images_note": "As imagens mostram o ecrã em chinês tradicional; no aparelho, o ecrã tátil estará em inglês ou na língua que escolher.", "sep": " ", "quote": ""};
+// 手機網頁版的導覽（make_pdf.py --web 會把這一段放進輸出的 HTML）。
+// 內容已經是排好的 HTML；這裡只做：一章一頁、上面的導覽列、章節清單、上一章／下一章。
+(function () {
+  // 介面上的字：中文是預設；其他語言由 make_pdf.py --lang 從 labels.json 帶進來（window.__labels）
+  const L = Object.assign({ toc: '目錄', chapter: '第 {n} 章', count: '第 {i} 章，共 {n} 章', prev: '← 上一章', next: '下一章 →',
+                            subs: '這一章有', sep: '　', quote: '(?:「[^」]+」)?' }, window.__labels || {});
+  const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const CH = reEsc(L.chapter).replace('\\{n\\}', '(\\d+)');          // 「第 N 章」在這個語言的寫法
+  const out = document.getElementById('out');
+  const bar = document.getElementById('bar');
+  const where = bar.querySelector('.where'), count = bar.querySelector('.count'), prog = document.querySelector('#prog i');
+  const docTitle = (out.querySelector('h1') || {}).textContent || document.title;
+  if (document.body.classList.contains('quick')) {          // 快速開始：只有一頁
+    where.textContent = docTitle; count.textContent = ''; bar.querySelector('button').style.display = 'none';
+    addEventListener('scroll', () => { const h = document.documentElement; prog.style.width = (100 * h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) + '%'; });
+    return;
+  }
+  // 依 h2 切成一章一個 section；第一個是封面與目錄
+  const secs = []; let cur = document.createElement('section'); secs.push(cur);
+  [...out.childNodes].forEach((n) => {
+    if (n.nodeType === 1 && n.tagName === 'H2') { cur = document.createElement('section'); secs.push(cur); }
+    cur.appendChild(n);
+  });
+  const titles = [L.toc];
+  secs.forEach((s, i) => { s.id = i ? 'ch' + i : 'home'; out.appendChild(s); if (i) titles.push(s.querySelector('h2 span:last-child').textContent); });
+  const total = secs.length - 1;
+
+  // 目錄與內文裡的「第 N 章」都變成可以點的連結
+  out.querySelectorAll('.toc li').forEach((li, i) => { const a = li.querySelector('a'); if (a) a.setAttribute('href', '#ch' + (i + 1)); });
+  const walker = document.createTreeWalker(out, NodeFilter.SHOW_TEXT);
+  const hits = []; while (walker.nextNode()) { const t = walker.currentNode; if (new RegExp(CH).test(t.nodeValue) && !t.parentNode.closest('a, h2, .toc')) hits.push(t); }
+  hits.forEach((t) => {
+    const frag = document.createDocumentFragment();
+    t.nodeValue.split(new RegExp('(' + CH.replace('(\\d+)', '\\d+') + L.quote + ')')).forEach((part) => {
+      const m = part.match(new RegExp('^' + CH));
+      if (m && +m[1] >= 1 && +m[1] <= total) { const a = document.createElement('a'); a.href = '#ch' + m[1]; a.textContent = part; frag.appendChild(a); }
+      else frag.appendChild(document.createTextNode(part));
+    });
+    t.replaceWith(frag);
+  });
+
+  // 每一章：開頭列出這一章有哪些小節，結尾放上一章／下一章
+  secs.forEach((s, i) => {
+    if (!i) return;
+    const h3 = [...s.querySelectorAll('h3')];
+    if (h3.length > 1) {
+      const box = document.createElement('div'); box.className = 'subs'; box.innerHTML = '<b></b>'; box.firstChild.textContent = L.subs;
+      h3.forEach((h, k) => { h.id = 'ch' + i + '-' + (k + 1); const a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.textContent; box.appendChild(a); });
+      s.querySelector('h2').after(box);
+    }
+    const p = document.createElement('div'); p.className = 'pager';
+    const link = (j, cls, label) => '<a class="' + cls + (j < 0 || j > total ? ' off' : '') + '" href="#' + (j > 0 ? 'ch' + j : 'home') + '"><small>' + label + '</small>' + (j >= 0 && j <= total ? (j ? j + L.sep : '') + titles[j] : '') + '</a>';
+    p.innerHTML = link(i - 1, 'prev', L.prev) + link(i + 1, 'next', L.next);
+    s.appendChild(p);
+  });
+
+  // 章節清單
+  const menu = document.getElementById('menu'), sheet = menu.querySelector('.sheet');
+  sheet.innerHTML = '<div class="mt"></div>'; sheet.firstChild.textContent = docTitle;
+  titles.forEach((t, i) => { const a = document.createElement('a'); a.href = '#' + (i ? 'ch' + i : 'home'); if (!i) a.className = 'home';
+    a.innerHTML = '<span class="n">' + (i || '≡') + '</span><span></span>'; a.lastChild.textContent = t; sheet.appendChild(a); });
+  bar.querySelector('button').addEventListener('click', () => menu.classList.toggle('open'));
+  menu.addEventListener('click', (e) => { if (e.target === menu || e.target.closest('a')) menu.classList.remove('open'); });
+
+  function show() {
+    const id = decodeURIComponent(location.hash.slice(1)) || 'home';
+    const m = id.match(/^ch(\d+)(-\d+)?$/);
+    const i = m ? Math.min(+m[1], total) : 0;
+    secs.forEach((s, k) => s.classList.toggle('on', k === i));
+    sheet.querySelectorAll('a').forEach((a, k) => a.classList.toggle('on', k === i));
+    where.textContent = i ? i + L.sep + titles[i] : docTitle;
+    count.textContent = i ? L.count.replace('{i}', i).replace('{n}', total) : '';
+    prog.style.width = (100 * i / total) + '%';
+    const target = m && m[2] ? document.getElementById(id) : null;
+    const go = () => { if (target) target.scrollIntoView(); else scrollTo(0, 0); };
+    go(); setTimeout(go, 60);          // 瀏覽器自己捲到錨點之後再捲一次，章名才不會被導覽列蓋住
+  }
+  addEventListener('hashchange', show); show();
+})();
+</script><style>
+/* 網站的外殼：和首頁同一份清單、同樣的字型與底色 */
+body.web { background: #fff; font-family: system-ui, "Segoe UI", "Noto Sans", "Leelawadee UI", "Noto Sans Thai", "Noto Sans Lao", "Khmer UI", "Noto Sans Khmer", "Myanmar Text", "Noto Sans Myanmar", sans-serif; }
+#bar .in { max-width: none; }
+#bar .where a { color: #fff; text-decoration: none; }
+@media (max-width: 520px) { #bar .count { display: none; } }
+#menu .sheet { display: flex; flex-direction: column; width: min(86vw, 360px); }
+#menu .sheet > * { flex: none; order: 2; }
+#menu .sheet > .mt, #menu .sheet > .s1 { order: 1; }
+#menu .sheet > .s3 { order: 3; }
+#menu .grp { font-size: .8rem; color: var(--mute); padding: 14px 8px 4px; letter-spacing: .05em; }
+#menu a { padding: 11px 8px; font-size: 1.03rem; line-height: 1.4; }
+#menu a.sub { padding: 8px 8px 8px 48px; font-size: .97rem; color: var(--accent); }
+#menu a.sub::before { content: "\21B3"; color: var(--mute); margin-right: -4px; }
+#menu a.sub.cur { background: var(--accent-soft); font-weight: 700; }
+#menu .sheet > a:not(.site) { padding: 7px 8px 7px 62px; font-size: .95rem; gap: 10px; }      /* 說明書的章節 */
+#menu .sheet > a:not(.site) .n { width: 24px; height: 24px; font-size: .8rem; background: none; color: var(--mute); border: 1px solid var(--line); }
+@media (min-width: 1000px) {
+  html { font-size: 18px; }
+  #bar button { display: none !important; }
+  #bar .in { padding-left: 20px; }
+  #menu { display: block; inset: 57px auto 0 0; width: 300px; background: none; z-index: 5; border-right: 1px solid #d5dbe2; }
+  #menu .sheet { width: 100%; }
+  #out { max-width: 760px; margin-left: calc(300px + max(24px, (100vw - 300px - 760px) / 2)); margin-right: 24px; }
+}
+@media print { #menu { display: none !important; } #out { margin: 0 auto; } }
+</style>
+<script>
+(function () {
+  var PAGES = [["home", "P\u00e1gina inicial"], ["manual", "Como se usa (manual)"], ["who", "Como obter"], ["download", "Software para Windows"], ["what", "O que \u00e9 isto"], ["how", "Como funciona e seguran\u00e7a"], ["team", "Projeto e equipa"], ["status", "Situa\u00e7\u00e3o atual e avisos"], ["support", "Patroc\u00ednio e colabora\u00e7\u00e3o"], ["contact", "Contacto"]], GROUPS = {"manual": "Utiliza\u00e7\u00e3o", "what": "Conhecer o CRCL-Bell", "support": "Apoio e contacto"}, HERE = "user-guide", T = {"site": "CRCL-Bell, campainha de chamada controlada pelo olhar", "quick": "In\u00edcio r\u00e1pido", "guide": "Guia simples de utiliza\u00e7\u00e3o", "home": "../../../?lang=pt#", "font": "system-ui, \"Segoe UI\", \"Noto Sans\", \"Leelawadee UI\", \"Noto Sans Thai\", \"Noto Sans Lao\", \"Khmer UI\", \"Noto Sans Khmer\", \"Myanmar Text\", \"Noto Sans Myanmar\", sans-serif"};
+  var menu = document.getElementById('menu'), sheet = menu.querySelector('.sheet'), btn = document.querySelector('#bar button');
+  var quick = document.body.classList.contains('quick');
+  function add(tag, cls, html, href) {
+    var e = document.createElement(tag); e.className = cls; e.innerHTML = html; if (href) e.href = href; sheet.appendChild(e); return e;
+  }
+  var mt = sheet.querySelector('.mt') || add('div', 'mt', '');
+  mt.textContent = T.site;
+  var slot = 's1';
+  PAGES.forEach(function (p, i) {
+    if (GROUPS[p[0]]) add('div', 'grp ' + slot, GROUPS[p[0]]);
+    add('a', 'site ' + slot + (i ? '' : ' home'), '<span class="n">' + (i || '\u2261') + '</span><span>' + p[1] + '</span>', T.home + p[0]);
+    if (p[0] === 'manual') {
+      add('a', 'site sub ' + slot + (HERE === 'quick-start' ? ' cur' : ''), T.quick, 'quick-start.html');
+      add('a', 'site sub ' + slot + (HERE === 'user-guide' ? ' cur' : ''), T.guide, 'user-guide.html');
+      slot = 's3';          /* 說明書自己的章節（order 2）排在這裡 */
+    }
+  });
+  if (quick) {              /* 快速開始原本沒有清單：把按鈕接上 */
+    btn.style.display = '';
+    btn.addEventListener('click', function () { menu.classList.toggle('open'); });
+    menu.addEventListener('click', function (e) { if (e.target === menu || e.target.closest('a')) menu.classList.remove('open'); });
+  }
+})();
+</script>
+<div style="position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff7d6;border-top:1px solid #d9b100;padding:8px 14px;font-size:.9rem;line-height:1.4;text-align:center">Este é o manual arquivado para o software 1.1.1. <a href="../../pt/user-guide.html">Ver a versão mais recente</a></div><div style="height:60px"></div></body></html>

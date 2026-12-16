@@ -20,7 +20,7 @@
   "footer": "國立臺北大學通訊工程學系 SMSPL 實驗室 × 社團法人中華民國運動神經元疾病病友協會 · 漸凍人協會贊助 · 安裝檔與發布說明在 <a href=\"https://github.com/cychiang-ntpu/calling_bell-releases/releases\">GitHub</a>",
   "rev": "網站最後更新：{date} · 軟體最新版本 {version}",
   "rev_log": "網站更新紀錄",
-  "manual_note": "說明書目前只有繁體中文版；裡面的圖片和按鈕名稱也是中文。",
+  "manual_note": "說明書已經翻成這個語言；裡面的圖片仍然是繁體中文的畫面。",
   "translation_note": "這一頁的翻譯由開發團隊完成，還沒有經過母語者審閱；發現錯誤請來信告訴我們。內容有出入時，以繁體中文版為準。",
   "pages": {
     "home": {
@@ -62,5 +62,10 @@
       "title": "聯絡",
       "blurb": "想試用、想了解、想合作，都歡迎來信"
     }
-  }
+  },
+  "manual_versions": "其他版本的說明書",
+  "manual_versions_hint": "說明書會跟著軟體更新。機器還沒有更新的話，請看和機器上的版本號相同的那一份；版本號在主畫面上，v 開頭。",
+  "manual_current": "目前這一版",
+  "manual_archived": "這是適用軟體 {version} 的說明書（存檔）。",
+  "manual_latest": "看最新版"
 }

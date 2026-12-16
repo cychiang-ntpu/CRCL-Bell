@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>眼控叫人鈴 簡易使用手冊</title>
 <style>
-body { font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif; }
+body { font-family: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", sans-serif; }
 table { border-collapse: collapse; width: 100%; } img { max-width: 100%; } code { font-family: Consolas, monospace; }
 /* 使用說明書的版面（make_pdf.py --manual／--quick 才會載入）。
  * 依據：對照十二份居家產品的快速開始與手冊後整理的做法 ——
@@ -1412,6 +1412,11 @@ body.quick .help .line { min-height: 28px; }
 // 手機網頁版的導覽（make_pdf.py --web 會把這一段放進輸出的 HTML）。
 // 內容已經是排好的 HTML；這裡只做：一章一頁、上面的導覽列、章節清單、上一章／下一章。
 (function () {
+  // 介面上的字：中文是預設；其他語言由 make_pdf.py --lang 從 labels.json 帶進來（window.__labels）
+  const L = Object.assign({ toc: '目錄', chapter: '第 {n} 章', count: '第 {i} 章，共 {n} 章', prev: '← 上一章', next: '下一章 →',
+                            subs: '這一章有', sep: '　', quote: '(?:「[^」]+」)?' }, window.__labels || {});
+  const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const CH = reEsc(L.chapter).replace('\\{n\\}', '(\\d+)');          // 「第 N 章」在這個語言的寫法
   const out = document.getElementById('out');
   const bar = document.getElementById('bar');
   const where = bar.querySelector('.where'), count = bar.querySelector('.count'), prog = document.querySelector('#prog i');
@@ -1427,18 +1432,18 @@ body.quick .help .line { min-height: 28px; }
     if (n.nodeType === 1 && n.tagName === 'H2') { cur = document.createElement('section'); secs.push(cur); }
     cur.appendChild(n);
   });
-  const titles = ['目錄'];
+  const titles = [L.toc];
   secs.forEach((s, i) => { s.id = i ? 'ch' + i : 'home'; out.appendChild(s); if (i) titles.push(s.querySelector('h2 span:last-child').textContent); });
   const total = secs.length - 1;
 
   // 目錄與內文裡的「第 N 章」都變成可以點的連結
   out.querySelectorAll('.toc li').forEach((li, i) => { const a = li.querySelector('a'); if (a) a.setAttribute('href', '#ch' + (i + 1)); });
   const walker = document.createTreeWalker(out, NodeFilter.SHOW_TEXT);
-  const hits = []; while (walker.nextNode()) { const t = walker.currentNode; if (/第 \d+ 章/.test(t.nodeValue) && !t.parentNode.closest('a, h2, .toc')) hits.push(t); }
+  const hits = []; while (walker.nextNode()) { const t = walker.currentNode; if (new RegExp(CH).test(t.nodeValue) && !t.parentNode.closest('a, h2, .toc')) hits.push(t); }
   hits.forEach((t) => {
     const frag = document.createDocumentFragment();
-    t.nodeValue.split(/(第 \d+ 章(?:「[^」]+」)?)/).forEach((part) => {
-      const m = part.match(/^第 (\d+) 章/);
+    t.nodeValue.split(new RegExp('(' + CH.replace('(\\d+)', '\\d+') + L.quote + ')')).forEach((part) => {
+      const m = part.match(new RegExp('^' + CH));
       if (m && +m[1] >= 1 && +m[1] <= total) { const a = document.createElement('a'); a.href = '#ch' + m[1]; a.textContent = part; frag.appendChild(a); }
       else frag.appendChild(document.createTextNode(part));
     });
@@ -1450,13 +1455,13 @@ body.quick .help .line { min-height: 28px; }
     if (!i) return;
     const h3 = [...s.querySelectorAll('h3')];
     if (h3.length > 1) {
-      const box = document.createElement('div'); box.className = 'subs'; box.innerHTML = '<b>這一章有</b>';
+      const box = document.createElement('div'); box.className = 'subs'; box.innerHTML = '<b></b>'; box.firstChild.textContent = L.subs;
       h3.forEach((h, k) => { h.id = 'ch' + i + '-' + (k + 1); const a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.textContent; box.appendChild(a); });
       s.querySelector('h2').after(box);
     }
     const p = document.createElement('div'); p.className = 'pager';
-    const link = (j, cls, label) => '<a class="' + cls + (j < 0 || j > total ? ' off' : '') + '" href="#' + (j > 0 ? 'ch' + j : 'home') + '"><small>' + label + '</small>' + (j >= 0 && j <= total ? (j ? j + '　' : '') + titles[j] : '') + '</a>';
-    p.innerHTML = link(i - 1, 'prev', '← 上一章') + link(i + 1, 'next', '下一章 →');
+    const link = (j, cls, label) => '<a class="' + cls + (j < 0 || j > total ? ' off' : '') + '" href="#' + (j > 0 ? 'ch' + j : 'home') + '"><small>' + label + '</small>' + (j >= 0 && j <= total ? (j ? j + L.sep : '') + titles[j] : '') + '</a>';
+    p.innerHTML = link(i - 1, 'prev', L.prev) + link(i + 1, 'next', L.next);
     s.appendChild(p);
   });
 
@@ -1474,8 +1479,8 @@ body.quick .help .line { min-height: 28px; }
     const i = m ? Math.min(+m[1], total) : 0;
     secs.forEach((s, k) => s.classList.toggle('on', k === i));
     sheet.querySelectorAll('a').forEach((a, k) => a.classList.toggle('on', k === i));
-    where.textContent = i ? i + '　' + titles[i] : docTitle;
-    count.textContent = i ? '第 ' + i + ' 章，共 ' + total + ' 章' : '';
+    where.textContent = i ? i + L.sep + titles[i] : docTitle;
+    count.textContent = i ? L.count.replace('{i}', i).replace('{n}', total) : '';
     prog.style.width = (100 * i / total) + '%';
     const target = m && m[2] ? document.getElementById(id) : null;
     const go = () => { if (target) target.scrollIntoView(); else scrollTo(0, 0); };
@@ -1512,21 +1517,21 @@ body.web { background: #fff; font-family: system-ui, "Noto Sans TC", "Microsoft 
 </style>
 <script>
 (function () {
-  var PAGES = [["home", "\u9996\u9801"], ["manual", "\u600e\u9ebc\u7528\uff08\u8aaa\u660e\u66f8\uff09"], ["who", "\u600e\u9ebc\u53d6\u5f97"], ["download", "Windows \u7248\u8edf\u9ad4"], ["what", "\u9019\u662f\u4ec0\u9ebc"], ["how", "\u904b\u4f5c\u539f\u7406\u8207\u5b89\u5168"], ["team", "\u8a08\u756b\u8207\u5718\u968a"], ["status", "\u73fe\u6cc1\u8207\u8072\u660e"], ["support", "\u8d0a\u52a9\u8207\u5408\u4f5c"], ["contact", "\u806f\u7d61"]], GROUPS = {"manual": "\u4f7f\u7528", "what": "\u8a8d\u8b58 CRCL-Bell", "support": "\u652f\u6301\u8207\u806f\u7d61"}, HERE = "user-guide";
+  var PAGES = [["home", "\u9996\u9801"], ["manual", "\u600e\u9ebc\u7528\uff08\u8aaa\u660e\u66f8\uff09"], ["who", "\u600e\u9ebc\u53d6\u5f97"], ["download", "Windows \u7248\u8edf\u9ad4"], ["what", "\u9019\u662f\u4ec0\u9ebc"], ["how", "\u904b\u4f5c\u539f\u7406\u8207\u5b89\u5168"], ["team", "\u8a08\u756b\u8207\u5718\u968a"], ["status", "\u73fe\u6cc1\u8207\u8072\u660e"], ["support", "\u8d0a\u52a9\u8207\u5408\u4f5c"], ["contact", "\u806f\u7d61"]], GROUPS = {"manual": "\u4f7f\u7528", "what": "\u8a8d\u8b58 CRCL-Bell", "support": "\u652f\u6301\u8207\u806f\u7d61"}, HERE = "user-guide", T = {"site": "CRCL-Bell \u773c\u63a7\u53eb\u4eba\u9234", "quick": "\u5feb\u901f\u958b\u59cb", "guide": "\u7c21\u6613\u4f7f\u7528\u624b\u518a", "home": "../#"};
   var menu = document.getElementById('menu'), sheet = menu.querySelector('.sheet'), btn = document.querySelector('#bar button');
   var quick = document.body.classList.contains('quick');
   function add(tag, cls, html, href) {
     var e = document.createElement(tag); e.className = cls; e.innerHTML = html; if (href) e.href = href; sheet.appendChild(e); return e;
   }
   var mt = sheet.querySelector('.mt') || add('div', 'mt', '');
-  mt.textContent = 'CRCL-Bell \u773c\u63a7\u53eb\u4eba\u9234';
+  mt.textContent = T.site;
   var slot = 's1';
   PAGES.forEach(function (p, i) {
     if (GROUPS[p[0]]) add('div', 'grp ' + slot, GROUPS[p[0]]);
-    add('a', 'site ' + slot + (i ? '' : ' home'), '<span class="n">' + (i || '\u2261') + '</span><span>' + p[1] + '</span>', '../#' + p[0]);
+    add('a', 'site ' + slot + (i ? '' : ' home'), '<span class="n">' + (i || '\u2261') + '</span><span>' + p[1] + '</span>', T.home + p[0]);
     if (p[0] === 'manual') {
-      add('a', 'site sub ' + slot + (HERE === 'quick-start' ? ' cur' : ''), '\u5feb\u901f\u958b\u59cb', 'quick-start.html');
-      add('a', 'site sub ' + slot + (HERE === 'user-guide' ? ' cur' : ''), '\u7c21\u6613\u4f7f\u7528\u624b\u518a', 'user-guide.html');
+      add('a', 'site sub ' + slot + (HERE === 'quick-start' ? ' cur' : ''), T.quick, 'quick-start.html');
+      add('a', 'site sub ' + slot + (HERE === 'user-guide' ? ' cur' : ''), T.guide, 'user-guide.html');
       slot = 's3';          /* 說明書自己的章節（order 2）排在這裡 */
     }
   });

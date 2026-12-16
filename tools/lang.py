@@ -191,7 +191,7 @@ def cmd_build(codes):
         ui = json.loads(read(os.path.join(d, "ui.json")))
         pages = {pid: read(os.path.join(d, pid + ".html")).strip() for pid in order}
         js = u"/* 由 tools/lang.py build 從 i18n/%s/ 產生，不要直接改這個檔 */\n(window.CRCL_LANGS = window.CRCL_LANGS || {})[%s] = %s;\n" % (
-            c, json.dumps(c), json.dumps({"ui": ui, "pages": pages}, ensure_ascii=False, indent=0).replace("</", "<\\/"))
+            c, json.dumps(c), json.dumps({"ui": ui, "pages": pages, "manuals": os.path.exists(os.path.join(ROOT, "manual", c, "user-guide.html"))}, ensure_ascii=False, indent=0).replace("</", "<\\/"))
         write(os.path.join(ROOT, "lang", c + ".js"), js)
         print("build: lang/%s.js %d KB" % (c, len(js.encode("utf-8")) // 1024))
 

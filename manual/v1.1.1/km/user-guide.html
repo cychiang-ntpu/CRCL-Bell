@@ -1,0 +1,1546 @@
+<!doctype html><html lang="km"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>កណ្ដឹងហៅបញ្ជាដោយភ្នែក សៀវភៅណែនាំប្រើប្រាស់ងាយៗ</title>
+<style>
+body { font-family: system-ui, "Segoe UI", "Noto Sans", "Leelawadee UI", "Noto Sans Thai", "Noto Sans Lao", "Khmer UI", "Noto Sans Khmer", "Myanmar Text", "Noto Sans Myanmar", sans-serif; }
+table { border-collapse: collapse; width: 100%; } img { max-width: 100%; } code { font-family: Consolas, monospace; }
+/* 使用說明書的版面（make_pdf.py --manual／--quick 才會載入）。
+ * 依據：對照十二份居家產品的快速開始與手冊後整理的做法 ——
+ * 章節編號加目錄、每章換頁、警告放進有圖示的框、圖片固定寬度並綁在步驟旁、
+ * 粗體只留給步驟標題、表格只用在排除問題與規格。 */
+:root { --accent: #0b5cab; --accent-soft: #e8f1fb; --ink: #1a1a1a; --mute: #5b6470; --line: #c9d1da;
+        --warn: #b3261e; --warn-soft: #fdecea; --caution: #8a5a00; --caution-soft: #fff4d6; }
+html { font-size: 11pt; }
+body { color: var(--ink); line-height: 1.62; }
+h1 { font-size: 24pt; text-align: left; margin: 0 0 4pt; padding-bottom: 8pt; border-bottom: 3px solid var(--accent); letter-spacing: .02em; }
+h2 { font-size: 17pt; border: 0; padding: 0; margin: 0 0 12pt; break-before: page; break-after: avoid;
+     display: flex; align-items: center; gap: 9pt; }
+h2 .num { flex: none; min-width: 27pt; height: 27pt; border-radius: 6pt; background: var(--accent); color: #fff;
+          font-size: 15pt; display: inline-flex; align-items: center; justify-content: center; padding: 0 3pt; box-sizing: border-box; }
+h3 { font-size: 12.5pt; margin: 18pt 0 7pt; padding-left: 8pt; border-left: 4px solid var(--accent); line-height: 1.35; }
+h4 { font-size: 11pt; margin: 13pt 0 4pt; color: var(--accent); }
+p { margin: 6pt 0; }
+ul, ol { padding-left: 17pt; margin: 6pt 0; }
+li { margin: 3pt 0; }
+li > p { margin: 3pt 0; }
+strong { font-weight: 700; }
+a { color: var(--accent); }
+
+/* 目錄 */
+.toc { margin: 16pt 0 0; padding: 12pt 16pt; border: 1px solid var(--line); border-radius: 8pt; }
+.toc .toc-title { font-weight: 700; font-size: 12.5pt; margin-bottom: 6pt; }
+.toc ol { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 20pt; }
+.toc li { margin: 0; padding: 3.5pt 0; break-inside: avoid; display: flex; gap: 8pt; align-items: baseline; }
+.toc li .n { flex: none; width: 17pt; height: 17pt; border-radius: 4pt; background: var(--accent); color: #fff; font-size: 9.5pt;
+             display: inline-flex; align-items: center; justify-content: center; }
+.toc li a { color: var(--ink); }
+
+/* 三種提示框：警告（可能叫不到人或受傷）、注意（可能弄壞機器或不舒服）、提示 */
+blockquote { margin: 10pt 0; padding: 8pt 12pt 8pt 40pt; border: 0; border-radius: 7pt; background: var(--accent-soft);
+             position: relative; break-inside: avoid; color: var(--ink); }
+blockquote::before { content: "i"; position: absolute; left: 11pt; top: 9pt; width: 19pt; height: 19pt; border-radius: 50%;
+                     background: var(--accent); color: #fff; font-weight: 700; font-size: 12pt; line-height: 19pt; text-align: center;
+                     font-family: Georgia, "Times New Roman", serif; }
+blockquote.warn { background: var(--warn-soft); }
+blockquote.warn::before { content: "!"; background: var(--warn); font-family: inherit; }
+blockquote.caution { background: var(--caution-soft); }
+blockquote.caution::before { content: "!"; background: var(--caution); font-family: inherit; }
+blockquote .tag { font-weight: 700; margin-right: 2pt; }
+blockquote.warn .tag { color: var(--warn); }
+blockquote.caution .tag { color: var(--caution); }
+blockquote.note .tag { color: var(--accent); }
+blockquote p { margin: 2pt 0; }
+blockquote ul { margin: 3pt 0; padding-left: 14pt; }
+blockquote.long { break-inside: auto; }
+
+/* 圖：固定寬度、有圖說；步驟裡的圖靠右，文字在左 */
+figure { margin: 9pt auto; text-align: center; break-inside: avoid; }
+figure img { display: block; margin: 0 auto; border: 1px solid var(--line); border-radius: 5pt; }
+figure.screen img { width: 66mm; }
+figure.photo img { width: 64mm; }
+figure.wide img { width: 120mm; }
+figcaption { font-size: 8.8pt; color: var(--mute); margin-top: 3pt; line-height: 1.4; }
+li.haspic > .row { display: grid; grid-template-columns: 1fr auto; column-gap: 12pt; align-items: start; }
+li.haspic .txt > :first-child { margin-top: 0; }
+li .pics figure { margin: 2pt 0 6pt; }
+li .pics figure img { width: 58mm; }
+li .pics figcaption { max-width: 58mm; }
+
+/* 步驟：大號的數字當錨點 */
+ol.steps { list-style: none; padding: 0; counter-reset: step; }
+ol.steps > li { counter-increment: step; position: relative; padding: 7pt 0 7pt 34pt; margin: 0; border-top: 1px solid var(--line);
+                break-inside: avoid; }
+ol.steps > li:first-child { border-top: 0; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 6pt; width: 24pt; height: 24pt; border-radius: 50%;
+                        background: var(--accent); color: #fff; font-weight: 700; font-size: 13pt; line-height: 24pt; text-align: center; }
+ol.steps > li.long { break-inside: auto; }
+
+/* 表格：只留橫線 */
+table { font-size: 9.6pt; line-height: 1.5; margin: 8pt 0 12pt; border-top: 2px solid var(--accent); }
+th, td { border: 0; border-bottom: 1px solid var(--line); padding: 5pt 7pt; }
+th { background: var(--accent-soft); text-align: left; color: var(--ink); }
+table.kv th { display: none; }
+table.kv td:first-child { font-weight: 700; width: 30%; background: #f6f8fa; }
+
+/* 燈號的色點 */
+.dot { display: inline-block; width: 9pt; height: 9pt; border-radius: 50%; vertical-align: -1pt; margin-right: 3pt; border: 1px solid rgba(0,0,0,.25); }
+.dot.g { background: #2faa4f; } .dot.r { background: #d93025; } .dot.y { background: #f2b600; } .dot.w { background: #fff; }
+.dot.k { background: #222; } .dot.b { background: #3b6fe0; }
+.key { display: inline-block; padding: 0 5pt; border: 1px solid #8b95a1; border-radius: 4pt; background: #f3f5f7; font-size: .93em; white-space: nowrap; }
+.pagebreak { break-before: page; height: 0; }
+.lead { font-size: 12pt; color: var(--mute); margin: 6pt 0 0; }
+.stamp { font-size: 9pt; color: var(--mute); margin-top: 14pt; }
+
+/* ---------- 快速開始：一張紙的正反兩面 ---------- */
+body.quick h1 { font-size: 22pt; margin-bottom: 2pt; }
+body.quick h2 { break-before: auto; font-size: 14pt; margin: 12pt 0 6pt; padding-left: 8pt; border-left: 5px solid var(--accent); display: block; }
+body.quick { line-height: 1.55; }
+body.quick ol.steps > li { padding: 2.5pt 0 2.5pt 40pt; }
+body.quick ol.steps > li::before { width: 30pt; height: 30pt; line-height: 30pt; font-size: 17pt; top: 7pt; }
+body.quick ol.steps > li .txt { font-size: 12pt; align-self: center; }
+body.quick li .pics figure { margin: 0; }
+body.quick li .pics figure img { width: 36mm; height: 22mm; object-fit: cover; }
+body.quick li .pics figcaption { display: none; }
+body.quick .box { display: grid; grid-template-columns: 50mm 1fr; gap: 12pt; align-items: center; margin: 6pt 0 2pt; }
+body.quick .box figure { margin: 0; }
+body.quick .box figure img { width: 50mm; }
+body.quick .box figure figcaption { display: none; }
+body.quick .box ol { margin: 0; columns: 2; column-gap: 14pt; font-size: 11pt; }
+body.quick table { font-size: 10.3pt; }
+body.quick blockquote { font-size: 11pt; }
+body.quick .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8pt; margin: 6pt 0; }
+body.quick .three > div { border: 1px solid var(--line); border-radius: 7pt; padding: 8pt 9pt; font-size: 10.5pt; line-height: 1.5; }
+body.quick .three b { display: block; color: var(--accent); font-size: 12pt; margin-bottom: 2pt; }
+body.quick .help { margin-top: 10pt; border: 2px solid var(--accent); border-radius: 8pt; padding: 9pt 12pt; display: grid;
+                   grid-template-columns: 1fr 1fr; gap: 6pt 16pt; font-size: 11pt; }
+body.quick .help .line { border-bottom: 1px solid var(--mute); min-height: 20pt; }
+body.quick .help .full { grid-column: 1 / -1; }
+/* 手機版（make_pdf.py --mobile，和 --manual 或 --quick 一起用）。
+ * 內容與 A4 版是同一份 Markdown，只換排版：頁面是手機螢幕的比例、單欄、字放大、
+ * 圖和步驟上下疊、表格拆成一張一張的卡片，不用放大縮小就能讀。 */
+
+html { font-size: 11.5pt; }
+body { line-height: 1.6; }
+h1 { font-size: 19pt; }
+h2 { font-size: 15.5pt; margin-bottom: 9pt; }
+h2 .num { min-width: 24pt; height: 24pt; font-size: 13.5pt; }
+h3 { font-size: 12.5pt; margin: 14pt 0 6pt; }
+h4 { font-size: 11.5pt; }
+.lead { font-size: 11.5pt; }
+.toc { padding: 9pt 11pt; }
+.toc ol { columns: 1; }
+.toc li { padding: 5pt 0; font-size: 12pt; }
+blockquote { padding: 7pt 9pt 7pt 33pt; }
+blockquote::before { left: 8pt; top: 8pt; width: 17pt; height: 17pt; line-height: 17pt; font-size: 11pt; }
+
+/* 圖：佔滿寬度；步驟裡的圖放到文字下面 */
+figure.screen img, figure.photo img, figure.wide img { width: 100%; max-width: 78mm; }
+li.haspic > .row { display: block; }
+li .pics figure { margin: 6pt 0 4pt; }
+li .pics figure img { width: 100%; max-width: 78mm; }
+li .pics figcaption { max-width: none; }
+ol.steps > li { padding: 8pt 0 8pt 30pt; break-inside: avoid; }
+ol.steps > li.long { break-inside: auto; }
+ol.steps > li::before { width: 22pt; height: 22pt; line-height: 22pt; font-size: 12pt; top: 8pt; }
+figure { break-inside: avoid; }
+
+/* 表格拆成卡片：每一列一張，欄名寫在每一格前面 */
+table, thead, tbody, tr, th, td { display: block; }
+table { border-top: 0; font-size: 10.8pt; margin: 6pt 0 10pt; }
+thead { display: none; }
+tr { border: 1px solid var(--line); border-radius: 6pt; padding: 5pt 8pt; margin: 0 0 6pt; break-inside: avoid; }
+td { border: 0; padding: 2pt 0; }
+td:empty { display: none; }
+td[data-label]::before { content: attr(data-label); display: block; font-size: 8.6pt; color: var(--mute); line-height: 1.3; }
+td:first-child { font-weight: 700; }
+table.kv td:first-child { width: auto; background: none; }
+th:first-child, td:first-child { min-width: 0; }
+
+/* 快速開始 */
+body.quick h1 { font-size: 19pt; }
+body.quick h2 { font-size: 13.5pt; }
+body.quick .box { display: block; }
+body.quick .box figure img { width: 100%; max-width: 78mm; }
+body.quick .box ol { columns: 2; margin-top: 6pt; font-size: 11pt; }
+/* 快速開始的步驟：一頁一步 —— 大號碼、一張大圖、一句話（像組裝說明書那樣） */
+body.quick h2 { break-before: page; margin-top: 0; }
+body.quick h2:first-of-type { break-before: auto; margin-top: 12pt; }
+body.quick ol.steps { margin: 0; }
+body.quick ol.steps > li { break-before: page; break-inside: avoid; border: 0; padding: 46pt 0 0; }
+body.quick ol.steps > li:first-child { break-before: auto; padding-top: 50pt; }
+body.quick ol.steps > li::before { left: 0; top: 0; width: 38pt; height: 38pt; line-height: 38pt; font-size: 22pt; }
+body.quick ol.steps > li:first-child::before { top: 4pt; }
+body.quick li.haspic > .row { display: flex; flex-direction: column-reverse; }
+body.quick ol.steps > li .txt { font-size: 12pt; line-height: 1.55; margin-top: 10pt; }
+body.quick ol.steps > li .txt strong { display: block; font-size: 15pt; line-height: 1.4; margin-bottom: 4pt; }
+body.quick li .pics figure { margin: 0; }
+body.quick li .pics figure img { width: 100%; max-width: none; height: 58mm; object-fit: cover; border-radius: 8pt; }
+body.quick li .pics figcaption { display: none; }
+body.quick ol.steps + p { margin-top: 14pt; font-size: 12pt; }
+body.quick .three { display: block; }
+body.quick .three > div { margin-bottom: 6pt; }
+body.quick .help { display: block; }
+body.quick .help > div { margin-bottom: 8pt; }
+body.quick table { font-size: 10.8pt; }
+body.quick .pagebreak { display: none; }
+body.quick li.haspic > .row { align-items: stretch; }
+body.quick li .pics, body.quick li .pics figure, body.quick ol.steps > li .txt { width: 100%; text-align: left; }
+body.quick ol.steps > li .txt p { margin: 0; }
+/* 手機網頁版（make_pdf.py --web）。接在 manual.css、mobile.css 後面：沿用它們的
+ * 提示框、步驟、卡片式表格，換成螢幕用的尺寸，並加上固定在上面的導覽列。 */
+html { font-size: 17px; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #eef1f4; }
+#out { max-width: 640px; margin: 0 auto; background: #fff; min-height: 100vh; padding: 68px 18px 40px; box-sizing: border-box; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.35rem; margin: 6px 0 14px; }
+h2 .num { min-width: 34px; height: 34px; font-size: 1.15rem; border-radius: 8px; }
+h3 { font-size: 1.12rem; margin: 26px 0 10px; scroll-margin-top: 66px; }
+h4 { font-size: 1rem; }
+.lead { font-size: 1rem; }
+figure.screen img, figure.photo img, figure.wide img, li .pics figure img { width: 100%; max-width: 420px; height: auto; }
+figcaption { font-size: .8rem; }
+table { font-size: .95rem; }
+td[data-label]::before { font-size: .74rem; }
+tr { padding: 8px 12px; margin-bottom: 8px; border-radius: 10px; }
+blockquote { padding: 10px 12px 10px 44px; border-radius: 10px; }
+blockquote::before { left: 11px; top: 11px; width: 23px; height: 23px; line-height: 23px; font-size: 15px; }
+ol.steps > li { padding: 12px 0 12px 42px; }
+ol.steps > li::before { width: 30px; height: 30px; line-height: 30px; font-size: 1rem; top: 12px; }
+a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* 上面固定的導覽列 */
+#bar { position: fixed; top: 0; left: 0; right: 0; z-index: 20; background: var(--accent); color: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.25); }
+#bar .in { max-width: 640px; margin: 0 auto; display: flex; align-items: center; gap: 10px; height: 54px; padding: 0 10px; box-sizing: border-box; }
+#bar button { flex: none; width: 44px; height: 44px; border: 0; border-radius: 10px; background: rgba(255,255,255,.16); color: #fff; font-size: 22px; line-height: 1; }
+#bar .where { flex: 1; min-width: 0; font-weight: 700; font-size: 1.02rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#bar .count { flex: none; font-size: .82rem; opacity: .9; }
+#prog { height: 3px; background: rgba(255,255,255,.3); }
+#prog i { display: block; height: 3px; background: #fff; width: 0; transition: width .2s; }
+
+/* 章節清單 */
+#menu { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,.45); display: none; }
+#menu.open { display: block; }
+#menu .sheet { position: absolute; top: 0; bottom: 0; left: 0; width: min(86vw, 380px); background: #fff; overflow-y: auto; padding: 14px 12px 30px; box-sizing: border-box; }
+#menu .mt { font-weight: 700; font-size: 1.1rem; padding: 8px 8px 12px; }
+#menu a { display: flex; gap: 12px; align-items: center; padding: 13px 8px; border-radius: 10px; color: var(--ink); text-decoration: none; font-size: 1.05rem; }
+#menu a.on { background: var(--accent-soft); font-weight: 700; }
+#menu a .n { flex: none; width: 28px; height: 28px; border-radius: 7px; background: var(--accent); color: #fff; font-size: .9rem; display: inline-flex; align-items: center; justify-content: center; }
+#menu a.home .n { background: var(--mute); }
+
+/* 一次只看一章 */
+section { display: none; scroll-margin-top: 70px; }
+section.on { display: block; }
+.toc { border-radius: 12px; padding: 12px 10px; }
+.toc li { padding: 0; }
+.toc li a { display: block; padding: 11px 0; flex: 1; text-decoration: none; font-size: 1.05rem; }
+.toc li .n { width: 26px; height: 26px; font-size: .85rem; align-self: center; }
+.subs { margin: 0 0 16px; padding: 10px 12px; background: #f6f8fa; border-radius: 10px; font-size: .93rem; }
+.subs b { display: block; font-size: .8rem; color: var(--mute); margin-bottom: 4px; }
+.subs a { display: block; padding: 6px 0; color: var(--accent); text-decoration: none; }
+.pager { display: flex; gap: 10px; margin-top: 34px; }
+.pager a { flex: 1; display: block; padding: 13px 12px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink); font-size: .95rem; line-height: 1.35; }
+.pager a small { display: block; color: var(--mute); font-size: .76rem; }
+.pager a.next { text-align: right; background: var(--accent); border-color: var(--accent); color: #fff; }
+.pager a.next small { color: rgba(255,255,255,.85); }
+.pager a.off { visibility: hidden; }
+
+/* 快速開始：一頁捲到底，每一步一張卡片 */
+body.quick #out { padding-top: 66px; }
+body.quick h2 { font-size: 1.2rem; margin: 30px 0 10px; }
+body.quick ol.steps > li, body.quick ol.steps > li:first-child { padding: 58px 14px 16px; margin: 0 0 14px; border: 1px solid var(--line); border-radius: 14px; }
+body.quick ol.steps > li::before, body.quick ol.steps > li:first-child::before { left: 14px; top: 12px; width: 38px; height: 38px; line-height: 38px; font-size: 1.3rem; }
+body.quick li .pics figure img { height: auto; max-height: 300px; object-fit: cover; max-width: none; }
+body.quick ol.steps > li .txt { font-size: 1rem; }
+body.quick ol.steps > li .txt strong { font-size: 1.15rem; }
+body.quick .box figure img { max-width: none; }
+body.quick .help .line { min-height: 28px; }
+
+</style></head><body class="web"><div id="bar"><div class="in"><button aria-label="បញ្ជីជំពូក">&#9776;</button><div class="where"></div><div class="count"></div></div><div id="prog"><i></i></div></div><div id="menu"><div class="sheet"></div></div>
+<div id="out"><h1 id="កណ្ដឹងហៅបញ្ជាដោយភ្នែក-សៀវភៅណែនាំប្រើប្រាស់ងាយៗ">កណ្ដឹងហៅបញ្ជាដោយភ្នែក សៀវភៅណែនាំប្រើប្រាស់ងាយៗ</h1>
+<p class="lead">សម្រាប់គ្រួសារ និងអ្នកថែទាំបើកមើលពេលត្រូវការ។ បើប្រើលើកដំបូង សូមមើលសន្លឹក «ចាប់ផ្ដើមរហ័ស» ដាច់ដោយឡែកនោះជាមុនសិន ធ្វើតាម 7 ជំហានរបស់វា គឺប្រើបានហើយ។</p>
+
+<blockquote class="note">
+<p><strong class="tag">ចំណាំ</strong> សៀវភៅនេះមិនចាំបាច់អានពីដើមដល់ចប់ទេ។ ចង់ធ្វើអ្វី គ្រាន់តែបើកទៅជំពូកនោះជាការស្រេច។ ឯកសារអេឡិចត្រូនិករបស់ «ចាប់ផ្ដើមរហ័ស» មាននៅទីនេះ៖ <a href="quick-start.html">ចាប់ផ្ដើមរហ័ស</a>។</p>
+</blockquote>
+<div class="toc"><div class="toc-title">មាតិកា</div><ol><li><span class="n">1</span><a href="#ស្គាល់ម៉ាស៊ីន">ស្គាល់ម៉ាស៊ីន</a></li><li><span class="n">2</span><a href="#ចំណុចសុវត្ថិភាពដែលត្រូវប្រុងប្រយ័ត្ន">ចំណុចសុវត្ថិភាពដែលត្រូវប្រុងប្រយ័ត្ន</a></li><li><span class="n">3</span><a href="#ការដំឡើងលើកដំបូង">ការដំឡើងលើកដំបូង</a></li><li><span class="n">4</span><a href="#ការប្រើប្រាស់រាល់ថ្ងៃ">ការប្រើប្រាស់រាល់ថ្ងៃ</a></li><li><span class="n">5</span><a href="#ជ្រើសរបៀបហៅ">ជ្រើសរបៀបហៅ</a></li><li><span class="n">6</span><a href="#រៀបចំឧបករណ៍បំពងសំឡេង">រៀបចំឧបករណ៍បំពងសំឡេង</a></li><li><span class="n">7</span><a href="#ការកំណត់ផ្សេងទៀត">ការកំណត់ផ្សេងទៀត</a></li><li><span class="n">8</span><a href="#ភ្ជាប់អ៊ីនធឺណិត-និងទូរសព្ទ">ភ្ជាប់អ៊ីនធឺណិត និងទូរសព្ទ</a></li><li><span class="n">9</span><a href="#ការថែទាំប្រចាំថ្ងៃ">ការថែទាំប្រចាំថ្ងៃ</a></li><li><span class="n">10</span><a href="#ពេលមានបញ្ហា">ពេលមានបញ្ហា</a></li><li><span class="n">11</span><a href="#លក្ខណៈបច្ចេកទេស">លក្ខណៈបច្ចេកទេស</a></li><li><span class="n">12</span><a href="#ការជួសជុល-និងទំនាក់ទំនង">ការជួសជុល និងទំនាក់ទំនង</a></li></ol></div><h2 id="ស្គាល់ម៉ាស៊ីន"><span class="num">1</span><span>ស្គាល់ម៉ាស៊ីន</span></h2>
+<h3 id="ក្នុងប្រអប់មានអ្វីខ្លះ">ក្នុងប្រអប់មានអ្វីខ្លះ</h3>
+<figure class="photo"><img src="../img/rpi4_user_guide/parts_labeled.jpg" alt="របស់ដែលមានក្នុងប្រអប់។ លេខត្រូវនឹងការពន្យល់ខាងក្រោម"><figcaption>របស់ដែលមានក្នុងប្រអប់។ លេខត្រូវនឹងការពន្យល់ខាងក្រោម</figcaption></figure>
+<ol class="steps">
+<li><strong>ឧបករណ៍ចាប់សញ្ញា។</strong> ជាដុំពណ៌ស ដែលជ្រុងទាំងបីមានភ្លើងតូចមួយក្រុមៗ។ វាបែរទៅរកមុខអ្នកជំងឺ ដើម្បីមើលភ្នែកអ្នកជំងឺ។</li>
+<li><strong>ជើងទម្រ។</strong> ជាដៃមានសន្លាក់ពណ៌ខ្មៅ ដែលជាប់នឹងឧបករណ៍ចាប់សញ្ញា។ ចុងរបស់វាមានដង្កៀប សម្រាប់គៀបនឹងគែមគ្រែ ឬគែមតុ។</li>
+<li><strong>ខ្សែ USB ពីរខ្សែ</strong> មួយខ្សែៗប្រវែងប្រហែល 3 ម៉ែត្រ ចេញពីឧបករណ៍ចាប់សញ្ញា ទៅភ្ជាប់នឹងម៉ាស៊ីនមេ។ ខ្សែវែងគ្រប់គ្រាន់ ដូច្នេះអាចដាក់ម៉ាស៊ីនមេនៅកន្លែងដែលអ្នកងាយមើល និងងាយចុច។</li>
+<li><strong>ម៉ាស៊ីនមេ។</strong> ជាប្រអប់តូចពណ៌ខ្មៅ ខាងមុខជាអេក្រង់ប៉ះ សម្រាប់មើលស្ថានភាព និងបញ្ជា។</li>
+<li><strong>អាដាប់ទ័រភ្លើង។</strong> ជាដុំការ៉េពណ៌ស និងខ្សែពណ៌ស។ ដោតភ្លើងគឺម៉ាស៊ីនបើក ដកភ្លើងគឺម៉ាស៊ីនបិទ។</li>
+<li><strong>ឧបករណ៍បំពងសំឡេង</strong> (សូមរៀបចំដោយខ្លួនឯង ក្នុងរូបថតគ្មានទេ)។ វាបញ្ចេញសំឡេងកណ្ដឹង។ ឧបករណ៍បំពងសំឡេងមានខ្សែ ដោតនៅរន្ធមូលរបស់ម៉ាស៊ីនមេ ឬប្រើឧបករណ៍បំពងសំឡេង Bluetooth ក៏បាន។</li>
+</ol>
+<p>ពេលបើកប្រអប់ សូមរាប់ពិនិត្យ៖ ឧបករណ៍ចាប់សញ្ញាជាប់ជាមួយជើងទម្រ និងខ្សែ USB ពីរខ្សែ ចំនួន 1 ឈុត, ម៉ាស៊ីនមេ 1 គ្រឿង, អាដាប់ទ័រភ្លើង 1, សៀវភៅណែនាំនេះ និង «ចាប់ផ្ដើមរហ័ស»។ ឧបករណ៍បំពងសំឡេងមិនមានភ្ជាប់មកជាមួយទេ សូមរៀបចំដោយខ្លួនឯងមួយ៖ ឧបករណ៍បំពងសំឡេងមានខ្សែដែលមានក្បាលដោត 3.5 mm ឬឧបករណ៍បំពងសំឡេង Bluetooth។ បើខ្វះរបស់ ឬមានអ្វីខូច សូមទាក់ទងអ្នកជួសជុលជាមុនសិន កុំទាន់ប្រើ។</p>
+<blockquote class="caution">
+<p><strong class="tag">ប្រយ័ត្ន</strong> ឧបករណ៍ចាប់សញ្ញា ជើងទម្រ និងខ្សែ USB ទាំងពីរ ត្រូវបានដំឡើងភ្ជាប់គ្នារួចហើយពីរោងចក្រ។ មិនចាំបាច់ដំឡើងដោយខ្លួនឯងទេ ហើយសូមកុំរុះវាចេញ។</p>
+</blockquote>
+<h3 id="នៅលើឧបករណ៍ចាប់សញ្ញាមានអ្វីខ្លះ">នៅលើឧបករណ៍ចាប់សញ្ញាមានអ្វីខ្លះ</h3>
+<ul>
+<li>រន្ធមូលនៅកណ្ដាលគឺកាមេរ៉ា។</li>
+<li>ជ្រុងទាំងបីគឺភ្លើងតូចដែលអ្នកជំងឺត្រូវមើល។ ជ្រុងនីមួយៗមានភ្លើងពីរប្រភេទ៖ មួយជាភ្លើងអ៊ីនហ្វ្រារ៉េដ ដែលភ្លឺជានិច្ច ហើយភ្នែកមើលឃើញតែចំណុចក្រហមស្រអាប់ប៉ុណ្ណោះ។ មួយទៀតជាភ្លើងសញ្ញាដែលមើលឃើញ ធម្មតាវាមិនភ្លឺទេ។ ពេលម៉ាស៊ីនដឹងថាអ្នកជំងឺបានមើលជ្រុងនោះ វានឹងភ្លឹបភ្លែតពីរដង។</li>
+<li>បង្អួចខ្មៅតូចនៅខាងក្រោមគឺអេក្រង់តូច ដែលបង្ហាញថាអ្នកជំងឺមើលដល់ជំហានទីប៉ុន្មានហើយ។</li>
+</ul>
+<h3 id="សូមដឹងរឿងពីរនេះជាមុន">សូមដឹងរឿងពីរនេះជាមុន</h3>
+<ul>
+<li>«Monitoring» (តាមដាន) មានន័យថា៖ ម៉ាស៊ីនកំពុងមើលភ្នែកអ្នកជំងឺ ហើយអ្នកជំងឺអាចហៅមនុស្សបាន។</li>
+<li>អេក្រង់ប៉ះរបស់ម៉ាស៊ីនមេ ត្រូវប្រើក្រចក (ឬប៊ិចសម្រាប់អេក្រង់ប៉ះ) ចុចឲ្យខ្លាំង។ បើប៉ះតិចៗ វាអាចនឹងមិនឆ្លើយតបទេ។</li>
+</ul>
+<h2 id="ចំណុចសុវត្ថិភាពដែលត្រូវប្រុងប្រយ័ត្ន"><span class="num">2</span><span>ចំណុចសុវត្ថិភាពដែលត្រូវប្រុងប្រយ័ត្ន</span></h2>
+<h3 id="ព្រមាន">ព្រមាន</h3>
+<blockquote class="warn">
+<p><strong class="tag">ព្រមាន</strong> បើមិនធ្វើតាមផ្នែកនេះទេ អាចធ្វើឲ្យអ្នកជំងឺហៅមនុស្សមិនបាន ឬធ្វើឲ្យមនុស្សរងរបួស។</p>
+</blockquote>
+<ul>
+<li><strong>ម៉ាស៊ីននេះមិនអាចជំនួសការមើលថែដោយមនុស្សបានទេ។</strong> វាគ្រាន់តែជាវិធីហៅមនុស្សមួយបន្ថែមប៉ុណ្ណោះ មិនមែនជាឧបករណ៍ទ្រទ្រង់ជីវិតទេ ហើយក៏មិនមែនជាឧបករណ៍សង្គ្រោះបន្ទាន់ដែរ។ ការដើរមើលអ្នកជំងឺជាប្រចាំនៅតែត្រូវធ្វើ ហើយសូមទុកវិធីហៅមនុស្សមួយផ្សេងទៀតសម្រាប់អ្នកជំងឺផង។</li>
+<li><strong>ក្នុងករណីខាងក្រោមនេះ កណ្ដឹងនឹងមិនរោទ៍ទេ ហើយម៉ាស៊ីនក៏អាចនឹងមិនរំលឹកអ្នកដែរ៖</strong> ដាច់ភ្លើង ឬអាដាប់ទ័រភ្លើងត្រូវគេដក, ឧបករណ៍បំពងសំឡេងមិនបានបើក ឬអស់ថ្ម ឬសំឡេងតិចពេក, មានគេចុច «STOP MONITORING» (បញ្ឈប់ការតាមដាន) ហើយភ្លេចចុចបើកវិញ, ឧបករណ៍ចាប់សញ្ញាត្រូវគេប៉ះឲ្យវៀច ឬអ្នកជំងឺប្ដូរទីតាំង ហើយភ្នែកលែងនៅក្នុងរូបភាព, មានរបស់បាំងនៅចន្លោះឧបករណ៍ចាប់សញ្ញា និងមុខ, ខ្សែ USB រលុង។</li>
+<li><strong>ម៉ាស៊ីនគ្មានថ្មទេ។</strong> ពេលដាច់ភ្លើង វាមិនដំណើរការទាល់តែសោះ។ ពេលភ្លើងមកវិញ វានឹងបើកដោយខ្លួនឯង ហើយប្រហែល 1 នាទីក្រោយមក វានឹងតាមដានឡើងវិញ។ សូមពិនិត្យថាអេក្រង់ដើមសរសេរថា «Monitoring» (កំពុងតាមដាន) រួចសូមឲ្យអ្នកជំងឺសាកហៅម្ដង។ សូមកុំដោតអាដាប់ទ័រភ្លើងនៅលើព្រីបន្តដែលមានកុងតាក់ ហើយដែលគេអាចបិទដោយចៃដន្យ។</li>
+<li><strong>ឧបករណ៍ចាប់សញ្ញាស្ថិតនៅខាងមុខមុខអ្នកជំងឺ ដូច្នេះត្រូវតែគៀបឲ្យណែន និងមួលចាក់សោឲ្យណែន។</strong> គៀបរួច សូមយកដៃទាញឧបករណ៍ចាប់សញ្ញា និងជើងទម្រថ្នមៗ ដើម្បីប្រាកដថាវាមិនរបូត មិនធ្លាក់សំយុង ឬមិនធ្លាក់លើអ្នកជំងឺ។ កុំគៀបដង្កៀបនៅកន្លែងដែលរង្គើ ឬដែលឡើងចុះបាន (ឧទាហរណ៍ របាំងគ្រែដែលកម្រើកបាន)។ បើអាចគៀបបានតែនៅទីនោះ រាល់ពេលកែគ្រែរួច ត្រូវពិនិត្យឡើងវិញ។</li>
+<li><strong>មិនត្រូវមានរបស់អ្វីបាំងនៅចន្លោះឧបករណ៍ចាប់សញ្ញា និងមុខអ្នកជំងឺឡើយ។</strong> ពន្លឺអ៊ីនហ្វ្រារ៉េដត្រូវតែចាំងដល់ភ្នែក ទើបម៉ាស៊ីនចាប់បាន។ បើភួយទាញឡើងខ្ពស់ពេក ឬកន្សែង ខ្នើយ របាំងគ្រែ បំពង់ម៉ាស៊ីនជំនួយដង្ហើម បាំងនៅចន្លោះ ម៉ាស៊ីននឹងចាប់មិនបាន ហើយវាក៏មិនរំលឹកអ្នកដែរ។ ក្រោយពេលដណ្ដប់ភួយ ត្រឡប់ខ្លួន ឬជូតមុខឲ្យអ្នកជំងឺ សូមក្រឡេកមើលម្ដង។</li>
+<li><strong>រក្សាចម្ងាយរវាងមុខអ្នកជំងឺ និងឧបករណ៍ចាប់សញ្ញា 40 ទៅ 60 សង់ទីម៉ែត្រ។ កុំឲ្យជិតជាង 40 សង់ទីម៉ែត្រ។</strong> ភ្លើងតូចបញ្ចេញពន្លឺអ៊ីនហ្វ្រារ៉េដជិត ដែលមិនចាំងភ្នែក ដូច្នេះមនុស្សមិនចេះគេចចេញដោយខ្លួនឯងទេ។ នៅចម្ងាយ 40 សង់ទីម៉ែត្រឡើងទៅ អ្នកជំងឺមើលភ្លើងតូចដើម្បីហៅមនុស្សបាន។ នៅចម្ងាយក្រោម 40 សង់ទីម៉ែត្រ មិនទាន់មានការបញ្ជាក់ថាមានសុវត្ថិភាពទេ ហើយការសម្លឹងចំនៅចម្ងាយជិតយូរៗ អាចធ្វើឲ្យខូចភ្នែក។ កុំទាញឧបករណ៍ចាប់សញ្ញាឲ្យជិត ដើម្បីឲ្យម៉ាស៊ីនងាយចាប់។ ពេលអ្នកកែជើងទម្រ ការចូលជិតមួយភ្លែតមិនអីទេ ប៉ុន្តែកុំយកភ្នែកទៅជិតសម្លឹងមើលភ្លើងតូច ហើយក៏កុំឲ្យក្មេងធ្វើដូច្នេះដែរ។</li>
+<li><strong>ត្រូវរៀបខ្សែឲ្យបានល្អ។</strong> ខ្សែ USB និងខ្សែភ្លើង មិនត្រូវកាត់តាមករបស់អ្នកជំងឺ ពីលើខ្លួនអ្នកជំងឺ ឬក្បែរបំពង់ម៉ាស៊ីនជំនួយដង្ហើមឡើយ ហើយក៏មិនត្រូវកាត់ទទឹងផ្លូវដើរដែរ ដើម្បីកុំឲ្យរុំជាប់មនុស្ស ឬធ្វើឲ្យមនុស្សជំពប់ដួល។</li>
+<li><strong>ពេលមើលថែអ្នកជំងឺ កុំឲ្យម៉ាស៊ីនរាំងផ្លូវ។</strong> ពេលត្រូវសង្គ្រោះបន្ទាន់ ឬត្រូវផ្លាស់ទីអ្នកជំងឺ សូមរុញជើងទម្រចេញ ឬដោះវាចេញភ្លាម មិនបាច់ខ្វល់ពីម៉ាស៊ីនទេ។</li>
+</ul>
+<h3 id="ប្រយ័ត្ន">ប្រយ័ត្ន</h3>
+<blockquote class="caution">
+<p><strong class="tag">ប្រយ័ត្ន</strong> បើមិនធ្វើតាមផ្នែកនេះទេ អាចធ្វើឲ្យម៉ាស៊ីនខូច ឬធ្វើឲ្យភ្នែកមិនស្រួល។</p>
+</blockquote>
+<ul>
+<li>បើភ្នែកអ្នកជំងឺស្ងួត រោយ ឬមិនស្រួល សូមឈប់ប្រើជាមុនសិន ហើយប្រាប់អ្នកជួសជុល និងបុគ្គលិកពេទ្យ។</li>
+<li>បើអ្នកជំងឺធ្លាប់មានប្រវត្តិជំងឺឆ្កួតជ្រូកដែលបង្កដោយពន្លឺ សូមសួរគ្រូពេទ្យជាមុនសិន មុននឹងប្រើ។</li>
+<li>ប្រើតែអាដាប់ទ័រភ្លើងដែលភ្ជាប់មកជាមួយប៉ុណ្ណោះ។ កុំរុះម៉ាស៊ីន កុំកែច្នៃ ឬយកខ្សែទៅភ្ជាប់នឹងឧបករណ៍ផ្សេងដោយខ្លួនឯង។</li>
+<li>ម៉ាស៊ីន និងអាដាប់ទ័រភ្លើងសុទ្ធតែខ្លាចទឹក។ កុំដាក់នៅកន្លែងដែលអាចខ្ទាតទឹក ឬទទឹកបាន ហើយកុំដោត ឬដកភ្លើងដោយដៃទទឹក។</li>
+<li>ម៉ាស៊ីនឡើងកម្ដៅ ដូច្នេះត្រូវដាក់នៅកន្លែងមានខ្យល់ចេញចូល។ កុំយកភួយ ឬសម្លៀកបំពាក់មកគ្របលើវា។</li>
+<li>កុំឲ្យក្មេង និងសត្វចិញ្ចឹមលេងខ្សែ និងជើងទម្រ។</li>
+</ul>
+<h2 id="ការដំឡើងលើកដំបូង"><span class="num">3</span><span>ការដំឡើងលើកដំបូង</span></h2>
+<p>នេះជាកំណែលម្អិតរបស់ «ចាប់ផ្ដើមរហ័ស» ដែលបន្ថែមការជ្រើសរបៀបហៅ សរុបមាន 8 ជំហាន។ សូមធ្វើតាមលំដាប់។</p>
+<ol class="steps">
+<li class="haspic long"><div class="row"><div class="txt"><p><strong>ភ្ជាប់ជើងទម្រឲ្យនឹង។</strong> ប្រើដង្កៀបនៅចុងជើងទម្រ គៀបនឹងគែមគ្រែ ឬគែមតុ ឲ្យណែន។ ប៊ូតុងមួលពណ៌ក្រហមនៅលើជើងទម្រ គឺសម្រាប់ចាក់សោសន្លាក់៖ បន្ធូរវាដើម្បីកែមុំ កែរួចហើយមួលឲ្យណែនវិញ។</p>
+<p>ដាក់ឧបករណ៍ចាប់សញ្ញានៅខាងមុខភ្នែកអ្នកជំងឺ ចម្ងាយ 40 ទៅ 60 សង់ទីម៉ែត្រ បែរចំមុខ ហើយកុំឲ្យជិតជាង 40 សង់ទីម៉ែត្រ។ 40 ទៅ 60 សង់ទីម៉ែត្រ គឺប្រហែលប្រវែងកំភួនដៃបូកនឹងបាតដៃរបស់មនុស្សធំ។ អ្នកអាចយកបន្ទាត់វាស់ម្ដង។</p>
+<p>មិនត្រូវមានរបស់បាំងនៅចន្លោះឧបករណ៍ចាប់សញ្ញា និងមុខអ្នកជំងឺឡើយ។ ភួយ ខ្នើយ កន្សែង របាំងគ្រែ បំពង់ម៉ាស៊ីនជំនួយដង្ហើម តុក្កតា និងសក់ដែលធ្លាក់ចុះមក សុទ្ធតែរាប់បញ្ចូល។</p>
+<p>សូមប្រាកដថាឧបករណ៍ចាប់សញ្ញានឹងមិនធ្លាក់លើអ្នកជំងឺ ហើយខ្សែនឹងមិនធ្វើឲ្យមនុស្សជំពប់។</p>
+
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_setup.jpg" alt="រូបរាងពេលដំឡើងរួច"><figcaption>រូបរាងពេលដំឡើងរួច</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p><strong>ដោតខ្សែ USB ទាំងពីររបស់ឧបករណ៍ចាប់សញ្ញាទៅម៉ាស៊ីនមេ។</strong> នៅចំហៀងម៉ាស៊ីនមេមានរន្ធ USB បួន ដោតពីរណាក៏បាន។</p>
+<p>ម៉ាស៊ីនមេអាចដាក់លើតុបាន។ ខ្សែ USB មានប្រវែង 3 ម៉ែត្រ ដូច្នេះដាក់វានៅកន្លែងដែលអ្នកថែទាំងាយមើល ងាយចុច ហើយមិនងាយប៉ះធ្លាក់ ជាការស្រេច។ មិនចាំបាច់ដាក់លើគ្រែទេ។</p>
+
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_usb.jpg" alt="រន្ធ USB"><figcaption>រន្ធ USB</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p><strong>ដោតភ្លើង។</strong> ដោតខ្សែអាដាប់ទ័រភ្លើងពណ៌ស ទៅរន្ធដែលនៅជិតគែមបំផុតរបស់ម៉ាស៊ីនមេ (រន្ធមូលនៅក្បែរនោះគឺសម្រាប់ឧបករណ៍បំពងសំឡេងមានខ្សែ)។ រង់ចាំប្រហែល 1 នាទី អេក្រង់នឹងបង្ហាញអេក្រង់ដើម។</p>
+
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_power.jpg" alt="ភ្លើងដោតនៅរន្ធជិតគែមបំផុត រន្ធមូលគឺសម្រាប់ឧបករណ៍បំពងសំឡេង"><figcaption>ភ្លើងដោតនៅរន្ធជិតគែមបំផុត រន្ធមូលគឺសម្រាប់ឧបករណ៍បំពងសំឡេង</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p><strong>មើលអេក្រង់ដើម។</strong> បើខាងមុខ «Camera» (កាមេរ៉ា) និង «Control box» (ប្រអប់បញ្ជា) សុទ្ធតែជាភ្លើងបៃតង ហើយកណ្ដាលសរសេរថា «Monitoring» (កំពុងតាមដាន) គឺធម្មតា។ «Control box» សំដៅលើភ្លើងតូច និងអេក្រង់តូចនៅលើឧបករណ៍ចាប់សញ្ញា។</p>
+<p>បើមិនមែនភ្លើងបៃតង ឬមិនមែន «Monitoring»៖ សូមមើល «អេក្រង់ និងភ្លើងមានន័យយ៉ាងណា» ក្នុងជំពូកទី 4 «ការប្រើប្រាស់រាល់ថ្ងៃ»។</p>
+
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_main.jpg" alt="អេក្រង់ដើមរបស់ម៉ាស៊ីនពិត"><figcaption>អេក្រង់ដើមរបស់ម៉ាស៊ីនពិត</figcaption></figure></div></div></li>
+<li class="long"><p><strong>ភ្ជាប់ឧបករណ៍បំពងសំឡេង រួចសាកស្ដាប់។</strong> ជ្រើសមួយរវាងឧបករណ៍បំពងសំឡេងមានខ្សែ និង Bluetooth ឬភ្ជាប់ទាំងពីរប្រភេទក៏បាន។</p>
+<ul>
+<li>ឧបករណ៍បំពងសំឡេងមានខ្សែ៖ ដោតខ្សែទៅរន្ធមូលនៅក្បែររន្ធភ្លើងរបស់ម៉ាស៊ីនមេ ដោតឲ្យដល់គល់។ បើឧបករណ៍បំពងសំឡេងត្រូវដោតភ្លើង ឬសាកថ្មដោយឡែក សូមភ្ជាប់ឲ្យរួច។ បើកឧបករណ៍បំពងសំឡេង ហើយដំឡើងសំឡេងរបស់វាផ្ទាល់ឲ្យខ្លាំង។</li>
+<li>ឧបករណ៍បំពងសំឡេង Bluetooth៖ ផ្គូផ្គងតាម «ឧបករណ៍បំពងសំឡេង Bluetooth» ក្នុងជំពូកទី 6 «រៀបចំឧបករណ៍បំពងសំឡេង»។</li>
+</ul>
+<p>ភ្ជាប់រួច ចុច «Settings» (ការកំណត់) រួចចុច <code>&gt;</code> នៅជ្រុងខាងលើស្ដាំ ដើម្បីទៅទំព័រទី 2 ចុច «Sound» (សំឡេង) រួចចុច «Test» (សាកស្ដាប់)។ ឧបករណ៍បំពងសំឡេងនឹងចាប់ផ្ដើមចាក់សំឡេងកណ្ដឹងដែលបានជ្រើស។ ឮហើយ ចុចម្ដងទៀតដើម្បីឲ្យវាឈប់។ បើធ្លាប់ផ្គូផ្គងឧបករណ៍បំពងសំឡេង Bluetooth នោះឧបករណ៍បំពងសំឡេងមានខ្សែ និង Bluetooth នឹងរោទ៍ព្រមគ្នា (ទំព័រទី 3 នៃ «Sound» មានប៊ូតុងសាកស្ដាប់មួយទៀត គឺ «Test sound» (សាកសំឡេង) ដែលធ្វើឲ្យតែឧបករណ៍បំពងសំឡេង Bluetooth បន្លឺសំឡេងប៊ីបបីដង សម្រាប់បញ្ជាក់ការភ្ជាប់)។ រូបអេក្រង់នៃជំហាននីមួយៗមាននៅជំពូកទី 6 «រៀបចំឧបករណ៍បំពងសំឡេង»។</p>
+<p>បើគ្មានសំឡេង ឬសំឡេងតិចពេក៖ សូមមើលជំពូកទី 6 «រៀបចំឧបករណ៍បំពងសំឡេង» ដូចគ្នា។ ស្ដាប់ចប់ ចុច «Back» (ត្រឡប់) ចុចរហូតដល់ត្រឡប់ទៅអេក្រង់ដើមវិញ។</p>
+</li>
+<li class="long"><p><strong>ជ្រើសរបៀបហៅ។</strong> ការកំណត់ពីរោងចក្រគឺ «Right→Left» (ស្ដាំ→ឆ្វេង)៖ អ្នកជំងឺមើលភ្លើងតូចនៅខាងស្ដាំដៃរបស់ខ្លួនជាមុន រួចមើលភ្លើងតូចនៅខាងឆ្វេង។ អក្សរពណ៌លឿងនៅក្រោម «Monitoring» លើអេក្រង់ដើម គឺសរសេរពីលំដាប់បច្ចុប្បន្ន។</p>
+<p>លំដាប់នេះអាចកែតាមទម្លាប់របស់អ្នកជំងឺបាន។ សូមសួរអ្នកជំងឺ (ឬបុគ្គលិកពេទ្យ) ជាមុនថា ភ្នែកអាចបង្វិលទៅទិសណាខ្លះបាន ហើយរបៀបមើលណាស្រួលជាងគេ៖</p>
+<ul>
+<li>បើ «Right→Left» ពីរោងចក្រប្រើបានស្រួលហើយ៖ មិនចាំបាច់ប្ដូរទេ ធ្វើជំហានបន្ទាប់តែម្ដង។</li>
+<li>បើមានម្ខាងដែលភ្នែកបង្វិលទៅមិនដល់ ឬអ្នកជំងឺទម្លាប់លំដាប់ផ្សេង៖ ប្ដូរតាមជំពូកទី 5 «ជ្រើសរបៀបហៅ»។</li>
+</ul>
+</li>
+<li class="haspic long"><div class="row"><div class="txt"><p><strong>តម្រង់ឲ្យចំមុខ។</strong> ចុច «Focus» (ផ្ដោត) នៅលើអេក្រង់ដើម។ ប៊ូតុងនេះប្រើសម្រាប់មើលថាកាមេរ៉ាតម្រង់ចំមុខហើយឬនៅ។ កាមេរ៉ាផ្ដោតរូបដោយខ្លួនឯង មិនចាំបាច់បង្វិលអ្វីទេ។</p>
+<p>រំកិលជើងទម្រ ឲ្យភ្នែកអ្នកជំងឺយ៉ាងហោចណាស់ម្ខាង (ឬមុខទាំងមូល) ស្ថិតក្នុងស៊ុមបន្ទាត់ដាច់ៗ។ ជំហាននេះ ទោះអ្នកជំងឺបិទភ្នែក ក៏អាចតម្រង់ទីតាំងជាមុនបានដែរ។</p>
+
+<p>ពេលអ្នកជំងឺបើកភ្នែក រូបភាពនឹងពង្រីកទៅភ្នែកដោយខ្លួនឯង។ ពេលឃើញរង្វង់ពណ៌បៃតង (កូនភ្នែក) និងត្រីកោណតូចពណ៌លឿង (ពន្លឺឆ្លុះនៃភ្លើងតូចទាំងបីក្រុម) លេចឡើង គឺតម្រង់ត្រូវហើយ។</p>
+
+<ul>
+<li>រូបតូចនៅជ្រុងគឺមុខទាំងមូល ដើម្បីឲ្យអ្នកដឹងថាឥឡូវកំពុងពង្រីកភ្នែកខាងណា។</li>
+<li>រូបសញ្ញានៅខាងស្ដាំ មិនបាច់ខ្វល់ទេ។ សញ្ញា ⇄ នៅជ្រុងខាងលើឆ្វេង គ្រាន់តែត្រឡប់រូបភាពពីឆ្វេងទៅស្ដាំប៉ុណ្ណោះ មិនបាច់ចុចទេ។</li>
+<li>ចុច «Back» ដើម្បីត្រឡប់ទៅអេក្រង់ដើម។</li>
+</ul>
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_focus_face.jpg" alt="ឲ្យភ្នែកយ៉ាងហោចណាស់ម្ខាងស្ថិតក្នុងស៊ុមបន្ទាត់ដាច់ៗ"><figcaption>ឲ្យភ្នែកយ៉ាងហោចណាស់ម្ខាងស្ថិតក្នុងស៊ុមបន្ទាត់ដាច់ៗ</figcaption></figure><figure class="photo"><img src="../img/rpi4_user_guide/real_focus_eye.jpg" alt="រូបភាពពង្រីកទៅភ្នែកដោយខ្លួនឯង"><figcaption>រូបភាពពង្រីកទៅភ្នែកដោយខ្លួនឯង</figcaption></figure></div></div></li>
+<li class="haspic long"><div class="row"><div class="txt"><p><strong>សាកហៅពិតប្រាកដម្ដង។</strong> នៅជ្រុងខាងលើឆ្វេងនៃអេក្រង់ដើម មានរូបភ្លើងបី ដែលគូរតាមទិសដៅដែលអ្នកជំងឺមើលឃើញ៖ ពីរខាងលើគឺឆ្វេង និងស្ដាំ មួយខាងក្រោមគឺកណ្ដាល។ រង្វង់ដែលសរសេរលេខ 1 គឺភ្លើងដែលត្រូវមើលទីមួយ ហើយរង្វង់ដែលសរសេរលេខ 2 គឺភ្លើងទីពីរ។ របៀបហៅពីរោងចក្រគឺ មើលភ្លើងនៅខាងស្ដាំដៃរបស់អ្នកជំងឺជាមុន រួចមើលភ្លើងនៅខាងឆ្វេងដៃ។ បើបានប្ដូរនៅជំហានទី 6 សូមមើលតាមលេខ 1, 2, 3 នៅលើរូប។</p>
+
+<p>សូមឲ្យអ្នកជំងឺមើលភ្លើងទីមួយជាមុន ហើយសម្លឹងជាប់ប្រហែល 1 វិនាទី។ ពេលម៉ាស៊ីនចាប់បាន ភ្លើងសញ្ញារបស់ភ្លើងនោះនឹងភ្លឹបភ្លែតពីរដង។ ឃើញវាភ្លឹបភ្លែតហើយ សូមមើលភ្លើងទីពីរ ហើយសម្លឹងជាប់ប្រហែល 1 វិនាទី។ ភ្លើងសញ្ញារបស់ភ្លើងទីពីរក៏នឹងភ្លឹបភ្លែតពីរដងដែរ បន្ទាប់មកកណ្ដឹងនឹងរោទ៍។ បើមានភ្លើងទីបី ក៏មើលបន្តតាមរបៀបដដែល។</p>
+<p>បើកណ្ដឹងរោទ៍ ហើយអ្នកនៅបន្ទប់ផ្សេងក៏ឮដែរ គឺការដំឡើងបានចប់ហើយ។ ចុចកន្លែងណាមួយលើអេក្រង់ម្ដង កណ្ដឹងនឹងបិទ។</p>
+<p>បើមិនរោទ៍៖ សូមមើលជំពូកទី 10 «ពេលមានបញ្ហា»។</p>
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/main.png" alt="អេក្រង់ដើម"><figcaption>អេក្រង់ដើម</figcaption></figure></div></div></li>
+</ol>
+<h2 id="ការប្រើប្រាស់រាល់ថ្ងៃ"><span class="num">4</span><span>ការប្រើប្រាស់រាល់ថ្ងៃ</span></h2>
+<blockquote class="note">
+<p><strong class="tag">ចំណាំ</strong> ក្រោយបើកម៉ាស៊ីន ត្រូវពិនិត្យតែរឿងមួយប៉ុណ្ណោះ៖ អេក្រង់ដើមសរសេរថា «Monitoring» (កំពុងតាមដាន)។</p>
+</blockquote>
+<h3 id="អ្នកជំងឺហៅមនុស្សដោយរបៀបណា">អ្នកជំងឺហៅមនុស្សដោយរបៀបណា</h3>
+<p>មើលភ្លើងតូចតាមលំដាប់ក្នុងរូបនៅជ្រុងខាងលើឆ្វេងនៃអេក្រង់ដើម (ពីរោងចក្រគឺ មើលខាងស្ដាំជាមុន រួចមើលខាងឆ្វេង) ភ្លើងនីមួយៗសម្លឹងជាប់ប្រហែល 1 វិនាទី កណ្ដឹងនឹងរោទ៍។ បើគ្រាន់តែក្រឡេកមើលមួយភ្លែត ឬមើលខុសលំដាប់ កណ្ដឹងមិនរោទ៍ទេ។ ចង់ប្ដូរលំដាប់ សូមមើលជំពូកទី 5 «ជ្រើសរបៀបហៅ»។</p>
+<p>នៅជ្រុងនីមួយៗរបស់ឧបករណ៍ចាប់សញ្ញា ក្រៅពីភ្លើងតូចដែលត្រូវមើល នៅមានភ្លើងសញ្ញាដែលមើលឃើញមួយទៀត ដែលធម្មតាមិនភ្លឺទេ។ អ្នកជំងឺអាចមើលវា ដើម្បីដឹងថាម៉ាស៊ីនចាប់បានឬអត់៖</p>
+<table>
+<thead>
+<tr>
+<th>ភ្លើងសញ្ញា</th>
+<th>មានន័យថា</th>
+<th>អ្នកជំងឺត្រូវធ្វើអ្វី</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ភ្លើងដែលកំពុងមើលភ្លឹបភ្លែតពីរដង</td>
+<td data-label="មានន័យថា">ជំហាននេះចាប់បានហើយ</td>
+<td data-label="អ្នកជំងឺត្រូវធ្វើអ្វី">មើលភ្លើងបន្ទាប់ទៀត។ បើជាភ្លើងចុងក្រោយហើយ កណ្ដឹងនឹងរោទ៍</td>
+</tr>
+<tr>
+<td>ភ្លើងទាំងបីភ្លឹបភ្លែតព្រមគ្នាយ៉ាងលឿនបីដង</td>
+<td data-label="មានន័យថា">លើកនេះមិនរាប់ទេ (មើលខុសភ្លើង ឬទុកយូរពេកមិនបានមើលភ្លើងបន្ទាប់)</td>
+<td data-label="អ្នកជំងឺត្រូវធ្វើអ្វី">មើលឡើងវិញពីភ្លើងទីមួយ</td>
+</tr>
+<tr>
+<td>មើលហើយ តែគ្មានភ្លើងណាភ្លឹបភ្លែតសោះ</td>
+<td data-label="មានន័យថា">ម៉ាស៊ីនចាប់មិនបាន</td>
+<td data-label="អ្នកជំងឺត្រូវធ្វើអ្វី">បន្តសម្លឹងភ្លើងនោះឲ្យយូរបន្តិចទៀត។ បើនៅតែមិនភ្លឹបភ្លែត សូមឲ្យអ្នកថែទាំចុច «Focus» (ផ្ដោត) ដើម្បីពិនិត្យ</td>
+</tr>
+</tbody></table>
+<p>ពេលយប់ (ពីម៉ោង 10 យប់ ដល់ម៉ោង 7 ព្រឹក) ភ្លើងនីមួយៗត្រូវសម្លឹងជាប់ប្រហែល 2 វិនាទី ទើបកណ្ដឹងរោទ៍។ ធ្វើដូច្នេះ ពេលយប់កណ្ដឹងមិនសូវរោទ៍ខុស។ ម៉ាស៊ីនមេត្រូវភ្ជាប់អ៊ីនធឺណិត ទើបដឹងថាពេលណាជាពេលយប់ (របៀបធ្វើមាននៅជំពូកទី 8 «ភ្ជាប់អ៊ីនធឺណិត និងទូរសព្ទ»)។ បើមិនបានភ្ជាប់ទេ ពេញមួយថ្ងៃគឺ 1 វិនាទីទាំងអស់។</p>
+<h3 id="មើលបានពាក់កណ្ដាលហើយលែងចង់ហៅ-របៀបលុបចោល">មើលបានពាក់កណ្ដាលហើយលែងចង់ហៅ៖ របៀបលុបចោល</h3>
+<p>បើអ្នកជំងឺមើលភ្លើងទីមួយហើយ ក្រោយមកលែងចង់ហៅ ឬមើលដោយចៃដន្យ គាត់អាចលុបចោលបានគ្រប់ពេល មុននឹងមើលចប់ភ្លើងចុងក្រោយ។ មានវិធីពីរ៖</p>
+<table>
+<thead>
+<tr>
+<th>វិធី</th>
+<th>អ្នកជំងឺធ្វើយ៉ាងណា</th>
+<th>យូរប៉ុណ្ណាទើបលុបចោល</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>លែងមើលភ្លើងតូច</td>
+<td data-label="អ្នកជំងឺធ្វើយ៉ាងណា">បែរភ្នែកចេញ មិនមើលភ្លើងតូចណាមួយទាំងអស់ បិទភ្នែកក៏បាន</td>
+<td data-label="យូរប៉ុណ្ណាទើបលុបចោល">លើសពី 5 វិនាទី (ការកំណត់ពីរោងចក្រ)</td>
+</tr>
+<tr>
+<td>មើលភ្លើងផ្សេង</td>
+<td data-label="អ្នកជំងឺធ្វើយ៉ាងណា">ទៅមើលភ្លើងតូចមួយដែល «មិនមែនជាភ្លើងបន្ទាប់»។ ឧទាហរណ៍ ជាមួយ «Right→Left» (ស្ដាំ→ឆ្វេង) ពីរោងចក្រ ក្រោយមើលខាងស្ដាំចប់ ប្ដូរទៅមើលភ្លើងខាងក្រោមវិញ</td>
+<td data-label="យូរប៉ុណ្ណាទើបលុបចោល">ប្រហែល 1 វិនាទី លុបចោលភ្លាម</td>
+</tr>
+</tbody></table>
+<p>ពេលលុបចោល ភ្លើងសញ្ញាទាំងបីនឹងភ្លឹបភ្លែតព្រមគ្នាយ៉ាងលឿនបីដង។ ក្រោយមក បើចង់ហៅមនុស្ស ត្រូវមើលឡើងវិញពីភ្លើងទីមួយ។</p>
+<p>សូមចាំរឿងប៉ុន្មាននេះ៖</p>
+<ul>
+<li>បើនៅតែសម្លឹងភ្លើងដែលទើបមើលចប់ដដែល មិនកម្រើក វាមិនលុបចោលភ្លាមទេ ប៉ុន្តែពេលវេលានៅតែរាប់។ លើសពី 5 វិនាទី វាលុបចោលដូចគ្នា។</li>
+<li>5 វិនាទីនេះអាចប្ដូរបាន (3 ទៅ 15 វិនាទី) នៅទំព័រទី 1 នៃ «How to call» (របៀបហៅ) ត្រង់ «After one light, seconds allowed before the next» (ក្រោយមើលភ្លើងមួយចប់ ត្រូវមើលភ្លើងបន្ទាប់ក្នុងប៉ុន្មានវិនាទី) (សូមមើលជំពូកទី 5 «ជ្រើសរបៀបហៅ»)។ បើភ្នែកអ្នកជំងឺបង្វិលយឺត សូមកំណត់ឲ្យវែងជាង។ បើរោទ៍ខុសញឹកញាប់ សូមកំណត់ឲ្យខ្លីជាង។</li>
+<li><strong>ពេលកណ្ដឹងរោទ៍ហើយ អ្នកជំងឺមិនអាចលុបចោលដោយខ្លួនឯងបានទេ។</strong> កណ្ដឹងនឹងរោទ៍រហូត ទាល់តែមានមនុស្សចុចអេក្រង់ម៉ាស៊ីនមេ (ឬប្រើទូរសព្ទ) ទើបឈប់។ នេះធ្វើដោយចេតនា៖ ពេលកណ្ដឹងរោទ៍ ត្រូវតែមានមនុស្សមកមើល។</li>
+</ul>
+<h3 id="អ្វីដែលអ្នកថែទាំត្រូវធ្វើ">អ្វីដែលអ្នកថែទាំត្រូវធ្វើ</h3>
+<table>
+<thead>
+<tr>
+<th>ចង់ធ្វើអ្វី</th>
+<th>ធ្វើយ៉ាងណា</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>បិទសំឡេងកណ្ដឹង</td>
+<td data-label="ធ្វើយ៉ាងណា">ពេលកណ្ដឹងរោទ៍ អេក្រង់ទាំងមូលប្រែជាពណ៌ក្រហម ហើយសរសេរថា «SILENCE THE BELL» (បិទសំឡេងកណ្ដឹង)។ ចុចកន្លែងណាមួយលើអេក្រង់ម្ដង</td>
+</tr>
+<tr>
+<td>មិនឲ្យកណ្ដឹងរោទ៍មួយរយៈ (ឧទាហរណ៍ ពេលជូតមុខឲ្យអ្នកជំងឺ)</td>
+<td data-label="ធ្វើយ៉ាងណា">ចុច «STOP MONITORING» (បញ្ឈប់ការតាមដាន) ឲ្យជាប់យ៉ាងតិច 1 វិនាទី រួចលែង</td>
+</tr>
+<tr>
+<td>បន្តតាមដានវិញ</td>
+<td data-label="ធ្វើយ៉ាងណា">ចុច «START MONITORING» (ចាប់ផ្ដើមតាមដាន)</td>
+</tr>
+</tbody></table>
+<figure class="photo"><img src="../img/rpi4_user_guide/real_bell_tap.jpg" alt="ពេលកណ្ដឹងរោទ៍ អេក្រង់ប្ដូរពណ៌ ចុចម្ដងគឺបិទ"><figcaption>ពេលកណ្ដឹងរោទ៍ អេក្រង់ប្ដូរពណ៌ ចុចម្ដងគឺបិទ</figcaption></figure>
+<blockquote class="warn">
+<p><strong class="tag">ព្រមាន</strong> ពេលបញ្ឈប់ការតាមដាន អ្នកជំងឺហៅមនុស្សមិនបានទេ។ ធ្វើការងាររួច ត្រូវតែចុច «START MONITORING» វិញជាដាច់ខាត។</p>
+</blockquote>
+<ul>
+<li><strong>រាល់ថ្ងៃ សូមឲ្យអ្នកជំងឺសាកហៅម្ដង។</strong> លទ្ធផលដែលត្រឹមត្រូវគឺ៖ អេក្រង់ប្ដូរពណ៌ ឧបករណ៍បំពងសំឡេងរោទ៍ អ្នកនៅកន្លែងដែលធ្លាប់នៅជាធម្មតាក៏ឮ ហើយចុចអេក្រង់ម្ដងកណ្ដឹងក៏ឈប់។ បើមានចំណុចណាមួយមិនត្រូវ សូមមើលជំពូកទី 10 «ពេលមានបញ្ហា»។</li>
+<li>ក្នុងពេលទាំងនេះ ត្រូវសាកហៅបន្ថែមម្ដងទៀត៖ ក្រោយដាច់ភ្លើង ឬក្រោយដកភ្លើង, ក្រោយប៉ះពាល់ជើងទម្រ ឬឧបករណ៍បំពងសំឡេង, ក្រោយប្ដូរការកំណត់, ក្រោយអ្នកជំងឺប្ដូរឥរិយាបថ ឬប្ដូរគ្រែ។</li>
+<li>កណ្ដឹងនឹងរោទ៍រហូត ទាល់តែមានមនុស្សចុចបិទ។ ក្រោយចុចបិទ ម៉ាស៊ីនបន្តតាមដាន ហើយអ្នកជំងឺអាចហៅម្ដងទៀតបាន។</li>
+<li>ក្រោយអ្នកជំងឺត្រឡប់ខ្លួន ប្ដូរទីតាំង ឬក្រោយម៉ាស៊ីនត្រូវគេប៉ះ សូមចុច «Focus» ម្ដងទៀត ដើម្បីប្រាកដថាភ្នែកនៅតែស្ថិតក្នុងស៊ុមបន្ទាត់ដាច់ៗ ហើយគ្មានភួយ កន្សែង ឬបំពង់ បាំងនៅចន្លោះ។</li>
+<li>អេក្រង់នឹងប្រែជាខ្មៅដោយខ្លួនឯងក្រោយ 5 នាទី (សូម្បីភ្លើងខាងក្រោយអេក្រង់ក៏បិទដែរ ដូច្នេះពេលយប់វាមិនចាំងលើអ្នកជំងឺទេ)។ នេះជារឿងធម្មតា ម៉ាស៊ីននៅតែតាមដាន។ ចុចអេក្រង់ម្ដងគឺភ្លឺវិញ។ ការចុចលើកនេះគ្រាន់តែធ្វើឲ្យអេក្រង់ភ្លឺប៉ុណ្ណោះ បើចង់ចុចប៊ូតុង សូមចុចម្ដងទៀត។</li>
+</ul>
+<h3 id="អេក្រង់-និងភ្លើងមានន័យយ៉ាងណា">អេក្រង់ និងភ្លើងមានន័យយ៉ាងណា</h3>
+<table>
+<thead>
+<tr>
+<th>អ្វីដែលអ្នកឃើញ</th>
+<th>មានន័យថា</th>
+<th>ត្រូវធ្វើអ្វី</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>កណ្ដាលអេក្រង់ដើមសរសេរថា «Monitoring»</td>
+<td data-label="មានន័យថា">ធម្មតា អ្នកជំងឺអាចហៅមនុស្សបាន</td>
+<td data-label="ត្រូវធ្វើអ្វី">មិនចាំបាច់ធ្វើអ្វីទេ</td>
+</tr>
+<tr>
+<td>កណ្ដាលអេក្រង់ដើមសរសេរថា «Standby (preview)» (រង់ចាំ (មើលជាមុន))</td>
+<td data-label="មានន័យថា">មានគេចុច «STOP MONITORING» អ្នកជំងឺហៅមនុស្សមិនបានទេ</td>
+<td data-label="ត្រូវធ្វើអ្វី">ចុច «START MONITORING»</td>
+</tr>
+<tr>
+<td><span class="dot g"></span>ខាងមុខ «Camera» (កាមេរ៉ា) និង «Control box» (ប្រអប់បញ្ជា) ជាភ្លើងបៃតង</td>
+<td data-label="មានន័យថា">ឧបករណ៍ចាប់សញ្ញាភ្ជាប់បានល្អ</td>
+<td data-label="ត្រូវធ្វើអ្វី">មិនចាំបាច់ធ្វើអ្វីទេ</td>
+</tr>
+<tr>
+<td><span class="dot r"></span>មួយក្នុងចំណោមនោះជាភ្លើងក្រហម</td>
+<td data-label="មានន័យថា">ឧបករណ៍ចាប់សញ្ញាភ្ជាប់មិនជាប់ អ្នកជំងឺហៅមនុស្សមិនបានទេ</td>
+<td data-label="ត្រូវធ្វើអ្វី">ដោតខ្សែ USB ទាំងពីរឲ្យណែនឡើងវិញ ឬប្ដូរទៅរន្ធ USB ផ្សេង</td>
+</tr>
+<tr>
+<td>អេក្រង់ទាំងមូលប្រែជាពណ៌ក្រហម សរសេរថា «SILENCE THE BELL»</td>
+<td data-label="មានន័យថា">អ្នកជំងឺកំពុងហៅមនុស្ស</td>
+<td data-label="ត្រូវធ្វើអ្វី">ទៅមើលអ្នកជំងឺ រួចចុចអេក្រង់ម្ដងដើម្បីបិទកណ្ដឹង</td>
+</tr>
+<tr>
+<td>លើអេក្រង់ដើមមានផ្ទាំងពណ៌ក្រហម សរសេរថា «The call bell is NOT working right now» (ឥឡូវនេះកណ្ដឹងហៅមិនដំណើរការទេ) ហើយមានសំឡេងរោទ៍អាសន្ន</td>
+<td data-label="មានន័យថា">ម៉ាស៊ីនមានបញ្ហា អ្នកជំងឺហៅមនុស្សមិនបានទេ</td>
+<td data-label="ត្រូវធ្វើអ្វី">សូមមើល «អេក្រង់បង្ហាញការព្រមានពណ៌ក្រហម» ក្នុងជំពូកទី 10 «ពេលមានបញ្ហា»</td>
+</tr>
+<tr>
+<td><span class="dot w"></span>ម៉ោងនៅលើអេក្រង់ដើមមានពណ៌ស</td>
+<td data-label="មានន័យថា">បានភ្ជាប់អ៊ីនធឺណិត ហើយម៉ោងត្រូវហើយ</td>
+<td data-label="ត្រូវធ្វើអ្វី">មិនចាំបាច់ធ្វើអ្វីទេ</td>
+</tr>
+<tr>
+<td><span class="dot y"></span>ម៉ោងនៅលើអេក្រង់ដើមមានពណ៌លឿង ហើយខាងក្រោយមាន «?»</td>
+<td data-label="មានន័យថា">មិនបានភ្ជាប់អ៊ីនធឺណិត ម៉ោងមិនត្រូវទេ</td>
+<td data-label="ត្រូវធ្វើអ្វី">នៅតែហៅមនុស្សបានដដែល។ បើចង់តម្រូវម៉ោង សូមមើលជំពូកទី 8 «ភ្ជាប់អ៊ីនធឺណិត និងទូរសព្ទ»</td>
+</tr>
+<tr>
+<td>អេក្រង់សរសេរថា «Connecting...» (កំពុងភ្ជាប់)</td>
+<td data-label="មានន័យថា">ទើបបើកម៉ាស៊ីន កំពុងរៀបចំនៅឡើយ</td>
+<td data-label="ត្រូវធ្វើអ្វី">រង់ចាំ 1 នាទី</td>
+</tr>
+<tr>
+<td><span class="dot k"></span>អេក្រង់ខ្មៅ</td>
+<td data-label="មានន័យថា">ក្រោយ 5 នាទី វាប្រែជាខ្មៅដោយខ្លួនឯង ម៉ាស៊ីននៅតែតាមដាន</td>
+<td data-label="ត្រូវធ្វើអ្វី">ចុចម្ដងគឺភ្លឺ។ បើមិនភ្លឺ សូមមើលជំពូកទី 10 «ពេលមានបញ្ហា»</td>
+</tr>
+<tr>
+<td>លើអេក្រង់តូចរបស់ឧបករណ៍ចាប់សញ្ញាមានលេខមួយ</td>
+<td data-label="មានន័យថា">អ្នកជំងឺមើលដល់ជំហានទីប៉ុន្មាន</td>
+<td data-label="ត្រូវធ្វើអ្វី">មិនចាំបាច់ធ្វើអ្វីទេ</td>
+</tr>
+<tr>
+<td>លើអេក្រង់តូចរបស់ឧបករណ៍ចាប់សញ្ញាសរសេរ WiFi និងអក្សរអង់គ្លេស</td>
+<td data-label="មានន័យថា">ម៉ាស៊ីនមេមិនទាន់ភ្ជាប់អ៊ីនធឺណិត កំពុងរង់ចាំអ្នករៀបចំ Wi-Fi</td>
+<td data-label="ត្រូវធ្វើអ្វី">នៅតែហៅមនុស្សបានដដែល។ បើមិនចង់រៀបចំ មិនបាច់ខ្វល់ពីវាទេ</td>
+</tr>
+<tr>
+<td>ភ្លើងតូចរបស់ឧបករណ៍ចាប់សញ្ញាមានចំណុចក្រហមស្រអាប់</td>
+<td data-label="មានន័យថា">ភ្លើងអ៊ីនហ្វ្រារ៉េដកំពុងភ្លឺជាធម្មតា</td>
+<td data-label="ត្រូវធ្វើអ្វី">មិនចាំបាច់ធ្វើអ្វីទេ</td>
+</tr>
+<tr>
+<td>ភ្លើងសញ្ញានៅជ្រុងណាមួយរបស់ឧបករណ៍ចាប់សញ្ញាភ្លឹបភ្លែតពីរដង</td>
+<td data-label="មានន័យថា">ម៉ាស៊ីនចាប់បានថាអ្នកជំងឺបានមើលភ្លើងនោះ ចប់មួយជំហាន</td>
+<td data-label="ត្រូវធ្វើអ្វី">មិនចាំបាច់ធ្វើអ្វីទេ</td>
+</tr>
+<tr>
+<td>ភ្លើងសញ្ញានៅជ្រុងទាំងបីរបស់ឧបករណ៍ចាប់សញ្ញាភ្លឹបភ្លែតព្រមគ្នាយ៉ាងលឿនបីដង</td>
+<td data-label="មានន័យថា">អ្នកជំងឺមើលខុសភ្លើង ឬទុកយូរពេក លើកនេះមិនរាប់ទេ</td>
+<td data-label="ត្រូវធ្វើអ្វី">អ្នកជំងឺមើលឡើងវិញពីភ្លើងទីមួយ</td>
+</tr>
+</tbody></table>
+<h2 id="ជ្រើសរបៀបហៅ"><span class="num">5</span><span>ជ្រើសរបៀបហៅ</span></h2>
+<p>«How to call» (របៀបហៅ) គឺលំដាប់ដែលអ្នកជំងឺត្រូវមើលភ្លើងតូច ដើម្បីឲ្យកណ្ដឹងរោទ៍។</p>
+<p><strong>ការកំណត់ពីរោងចក្រគឺ «Right→Left» (ស្ដាំ→ឆ្វេង)</strong>៖ មើលភ្លើងខាងស្ដាំជាមុន រួចមើលភ្លើងខាងឆ្វេង។ អ្នកអាចកែតាមទម្លាប់របស់អ្នកជំងឺ ដោយជ្រើសមួយក្នុងចំណោម 9 របៀបដែលមានស្រាប់ ឬរៀបលំដាប់មួយដោយខ្លួនឯង។</p>
+<p>ពេលដំឡើង សូមជ្រើសរបៀបដែលសមនឹងអ្នកជំងឺនេះឲ្យហើយ។ ក្រោយមក បើជួបករណីទាំងនេះ ក៏ត្រឡប់មកផ្នែកនេះដើម្បីប្ដូរដែរ៖</p>
+<ul>
+<li>ភ្នែកអ្នកជំងឺបង្វិលទៅម្ខាងណាមួយមិនដល់ ឬបង្វិលទៅពិបាកខ្លាំង។ ប្ដូរទៅប្រើភ្លើងដែលគាត់មើលបាន។</li>
+<li>រោទ៍ញឹកញាប់ទាំងដែលមិនបានហៅ។ ប្ដូរទៅរបៀបដែលមានជំហានច្រើនជាង។</li>
+<li>អ្នកជំងឺយល់ថាពិបាកពេក ហើយហៅមិនបានញឹកញាប់។ ប្ដូរទៅរបៀបដែលមានជំហានតិចជាង និងទិសដែលភ្នែកងាយបង្វិល។</li>
+</ul>
+<p>«Left» (ឆ្វេង) និង «Right» (ស្ដាំ) សុទ្ធតែជាឆ្វេង និងស្ដាំដែលអ្នកជំងឺខ្លួនឯងមើលឃើញ។ «Middle» (កណ្ដាល) គឺភ្លើងខាងក្រោម។</p>
+<h3 id="របៀបចូល">របៀបចូល</h3>
+<p>ចុច «Settings» (ការកំណត់) នៅលើអេក្រង់ដើម អ្នកនឹងឃើញម៉ឺនុយការកំណត់។ ចុចធាតុទីពីរ «How to call» (របៀបហៅ)។</p>
+<figure class="screen"><img src="../img/rpi4_user_guide/menu.png" alt="ម៉ឺនុយការកំណត់"><figcaption>ម៉ឺនុយការកំណត់</figcaption></figure>
+<p>«How to call» មានសរុប 4 ទំព័រ។ ប្រើ <code>&lt;</code> និង <code>&gt;</code> នៅជ្រុងខាងលើស្ដាំដើម្បីប្ដូរទំព័រ ហើយចុច «Back» (ត្រឡប់) ដើម្បីត្រឡប់ទៅថ្នាក់មុន។ «How to call 1/4» នៅចំកណ្ដាល មានន័យថា ឥឡូវនេះជាទំព័រទី 1 ក្នុងចំណោម 4 ទំព័រ។</p>
+<table>
+<thead>
+<tr>
+<th>ទំព័រ</th>
+<th>មានអ្វីនៅលើនោះ</th>
+<th>ប្រើធ្វើអ្វី</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td data-label="មានអ្វីនៅលើនោះ">«How to call» (របៀបហៅ), «Pupil-detection sensitivity» (ភាពរសើបនៃការចាប់កូនភ្នែក), «After one light, seconds allowed before the next» (ក្រោយមើលភ្លើងមួយចប់ ត្រូវមើលភ្លើងបន្ទាប់ក្នុងប៉ុន្មានវិនាទី)</td>
+<td data-label="ប្រើធ្វើអ្វី">ជ្រើសលំដាប់ដែលមានស្រាប់</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="មានអ្វីនៅលើនោះ">«Night false-ring guard» (ការពារការរោទ៍ខុសពេលយប់), «Daytime: hold each step (s)» (ពេលថ្ងៃ៖ មើលជាប់ក្នុងមួយជំហាន), «Night: hold each step (s)» (ពេលយប់៖ មើលជាប់ក្នុងមួយជំហាន)</td>
+<td data-label="ប្រើធ្វើអ្វី">ភ្លើងនីមួយៗត្រូវមើលយូរប៉ុណ្ណា</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="មានអ្វីនៅលើនោះ">ប៊ូតុងបី៖ «Left», «Middle», «Right»</td>
+<td data-label="ប្រើធ្វើអ្វី">រៀបលំដាប់ដោយខ្លួនឯង</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="មានអ្វីនៅលើនោះ">«Your own order» (រៀបដោយខ្លួនឯង), «Apply» (អនុវត្ត), «Clear» (សម្អាត)</td>
+<td data-label="ប្រើធ្វើអ្វី">រៀបលំដាប់ដោយខ្លួនឯង</td>
+</tr>
+</tbody></table>
+<h3 id="វិធីទីមួយ-ជ្រើសលំដាប់ដែលមានស្រាប់-សូមប្រើវិធីនេះជាមុន">វិធីទីមួយ៖ ជ្រើសលំដាប់ដែលមានស្រាប់ (សូមប្រើវិធីនេះជាមុន)</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/call1.png" alt="ទំព័រទី 1 នៃរបៀបហៅ"><figcaption>ទំព័រទី 1 នៃរបៀបហៅ</figcaption></figure>
+<ol>
+<li>នៅទំព័រទី 1 អ្វីដែលសរសេរនៅកណ្ដាលជួរខាងលើគេ គឺលំដាប់បច្ចុប្បន្ន (ក្នុងរូបគឺ «Right→Left» (ស្ដាំ→ឆ្វេង))។</li>
+<li>ចុច + នៅខាងស្ដាំ ដើម្បីប្ដូរទៅរបៀបបន្ទាប់ ចុច − នៅខាងឆ្វេង ដើម្បីត្រឡប់ទៅរបៀបមុន។ មានសរុប 9 របៀប។ ចុចដល់របៀបចុងក្រោយ វានឹងវិលទៅរបៀបទីមួយវិញ។</li>
+<li>ពេលកណ្ដាលសរសេរលំដាប់ដែលអ្នកចង់បាន សូមឈប់ត្រឹមនោះ។ មិនចាំបាច់ចុចបញ្ជាក់ទេ ប្ដូរហើយវាមានប្រសិទ្ធភាពភ្លាម។</li>
+<li>ចុច «Back» ចុចរហូតដល់ត្រឡប់ទៅអេក្រង់ដើមវិញ។</li>
+</ol>
+<p>ពេលចុច + របៀបនីមួយៗនឹងលេចឡើងម្ដងមួយៗ តាមលំដាប់ខាងក្រោម៖</p>
+<table>
+<thead>
+<tr>
+<th>របៀបទី</th>
+<th>លើអេក្រង់សរសេរថា</th>
+<th>អ្នកជំងឺត្រូវមើលយ៉ាងណា</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td data-label="លើអេក្រង់សរសេរថា">Right→Left (ពីរោងចក្រ)</td>
+<td data-label="អ្នកជំងឺត្រូវមើលយ៉ាងណា">មើលខាងស្ដាំជាមុន រួចមើលខាងឆ្វេង</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="លើអេក្រង់សរសេរថា">Left→Right</td>
+<td data-label="អ្នកជំងឺត្រូវមើលយ៉ាងណា">មើលខាងឆ្វេងជាមុន រួចមើលខាងស្ដាំ</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="លើអេក្រង់សរសេរថា">Left→Left</td>
+<td data-label="អ្នកជំងឺត្រូវមើលយ៉ាងណា">មើលតែភ្លើងខាងឆ្វេងមួយ សម្លឹងជាប់ កុំបែរចេញ ប្រហែល 2 វិនាទី</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="លើអេក្រង់សរសេរថា">Right→Right</td>
+<td data-label="អ្នកជំងឺត្រូវមើលយ៉ាងណា">មើលតែភ្លើងខាងស្ដាំមួយ សម្លឹងជាប់ កុំបែរចេញ ប្រហែល 2 វិនាទី</td>
+</tr>
+<tr>
+<td>5</td>
+<td data-label="លើអេក្រង់សរសេរថា">Left→Right→Left→Right</td>
+<td data-label="អ្នកជំងឺត្រូវមើលយ៉ាងណា">ឆ្វេង ស្ដាំ ឆ្វេង ស្ដាំ បួនជំហាន។ ពិបាករោទ៍ខុសបំផុត តែក៏ហត់ជាងគេដែរ</td>
+</tr>
+<tr>
+<td>6</td>
+<td data-label="លើអេក្រង់សរសេរថា">Middle→Middle→Middle→Middle→Middle</td>
+<td data-label="អ្នកជំងឺត្រូវមើលយ៉ាងណា">មើលតែភ្លើងខាងក្រោមមួយ សម្លឹងជាប់ កុំបែរចេញ ប្រហែល 5 វិនាទី</td>
+</tr>
+<tr>
+<td>7</td>
+<td data-label="លើអេក្រង់សរសេរថា">Left→Middle</td>
+<td data-label="អ្នកជំងឺត្រូវមើលយ៉ាងណា">មើលខាងឆ្វេងជាមុន រួចមើលខាងក្រោម</td>
+</tr>
+<tr>
+<td>8</td>
+<td data-label="លើអេក្រង់សរសេរថា">Right→Middle</td>
+<td data-label="អ្នកជំងឺត្រូវមើលយ៉ាងណា">មើលខាងស្ដាំជាមុន រួចមើលខាងក្រោម</td>
+</tr>
+<tr>
+<td>9</td>
+<td data-label="លើអេក្រង់សរសេរថា">Left→Right→Middle</td>
+<td data-label="អ្នកជំងឺត្រូវមើលយ៉ាងណា">ឆ្វេង ស្ដាំ ខាងក្រោម បីជំហាន</td>
+</tr>
+</tbody></table>
+<p>ម៉ាស៊ីនរាប់បែបនេះ៖</p>
+<ul>
+<li><strong>មួយជំហានគឺ សម្លឹងភ្លើងនោះជាប់ប្រហែល 1 វិនាទី។</strong> សម្លឹងគ្រប់ពេលហើយ រាប់ថាចប់មួយជំហាន ភ្លើងសញ្ញារបស់ភ្លើងនោះភ្លឹបភ្លែតពីរដង រួចចាប់រាប់ជំហានបន្ទាប់។</li>
+<li><strong>ភ្លើងដដែលសរសេរប៉ុន្មានដង គឺត្រូវសម្លឹងវាជាប់ប៉ុណ្ណឹងវិនាទី។</strong> មិនចាំបាច់បែរចេញ រួចមើលមកវិញទេ។ «Left→Left» គឺសម្លឹងភ្លើងខាងឆ្វេងប្រហែល 2 វិនាទី ភ្លើងសញ្ញានឹងភ្លឹបភ្លែតពីរលើក។ «Middle→Middle→Middle→Middle→Middle» គឺសម្លឹងភ្លើងខាងក្រោមប្រហែល 5 វិនាទី ភ្លើងសញ្ញានឹងភ្លឹបភ្លែតប្រាំលើក។</li>
+<li><strong>ពេលយប់ មួយជំហានត្រូវសម្លឹងប្រហែល 2 វិនាទី</strong> ដូច្នេះពេលវេលាខាងលើត្រូវគុណនឹងពីរទាំងអស់ («Left→Left» ប្រហែល 4 វិនាទី)។ ម៉ាស៊ីនមេត្រូវភ្ជាប់អ៊ីនធឺណិត ទើបដឹងថាពេលណាជាពេលយប់។ សូមមើល «ភ្លើងនីមួយៗត្រូវមើលយូរប៉ុណ្ណា ហើយអាចឈប់នៅចន្លោះបានយូរប៉ុណ្ណា»។</li>
+<li>របៀបទី 3, 4 និង 6 គឺសម្រាប់អ្នកជំងឺដែលភ្នែកបង្វិលបានតែមួយទិស។ របៀបទាំងនេះប្រើភ្លើងតែមួយ ដូច្នេះងាយរោទ៍ខុសជាង ពេលអ្នកជំងឺចៃដន្យមើលទៅទិសនោះ។ ក្នុងនោះ «Middle» ប្រាំដង ត្រូវមើលយូរជាងគេ ហើយពិបាករោទ៍ខុសជាងគេ។</li>
+<li>លេខនៅលើអេក្រង់តូចរបស់ឧបករណ៍ចាប់សញ្ញា គឺ «ចប់បានប៉ុន្មានជំហានហើយ»។ ទាំងអ្នកជំងឺ ទាំងអ្នក អាចមើលវាដើម្បីដឹងថាម៉ាស៊ីនរាប់បានឬអត់។</li>
+</ul>
+<p>របៀបមើលភ្លើងសញ្ញា និងរបៀបលុបចោលពេលមើលបានពាក់កណ្ដាល មាននៅជំពូកទី 4 «ការប្រើប្រាស់រាល់ថ្ងៃ»។</p>
+<h3 id="វិធីទីពីរ-រៀបលំដាប់ដោយខ្លួនឯង">វិធីទីពីរ៖ រៀបលំដាប់ដោយខ្លួនឯង</h3>
+<p>ត្រូវការតែពេលដែល 9 របៀបដែលមានស្រាប់ មិនសមទាំងអស់។ អាចរៀបបានច្រើនបំផុត 16 ជំហាន។</p>
+<ol>
+<li class="haspic"><div class="row"><div class="txt"><p>ចុច <code>&gt;</code> ទៅទំព័រទី 3។ ចុច «Left», «Middle», «Right» ម្ដងមួយៗ តាមលំដាប់ដែលអ្នកចង់បាន។ ពេលចុច អេក្រង់មិនប្រែប្រួលទេ នេះជារឿងធម្មតា។</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/call3.png" alt="ទំព័រទី 3 នៃរបៀបហៅ"><figcaption>ទំព័រទី 3 នៃរបៀបហៅ</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p>ចុច <code>&gt;</code> ទៅទំព័រទី 4។ ជួរខាងលើគេ «Your own order» សរសេរលំដាប់ដែលអ្នកទើបចុច (ក្នុងរូបគឺ «Left→Middle→Right» (ឆ្វេង→កណ្ដាល→ស្ដាំ))។</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/call4.png" alt="ទំព័រទី 4 នៃរបៀបហៅ"><figcaption>ទំព័រទី 4 នៃរបៀបហៅ</figcaption></figure></div></div></li>
+<li><p>បើលំដាប់ត្រូវហើយ ចុច «Apply»។ ចុចហើយទើបមានប្រសិទ្ធភាព។</p>
+</li>
+<li><p>បើចុចខុស៖ ចុច «Clear» រួចត្រឡប់ទៅទំព័រទី 3 ដើម្បីចុចឡើងវិញ។ «Clear» គ្រាន់តែលុបអ្វីដែលអ្នកទើបចុចប៉ុណ្ណោះ មិនប៉ះពាល់ដល់លំដាប់ដែលកំពុងប្រើទេ។</p>
+</li>
+<li><p>ចង់ត្រឡប់ទៅលំដាប់ដែលមានស្រាប់វិញ៖ ត្រឡប់ទៅទំព័រទី 1 ហើយជ្រើសដោយប្រើ − និង +។</p>
+</li>
+</ol>
+<h3 id="រឿងបីដែលត្រូវតែធ្វើក្រោយប្ដូររួច">រឿងបីដែលត្រូវតែធ្វើក្រោយប្ដូររួច</h3>
+<ol class="steps">
+<li class="haspic"><div class="row"><div class="txt"><p><strong>ត្រឡប់ទៅអេក្រង់ដើម ហើយមើលរូបនៅជ្រុងខាងលើឆ្វេង។</strong> លេខ 1, 2, 3 ក្នុងរង្វង់ គឺលំដាប់មុនក្រោយនៃការមើល ហើយអក្សរពណ៌លឿងនៅក្រោម «Monitoring» (កំពុងតាមដាន) ក៏សរសេរលំដាប់ដែរ។ រូបខាងក្រោមនេះ គឺរូបរាងក្រោយប្ដូរទៅ «Left→Right→Middle» (ឆ្វេង→ស្ដាំ→កណ្ដាល)។</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/main_lmr.png" alt="អេក្រង់ដើមក្រោយប្ដូរទៅ ឆ្វេង→ស្ដាំ→កណ្ដាល"><figcaption>អេក្រង់ដើមក្រោយប្ដូរទៅ ឆ្វេង→ស្ដាំ→កណ្ដាល</figcaption></figure></div></div></li>
+<li><p><strong>ប្រាប់អ្នកជំងឺពីលំដាប់ថ្មី</strong> ហើយប្រាប់អ្នកផ្សេងទៀតដែលនឹងមើលថែអ្នកជំងឺផង។ អ្នកអាចសរសេរលើក្រដាសមួយសន្លឹក បិទនៅក្បែរគ្រែ។</p>
+</li>
+<li><p><strong>សូមឲ្យអ្នកជំងឺសាកហៅពិតប្រាកដម្ដង</strong> ដើម្បីប្រាកដថាកណ្ដឹងរោទ៍។ ពេលដំឡើងលើកដំបូង ជំហាននេះទុកធ្វើជាមួយជំហានចុងក្រោយនៃការដំឡើង។</p>
+</li>
+</ol>
+<h3 id="ភ្លើងនីមួយៗត្រូវមើលយូរប៉ុណ្ណា-ហើយអាចឈប់នៅចន្លោះបានយូរប៉ុណ្ណា">ភ្លើងនីមួយៗត្រូវមើលយូរប៉ុណ្ណា ហើយអាចឈប់នៅចន្លោះបានយូរប៉ុណ្ណា</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/call2.png" alt="ទំព័រទី 2 នៃរបៀបហៅ"><figcaption>ទំព័រទី 2 នៃរបៀបហៅ</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>នៅឯណា</th>
+<th>ជួរ</th>
+<th>មានន័យថា</th>
+<th>ពីរោងចក្រ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ទំព័រទី 1</td>
+<td data-label="ជួរ">«After one light, seconds allowed before the next»</td>
+<td data-label="មានន័យថា">ក្រោយមើលភ្លើងមួយចប់ បើលើសពេលនេះហើយនៅមិនទាន់មើលភ្លើងបន្ទាប់ ម៉ាស៊ីនចាត់ទុកថាមិនចង់ហៅមនុស្សទេ ហើយត្រូវចាប់ផ្ដើមពីដើមវិញ។ បើភ្នែកអ្នកជំងឺបង្វិលយឺត សូមកំណត់ឲ្យធំជាង។ អាចកំណត់បានពី 3 ទៅ 15 វិនាទី</td>
+<td data-label="ពីរោងចក្រ">5 វិនាទី</td>
+</tr>
+<tr>
+<td>ទំព័រទី 2</td>
+<td data-label="ជួរ">«Night false-ring guard»</td>
+<td data-label="មានន័យថា">«Night hours» (ម៉ោងពេលយប់) គឺត្រូវមើលយូរជាងតែពីម៉ោង 10 យប់ ដល់ម៉ោង 7 ព្រឹកប៉ុណ្ណោះ។ «All day» (ពេញមួយថ្ងៃ) គឺត្រូវមើលយូរជាងពេញមួយថ្ងៃ។ «Off» (បិទ) គឺពេញមួយថ្ងៃមិនចាំបាច់មើលយូរជាងទេ</td>
+<td data-label="ពីរោងចក្រ">Night hours</td>
+</tr>
+<tr>
+<td>ទំព័រទី 2</td>
+<td data-label="ជួរ">«Daytime: hold each step (s)»</td>
+<td data-label="មានន័យថា">ពេលថ្ងៃ ភ្លើងនីមួយៗត្រូវសម្លឹងជាប់ប៉ុន្មានវិនាទីទើបរាប់។ អាចកំណត់បានពី 1 ទៅ 3 វិនាទី</td>
+<td data-label="ពីរោងចក្រ">1 វិនាទី</td>
+</tr>
+<tr>
+<td>ទំព័រទី 2</td>
+<td data-label="ជួរ">«Night: hold each step (s)»</td>
+<td data-label="មានន័យថា">ពេលយប់ ភ្លើងនីមួយៗត្រូវសម្លឹងជាប់ប៉ុន្មានវិនាទីទើបរាប់។ អាចកំណត់បានពី 1 ទៅ 3 វិនាទី</td>
+<td data-label="ពីរោងចក្រ">2 វិនាទី</td>
+</tr>
+</tbody></table>
+<ul>
+<li>រោទ៍ញឹកញាប់ទាំងដែលមិនបានហៅ៖ បង្កើន «hold each step» 1 វិនាទី ឬប្ដូរ «Night false-ring guard» ទៅ «All day»។</li>
+<li>អ្នកជំងឺមើលមិនបានយូរប៉ុណ្ណឹង ហើយហៅមិនបានញឹកញាប់៖ បន្ថយ «hold each step»។</li>
+<li>«Night hours» ត្រូវការឲ្យម៉ាស៊ីនមេភ្ជាប់អ៊ីនធឺណិត ហើយម៉ោងត្រូវ ទើបវាដឹងថាពេលណាថ្ងៃ ពេលណាយប់ (សូមមើលជំពូកទី 8 «ភ្ជាប់អ៊ីនធឺណិត និងទូរសព្ទ»)។</li>
+</ul>
+<p>«Pupil-detection sensitivity» នៅទំព័រទី 1 មានពន្យល់នៅជំពូកទី 7 «ការកំណត់ផ្សេងទៀត»។</p>
+<h2 id="រៀបចំឧបករណ៍បំពងសំឡេង"><span class="num">6</span><span>រៀបចំឧបករណ៍បំពងសំឡេង</span></h2>
+<p>នេះជាកណ្ដឹងហៅមនុស្ស។ បើឧបករណ៍បំពងសំឡេងគ្មានសំឡេង ទោះអ្នកជំងឺហៅក៏គ្មាននរណាដឹងដែរ។ ឧបករណ៍បំពងសំឡេងសូមរៀបចំដោយខ្លួនឯង៖ ជ្រើសមួយរវាងឧបករណ៍បំពងសំឡេងមានខ្សែ (ក្បាលដោត 3.5 mm) និងឧបករណ៍បំពងសំឡេង Bluetooth ឬភ្ជាប់ទាំងពីរប្រភេទក៏បាន ហើយសំឡេងកណ្ដឹងនឹងចេញពីទាំងពីរព្រមគ្នា។ ពេលដំឡើង បើសាកស្ដាប់ហើយគ្មានសំឡេង សំឡេងតិចពេក ឬចង់ផ្គូផ្គងឧបករណ៍បំពងសំឡេង Bluetooth សូមមើលផ្នែកនេះទាំងអស់។</p>
+<h3 id="របៀបចូលទៅ-sound-សំឡេង">របៀបចូលទៅ «Sound» (សំឡេង)</h3>
+<ol>
+<li>ចុច «Settings» (ការកំណត់) នៅលើអេក្រង់ដើម។</li>
+<li>ចុច <code>&gt;</code> នៅជ្រុងខាងលើស្ដាំ ទៅទំព័រដែលចំកណ្ដាលសរសេរថា «Settings 2/5»។</li>
+<li>ចុច «Sound»។</li>
+</ol>
+<figure class="screen"><img src="../img/rpi4_user_guide/menu2.png" alt="ទំព័រទី 2 នៃការកំណត់"><figcaption>ទំព័រទី 2 នៃការកំណត់</figcaption></figure>
+<p>«Sound» មានសរុប 3 ទំព័រ។ ប្រើ <code>&lt;</code> និង <code>&gt;</code> នៅជ្រុងខាងលើស្ដាំដើម្បីប្ដូរទំព័រ។ «Sound 1/3» នៅចំកណ្ដាល មានន័យថា ឥឡូវនេះជាទំព័រទី 1។</p>
+<table>
+<thead>
+<tr>
+<th>ទំព័រ</th>
+<th>មានអ្វីនៅលើនោះ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td data-label="មានអ្វីនៅលើនោះ">«Sound» (សំឡេងកណ្ដឹង), «Volume» (កម្រិតសំឡេង), «Test» (សាកស្ដាប់)</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="មានអ្វីនៅលើនោះ">ស្ថានភាពរបស់ឧបករណ៍បំពងសំឡេង Bluetooth, «Search» (ស្វែងរក), ជ្រើសឧបករណ៍បំពងសំឡេង</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="មានអ្វីនៅលើនោះ">«Pair» (ផ្គូផ្គង), «Test sound» (សាកស្ដាប់ឧបករណ៍បំពងសំឡេង Bluetooth), «Unpair» (បោះបង់ការផ្គូផ្គង)</td>
+</tr>
+</tbody></table>
+<h3 id="ឧបករណ៍បំពងសំឡេងមានខ្សែ">ឧបករណ៍បំពងសំឡេងមានខ្សែ</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/sound1.png" alt="ទំព័រទី 1 នៃសំឡេង"><figcaption>ទំព័រទី 1 នៃសំឡេង</figcaption></figure>
+<ol>
+<li>សូមប្រាកដថាខ្សែរបស់ឧបករណ៍បំពងសំឡេងដោតនៅរន្ធមូលរបស់ម៉ាស៊ីនមេ (នៅខាងរន្ធភ្លើង) ហើយដោតដល់គល់។</li>
+<li>សូមប្រាកដថាឧបករណ៍បំពងសំឡេងបានបើក មានថ្ម ហើយសំឡេងរបស់វាផ្ទាល់ដំឡើងខ្លាំង។</li>
+<li>ចូលទៅទំព័រទី 1 នៃ «Sound» រួចចុច «Test»។ ឧបករណ៍បំពងសំឡេងនឹងចាក់សំឡេងកណ្ដឹងដែលបានជ្រើសបច្ចុប្បន្ន ម្ដងហើយម្ដងទៀត។ ចុចម្ដងទៀត (ជួរនោះនឹងប្រែជា «■ Stop» (ឈប់)) វានឹងឈប់។ ការចុច «សាកស្ដាប់» នៅលើទំព័រទូរសព្ទ ក៏ជារឿងតែមួយដែរ៖ សំឡេងនៅតែចេញពីឧបករណ៍បំពងសំឡេងរបស់ម៉ាស៊ីន (ទូរសព្ទខ្លួនឯងក៏រោទ៍ដែរ) ប៊ូតុងទាំងសងខាងនឹងប្រែជា «ឈប់» ព្រមគ្នា ហើយចុចខាងណាក៏បញ្ឈប់បានដែរ។ បើភ្លេចចុចបញ្ឈប់ ប្រាំនាទីក្រោយមក វានឹងឈប់ដោយខ្លួនឯង។</li>
+<li>បើសំឡេងតិចពេក៖ នៅជួរកណ្ដាល «Volume» ចុច + ដើម្បីដំឡើង រួចសាកស្ដាប់ម្ដងទៀត។ សូមដើរទៅកន្លែងដែលអ្នកធ្លាប់នៅជាធម្មតា (ផ្ទះបាយ បន្ទប់ទទួលភ្ញៀវ ឬបន្ទប់មួយទៀត) ហើយស្ដាប់មើលថាឮខ្លាំងគ្រប់គ្រាន់ឬទេ។</li>
+<li>ចង់ប្ដូរសំឡេងកណ្ដឹង៖ នៅជួរខាងលើគេ ចុច − ឬ + ដើម្បីប្ដូរ។ មានសរុបដប់ពីរប្រភេទ។ ប្ដូររួច ចុច «Test» សំឡេងដែលឮគឺសំឡេងកណ្ដឹងដែលទើបជ្រើសថ្មី។ កុំជ្រើស «Silent» (ស្ងាត់)។ បើជ្រើសវា កណ្ដឹងនឹងគ្មានសំឡេង ហើយក៏សាកស្ដាប់មិនបានដែរ។</li>
+</ol>
+<h3 id="ឧបករណ៍បំពងសំឡេង-bluetooth">ឧបករណ៍បំពងសំឡេង Bluetooth</h3>
+<p>អ្នកអាចប្រើតែឧបករណ៍បំពងសំឡេង Bluetooth ឬប្រើជាមួយឧបករណ៍បំពងសំឡេងមានខ្សែក៏បាន (ឧទាហរណ៍ ដាក់មួយបន្ថែមនៅបន្ទប់មួយទៀត)។ ពេលភ្ជាប់ទាំងពីរប្រភេទ សំឡេងកណ្ដឹងនឹងចេញពីទាំងពីរព្រមគ្នា។</p>
+<blockquote class="caution">
+<p><strong class="tag">ប្រយ័ត្ន</strong> ឧបករណ៍បំពងសំឡេង Bluetooth អាចអស់ថ្ម និងអាចដាច់ការភ្ជាប់។ បើប្រើតែឧបករណ៍បំពងសំឡេង Bluetooth សូមដោតសាកថ្មវាជាប់ជានិច្ច ដាក់វានៅជិតម៉ាស៊ីនមេ ហើយរាល់ថ្ងៃពេលសាកហៅ សូមពិនិត្យថាវារោទ៍។ បើអាច សូមភ្ជាប់ឧបករណ៍បំពងសំឡេងមានខ្សែមួយទៀតទុកជាបម្រុង។</p>
+</blockquote>
+<ol>
+<li><p>បើកឧបករណ៍បំពងសំឡេង Bluetooth ហើយធ្វើឲ្យវាចូលរបៀបផ្គូផ្គង។ ជាធម្មតា គឺចុចប៊ូតុង Bluetooth លើឧបករណ៍បំពងសំឡេងឲ្យជាប់យូរ រហូតដល់ភ្លើងភ្លឹបភ្លែតលឿន ឬឮសំឡេងសញ្ញា (ឧបករណ៍បំពងសំឡេងនីមួយៗខុសគ្នា សូមមើលសៀវភៅណែនាំរបស់វា)។ ដាក់ឧបករណ៍បំពងសំឡេងនៅក្បែរម៉ាស៊ីនមេ។</p>
+</li>
+<li><p>ចូលទៅ «Sound» រួចចុច <code>&gt;</code> នៅជ្រុងខាងលើស្ដាំ ទៅទំព័រទី 2។</p>
+</li>
+<li><p>ចុច «Search» នៅកណ្ដាល រួចរង់ចាំប្រហែល 15 វិនាទី។</p>
+</li>
+<li class="haspic"><div class="row"><div class="txt"><p>នៅជួរខាងក្រោមគេនៃទំព័រដដែល ចុច − ឬ + ដើម្បីប្ដូរទៅឈ្មោះឧបករណ៍បំពងសំឡេងរបស់អ្នក។</p>
+
+<p>«JBL GO 3» ក្នុងរូបគ្រាន់តែជាឧទាហរណ៍ប៉ុណ្ណោះ។ អ្នកនឹងឃើញឈ្មោះឧបករណ៍បំពងសំឡេងរបស់អ្នកផ្ទាល់។</p>
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/sound2.png" alt="ទំព័រទី 2 នៃសំឡេង ក្រោយរកឃើញឧបករណ៍បំពងសំឡេង"><figcaption>ទំព័រទី 2 នៃសំឡេង ក្រោយរកឃើញឧបករណ៍បំពងសំឡេង</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p>ចុច <code>&gt;</code> ទៅទំព័រទី 3 ចុច «Pair» រួចរង់ចាំប្រហែល 30 វិនាទី។</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/sound3.png" alt="ទំព័រទី 3 នៃសំឡេង"><figcaption>ទំព័រទី 3 នៃសំឡេង</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p>ចុច <code>&lt;</code> ត្រឡប់ទៅទំព័រទី 2។ ជួរខាងលើគេដែលពីមុនសរសេរថា «No Bluetooth speaker paired yet» (មិនទាន់ផ្គូផ្គងឧបករណ៍បំពងសំឡេង Bluetooth ទេ) បើប្រែជាឈ្មោះឧបករណ៍បំពងសំឡេង គឺផ្គូផ្គងបានហើយ។</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/sound2_paired.png" alt="ក្រោយផ្គូផ្គងរួច ជួរខាងលើគេប្រែជាឈ្មោះឧបករណ៍បំពងសំឡេង"><figcaption>ក្រោយផ្គូផ្គងរួច ជួរខាងលើគេប្រែជាឈ្មោះឧបករណ៍បំពងសំឡេង</figcaption></figure></div></div></li>
+<li><p>ទៅទំព័រទី 3 ចុច «Test sound»។ ឧបករណ៍បំពងសំឡេង Bluetooth នឹងបន្លឺសំឡេងប៊ីបបីដង (ក្រោយចុច ត្រូវរង់ចាំមួយទៅពីរវិនាទីទើបចេញសំឡេង) មានន័យថាភ្ជាប់បានហើយ។ រួចត្រឡប់ទៅទំព័រទី 1 ចុច «Test» ហើយស្ដាប់មើលថាសំឡេងកណ្ដឹងដែលចេញពីឧបករណ៍បំពងសំឡេង Bluetooth ខ្លាំងគ្រប់គ្រាន់ឬទេ។</p>
+</li>
+<li><p>សូមឲ្យអ្នកជំងឺសាកហៅពិតប្រាកដម្ដង ដើម្បីប្រាកដថាទាំងពីររោទ៍។</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>ស្ថានភាព</th>
+<th>ត្រូវធ្វើយ៉ាងណា</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>រកមិនឃើញឧបករណ៍បំពងសំឡេង</td>
+<td data-label="ត្រូវធ្វើយ៉ាងណា">ឧបករណ៍បំពងសំឡេងប្រហែលជាចេញពីរបៀបផ្គូផ្គងហើយ។ ធ្វើឲ្យវាចូលរបៀបផ្គូផ្គងឡើងវិញ រួចចុច «Search» ម្ដងទៀត</td>
+</tr>
+<tr>
+<td>សរសេរថា «That did not work» (មិនបានសម្រេច)</td>
+<td data-label="ត្រូវធ្វើយ៉ាងណា">សូមប្រាកដថាឧបករណ៍បំពងសំឡេងមានថ្ម ស្ថិតក្នុងរបៀបផ្គូផ្គង ហើយនៅក្បែរម៉ាស៊ីនមេ រួចធ្វើម្ដងទៀតចាប់ពីជំហានទី 3</td>
+</tr>
+<tr>
+<td>ផ្គូផ្គងរួចហើយ តែឧបករណ៍បំពងសំឡេង Bluetooth គ្មានសំឡេង</td>
+<td data-label="ត្រូវធ្វើយ៉ាងណា">ឧបករណ៍បំពងសំឡេងបិទ អស់ថ្ម ឬនៅឆ្ងាយពេក។ បើកឧបករណ៍បំពងសំឡេង យកវាមកជិតបន្តិច ម៉ាស៊ីននឹងភ្ជាប់ឡើងវិញដោយខ្លួនឯង។ រួចចុច «Test» ម្ដងទៀតដើម្បីបញ្ជាក់</td>
+</tr>
+<tr>
+<td>លែងចង់ប្រើ ឬចង់ប្ដូរមួយផ្សេង</td>
+<td data-label="ត្រូវធ្វើយ៉ាងណា">នៅទំព័រទី 3 ចុច «Unpair»។ វានឹងប្រែជាពណ៌ក្រហម ហើយសរសេរថា «Press again to confirm» (ចុចម្ដងទៀតដើម្បីបញ្ជាក់)។ ចុចម្ដងទៀត</td>
+</tr>
+</tbody></table>
+<p>ការផ្គូផ្គងធ្វើតែម្ដងប៉ុណ្ណោះ។ ក្រោយមក ពេលបើកឧបករណ៍បំពងសំឡេង ម៉ាស៊ីននឹងភ្ជាប់ដោយខ្លួនឯង។ ឧបករណ៍បំពងសំឡេង Bluetooth សូមប្រើទាំងដោតសាកថ្មជាប់។ រាល់ថ្ងៃពេលសាកហៅ សូមស្ដាប់ផងថាវារោទ៍ឬអត់។</p>
+<h2 id="ការកំណត់ផ្សេងទៀត"><span class="num">7</span><span>ការកំណត់ផ្សេងទៀត</span></h2>
+<p>អ្វីៗដែលអាចកែបាន សុទ្ធតែនៅក្នុង «Settings» (ការកំណត់) លើអេក្រង់ដើម។ ក្នុងម៉ឺនុយការកំណត់ ប្រើ <code>&lt;</code> និង <code>&gt;</code> នៅជ្រុងខាងលើស្ដាំដើម្បីប្ដូរទំព័រ ហើយចុច «Back» (ត្រឡប់) ដើម្បីត្រឡប់ទៅថ្នាក់មុន។ ជួរនីមួយៗនៅក្នុងនោះប្រើរបៀបដូចគ្នា៖ − នៅខាងឆ្វេង និង + នៅខាងស្ដាំ ប្រើសម្រាប់ប្ដូរ ហើយកណ្ដាលគឺការកំណត់បច្ចុប្បន្ន។</p>
+<p><strong>ប្ដូររួច ត្រូវតែសូមឲ្យអ្នកជំងឺសាកហៅពិតប្រាកដម្ដង</strong> ដើម្បីប្រាកដថានៅតែហៅបាន។</p>
+<p>ធាតុដែលមិនមានពន្យល់ក្នុងសៀវភៅនេះ គឺសម្រាប់ការជួសជុល សូមកុំប្ដូរដោយខ្លួនឯង។ បើចុចចំប៊ូតុងដែលប្រែជាពណ៌ក្រហម ហើយសរសេរថា «Press again to confirm» (ចុចម្ដងទៀតដើម្បីបញ្ជាក់) បើមិនប្រាកដទេ កុំចុចលើកទីពីរ។</p>
+<h3 id="ជួបស្ថានភាពអ្វី-ត្រូវទៅកែនៅឯណា">ជួបស្ថានភាពអ្វី ត្រូវទៅកែនៅឯណា</h3>
+<table>
+<thead>
+<tr>
+<th>ស្ថានភាព</th>
+<th>ទៅកែនៅឯណា</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ចង់ប្ដូរលំដាប់មើលភ្លើងតូច ឬរយៈពេលដែលត្រូវមើលភ្លើងនីមួយៗ</td>
+<td data-label="ទៅកែនៅឯណា">សូមមើលជំពូកទី 5 «ជ្រើសរបៀបហៅ»</td>
+</tr>
+<tr>
+<td>ហៅមិនបានញឹកញាប់</td>
+<td data-label="ទៅកែនៅឯណា">ដំបូង សូមប្រាកដថាឧបករណ៍ចាប់សញ្ញាតម្រង់ត្រូវ ហើយគ្មានរបស់បាំងនៅចន្លោះ។ រួចទៅទំព័រទី 1 នៃ «How to call» (របៀបហៅ) ហើយចុច + ដើម្បីដំឡើង «Pupil-detection sensitivity» (ភាពរសើបនៃការចាប់កូនភ្នែក) មួយកម្រិត។ បើនៅតែមិនបាន សូមប្ដូររបៀបមួយផ្សេងតាមជំពូកទី 5 «ជ្រើសរបៀបហៅ» ឬទាក់ទងអ្នកជួសជុល</td>
+</tr>
+<tr>
+<td>រោទ៍ញឹកញាប់ទាំងដែលមិនបានហៅ</td>
+<td data-label="ទៅកែនៅឯណា">ចុច − ដើម្បីបន្ថយ «Pupil-detection sensitivity» មួយកម្រិត ឬតាមជំពូកទី 5 «ជ្រើសរបៀបហៅ» ប្ដូរទៅរបៀបដែលមានជំហានច្រើនជាង ហើយកំណត់រយៈពេលដែលត្រូវមើលភ្លើងនីមួយៗឲ្យវែងជាង</td>
+</tr>
+<tr>
+<td>សំឡេងកណ្ដឹងតិចពេក ចង់ប្ដូរសំឡេងកណ្ដឹង ឬចង់ភ្ជាប់ឧបករណ៍បំពងសំឡេង Bluetooth</td>
+<td data-label="ទៅកែនៅឯណា">«Sound» (សំឡេង)។ របៀបធ្វើមាននៅជំពូកទី 6 «រៀបចំឧបករណ៍បំពងសំឡេង»</td>
+</tr>
+<tr>
+<td>អានភាសាដែលបង្ហាញលើអេក្រង់មិនចេះ ប្ដូរទូរសព្ទ ប្ដូរ Wi-Fi ឬកែច្របូកច្របល់ហើយចង់ស្ដារវិញ</td>
+<td data-label="ទៅកែនៅឯណា">«系統» (ប្រព័ន្ធ) (ទំព័រទី 5 នៃការកំណត់)។ សូមមើល «系統» (ប្រព័ន្ធ) ខាងក្រោម</td>
+</tr>
+<tr>
+<td>ពេលយប់អេក្រង់ភ្លឺពេក</td>
+<td data-label="ទៅកែនៅឯណា">«Display» (អេក្រង់) (ទំព័រទី 2 នៃការកំណត់) អាចបន្ថយពន្លឺអេក្រង់ និងប្ដូររយៈពេលមុនអេក្រង់ប្រែជាខ្មៅ</td>
+</tr>
+<tr>
+<td>ឧបករណ៍ចាប់សញ្ញាដំឡើងបញ្ច្រាស (រូបភាពបញ្ច្រាសលើក្រោម)</td>
+<td data-label="ទៅកែនៅឯណា">ក្នុង «Camera» (កាមេរ៉ា) (ទំព័រទី 2 នៃការកំណត់) ត្រង់ «Camera angle» (មុំកាមេរ៉ា) ជ្រើស 180</td>
+</tr>
+</tbody></table>
+<h3 id="ក្នុងម៉ឺនុយការកំណត់មានអ្វីខ្លះ">ក្នុងម៉ឺនុយការកំណត់មានអ្វីខ្លះ</h3>
+<p>មានសរុប 5 ទំព័រ និង 13 ធាតុ។ អ្នកនឹងប្រើតែធាតុដែលមានសញ្ញាធីកប៉ុណ្ណោះ។ ធាតុផ្សេងទៀតគឺសម្រាប់អ្នកជួសជុល និងការស្រាវជ្រាវ។</p>
+<table>
+<thead>
+<tr>
+<th>ទំព័រ</th>
+<th>ធាតុ</th>
+<th>ប្រើធ្វើអ្វី</th>
+<th>តើអ្នកនឹងប្រើទេ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td data-label="ធាតុ">«How to use» (របៀបប្រើ)</td>
+<td data-label="ប្រើធ្វើអ្វី">ស្កេនកូដដោយទូរសព្ទដើម្បីមើលសៀវភៅណែនាំ។ របៀបភ្ជាប់អ៊ីនធឺណិត</td>
+<td data-label="តើអ្នកនឹងប្រើទេ">✓</td>
+</tr>
+<tr>
+<td>1</td>
+<td data-label="ធាតុ">«How to call» (របៀបហៅ)</td>
+<td data-label="ប្រើធ្វើអ្វី">លំដាប់មើលភ្លើងតូច រយៈពេលមើលភ្លើងនីមួយៗ ភាពរសើប</td>
+<td data-label="តើអ្នកនឹងប្រើទេ">✓</td>
+</tr>
+<tr>
+<td>1</td>
+<td data-label="ធាតុ">«Adjust to this patient» (កែតម្រូវតាមអ្នកជំងឺនេះ)</td>
+<td data-label="ប្រើធ្វើអ្វី">ទំហំកូនភ្នែក និងការចាប់ចំណុចពន្លឺឆ្លុះ</td>
+<td data-label="តើអ្នកនឹងប្រើទេ">អ្នកជួសជុល</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="ធាតុ">«Sound» (សំឡេង)</td>
+<td data-label="ប្រើធ្វើអ្វី">សំឡេងកណ្ដឹង កម្រិតសំឡេង ឧបករណ៍បំពងសំឡេង Bluetooth</td>
+<td data-label="តើអ្នកនឹងប្រើទេ">✓</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="ធាតុ">«Display» (អេក្រង់)</td>
+<td data-label="ប្រើធ្វើអ្វី">ពន្លឺ និងរយៈពេលមុនអេក្រង់ប្រែជាខ្មៅ</td>
+<td data-label="តើអ្នកនឹងប្រើទេ">✓</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="ធាតុ">«Camera» (កាមេរ៉ា)</td>
+<td data-label="ប្រើធ្វើអ្វី">មុំកាមេរ៉ា និងការបើកពន្លឺ</td>
+<td data-label="តើអ្នកនឹងប្រើទេ">ប្រើតែ «Camera angle»</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="ធាតុ">«Control box (ESP32)» (ប្រអប់បញ្ជា)</td>
+<td data-label="ប្រើធ្វើអ្វី">ការភ្ជាប់ និងការក្រិតឧបករណ៍ចាប់សញ្ញា</td>
+<td data-label="តើអ្នកនឹងប្រើទេ">អ្នកជួសជុល</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="ធាតុ">«偵測參數» (ប៉ារ៉ាម៉ែត្រចាប់រូប)</td>
+<td data-label="ប្រើធ្វើអ្វី">ប៉ារ៉ាម៉ែត្រនៃការសម្គាល់រូបភាព</td>
+<td data-label="តើអ្នកនឹងប្រើទេ">អ្នកជួសជុល</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="ធាតុ">«Environment profiles» (ទម្រង់បរិស្ថាន)</td>
+<td data-label="ប្រើធ្វើអ្វី">រក្សាទុកការកំណត់ទាំងឈុត ហើយផ្ទុកវាមកវិញពេលក្រោយ</td>
+<td data-label="តើអ្នកនឹងប្រើទេ">អ្នកជួសជុល</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="ធាតុ">«Replay a recording» (ចាក់វីដេអូដែលថតឡើងវិញ)</td>
+<td data-label="ប្រើធ្វើអ្វី">ថតរូបភាពមួយភាគ ហើយចាក់ឡើងវិញដើម្បីពិនិត្យពេលក្រោយ</td>
+<td data-label="តើអ្នកនឹងប្រើទេ">អ្នកជួសជុល</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="ធាតុ">«Experiment» (ការពិសោធន៍)</td>
+<td data-label="ប្រើធ្វើអ្វី">សម្រាប់ប្រមូលទិន្នន័យពេលស្រាវជ្រាវ</td>
+<td data-label="តើអ្នកនឹងប្រើទេ">អ្នកស្រាវជ្រាវ</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="ធាតុ">«進階參數» (ប៉ារ៉ាម៉ែត្រកម្រិតខ្ពស់)</td>
+<td data-label="ប្រើធ្វើអ្វី">ប៉ារ៉ាម៉ែត្រនៃការសម្គាល់រូបភាព</td>
+<td data-label="តើអ្នកនឹងប្រើទេ">អ្នកជួសជុល</td>
+</tr>
+<tr>
+<td>5</td>
+<td data-label="ធាតុ">«系統» (ប្រព័ន្ធ)</td>
+<td data-label="ប្រើធ្វើអ្វី">ភាសា ការផ្គូផ្គងទូរសព្ទ Wi-Fi និងការស្ដារការកំណត់ពីរោងចក្រ</td>
+<td data-label="តើអ្នកនឹងប្រើទេ">✓ (សូមមើលខាងក្រោម)</td>
+</tr>
+</tbody></table>
+<figure class="screen"><img src="../img/rpi4_user_guide/menu3.png" alt="ទំព័រទី 3 នៃការកំណត់"><figcaption>ទំព័រទី 3 នៃការកំណត់</figcaption></figure>
+<p>បើចុចចូលធាតុនៅទំព័រទី 3 ឬទី 4 ដោយចៃដន្យ គ្រាន់តែចុច «Back» នៅជ្រុងខាងលើឆ្វេងដើម្បីចេញមកវិញ ហើយកុំប្ដូរលេខនៅក្នុងនោះ។</p>
+<h3 id="pupil-detection-sensitivity-ភាពរសើបនៃការចាប់កូនភ្នែក">Pupil-detection sensitivity (ភាពរសើបនៃការចាប់កូនភ្នែក)</h3>
+<p>វានៅជួរទីពីរ ក្នុងទំព័រទី 1 នៃ «How to call» (រូបអេក្រង់មាននៅជំពូកទី 5 «ជ្រើសរបៀបហៅ»)។ លេខកាន់តែធំ កាន់តែងាយហៅបាន ហើយក៏កាន់តែងាយរោទ៍ខុសដែរ។ លេខកាន់តែតូច គឺផ្ទុយពីនេះ។ ម្ដងៗសូមកែតែមួយកម្រិត កែរួចសូមឲ្យអ្នកជំងឺសាកហៅ។</p>
+<h3 id="display-អេក្រង់">Display (អេក្រង់)</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/display1.png" alt="អេក្រង់"><figcaption>អេក្រង់</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>ជួរ</th>
+<th>មានន័យថា</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>«Blank when idle» (អេក្រង់ខ្មៅពេលទំនេរ)</td>
+<td data-label="មានន័យថា">បើគ្មាននរណាចុចអេក្រង់ យូរប៉ុណ្ណាទើបវាប្រែជាខ្មៅដោយខ្លួនឯង។ ក្នុងរូបគឺ 5 នាទី</td>
+</tr>
+<tr>
+<td>«Brightness» (ពន្លឺ)</td>
+<td data-label="មានន័យថា">អេក្រង់ភ្លឺប៉ុណ្ណា។ បើពេលយប់ភ្លឺពេក ចុច − ដើម្បីបន្ថយ</td>
+</tr>
+<tr>
+<td>«Control box display sleeps too» (អេក្រង់តូចរបស់ប្រអប់បញ្ជាប្រែជាខ្មៅតាម)</td>
+<td data-label="មានន័យថា">បើជ្រើស ON ពេលអេក្រង់ម៉ាស៊ីនមេប្រែជាខ្មៅ អេក្រង់តូចនៅលើឧបករណ៍ចាប់សញ្ញាក៏ប្រែជាខ្មៅតាមដែរ ដូច្នេះពេលយប់វាមិនសូវចាំងលើអ្នកជំងឺ</td>
+</tr>
+</tbody></table>
+<p>អេក្រង់ប្រែជាខ្មៅ មិនប៉ះពាល់ដល់ការហៅមនុស្សទេ។ ម៉ាស៊ីននៅតែតាមដានដដែល។</p>
+<h3 id="camera-កាមេរ៉ា">Camera (កាមេរ៉ា)</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/camera1.png" alt="កាមេរ៉ា"><figcaption>កាមេរ៉ា</figcaption></figure>
+<p>មានតែ «Camera angle» (មុំកាមេរ៉ា) នៅទំព័រទី 1 ប៉ុណ្ណោះដែលសម្រាប់អ្នកប្រើ៖ ពេលរូបភាពក្នុងផ្ទាំង «Focus» (ផ្ដោត) បញ្ច្រាសលើក្រោម ចុច − ឬ + ដើម្បីប្ដូរទៅ 180°។ «Patient view» (ទិដ្ឋភាពអ្នកជំងឺ) «Exposure» (ការបើកពន្លឺ) និងទំព័រពីរខាងក្រោយ សូមកុំប៉ះ។</p>
+<h3 id="系統-ប្រព័ន្ធ">系統 (ប្រព័ន្ធ)</h3>
+<p>«系統» (ប្រព័ន្ធ) នៅទំព័រទី 5 នៃការកំណត់ ហើយនៅក្នុងនោះមាន 3 ទំព័រ។</p>
+<figure class="screen"><img src="../img/rpi4_user_guide/system1.png" alt="ទំព័រទី 1 នៃប្រព័ន្ធ"><figcaption>ទំព័រទី 1 នៃប្រព័ន្ធ</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>នៅឯណា</th>
+<th>ជួរ</th>
+<th>ប្រើធ្វើអ្វី</th>
+<th>ប្រើនៅពេលណា</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ទំព័រទី 1</td>
+<td data-label="ជួរ">«Language» (ភាសា)</td>
+<td data-label="ប្រើធ្វើអ្វី">ប្ដូរអក្សរនៅលើអេក្រង់។ ចុច − ឬ + ដើម្បីប្ដូរ ប្ដូរហើយមានប្រសិទ្ធភាពភ្លាម</td>
+<td data-label="ប្រើនៅពេលណា">ពេលអ្នកថែទាំអានភាសាដែលបង្ហាញលើអេក្រង់មិនចេះ</td>
+</tr>
+<tr>
+<td>ទំព័រទី 1</td>
+<td data-label="ជួរ">«Remove all pairings» (លុបការផ្គូផ្គងទាំងអស់)</td>
+<td data-label="ប្រើធ្វើអ្វី">ធ្វើឲ្យទូរសព្ទទាំងអស់ដែលធ្លាប់ផ្គូផ្គងលែងប្រើបាន។ ត្រូវបញ្ចូលលេខកូដផ្គូផ្គងឡើងវិញ ទើបភ្ជាប់បានទៀត</td>
+<td data-label="ប្រើនៅពេលណា">បាត់ទូរសព្ទ ឬប្ដូរអ្នកថែទាំ</td>
+</tr>
+<tr>
+<td>ទំព័រទី 1</td>
+<td data-label="ជួរ">«OK, silence the alarm for 10 minutes» (យល់ហើយ ផ្អាកសំឡេងរោទ៍អាសន្ន 10 នាទី)</td>
+<td data-label="ប្រើធ្វើអ្វី">សំឡេងនៃការព្រមានពណ៌ក្រហមឈប់ 10 នាទី។ ផ្ទាំងព្រមាននៅតែមាន ហើយបើបញ្ហាមិនទាន់ដោះស្រាយ 10 នាទីក្រោយមកវានឹងរោទ៍ម្ដងទៀត</td>
+<td data-label="ប្រើនៅពេលណា">ដឹងពីបញ្ហាហើយ ហើយកំពុងដោះស្រាយ</td>
+</tr>
+<tr>
+<td>ទំព័រទី 2</td>
+<td data-label="ជួរ">«Reset FSA»</td>
+<td data-label="ប្រើធ្វើអ្វី">កំណត់ «អ្នកជំងឺមើលដល់ជំហានទីប៉ុន្មាន» ឲ្យត្រឡប់ទៅសូន្យវិញ</td>
+<td data-label="ប្រើនៅពេលណា">ជាធម្មតាមិនប្រើទេ</td>
+</tr>
+<tr>
+<td>ទំព័រទី 2</td>
+<td data-label="ជួរ">«Auto update» (អាប់ដេតស្វ័យប្រវត្តិ)</td>
+<td data-label="ប្រើធ្វើអ្វី">សូមកុំប៉ះ</td>
+<td data-label="ប្រើនៅពេលណា">—</td>
+</tr>
+<tr>
+<td>ទំព័រទី 2</td>
+<td data-label="ជួរ">«Restore factory settings» (ស្ដារការកំណត់ពីរោងចក្រ)</td>
+<td data-label="ប្រើធ្វើអ្វី">ប្ដូរការកំណត់ទាំងអស់ដែលបានកែ ឲ្យត្រឡប់ទៅដូចពីរោងចក្រវិញ</td>
+<td data-label="ប្រើនៅពេលណា">កែច្របូកច្របល់ ហើយមិនដឹងកែត្រឡប់វិញយ៉ាងណា</td>
+</tr>
+<tr>
+<td>ទំព័រទី 3</td>
+<td data-label="ជួរ">«Forget all Wi-Fi» (បំភ្លេច Wi-Fi ទាំងអស់)</td>
+<td data-label="ប្រើធ្វើអ្វី">ធ្វើឲ្យម៉ាស៊ីនមេភ្លេច Wi-Fi ដែលវាចាំ ហើយត្រឡប់ទៅដូចពេលទើបបើកប្រអប់</td>
+<td data-label="ប្រើនៅពេលណា">យកម៉ាស៊ីនទៅផ្ទះផ្សេង ឬប្ដូររ៉ោតទ័រ</td>
+</tr>
+</tbody></table>
+<p>ជួរភាសាបង្ហាញជាកូដ។ តារាងប្រៀបធៀបមានដូចខាងក្រោម។ ការកំណត់ពីរោងចក្រគឺ «Follow system» (តាមប្រព័ន្ធ)។</p>
+<table>
+<thead>
+<tr>
+<th>លើអេក្រង់សរសេរថា</th>
+<th>ភាសា</th>
+<th>លើអេក្រង់សរសេរថា</th>
+<th>ភាសា</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>zh-TW</td>
+<td data-label="ភាសា">ចិនអក្សរពេញ</td>
+<td data-label="លើអេក្រង់សរសេរថា">fil</td>
+<td data-label="ភាសា">ហ្វីលីពីន</td>
+</tr>
+<tr>
+<td>en</td>
+<td data-label="ភាសា">អង់គ្លេស</td>
+<td data-label="លើអេក្រង់សរសេរថា">th</td>
+<td data-label="ភាសា">ថៃ</td>
+</tr>
+<tr>
+<td>vi</td>
+<td data-label="ភាសា">វៀតណាម</td>
+<td data-label="លើអេក្រង់សរសេរថា">km</td>
+<td data-label="ភាសា">ខ្មែរ</td>
+</tr>
+<tr>
+<td>id</td>
+<td data-label="ភាសា">ឥណ្ឌូនេស៊ី</td>
+<td data-label="លើអេក្រង់សរសេរថា">my</td>
+<td data-label="ភាសា">ភូមា</td>
+</tr>
+<tr>
+<td>ms</td>
+<td data-label="ភាសា">ម៉ាឡេ</td>
+<td data-label="លើអេក្រង់សរសេរថា">lo</td>
+<td data-label="ភាសា">ឡាវ</td>
+</tr>
+</tbody></table>
+<p>ពេលប្ដូរភាសា អក្សរទាំងអស់លើអេក្រង់ម៉ាស៊ីនមេនឹងប្ដូរតាម។ ឈ្មោះប៊ូតុងលើអេក្រង់ប៉ះដែលសរសេរក្នុងសៀវភៅនេះជាភាសាអង់គ្លេស (ឈ្មោះប៊ូតុងលើផ្ទាំងបញ្ជាលើទូរសព្ទជាភាសាខ្មែរ) ហើយរូបភាពក្នុងសៀវភៅនេះបង្ហាញអេក្រង់ជាភាសាចិនអក្សរពេញ។ ភាសារបស់ផ្ទាំងបញ្ជាលើទូរសព្ទ គឺជ្រើសដោយខ្លួនឯងនៅលើទូរសព្ទ ដាច់ដោយឡែកពីម៉ាស៊ីនមេ។</p>
+<p>«Remove all pairings», «Restore factory settings» និង «Forget all Wi-Fi» ពេលចុច វានឹងប្រែជាពណ៌ក្រហម ហើយសរសេរថា «Press again to confirm»។ ត្រូវចុចម្ដងទៀតក្នុងរយៈពេល 3 វិនាទី ទើបវាធ្វើ។ បើមិនចុចទេ គឺលុបចោល។</p>
+<ul>
+<li><strong>ក្រោយស្ដារការកំណត់ពីរោងចក្រ</strong>៖ សំឡេងកណ្ដឹង កម្រិតសំឡេង ភាសា ការបើកពន្លឺ ប៉ារ៉ាម៉ែត្រចាប់រូប និងលំដាប់មើលភ្លើងតូច សុទ្ធតែត្រឡប់ទៅដូចពីរោងចក្រវិញ (លំដាប់ត្រឡប់ទៅ «Right→Left» (ស្ដាំ→ឆ្វេង))។ មុំកាមេរ៉ា និង Wi-Fi មិនប្រែប្រួលទេ។ ធ្វើរួច សូមសាកស្ដាប់ឧបករណ៍បំពងសំឡេងឡើងវិញ ហើយសូមឲ្យអ្នកជំងឺសាកហៅពិតប្រាកដម្ដង។</li>
+<li><strong>ក្រោយបំភ្លេច Wi-Fi ទាំងអស់</strong>៖ ចុច «Phone» (ទូរសព្ទ) នៅលើអេក្រង់ដើម ហើយរៀបចំឡើងវិញតាមជំហានទីមួយក្នុងជំពូកទី 8 «ភ្ជាប់អ៊ីនធឺណិត និងទូរសព្ទ»។ បើធ្វើមិនបាន អេក្រង់នឹងសរសេរថា «Restart and try again» (បើកឡើងវិញ រួចសាកម្ដងទៀត)។ សូមដកភ្លើងចេញ រង់ចាំ 10 វិនាទី រួចដោតវិញ។</li>
+</ul>
+<h3 id="how-to-use-របៀបប្រើ-នៅលើម៉ាស៊ីន">«How to use» (របៀបប្រើ) នៅលើម៉ាស៊ីន</h3>
+<p>ពេលសៀវភៅណែនាំមិននៅក្បែរដៃ សូមប្រើទូរសព្ទស្កេនកូដនៅលើម៉ាស៊ីន នោះអាចបើកសៀវភៅណែនាំនៅលើគេហទំព័របាន។</p>
+<p>ចុច «Settings» នៅលើអេក្រង់ដើម រួចចុចធាតុទីមួយ «How to use»។ វាមានសរុប 2 ទំព័រ គ្មានអ្វីអាចកែបានទេ ហើយមិនប៉ះពាល់ដល់ការកំណត់ណាមួយឡើយ។</p>
+<ul>
+<li><code>&gt;</code> នៅជ្រុងខាងលើស្ដាំ សម្រាប់មើលទំព័របន្ទាប់ ហើយ <code>&lt;</code> សម្រាប់មើលទំព័រមុន។</li>
+<li>«How to use 1/2» នៅចំកណ្ដាល មានន័យថា ឥឡូវនេះជាទំព័រទី 1 ក្នុងចំណោម 2 ទំព័រ។</li>
+<li>«Back» នៅជ្រុងខាងលើឆ្វេង ត្រឡប់ទៅម៉ឺនុយការកំណត់។ ចុច «Back» ម្ដងទៀត ត្រឡប់ទៅអេក្រង់ដើម។</li>
+<li>បើកំពុងមើល ហើយកណ្ដឹងរោទ៍ អេក្រង់ទាំងមូលនៅតែប្រែជាពណ៌ក្រហមដដែល ហើយចុចម្ដងគឺបិទកណ្ដឹងបាន។</li>
+</ul>
+<h4 id="ទំព័រទី-1-how-to-use-របៀបប្រើ">ទំព័រទី 1៖ «How to use» (របៀបប្រើ)</h4>
+<figure class="screen"><img src="../img/rpi4_user_guide/help1.png" alt="ទំព័រទី 1 នៃរបៀបប្រើ"><figcaption>ទំព័រទី 1 នៃរបៀបប្រើ</figcaption></figure>
+<p>យកកាមេរ៉ាទូរសព្ទតម្រង់ទៅកូដនៅខាងឆ្វេង វានឹងបើកគេហទំព័រ CRCL-Bell ដែលនៅក្នុងនោះមាន «ចាប់ផ្ដើមរហ័ស» និងសៀវភៅណែនាំនេះជាទម្រង់ទំព័រវេប។ ទូរសព្ទប្រើអ៊ីនធឺណិតរបស់ខ្លួនក៏បើកបានដែរ ម៉ាស៊ីនមេមិនចាំបាច់ភ្ជាប់អ៊ីនធឺណិតទេ។</p>
+<p>បើស្កេនមិនបាន សូមវាយអាសយដ្ឋានដែលសរសេរលើអេក្រង់នោះ ទៅក្នុងកម្មវិធីរុករករបស់ទូរសព្ទ៖ cychiang-ntpu.github.io/CRCL-Bell</p>
+<h4 id="ទំព័រទី-2-connecting-to-the-internet-របៀបភ្ជាប់អ៊ីនធឺណិត">ទំព័រទី 2៖ «Connecting to the internet» (របៀបភ្ជាប់អ៊ីនធឺណិត)</h4>
+<figure class="screen"><img src="../img/rpi4_user_guide/help2.png" alt="ទំព័រទី 2 នៃរបៀបប្រើ"><figcaption>ទំព័រទី 2 នៃរបៀបប្រើ</figcaption></figure>
+<p>ខ្លឹមសារនៃទំព័រនេះប្រែប្រួលតាមស្ថានភាពរបស់ម៉ាស៊ីនមេ ហើយវាជាទំព័រតែមួយនឹងទំព័រដែលឃើញពេលចុច «Phone» (ទូរសព្ទ) នៅលើអេក្រង់ដើម៖</p>
+<table>
+<thead>
+<tr>
+<th>ទំព័រនេះសរសេរអ្វី</th>
+<th>មានន័យថា</th>
+<th>ត្រូវធ្វើអ្វី</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>«Not connected yet.» (មិនទាន់ភ្ជាប់ទេ) ហើយគ្មានកូដរាងការ៉េ</td>
+<td data-label="មានន័យថា">ទើបបើកម៉ាស៊ីន ឬទើបដាច់ការភ្ជាប់</td>
+<td data-label="ត្រូវធ្វើអ្វី">រង់ចាំប្រហែល 1 នាទី ទំព័រនេះនឹងប្ដូរដោយខ្លួនឯង</td>
+</tr>
+<tr>
+<td>មានកូដរាងការ៉េ ហើយសរសេរថា «join this device's Wi-Fi» (ចូល Wi-Fi របស់ម៉ាស៊ីននេះ)</td>
+<td data-label="មានន័យថា">ម៉ាស៊ីនមេមិនទាន់ភ្ជាប់ Wi-Fi ក្នុងផ្ទះ កំពុងរង់ចាំអ្នករៀបចំ</td>
+<td data-label="ត្រូវធ្វើអ្វី">ធ្វើតាមជំហានទីមួយក្នុងជំពូកទី 8 «ភ្ជាប់អ៊ីនធឺណិត និងទូរសព្ទ»</td>
+</tr>
+<tr>
+<td>មានកូដរាងការ៉េ ហើយសរសេរថា «Join the Wi-Fi…» (ភ្ជាប់ទូរសព្ទទៅ Wi-Fi…) (រូបខាងលើនេះ)</td>
+<td data-label="មានន័យថា">ម៉ាស៊ីនមេបានភ្ជាប់អ៊ីនធឺណិតហើយ</td>
+<td data-label="ត្រូវធ្វើអ្វី">ធ្វើតាមជំហានទីពីរក្នុងជំពូកទី 8 «ភ្ជាប់អ៊ីនធឺណិត និងទូរសព្ទ» ដើម្បីភ្ជាប់ទូរសព្ទមកតាមដានមើល</td>
+</tr>
+</tbody></table>
+<p>«MyHome» និងអក្សរប៉ុន្មានជួរនោះក្នុងរូប គ្រាន់តែជាឧទាហរណ៍ប៉ុណ្ណោះ។ ម៉ាស៊ីនរបស់អ្នកនឹងបង្ហាញឈ្មោះ Wi-Fi ផ្ទះអ្នក និងលេខរបស់វាផ្ទាល់។</p>
+<p>កូដនៃទំព័រទាំងពីរមិនដូចគ្នាទេ៖ កូដនៅទំព័រទី 1 បើកសៀវភៅណែនាំ ហើយកូដនៅទំព័រទី 2 បើកផ្ទាំងបញ្ជារបស់ម៉ាស៊ីននេះ។</p>
+<h2 id="ភ្ជាប់អ៊ីនធឺណិត-និងទូរសព្ទ"><span class="num">8</span><span>ភ្ជាប់អ៊ីនធឺណិត និងទូរសព្ទ</span></h2>
+<blockquote class="note">
+<p><strong class="tag">ចំណាំ</strong> ជំពូកនេះមិនធ្វើក៏បាន។ ទោះមិនភ្ជាប់អ៊ីនធឺណិត ម៉ាស៊ីននៅតែហៅមនុស្សបានដដែល។</p>
+</blockquote>
+<p>ក្រោយម៉ាស៊ីនមេភ្ជាប់ Wi-Fi ក្នុងផ្ទះហើយ មានប្រយោជន៍ពីរបន្ថែម៖</p>
+<p><strong>ម៉ោងនឹងត្រូវដោយខ្លួនឯង។</strong> ក្នុងម៉ាស៊ីនមេគ្មានថ្មសម្រាប់នាឡិកាទេ ដូច្នេះរាល់ពេលបើកម៉ាស៊ីន វាត្រូវពឹងលើអ៊ីនធឺណិតដើម្បីតម្រូវម៉ោង។ ក្រោយតម្រូវម៉ោងរួច៖</p>
+<ul>
+<li>ម៉ោងនៅលើអេក្រង់ដើមទើបត្រឹមត្រូវ។</li>
+<li>ម៉ាស៊ីនទើបដឹងថាពេលណាថ្ងៃ ពេលណាយប់។ ពេលយប់ ភ្លើងតូចនីមួយៗត្រូវសម្លឹងប្រហែល 2 វិនាទីទើបរោទ៍ ដូច្នេះមិនសូវរោទ៍ខុស។ ពេលម៉ោងមិនទាន់តម្រូវ ម៉ាស៊ីនចាត់ទុកពេញមួយថ្ងៃជាពេលថ្ងៃ។</li>
+<li>កំណត់ត្រាដែលរក្សាទុក ទើបមានម៉ោងត្រឹមត្រូវ។</li>
+</ul>
+<p><strong>អាចប្រើទូរសព្ទភ្ជាប់មកតាមដានមើលបាន។</strong> ប្រើទូរសព្ទមើលរូបភាពកាមេរ៉ា បិទកណ្ដឹង និងកែការកំណត់ ដោយមិនចាំបាច់ដើរទៅមុខម៉ាស៊ីនមេ។ ទំព័រដែលបើកនៅលើទូរសព្ទនេះ តទៅហៅថា «ផ្ទាំងបញ្ជាលើទូរសព្ទ»។</p>
+<h3 id="ជំហានទីមួយ-ធ្វើឲ្យម៉ាស៊ីនមេភ្ជាប់-wi-fi-ក្នុងផ្ទះ">ជំហានទីមួយ៖ ធ្វើឲ្យម៉ាស៊ីនមេភ្ជាប់ Wi-Fi ក្នុងផ្ទះ</h3>
+<ol>
+<li>ក្រោយបើកម៉ាស៊ីនមេ សូមរង់ចាំ 1 នាទីឡើងទៅ រួចចុច «Phone» (ទូរសព្ទ) នៅលើអេក្រង់ដើម។ លើអេក្រង់នឹងលេចកូដរាងការ៉េមួយ។ បើមានតែអក្សរ គ្មានកូដ សូមរង់ចាំ 1 នាទីទៀត។</li>
+<li>យកកាមេរ៉ាទូរសព្ទតម្រង់ទៅកូដនោះ ដើម្បីចូល Wi-Fi ដែលម៉ាស៊ីនបើកដោយខ្លួនឯង។ បើស្កេនមិនបាន សូមជ្រើសឈ្មោះដែលសរសេរលើអេក្រង់ (ចាប់ផ្ដើមដោយ CallBell) ក្នុងបញ្ជី Wi-Fi របស់ទូរសព្ទ រួចបញ្ចូលពាក្យសម្ងាត់ដែលសរសេរលើអេក្រង់។</li>
+<li>ទូរសព្ទនឹងលោតទំព័ររៀបចំមួយ។ សូមជ្រើស Wi-Fi ក្នុងផ្ទះ ហើយបញ្ចូលពាក្យសម្ងាត់។</li>
+<li>រង់ចាំប្រហែល 1 នាទី។ បើខាងស្ដាំអេក្រង់ដើមលេចលេខមួយជួរ (ឧទាហរណ៍ 192.168.1.23) ហើយម៉ោងប្រែជាពណ៌ស គ្មាន «?» គឺភ្ជាប់បានហើយ ហើយម៉ោងក៏ត្រូវហើយដែរ។</li>
+</ol>
+<figure class="screen"><img src="../img/rpi4_user_guide/wifi_setup.png" alt="រៀបចំ Wi-Fi"><figcaption>រៀបចំ Wi-Fi</figcaption></figure>
+<p>ធ្វើតែម្ដងប៉ុណ្ណោះ។ ក្រោយមក ពេលបើកម៉ាស៊ីន ម៉ាស៊ីនមេនឹងភ្ជាប់ដោយខ្លួនឯង ហើយតម្រូវម៉ោងដោយខ្លួនឯង។</p>
+<p>បើនៅផ្ទះប្ដូរ Wi-Fi ឬប្ដូរពាក្យសម្ងាត់៖ ក្រោយម៉ាស៊ីនមេភ្ជាប់ Wi-Fi ដើមមិនបានប្រហែល 2 នាទី វានឹងបើក Wi-Fi របស់ខ្លួនឡើងវិញ។ ពេលនោះ សូមធ្វើតាមជំហានខាងលើម្ដងទៀត។ បើមិនចង់រង់ចាំ ឬ Wi-Fi ចាស់នៅមាន តែចង់ប្ដូរមួយផ្សេង៖ ទៅ «系統» (ប្រព័ន្ធ) នៅទំព័រទី 5 នៃ «Settings» (ការកំណត់) រួចនៅទំព័រទី 3 ចុច «Forget all Wi-Fi» (បំភ្លេច Wi-Fi ទាំងអស់) (របៀបធ្វើមាននៅ «系統» (ប្រព័ន្ធ) ក្នុងជំពូកទី 7 «ការកំណត់ផ្សេងទៀត»)។</p>
+<h3 id="ជំហានទីពីរ-ប្រើទូរសព្ទភ្ជាប់មកតាមដានមើល">ជំហានទីពីរ៖ ប្រើទូរសព្ទភ្ជាប់មកតាមដានមើល</h3>
+<ol>
+<li>ភ្ជាប់ទូរសព្ទទៅ Wi-Fi តែមួយក្នុងផ្ទះ។</li>
+<li>ចុច «Phone» នៅលើអេក្រង់ដើម រួចយកកាមេរ៉ាទូរសព្ទតម្រង់ទៅកូដនៅលើអេក្រង់ ទូរសព្ទនឹងបើកផ្ទាំងបញ្ជា។</li>
+<li>ពេលភ្ជាប់លើកដំបូង ទូរសព្ទនឹងសុំលេខកូដផ្គូផ្គង 6 ខ្ទង់។ នៅលើទូរសព្ទ ចុច «បង្ហាញលេខកូដផ្គូផ្គងលើអេក្រង់តូច» រួចដើរទៅក្បែរគ្រែ មើលអេក្រង់តូចនៅខាងក្រោមឧបករណ៍ចាប់សញ្ញា ដែលនឹងលេចលេខ 6 ខ្ទង់។ សូមបញ្ចូលវាទៅក្នុងទូរសព្ទក្នុងរយៈពេល 2 នាទី។</li>
+</ol>
+<figure class="screen"><img src="../img/rpi4_user_guide/phone_online.png" alt="ភ្ជាប់ទូរសព្ទ"><figcaption>ភ្ជាប់ទូរសព្ទ</figcaption></figure>
+<blockquote class="warn">
+<p><strong class="tag">ព្រមាន</strong> មិនអាចយកទូរសព្ទធ្វើជាមធ្យោបាយជូនដំណឹងតែមួយគត់បានទេ។ ពេលទូរសព្ទចាក់សោ ឬពេលទំព័រផ្ទាំងបញ្ជាមិនបានបើក ទូរសព្ទអាចនឹងមិនរោទ៍ទេ។ សំឡេងកណ្ដឹងនៅតែត្រូវពឹងលើឧបករណ៍បំពងសំឡេង។</p>
+</blockquote>
+<h3 id="ប្រើទូរសព្ទប្ដូរសំឡេងកណ្ដឹង-កែកម្រិតសំឡេង-និងសាកស្ដាប់">ប្រើទូរសព្ទប្ដូរសំឡេងកណ្ដឹង កែកម្រិតសំឡេង និងសាកស្ដាប់</h3>
+<p>មិនចាំបាច់ដើរទៅមុខម៉ាស៊ីនមេទេ ធ្វើនៅលើផ្ទាំងបញ្ជាលើទូរសព្ទក៏បាន។ វាជាការកំណត់តែមួយឈុតជាមួយទំព័រទី 1 នៃ «Sound» (សំឡេង) លើម៉ាស៊ីនមេ៖</p>
+<ol>
+<li>នៅលើផ្ទាំងបញ្ជាលើទូរសព្ទ ចុច «ការកំណត់ការហៅ» រួចរំកិលចុះក្រោមរកផ្នែក «សំឡេង»។</li>
+<li>ប្រើបញ្ជីជម្រើសដើម្បីប្ដូរសំឡេងកណ្ដឹង ហើយអូសរបារ «កម្រិតសំឡេង» ដើម្បីកែឲ្យខ្លាំង ឬតិច។</li>
+<li>ចុច «សាកស្ដាប់»។ សំឡេងចេញពីឧបករណ៍បំពងសំឡេងរបស់ម៉ាស៊ីនមេ (បើបានផ្គូផ្គងឧបករណ៍បំពងសំឡេង Bluetooth វាក៏រោទ៍ដែរ) ហើយទូរសព្ទខ្លួនឯងក៏ចាក់សំឡេងកណ្ដឹងដដែល។ ប៊ូតុងនឹងប្រែជា «ឈប់» ពណ៌ក្រហម ចុចម្ដងទៀតគឺឈប់។</li>
+</ol>
+<p>អ្វីដែលប្ដូរនៅលើទូរសព្ទ នឹងប្ដូរតាមនៅលើអេក្រង់ម៉ាស៊ីនមេ ហើយអ្វីដែលប្ដូរនៅលើម៉ាស៊ីនមេ ក៏នឹងប្ដូរតាមនៅលើទូរសព្ទដែរ។ ការសាកស្ដាប់ក៏ដូចគ្នា៖ ចាប់ផ្ដើមនៅខាងមួយ ប៊ូតុងនៅខាងមួយទៀតក៏ប្រែជា «ឈប់» ដែរ ហើយចុចខាងណាក៏បញ្ឈប់បាន។ បើប្ដូរសំឡេងកណ្ដឹង ឬកម្រិតសំឡេងពេលកំពុងសាកស្ដាប់ វានឹងចាក់សំឡេងថ្មីបន្ត។ បើភ្លេចចុចបញ្ឈប់ ប្រាំនាទីក្រោយមក វានឹងឈប់ដោយខ្លួនឯង។ បើអ្នកជំងឺហៅមនុស្សពិតប្រាកដពេលកំពុងសាកស្ដាប់ ការសាកស្ដាប់នឹងចៀសផ្លូវ ហើយកណ្ដឹងរោទ៍ដូចធម្មតា។</p>
+<p>បើជ្រើស «ស្ងាត់» ឬបន្ថយកម្រិតសំឡេងដល់ 0 នៅខាងក្រោមផ្នែកនេះនឹងលេចសារព្រមាន៖ ពេលកណ្ដឹងរោទ៍ នឹងគ្មានសំឡេងទេ។</p>
+<h3 id="ទិសឆ្វេងស្ដាំនៃរូបភាព-ទូរសព្ទ-និងម៉ាស៊ីនមេប្ដូរជាមួយគ្នា">ទិសឆ្វេងស្ដាំនៃរូបភាព៖ ទូរសព្ទ និងម៉ាស៊ីនមេប្ដូរជាមួយគ្នា</h3>
+<p>សញ្ញា ⇄ («ទិដ្ឋភាពអ្នកជំងឺ») នៅលើផ្ទាំងបញ្ជាលើទូរសព្ទ និងសញ្ញា ⇄ នៅជ្រុងខាងលើឆ្វេងនៃផ្ទាំង «Focus» (ផ្ដោត) លើម៉ាស៊ីនមេ គឺជាកុងតាក់តែមួយ។ វាគ្រាន់តែត្រឡប់រូបភាពពីឆ្វេងទៅស្ដាំប៉ុណ្ណោះ មិនប៉ះពាល់ដល់ការហៅមនុស្សទេ។ បើចុចនៅលើទូរសព្ទ រូបភាពលើម៉ាស៊ីនមេក៏ត្រឡប់តាមដែរ ហើយបើចុចលើម៉ាស៊ីនមេ ក៏ដូចគ្នា។ ធម្មតាមិនបាច់ចុចទេ។ បើចុចដោយចៃដន្យ ចុចម្ដងទៀតគឺត្រឡប់មកវិញ។</p>
+<h2 id="ការថែទាំប្រចាំថ្ងៃ"><span class="num">9</span><span>ការថែទាំប្រចាំថ្ងៃ</span></h2>
+<h3 id="ការសម្អាត">ការសម្អាត</h3>
+<ul>
+<li>ដំបូង ចុច «STOP MONITORING» (បញ្ឈប់ការតាមដាន) ឲ្យជាប់យ៉ាងតិច 1 វិនាទី រួចលែង។ ជូតរួច ចុច «START MONITORING» (ចាប់ផ្ដើមតាមដាន) វិញ។ មិនចាំបាច់ដកភ្លើងទេ។</li>
+<li>ប្រើក្រណាត់ទន់ស្ងួត ឬក្រណាត់ទន់ជ្រលក់ទឹកបន្តិចហើយពូតឲ្យស្ងួត ជូតអេក្រង់ កាមេរ៉ានៅកណ្ដាលឧបករណ៍ចាប់សញ្ញា និងសំបកខាងក្រៅ។</li>
+<li>កុំបាញ់អាល់កុល ទឹកសម្លាប់មេរោគ (ទឹកប្លីច) ឬទឹកសាប៊ូសម្អាតដោយផ្ទាល់ កុំឲ្យទឹកហូរចូលរន្ធ ហើយកុំយករបស់ស្រួចមកកោសកាមេរ៉ា។</li>
+<li>ជូតរួច ចុច «Focus» (ផ្ដោត) ដើម្បីប្រាកដថាឧបករណ៍ចាប់សញ្ញាមិនត្រូវគេប៉ះឲ្យវៀច។</li>
+</ul>
+<h3 id="ដាក់នៅឯណា">ដាក់នៅឯណា</h3>
+<ul>
+<li>ប្រើនៅក្នុងផ្ទះ។ ដាក់នៅកន្លែងស្ងួត មានខ្យល់ចេញចូល កុំគ្របវា ហើយឲ្យនៅឆ្ងាយពីទឹក មាត់ខ្យល់ក្ដៅរបស់ម៉ាស៊ីនកម្ដៅ និងមាត់បង្អួចដែលពន្លឺថ្ងៃចាំងផ្ទាល់។</li>
+<li>បើពន្លឺថ្ងៃ ឬភ្លើងខ្លាំងៗ ចាំងផ្ទាល់លើមុខអ្នកជំងឺ ឬលើឧបករណ៍ចាប់សញ្ញា ម៉ាស៊ីនអាចនឹងចាប់មិនបាន។ អ្នកអាចទាញវាំងនន ឬប្ដូរមុំ។</li>
+</ul>
+<h3 id="ភ្លើង">ភ្លើង</h3>
+<ul>
+<li>ដកភ្លើងគឺបិទម៉ាស៊ីន។ សូមដកតែនៅពេលដែលមិនត្រូវការហៅមនុស្សប៉ុណ្ណោះ។</li>
+<li>ប្រើតែអាដាប់ទ័រភ្លើងដែលភ្ជាប់មកជាមួយប៉ុណ្ណោះ។</li>
+</ul>
+<h3 id="ពេលទុកដាក់-ឬផ្លាស់ទី">ពេលទុកដាក់ ឬផ្លាស់ទី</h3>
+<ul>
+<li>ដកភ្លើងជាមុន រួចដកខ្សែ USB។ រុំខ្សែធូរៗ កុំបត់ខ្លាំង។</li>
+<li>មួលចាក់សោសន្លាក់ជើងទម្រឲ្យណែន ទើបលើកផ្លាស់ទី។ កុំកាន់ឧបករណ៍ចាប់សញ្ញា ឬខ្សែដើម្បីលើក។</li>
+<li>ពេលដំឡើងវិញ សូមធ្វើតាមជំពូកទី 3 «ការដំឡើងលើកដំបូង» ពីដើមម្ដងទៀត ហើយនៅចុងក្រោយ ត្រូវតែសាកហៅ។</li>
+</ul>
+<h3 id="ផ្សេងៗ">ផ្សេងៗ</h3>
+<ul>
+<li>ការអាប់ដេតកម្មវិធី មិនត្រូវការឲ្យអ្នកធ្វើអ្វីទាំងអស់។</li>
+<li>ស្លាកដែលបិទលើម៉ាស៊ីនមេ ដែលសរសេរឈ្មោះ និងពាក្យសម្ងាត់ Wi-Fi សូមទុកវា។ ពេលរៀបចំ Wi-Fi នឹងត្រូវប្រើ។</li>
+<li>ពេលលែងប្រើ សូមប្រគល់ត្រឡប់ទៅអង្គភាពដែលបានផ្ដល់ម៉ាស៊ីន។ កុំបោះចោលដូចសំរាមធម្មតា។ ក្នុងម៉ាស៊ីនមានរក្សាទុករូបភាពរបស់អ្នកជំងឺ។</li>
+</ul>
+<h3 id="ម៉ាស៊ីនរក្សាទុករូបភាពអ្វីខ្លះ">ម៉ាស៊ីនរក្សាទុករូបភាពអ្វីខ្លះ</h3>
+<p>ដើម្បីអាចពិនិត្យនៅពេលក្រោយថា «ហេតុអ្វីបានជារោទ៍» ឬ «ហេតុអ្វីបានជាមិនរោទ៍» ម៉ាស៊ីនរក្សាទុករូបភាពដែលកាមេរ៉ាថតបាន។</p>
+<blockquote class="caution">
+<p><strong class="tag">ប្រយ័ត្ន</strong> ក្នុងរូបភាពនោះ គឺមុខ និងភ្នែករបស់អ្នកជំងឺ។ សូមឲ្យអ្នកជំងឺ និងគ្រួសារទាំងអស់បានដឹងរឿងនេះ។</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>រក្សាទុកអ្វី</th>
+<th>រក្សាទុកប៉ុន្មាន</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>វីដេអូខ្លី ចាប់ពី 10 វិនាទីមុនកណ្ដឹងរោទ៍ ដល់ 5 វិនាទីក្រោយ រាល់ពេលកណ្ដឹងរោទ៍</td>
+<td data-label="រក្សាទុកប៉ុន្មាន">50 ភាគចុងក្រោយ។ វីដេអូចាស់ត្រូវលុបដោយស្វ័យប្រវត្តិ</td>
+</tr>
+<tr>
+<td>រូបថតមួយសន្លឹករៀងរាល់ 5 វិនាទី</td>
+<td data-label="រក្សាទុកប៉ុន្មាន">ប្រហែល 8 ម៉ោងចុងក្រោយ។ រូបចាស់ត្រូវលុបដោយស្វ័យប្រវត្តិ</td>
+</tr>
+</tbody></table>
+<ul>
+<li>រក្សាទុកតែក្នុងម៉ាស៊ីននេះប៉ុណ្ណោះ មិនបញ្ជូនទៅលើអ៊ីនធឺណិតទេ។</li>
+<li>ពេលត្រូវពិនិត្យបញ្ហា អ្នកជួសជុលអាចនឹងសុំការយល់ព្រមពីអ្នក ដើម្បីយករូបភាពចេញមកមើល។</li>
+<li>បើមិនចង់ឲ្យរក្សាទុក៖ ប្រើផ្ទាំងបញ្ជាលើទូរសព្ទ ចុច «ការកំណត់ការហៅ» ជាមុន រួចចុច «ការពារកណ្ដឹងរោទ៍ខុសពេលយប់» រួចចុច «ការកំណត់ផ្សេងទៀត» ហើយបិទ «រក្សាទុកវីដេអូជុំវិញពេលកណ្ដឹងរោទ៍»។ ក្រោយបិទ ទាំងវីដេអូខ្លី ទាំងរូបថត នឹងលែងរក្សាទុកទៀតហើយ។ នៅលើអេក្រង់ប៉ះគ្មានកុងតាក់នេះទេ។ បើមិនប្រើទូរសព្ទ សូមរកអ្នកជួសជុល។</li>
+</ul>
+<h2 id="ពេលមានបញ្ហា"><span class="num">10</span><span>ពេលមានបញ្ហា</span></h2>
+<h3 id="អេក្រង់បង្ហាញការព្រមានពណ៌ក្រហម">អេក្រង់បង្ហាញការព្រមានពណ៌ក្រហម</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/alarm.png" alt="ផ្ទាំងព្រមាន"><figcaption>ផ្ទាំងព្រមាន</figcaption></figure>
+<blockquote class="warn">
+<p><strong class="tag">ព្រមាន</strong> ពេលឮសំឡេងរោទ៍អាសន្ន ហើយអេក្រង់ដើមបង្ហាញ «The call bell is NOT working right now» (ឥឡូវនេះកណ្ដឹងហៅមិនដំណើរការទេ) នៅពេលនោះអ្នកជំងឺហៅមនុស្សមិនបានទេ។</p>
+</blockquote>
+<ol>
+<li>ដំបូង សូមមើលថែអ្នកជំងឺដោយវិធីផ្សេងជាមុនសិន។</li>
+<li>ពិនិត្យមើលថាខ្សែ USB ទាំងពីររបស់ឧបករណ៍ចាប់សញ្ញារលុងឬអត់ ត្រូវមើលទាំងពីរខ្សែ។ លើអេក្រង់អាចសរសេរថា «black USB cable» (ខ្សែ USB ពណ៌ខ្មៅ) ឬ «white USB cable» (ខ្សែ USB ពណ៌ស) ប៉ុន្តែខ្សែទាំងពីររបស់ម៉ាស៊ីននេះសុទ្ធតែពណ៌ខ្មៅ។ ដោតវិញហើយ វានឹងដំណើរការឡើងវិញដោយខ្លួនឯង។</li>
+<li>បើដោតវិញហើយនៅតែមិនបាន៖ សូមទាក់ទងអ្នកជួសជុល (វិធីទាក់ទងមាននៅជំពូកទី 12 «ការជួសជុល និងទំនាក់ទំនង»)។</li>
+</ol>
+<p>បើសំឡេងរោទ៍អាសន្នរំខានខ្លាំងពេក អ្នកអាចចុចលើផ្ទាំងពណ៌ក្រហម ដើម្បីឲ្យវាឈប់ 10 នាទី។ សំឡេងឈប់ហើយ តែបញ្ហានៅតែមាន ហើយអ្នកជំងឺនៅតែហៅមនុស្សមិនបានដដែល។</p>
+<h3 id="ពេលមានបញ្ហា-សូមមើលត្រង់នេះជាមុន">ពេលមានបញ្ហា សូមមើលត្រង់នេះជាមុន</h3>
+<table>
+<thead>
+<tr>
+<th>ស្ថានភាព</th>
+<th>ត្រូវធ្វើយ៉ាងណា</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>អេក្រង់ដើមបង្ហាញការព្រមានពណ៌ក្រហម ហើយមានសំឡេងរោទ៍អាសន្ន</td>
+<td data-label="ត្រូវធ្វើយ៉ាងណា">សូមមើល «អេក្រង់បង្ហាញការព្រមានពណ៌ក្រហម» ខាងលើ។ នៅពេលនោះអ្នកជំងឺហៅមនុស្សមិនបានទេ</td>
+</tr>
+<tr>
+<td>ទើបដាច់ភ្លើង</td>
+<td data-label="ត្រូវធ្វើយ៉ាងណា">ពេលភ្លើងមកវិញ ម៉ាស៊ីននឹងបើកដោយខ្លួនឯង។ រង់ចាំ 1 នាទី ពិនិត្យថាសរសេរ «Monitoring» (កំពុងតាមដាន) រួចសូមឲ្យអ្នកជំងឺសាកហៅម្ដង</td>
+</tr>
+<tr>
+<td>អេក្រង់គ្មានរូបភាព</td>
+<td data-label="ត្រូវធ្វើយ៉ាងណា">ប្រហែលគ្រាន់តែប្រែជាខ្មៅប៉ុណ្ណោះ សូមចុចម្ដងជាមុនសិន។ បើនៅតែគ្មាន សូមរង់ចាំ 1 នាទី។ បើនៅតែគ្មានទៀត សូមដកភ្លើង រួចដោតភ្លើងឡើងវិញ</td>
+</tr>
+<tr>
+<td>អេក្រង់សរសេរថា «Connecting...» (កំពុងភ្ជាប់)</td>
+<td data-label="ត្រូវធ្វើយ៉ាងណា">រង់ចាំ 1 នាទី។ បើនៅតែបែបនេះរហូត សូមដកភ្លើង រួចដោតភ្លើងឡើងវិញ</td>
+</tr>
+<tr>
+<td>«Camera» (កាមេរ៉ា) ឬ «Control box» (ប្រអប់បញ្ជា) ជាភ្លើងក្រហម</td>
+<td data-label="ត្រូវធ្វើយ៉ាងណា">ដោតខ្សែ USB ទាំងពីររបស់ឧបករណ៍ចាប់សញ្ញាឲ្យណែនឡើងវិញ ឬប្ដូរទៅរន្ធ USB ផ្សេង។ ពេលភ្លើងក្រហម អ្នកជំងឺហៅមនុស្សមិនបានទេ</td>
+</tr>
+<tr>
+<td>ចុចហើយគ្មានប្រតិកម្ម</td>
+<td data-label="ត្រូវធ្វើយ៉ាងណា">ប្រើក្រចកចុចឲ្យខ្លាំង។ បើអេក្រង់ខ្មៅពីមុន ការចុចលើកទីមួយគ្រាន់តែធ្វើឲ្យវាភ្លឺប៉ុណ្ណោះ ត្រូវចុចម្ដងទៀត។ «STOP MONITORING» (បញ្ឈប់ការតាមដាន) ត្រូវចុចឲ្យជាប់យ៉ាងតិច 1 វិនាទី រួចលែង</td>
+</tr>
+<tr>
+<td>កណ្ដឹងរោទ៍ហើយ (អេក្រង់ប្ដូរពណ៌) តែគ្មានសំឡេង</td>
+<td data-label="ត្រូវធ្វើយ៉ាងណា">ពិនិត្យមើលថាឧបករណ៍បំពងសំឡេងបានបើកឬអត់ កម្រិតសំឡេង ខ្សែដោតជាប់ឬអត់ (ឧបករណ៍បំពងសំឡេង Bluetooth មើលថាមានថ្មឬអត់ ភ្ជាប់ហើយឬនៅ) និងសំឡេងកណ្ដឹងត្រូវគេជ្រើសជា «Silent» (ស្ងាត់) ឬអត់។ របៀបធ្វើមាននៅជំពូកទី 6 «រៀបចំឧបករណ៍បំពងសំឡេង»</td>
+</tr>
+<tr>
+<td>អ្នកជំងឺមើលភ្លើងតូចហើយ តែច្រើនដងមិនរោទ៍</td>
+<td data-label="ត្រូវធ្វើយ៉ាងណា">ដំបូងមើលភ្លើងសញ្ញា៖ បើមើលហើយវាមិនភ្លឹបភ្លែតសោះ គឺម៉ាស៊ីនចាប់មិនបាន។ បើភ្លើងទាំងបីភ្លឹបភ្លែតលឿនព្រមគ្នាញឹកញាប់ គឺមើលខុសភ្លើង ឬទុកយូរពេក។ រួចមើលថាមានរបស់បាំងនៅចន្លោះឧបករណ៍ចាប់សញ្ញា និងមុខឬអត់ ហើយចុច «Focus» (ផ្ដោត) ដើម្បីប្រាកដថាភ្នែកនៅតែស្ថិតក្នុងស៊ុមបន្ទាត់ដាច់ៗ។ ពេលយប់ ភ្លើងនីមួយៗត្រូវមើលប្រហែល 2 វិនាទី។ បើនៅតែដដែល សូមមើលជំពូកទី 5 «ជ្រើសរបៀបហៅ» និងជំពូកទី 7 «ការកំណត់ផ្សេងទៀត»</td>
+</tr>
+<tr>
+<td>រោទ៍ទាំងដែលមិនបានហៅ</td>
+<td data-label="ត្រូវធ្វើយ៉ាងណា">សូមមើលជំពូកទី 5 «ជ្រើសរបៀបហៅ» និងជំពូកទី 7 «ការកំណត់ផ្សេងទៀត»</td>
+</tr>
+<tr>
+<td>អ្នកជំងឺមើលបានពាក់កណ្ដាលហើយលែងចង់ហៅ</td>
+<td data-label="ត្រូវធ្វើយ៉ាងណា">លែងមើលភ្លើងតូចលើសពី 5 វិនាទី ឬប្ដូរទៅមើលភ្លើងផ្សេង។ សូមមើលជំពូកទី 4 «ការប្រើប្រាស់រាល់ថ្ងៃ»</td>
+</tr>
+<tr>
+<td>បិទកណ្ដឹងមិនបាន</td>
+<td data-label="ត្រូវធ្វើយ៉ាងណា">បើបានរៀបចំទូរសព្ទ សូមបិទដោយទូរសព្ទ។ បើនៅតែមិនបាន សូមដកភ្លើង រួចដោតភ្លើងឡើងវិញ</td>
+</tr>
+<tr>
+<td>រូបភាពក្នុងផ្ទាំង «Focus» មិនពង្រីកទៅភ្នែកសោះ</td>
+<td data-label="ត្រូវធ្វើយ៉ាងណា">សូមប្រាកដថាអេក្រង់ដើមគឺ «Monitoring»។ សូមប្រាកដថាគ្មានរបស់បាំងនៅចន្លោះឧបករណ៍ចាប់សញ្ញា និងមុខ។ រួចកែជើងទម្រ ឲ្យភ្នែកស្ថិតក្នុងស៊ុមបន្ទាត់ដាច់ៗ ហើយចម្ងាយ 40 ទៅ 60 សង់ទីម៉ែត្រ</td>
+</tr>
+<tr>
+<td>ពេលពាក់វ៉ែនតា ម៉ាស៊ីនចាប់មិនបាន</td>
+<td data-label="ត្រូវធ្វើយ៉ាងណា">កញ្ចក់វ៉ែនតាឆ្លុះពន្លឺ។ សូមសាកប្ដូរមុំឧបករណ៍ចាប់សញ្ញាបន្តិច</td>
+</tr>
+<tr>
+<td>ម៉ោងនៅលើអេក្រង់ដើមមានពណ៌លឿង ហើយខាងក្រោយមាន «?»</td>
+<td data-label="ត្រូវធ្វើយ៉ាងណា">ម៉ាស៊ីនមេមិនបានភ្ជាប់អ៊ីនធឺណិត ម៉ោងមិនទាន់ត្រូវ។ នៅតែហៅមនុស្សបានដដែល គ្រាន់តែម៉ាស៊ីនចាត់ទុកពេញមួយថ្ងៃជាពេលថ្ងៃ ដូច្នេះពេលយប់ងាយរោទ៍ខុសជាង។ សូមមើលជំពូកទី 8 «ភ្ជាប់អ៊ីនធឺណិត និងទូរសព្ទ»</td>
+</tr>
+<tr>
+<td>ទូរសព្ទភ្ជាប់មិនបាន</td>
+<td data-label="ត្រូវធ្វើយ៉ាងណា">សូមប្រាកដថាទូរសព្ទ និងម៉ាស៊ីនមេនៅលើ Wi-Fi តែមួយ។ កណ្ដឹងនៅតែរោទ៍ដដែល</td>
+</tr>
+</tbody></table>
+<p>រាល់ពេលដកភ្លើង រួចដោតវិញ៖ រង់ចាំ 1 នាទី ពិនិត្យថាសរសេរ «Monitoring» រួចសូមឲ្យអ្នកជំងឺសាកហៅពិតប្រាកដម្ដង។</p>
+<p>ពេលដោះស្រាយមិនបាន សូមមើលថែអ្នកជំងឺដោយវិធីផ្សេងជាមុនសិន រួចទាក់ទងអ្នកជួសជុល (វិធីទាក់ទងមាននៅជំពូកទី 12 «ការជួសជុល និងទំនាក់ទំនង»)។</p>
+<h3 id="មុនពេលទាក់ទងអ្នកជួសជុល">មុនពេលទាក់ទងអ្នកជួសជុល</h3>
+<p>សូមរៀបចំទុកជាមុន៖</p>
+<ol>
+<li>ពេលទាក់ទង ល្អបំផុតគួរនៅក្បែរម៉ាស៊ីន។</li>
+<li>កំណែដែលចាប់ផ្ដើមដោយ <code>v</code> នៅខាងឆ្វេងអេក្រង់ដើម ក្រោមរូបភ្លើងបី និងលេខម៉ាស៊ីនដែលសរសេរលើស្លាកបិទលើម៉ាស៊ីនមេ។</li>
+<li>ឥឡូវនេះលើអេក្រង់សរសេរអ្វី ហើយភ្លើងណាពណ៌ក្រហម។ បើអាចថតរូបមួយសន្លឹកបាន គឺល្អបំផុត។</li>
+<li>ចាប់ផ្ដើមតាំងពីពេលណា ហើយមុននោះបានប៉ះពាល់អ្វីខ្លះ (ផ្លាស់ទី ដាច់ភ្លើង ប្ដូរការកំណត់)។</li>
+</ol>
+<h2 id="លក្ខណៈបច្ចេកទេស"><span class="num">11</span><span>លក្ខណៈបច្ចេកទេស</span></h2>
+<table>
+<thead>
+<tr>
+<th>ធាតុ</th>
+<th>ខ្លឹមសារ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ចម្ងាយពីឧបករណ៍ចាប់សញ្ញាទៅភ្នែក</td>
+<td data-label="ខ្លឹមសារ">40 ទៅ 60 សង់ទីម៉ែត្រ។ កុំឲ្យជិតជាង 40 សង់ទីម៉ែត្រ</td>
+</tr>
+<tr>
+<td>ភ្លើងតូចរបស់ឧបករណ៍ចាប់សញ្ញា</td>
+<td data-label="ខ្លឹមសារ">LED អ៊ីនហ្វ្រារ៉េដជិត (850 nm) ភ្នែកមើលឃើញតែចំណុចក្រហមស្រអាប់ប៉ុណ្ណោះ។ មានភ្លើងសញ្ញាដែលមើលឃើញមួយទៀត ដែលភ្លឹបភ្លែតពីរដងពេលចាប់បានមួយជំហាន</td>
+</tr>
+<tr>
+<td>ខ្សែរបស់ឧបករណ៍ចាប់សញ្ញា</td>
+<td data-label="ខ្លឹមសារ">USB ពីរខ្សែ មួយខ្សែៗប្រហែល 3 ម៉ែត្រ</td>
+</tr>
+<tr>
+<td>អេក្រង់ម៉ាស៊ីនមេ</td>
+<td data-label="ខ្លឹមសារ">អេក្រង់ប៉ះ 3.5 អ៊ីញ</td>
+</tr>
+<tr>
+<td>ភ្លើង</td>
+<td data-label="ខ្លឹមសារ">អាដាប់ទ័រភ្លើង USB-C ដែលភ្ជាប់មកជាមួយម៉ាស៊ីន ដោតនឹងព្រីភ្លើងក្នុងផ្ទះ។ គ្មានថ្មទេ</td>
+</tr>
+<tr>
+<td>សំឡេង</td>
+<td data-label="ខ្លឹមសារ">ឧបករណ៍បំពងសំឡេងមានខ្សែ (រន្ធមូល 3.5 mm) ឬឧបករណ៍បំពងសំឡេង Bluetooth ជ្រើសមួយ ឬភ្ជាប់ទាំងពីរ (ឧបករណ៍បំពងសំឡេងសូមរៀបចំដោយខ្លួនឯង)</td>
+</tr>
+<tr>
+<td>បណ្ដាញ</td>
+<td data-label="ខ្លឹមសារ">Wi-Fi។ មិនប្រើក៏បាន។ ក្រោយភ្ជាប់ វានឹងតម្រូវម៉ោងដោយស្វ័យប្រវត្តិ ហើយអាចប្រើទូរសព្ទភ្ជាប់មកតាមដានមើលបាន</td>
+</tr>
+<tr>
+<td>រូបភាពដែលរក្សាទុកក្នុងម៉ាស៊ីន</td>
+<td data-label="ខ្លឹមសារ">វីដេអូខ្លីពេលកណ្ដឹងរោទ៍ 50 ភាគចុងក្រោយ។ រូបថតមួយសន្លឹករៀងរាល់ 5 វិនាទី ប្រហែល 8 ម៉ោងចុងក្រោយ</td>
+</tr>
+<tr>
+<td>កន្លែងប្រើ</td>
+<td data-label="ខ្លឹមសារ">ក្នុងផ្ទះ</td>
+</tr>
+</tbody></table>
+<h2 id="ការជួសជុល-និងទំនាក់ទំនង"><span class="num">12</span><span>ការជួសជុល និងទំនាក់ទំនង</span></h2>
+<p><strong>ពេលម៉ាស៊ីនមានបញ្ហា ហើយដោះស្រាយមិនបាន សូមមើលថែអ្នកជំងឺដោយវិធីផ្សេងជាមុនសិន រួចទាក់ទងអ្នកខាងក្រោម។</strong></p>
+<table class="kv">
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>អ្នកជួសជុល</td>
+<td>សាស្ត្រាចារ្យរង Chen-Yu Chiang (Department of Communication Engineering, National Taipei University)</td>
+</tr>
+<tr>
+<td>អ៊ីមែល</td>
+<td><a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a></td>
+</tr>
+<tr>
+<td>លេខម៉ាស៊ីន</td>
+<td>(សូមបំពេញ ឬមើលស្លាកបិទលើម៉ាស៊ីនមេ)</td>
+</tr>
+<tr>
+<td>ថ្ងៃប្រគល់ជូន</td>
+<td>(សូមបំពេញ)</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>រឿងអ្វី</th>
+<th>រកអ្នកណា</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ម៉ាស៊ីនខូច មិនចេះប្រើ ឬចង់កែ</td>
+<td data-label="រកអ្នកណា">អ្នកជួសជុលខាងលើ</td>
+</tr>
+<tr>
+<td>ស្នើសុំសាកប្រើ ខ្ចី និងប្រគល់ត្រឡប់</td>
+<td data-label="រកអ្នកណា">Taiwan Motor Neuron Disease Association (សមាគម MND តៃវ៉ាន់)</td>
+</tr>
+<tr>
+<td>រាយការណ៍បញ្ហាកម្មវិធី បច្ចេកទេស និងកិច្ចសហការ</td>
+<td data-label="រកអ្នកណា">អ្នកជួសជុលខាងលើ (SMSPL Lab, Department of Communication Engineering, National Taipei University)</td>
+</tr>
+</tbody></table>
+<p>ពេលសរសេរអ៊ីមែលរាយការណ៍បញ្ហា សូមភ្ជាប់លេខម៉ាស៊ីន កំណែដែលបង្ហាញលើអេក្រង់ដើម ព្រមទាំងពេលវេលា និងស្ថានភាពដែលបានកើតឡើង។ បើអាចភ្ជាប់រូបថតអេក្រង់មួយសន្លឹកបាន គឺល្អបំផុត។</p>
+<p>ម៉ាស៊ីននេះស្រាវជ្រាវបង្កើតដោយ «គម្រោងស្រាវជ្រាវបង្កើតកណ្ដឹងហៅបញ្ជាដោយភ្នែករបស់សមាគម MND តៃវ៉ាន់» (SMSPL Lab, Department of Communication Engineering, National Taipei University × Taiwan Motor Neuron Disease Association, 2026)។</p>
+<p>សៀវភៅណែនាំនេះ៖ កំណែ 2026-12-17 សម្រាប់កម្មវិធី 1.1.1។</p>
+</div>
+
+<script>
+window.__labels = {"toc": "មាតិកា", "chapter": "ជំពូកទី {n}", "count": "ជំពូកទី {i} នៃ {n} ជំពូក", "prev": "← ជំពូកមុន", "next": "ជំពូកបន្ទាប់ →", "subs": "ក្នុងជំពូកនេះមាន", "menu": "បញ្ជីជំពូក", "warn": "ព្រមាន", "caution": "ប្រយ័ត្ន", "note": "ចំណាំ", "edition": "កំណែ {date} · សម្រាប់កម្មវិធី {version}", "page": "ទំព័រ {p} នៃ {n}", "images_note": "អេក្រង់ដែលឃើញក្នុងរូបភាពជាភាសាចិនអក្សរពេញ។ អក្សរលើអេក្រង់ប៉ះរបស់ម៉ាស៊ីនពិតនឹងជាភាសាអង់គ្លេស ឬភាសាដែលអ្នកបានជ្រើស។", "sep": " ", "quote": ""};
+// 手機網頁版的導覽（make_pdf.py --web 會把這一段放進輸出的 HTML）。
+// 內容已經是排好的 HTML；這裡只做：一章一頁、上面的導覽列、章節清單、上一章／下一章。
+(function () {
+  // 介面上的字：中文是預設；其他語言由 make_pdf.py --lang 從 labels.json 帶進來（window.__labels）
+  const L = Object.assign({ toc: '目錄', chapter: '第 {n} 章', count: '第 {i} 章，共 {n} 章', prev: '← 上一章', next: '下一章 →',
+                            subs: '這一章有', sep: '　', quote: '(?:「[^」]+」)?' }, window.__labels || {});
+  const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const CH = reEsc(L.chapter).replace('\\{n\\}', '(\\d+)');          // 「第 N 章」在這個語言的寫法
+  const out = document.getElementById('out');
+  const bar = document.getElementById('bar');
+  const where = bar.querySelector('.where'), count = bar.querySelector('.count'), prog = document.querySelector('#prog i');
+  const docTitle = (out.querySelector('h1') || {}).textContent || document.title;
+  if (document.body.classList.contains('quick')) {          // 快速開始：只有一頁
+    where.textContent = docTitle; count.textContent = ''; bar.querySelector('button').style.display = 'none';
+    addEventListener('scroll', () => { const h = document.documentElement; prog.style.width = (100 * h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) + '%'; });
+    return;
+  }
+  // 依 h2 切成一章一個 section；第一個是封面與目錄
+  const secs = []; let cur = document.createElement('section'); secs.push(cur);
+  [...out.childNodes].forEach((n) => {
+    if (n.nodeType === 1 && n.tagName === 'H2') { cur = document.createElement('section'); secs.push(cur); }
+    cur.appendChild(n);
+  });
+  const titles = [L.toc];
+  secs.forEach((s, i) => { s.id = i ? 'ch' + i : 'home'; out.appendChild(s); if (i) titles.push(s.querySelector('h2 span:last-child').textContent); });
+  const total = secs.length - 1;
+
+  // 目錄與內文裡的「第 N 章」都變成可以點的連結
+  out.querySelectorAll('.toc li').forEach((li, i) => { const a = li.querySelector('a'); if (a) a.setAttribute('href', '#ch' + (i + 1)); });
+  const walker = document.createTreeWalker(out, NodeFilter.SHOW_TEXT);
+  const hits = []; while (walker.nextNode()) { const t = walker.currentNode; if (new RegExp(CH).test(t.nodeValue) && !t.parentNode.closest('a, h2, .toc')) hits.push(t); }
+  hits.forEach((t) => {
+    const frag = document.createDocumentFragment();
+    t.nodeValue.split(new RegExp('(' + CH.replace('(\\d+)', '\\d+') + L.quote + ')')).forEach((part) => {
+      const m = part.match(new RegExp('^' + CH));
+      if (m && +m[1] >= 1 && +m[1] <= total) { const a = document.createElement('a'); a.href = '#ch' + m[1]; a.textContent = part; frag.appendChild(a); }
+      else frag.appendChild(document.createTextNode(part));
+    });
+    t.replaceWith(frag);
+  });
+
+  // 每一章：開頭列出這一章有哪些小節，結尾放上一章／下一章
+  secs.forEach((s, i) => {
+    if (!i) return;
+    const h3 = [...s.querySelectorAll('h3')];
+    if (h3.length > 1) {
+      const box = document.createElement('div'); box.className = 'subs'; box.innerHTML = '<b></b>'; box.firstChild.textContent = L.subs;
+      h3.forEach((h, k) => { h.id = 'ch' + i + '-' + (k + 1); const a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.textContent; box.appendChild(a); });
+      s.querySelector('h2').after(box);
+    }
+    const p = document.createElement('div'); p.className = 'pager';
+    const link = (j, cls, label) => '<a class="' + cls + (j < 0 || j > total ? ' off' : '') + '" href="#' + (j > 0 ? 'ch' + j : 'home') + '"><small>' + label + '</small>' + (j >= 0 && j <= total ? (j ? j + L.sep : '') + titles[j] : '') + '</a>';
+    p.innerHTML = link(i - 1, 'prev', L.prev) + link(i + 1, 'next', L.next);
+    s.appendChild(p);
+  });
+
+  // 章節清單
+  const menu = document.getElementById('menu'), sheet = menu.querySelector('.sheet');
+  sheet.innerHTML = '<div class="mt"></div>'; sheet.firstChild.textContent = docTitle;
+  titles.forEach((t, i) => { const a = document.createElement('a'); a.href = '#' + (i ? 'ch' + i : 'home'); if (!i) a.className = 'home';
+    a.innerHTML = '<span class="n">' + (i || '≡') + '</span><span></span>'; a.lastChild.textContent = t; sheet.appendChild(a); });
+  bar.querySelector('button').addEventListener('click', () => menu.classList.toggle('open'));
+  menu.addEventListener('click', (e) => { if (e.target === menu || e.target.closest('a')) menu.classList.remove('open'); });
+
+  function show() {
+    const id = decodeURIComponent(location.hash.slice(1)) || 'home';
+    const m = id.match(/^ch(\d+)(-\d+)?$/);
+    const i = m ? Math.min(+m[1], total) : 0;
+    secs.forEach((s, k) => s.classList.toggle('on', k === i));
+    sheet.querySelectorAll('a').forEach((a, k) => a.classList.toggle('on', k === i));
+    where.textContent = i ? i + L.sep + titles[i] : docTitle;
+    count.textContent = i ? L.count.replace('{i}', i).replace('{n}', total) : '';
+    prog.style.width = (100 * i / total) + '%';
+    const target = m && m[2] ? document.getElementById(id) : null;
+    const go = () => { if (target) target.scrollIntoView(); else scrollTo(0, 0); };
+    go(); setTimeout(go, 60);          // 瀏覽器自己捲到錨點之後再捲一次，章名才不會被導覽列蓋住
+  }
+  addEventListener('hashchange', show); show();
+})();
+</script><style>
+/* 網站的外殼：和首頁同一份清單、同樣的字型與底色 */
+body.web { background: #fff; font-family: system-ui, "Segoe UI", "Noto Sans", "Leelawadee UI", "Noto Sans Thai", "Noto Sans Lao", "Khmer UI", "Noto Sans Khmer", "Myanmar Text", "Noto Sans Myanmar", sans-serif; }
+#bar .in { max-width: none; }
+#bar .where a { color: #fff; text-decoration: none; }
+@media (max-width: 520px) { #bar .count { display: none; } }
+#menu .sheet { display: flex; flex-direction: column; width: min(86vw, 360px); }
+#menu .sheet > * { flex: none; order: 2; }
+#menu .sheet > .mt, #menu .sheet > .s1 { order: 1; }
+#menu .sheet > .s3 { order: 3; }
+#menu .grp { font-size: .8rem; color: var(--mute); padding: 14px 8px 4px; letter-spacing: .05em; }
+#menu a { padding: 11px 8px; font-size: 1.03rem; line-height: 1.4; }
+#menu a.sub { padding: 8px 8px 8px 48px; font-size: .97rem; color: var(--accent); }
+#menu a.sub::before { content: "\21B3"; color: var(--mute); margin-right: -4px; }
+#menu a.sub.cur { background: var(--accent-soft); font-weight: 700; }
+#menu .sheet > a:not(.site) { padding: 7px 8px 7px 62px; font-size: .95rem; gap: 10px; }      /* 說明書的章節 */
+#menu .sheet > a:not(.site) .n { width: 24px; height: 24px; font-size: .8rem; background: none; color: var(--mute); border: 1px solid var(--line); }
+@media (min-width: 1000px) {
+  html { font-size: 18px; }
+  #bar button { display: none !important; }
+  #bar .in { padding-left: 20px; }
+  #menu { display: block; inset: 57px auto 0 0; width: 300px; background: none; z-index: 5; border-right: 1px solid #d5dbe2; }
+  #menu .sheet { width: 100%; }
+  #out { max-width: 760px; margin-left: calc(300px + max(24px, (100vw - 300px - 760px) / 2)); margin-right: 24px; }
+}
+@media print { #menu { display: none !important; } #out { margin: 0 auto; } }
+</style>
+<script>
+(function () {
+  var PAGES = [["home", "\u1791\u17c6\u1796\u17d0\u179a\u178a\u17be\u1798"], ["manual", "\u179a\u1794\u17c0\u1794\u1794\u17d2\u179a\u17be (\u179f\u17c0\u179c\u1797\u17c5\u178e\u17c2\u1793\u17b6\u17c6)"], ["who", "\u179a\u1794\u17c0\u1794\u1791\u1791\u17bd\u179b\u1794\u17b6\u1793"], ["download", "\u1780\u1798\u17d2\u1798\u179c\u17b7\u1792\u17b8\u179f\u1798\u17d2\u179a\u17b6\u1794\u17cb Windows"], ["what", "\u1793\u17c1\u17c7\u1787\u17b6\u17a2\u17d2\u179c\u17b8"], ["how", "\u179a\u1794\u17c0\u1794\u178a\u17c6\u178e\u17be\u179a\u1780\u17b6\u179a \u1793\u17b7\u1784\u179f\u17bb\u179c\u178f\u17d2\u1790\u17b7\u1797\u17b6\u1796"], ["team", "\u1782\u1798\u17d2\u179a\u17c4\u1784 \u1793\u17b7\u1784\u1780\u17d2\u179a\u17bb\u1798\u1780\u17b6\u179a\u1784\u17b6\u179a"], ["status", "\u179f\u17d2\u1790\u17b6\u1793\u1797\u17b6\u1796\u1794\u1785\u17d2\u1785\u17bb\u1794\u17d2\u1794\u1793\u17d2\u1793 \u1793\u17b7\u1784\u179f\u17c1\u1785\u1780\u17d2\u178a\u17b8\u1794\u17d2\u179a\u1780\u17b6\u179f"], ["support", "\u1780\u17b6\u179a\u17a7\u1794\u178f\u17d2\u1790\u1798\u17d2\u1797 \u1793\u17b7\u1784\u1780\u17b7\u1785\u17d2\u1785\u179f\u17a0\u1780\u17b6\u179a"], ["contact", "\u1791\u17c6\u1793\u17b6\u1780\u17cb\u1791\u17c6\u1793\u1784"]], GROUPS = {"manual": "\u1780\u17b6\u179a\u1794\u17d2\u179a\u17be\u1794\u17d2\u179a\u17b6\u179f\u17cb", "what": "\u179f\u17d2\u1782\u17b6\u179b\u17cb CRCL-Bell", "support": "\u1780\u17b6\u179a\u1782\u17b6\u17c6\u1791\u17d2\u179a \u1793\u17b7\u1784\u1791\u17c6\u1793\u17b6\u1780\u17cb\u1791\u17c6\u1793\u1784"}, HERE = "user-guide", T = {"site": "CRCL-Bell \u1780\u178e\u17d2\u178a\u17b9\u1784\u17a0\u17c5\u1794\u1789\u17d2\u1787\u17b6\u178a\u17c4\u1799\u1797\u17d2\u1793\u17c2\u1780", "quick": "\u1785\u17b6\u1794\u17cb\u1795\u17d2\u178a\u17be\u1798\u179a\u17a0\u17d0\u179f", "guide": "\u179f\u17c0\u179c\u1797\u17c5\u178e\u17c2\u1793\u17b6\u17c6\u1794\u17d2\u179a\u17be\u1794\u17d2\u179a\u17b6\u179f\u17cb\u1784\u17b6\u1799\u17d7", "home": "../../../?lang=km#", "font": "system-ui, \"Segoe UI\", \"Noto Sans\", \"Leelawadee UI\", \"Noto Sans Thai\", \"Noto Sans Lao\", \"Khmer UI\", \"Noto Sans Khmer\", \"Myanmar Text\", \"Noto Sans Myanmar\", sans-serif"};
+  var menu = document.getElementById('menu'), sheet = menu.querySelector('.sheet'), btn = document.querySelector('#bar button');
+  var quick = document.body.classList.contains('quick');
+  function add(tag, cls, html, href) {
+    var e = document.createElement(tag); e.className = cls; e.innerHTML = html; if (href) e.href = href; sheet.appendChild(e); return e;
+  }
+  var mt = sheet.querySelector('.mt') || add('div', 'mt', '');
+  mt.textContent = T.site;
+  var slot = 's1';
+  PAGES.forEach(function (p, i) {
+    if (GROUPS[p[0]]) add('div', 'grp ' + slot, GROUPS[p[0]]);
+    add('a', 'site ' + slot + (i ? '' : ' home'), '<span class="n">' + (i || '\u2261') + '</span><span>' + p[1] + '</span>', T.home + p[0]);
+    if (p[0] === 'manual') {
+      add('a', 'site sub ' + slot + (HERE === 'quick-start' ? ' cur' : ''), T.quick, 'quick-start.html');
+      add('a', 'site sub ' + slot + (HERE === 'user-guide' ? ' cur' : ''), T.guide, 'user-guide.html');
+      slot = 's3';          /* 說明書自己的章節（order 2）排在這裡 */
+    }
+  });
+  if (quick) {              /* 快速開始原本沒有清單：把按鈕接上 */
+    btn.style.display = '';
+    btn.addEventListener('click', function () { menu.classList.toggle('open'); });
+    menu.addEventListener('click', function (e) { if (e.target === menu || e.target.closest('a')) menu.classList.remove('open'); });
+  }
+})();
+</script>
+<div style="position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff7d6;border-top:1px solid #d9b100;padding:8px 14px;font-size:.9rem;line-height:1.4;text-align:center">នេះជាសៀវភៅណែនាំដែលរក្សាទុកសម្រាប់កម្មវិធី 1.1.1។ <a href="../../km/user-guide.html">មើលកំណែថ្មីបំផុត</a></div><div style="height:60px"></div></body></html>

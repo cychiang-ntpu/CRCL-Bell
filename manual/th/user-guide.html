@@ -1,0 +1,1546 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>กริ่งเรียกคนด้วยสายตา คู่มือการใช้งานอย่างง่าย</title>
+<style>
+body { font-family: system-ui, "Segoe UI", "Noto Sans", "Leelawadee UI", "Noto Sans Thai", "Noto Sans Lao", "Khmer UI", "Noto Sans Khmer", "Myanmar Text", "Noto Sans Myanmar", sans-serif; }
+table { border-collapse: collapse; width: 100%; } img { max-width: 100%; } code { font-family: Consolas, monospace; }
+/* 使用說明書的版面（make_pdf.py --manual／--quick 才會載入）。
+ * 依據：對照十二份居家產品的快速開始與手冊後整理的做法 ——
+ * 章節編號加目錄、每章換頁、警告放進有圖示的框、圖片固定寬度並綁在步驟旁、
+ * 粗體只留給步驟標題、表格只用在排除問題與規格。 */
+:root { --accent: #0b5cab; --accent-soft: #e8f1fb; --ink: #1a1a1a; --mute: #5b6470; --line: #c9d1da;
+        --warn: #b3261e; --warn-soft: #fdecea; --caution: #8a5a00; --caution-soft: #fff4d6; }
+html { font-size: 11pt; }
+body { color: var(--ink); line-height: 1.62; }
+h1 { font-size: 24pt; text-align: left; margin: 0 0 4pt; padding-bottom: 8pt; border-bottom: 3px solid var(--accent); letter-spacing: .02em; }
+h2 { font-size: 17pt; border: 0; padding: 0; margin: 0 0 12pt; break-before: page; break-after: avoid;
+     display: flex; align-items: center; gap: 9pt; }
+h2 .num { flex: none; min-width: 27pt; height: 27pt; border-radius: 6pt; background: var(--accent); color: #fff;
+          font-size: 15pt; display: inline-flex; align-items: center; justify-content: center; padding: 0 3pt; box-sizing: border-box; }
+h3 { font-size: 12.5pt; margin: 18pt 0 7pt; padding-left: 8pt; border-left: 4px solid var(--accent); line-height: 1.35; }
+h4 { font-size: 11pt; margin: 13pt 0 4pt; color: var(--accent); }
+p { margin: 6pt 0; }
+ul, ol { padding-left: 17pt; margin: 6pt 0; }
+li { margin: 3pt 0; }
+li > p { margin: 3pt 0; }
+strong { font-weight: 700; }
+a { color: var(--accent); }
+
+/* 目錄 */
+.toc { margin: 16pt 0 0; padding: 12pt 16pt; border: 1px solid var(--line); border-radius: 8pt; }
+.toc .toc-title { font-weight: 700; font-size: 12.5pt; margin-bottom: 6pt; }
+.toc ol { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 20pt; }
+.toc li { margin: 0; padding: 3.5pt 0; break-inside: avoid; display: flex; gap: 8pt; align-items: baseline; }
+.toc li .n { flex: none; width: 17pt; height: 17pt; border-radius: 4pt; background: var(--accent); color: #fff; font-size: 9.5pt;
+             display: inline-flex; align-items: center; justify-content: center; }
+.toc li a { color: var(--ink); }
+
+/* 三種提示框：警告（可能叫不到人或受傷）、注意（可能弄壞機器或不舒服）、提示 */
+blockquote { margin: 10pt 0; padding: 8pt 12pt 8pt 40pt; border: 0; border-radius: 7pt; background: var(--accent-soft);
+             position: relative; break-inside: avoid; color: var(--ink); }
+blockquote::before { content: "i"; position: absolute; left: 11pt; top: 9pt; width: 19pt; height: 19pt; border-radius: 50%;
+                     background: var(--accent); color: #fff; font-weight: 700; font-size: 12pt; line-height: 19pt; text-align: center;
+                     font-family: Georgia, "Times New Roman", serif; }
+blockquote.warn { background: var(--warn-soft); }
+blockquote.warn::before { content: "!"; background: var(--warn); font-family: inherit; }
+blockquote.caution { background: var(--caution-soft); }
+blockquote.caution::before { content: "!"; background: var(--caution); font-family: inherit; }
+blockquote .tag { font-weight: 700; margin-right: 2pt; }
+blockquote.warn .tag { color: var(--warn); }
+blockquote.caution .tag { color: var(--caution); }
+blockquote.note .tag { color: var(--accent); }
+blockquote p { margin: 2pt 0; }
+blockquote ul { margin: 3pt 0; padding-left: 14pt; }
+blockquote.long { break-inside: auto; }
+
+/* 圖：固定寬度、有圖說；步驟裡的圖靠右，文字在左 */
+figure { margin: 9pt auto; text-align: center; break-inside: avoid; }
+figure img { display: block; margin: 0 auto; border: 1px solid var(--line); border-radius: 5pt; }
+figure.screen img { width: 66mm; }
+figure.photo img { width: 64mm; }
+figure.wide img { width: 120mm; }
+figcaption { font-size: 8.8pt; color: var(--mute); margin-top: 3pt; line-height: 1.4; }
+li.haspic > .row { display: grid; grid-template-columns: 1fr auto; column-gap: 12pt; align-items: start; }
+li.haspic .txt > :first-child { margin-top: 0; }
+li .pics figure { margin: 2pt 0 6pt; }
+li .pics figure img { width: 58mm; }
+li .pics figcaption { max-width: 58mm; }
+
+/* 步驟：大號的數字當錨點 */
+ol.steps { list-style: none; padding: 0; counter-reset: step; }
+ol.steps > li { counter-increment: step; position: relative; padding: 7pt 0 7pt 34pt; margin: 0; border-top: 1px solid var(--line);
+                break-inside: avoid; }
+ol.steps > li:first-child { border-top: 0; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 6pt; width: 24pt; height: 24pt; border-radius: 50%;
+                        background: var(--accent); color: #fff; font-weight: 700; font-size: 13pt; line-height: 24pt; text-align: center; }
+ol.steps > li.long { break-inside: auto; }
+
+/* 表格：只留橫線 */
+table { font-size: 9.6pt; line-height: 1.5; margin: 8pt 0 12pt; border-top: 2px solid var(--accent); }
+th, td { border: 0; border-bottom: 1px solid var(--line); padding: 5pt 7pt; }
+th { background: var(--accent-soft); text-align: left; color: var(--ink); }
+table.kv th { display: none; }
+table.kv td:first-child { font-weight: 700; width: 30%; background: #f6f8fa; }
+
+/* 燈號的色點 */
+.dot { display: inline-block; width: 9pt; height: 9pt; border-radius: 50%; vertical-align: -1pt; margin-right: 3pt; border: 1px solid rgba(0,0,0,.25); }
+.dot.g { background: #2faa4f; } .dot.r { background: #d93025; } .dot.y { background: #f2b600; } .dot.w { background: #fff; }
+.dot.k { background: #222; } .dot.b { background: #3b6fe0; }
+.key { display: inline-block; padding: 0 5pt; border: 1px solid #8b95a1; border-radius: 4pt; background: #f3f5f7; font-size: .93em; white-space: nowrap; }
+.pagebreak { break-before: page; height: 0; }
+.lead { font-size: 12pt; color: var(--mute); margin: 6pt 0 0; }
+.stamp { font-size: 9pt; color: var(--mute); margin-top: 14pt; }
+
+/* ---------- 快速開始：一張紙的正反兩面 ---------- */
+body.quick h1 { font-size: 22pt; margin-bottom: 2pt; }
+body.quick h2 { break-before: auto; font-size: 14pt; margin: 12pt 0 6pt; padding-left: 8pt; border-left: 5px solid var(--accent); display: block; }
+body.quick { line-height: 1.55; }
+body.quick ol.steps > li { padding: 2.5pt 0 2.5pt 40pt; }
+body.quick ol.steps > li::before { width: 30pt; height: 30pt; line-height: 30pt; font-size: 17pt; top: 7pt; }
+body.quick ol.steps > li .txt { font-size: 12pt; align-self: center; }
+body.quick li .pics figure { margin: 0; }
+body.quick li .pics figure img { width: 36mm; height: 22mm; object-fit: cover; }
+body.quick li .pics figcaption { display: none; }
+body.quick .box { display: grid; grid-template-columns: 50mm 1fr; gap: 12pt; align-items: center; margin: 6pt 0 2pt; }
+body.quick .box figure { margin: 0; }
+body.quick .box figure img { width: 50mm; }
+body.quick .box figure figcaption { display: none; }
+body.quick .box ol { margin: 0; columns: 2; column-gap: 14pt; font-size: 11pt; }
+body.quick table { font-size: 10.3pt; }
+body.quick blockquote { font-size: 11pt; }
+body.quick .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8pt; margin: 6pt 0; }
+body.quick .three > div { border: 1px solid var(--line); border-radius: 7pt; padding: 8pt 9pt; font-size: 10.5pt; line-height: 1.5; }
+body.quick .three b { display: block; color: var(--accent); font-size: 12pt; margin-bottom: 2pt; }
+body.quick .help { margin-top: 10pt; border: 2px solid var(--accent); border-radius: 8pt; padding: 9pt 12pt; display: grid;
+                   grid-template-columns: 1fr 1fr; gap: 6pt 16pt; font-size: 11pt; }
+body.quick .help .line { border-bottom: 1px solid var(--mute); min-height: 20pt; }
+body.quick .help .full { grid-column: 1 / -1; }
+/* 手機版（make_pdf.py --mobile，和 --manual 或 --quick 一起用）。
+ * 內容與 A4 版是同一份 Markdown，只換排版：頁面是手機螢幕的比例、單欄、字放大、
+ * 圖和步驟上下疊、表格拆成一張一張的卡片，不用放大縮小就能讀。 */
+
+html { font-size: 11.5pt; }
+body { line-height: 1.6; }
+h1 { font-size: 19pt; }
+h2 { font-size: 15.5pt; margin-bottom: 9pt; }
+h2 .num { min-width: 24pt; height: 24pt; font-size: 13.5pt; }
+h3 { font-size: 12.5pt; margin: 14pt 0 6pt; }
+h4 { font-size: 11.5pt; }
+.lead { font-size: 11.5pt; }
+.toc { padding: 9pt 11pt; }
+.toc ol { columns: 1; }
+.toc li { padding: 5pt 0; font-size: 12pt; }
+blockquote { padding: 7pt 9pt 7pt 33pt; }
+blockquote::before { left: 8pt; top: 8pt; width: 17pt; height: 17pt; line-height: 17pt; font-size: 11pt; }
+
+/* 圖：佔滿寬度；步驟裡的圖放到文字下面 */
+figure.screen img, figure.photo img, figure.wide img { width: 100%; max-width: 78mm; }
+li.haspic > .row { display: block; }
+li .pics figure { margin: 6pt 0 4pt; }
+li .pics figure img { width: 100%; max-width: 78mm; }
+li .pics figcaption { max-width: none; }
+ol.steps > li { padding: 8pt 0 8pt 30pt; break-inside: avoid; }
+ol.steps > li.long { break-inside: auto; }
+ol.steps > li::before { width: 22pt; height: 22pt; line-height: 22pt; font-size: 12pt; top: 8pt; }
+figure { break-inside: avoid; }
+
+/* 表格拆成卡片：每一列一張，欄名寫在每一格前面 */
+table, thead, tbody, tr, th, td { display: block; }
+table { border-top: 0; font-size: 10.8pt; margin: 6pt 0 10pt; }
+thead { display: none; }
+tr { border: 1px solid var(--line); border-radius: 6pt; padding: 5pt 8pt; margin: 0 0 6pt; break-inside: avoid; }
+td { border: 0; padding: 2pt 0; }
+td:empty { display: none; }
+td[data-label]::before { content: attr(data-label); display: block; font-size: 8.6pt; color: var(--mute); line-height: 1.3; }
+td:first-child { font-weight: 700; }
+table.kv td:first-child { width: auto; background: none; }
+th:first-child, td:first-child { min-width: 0; }
+
+/* 快速開始 */
+body.quick h1 { font-size: 19pt; }
+body.quick h2 { font-size: 13.5pt; }
+body.quick .box { display: block; }
+body.quick .box figure img { width: 100%; max-width: 78mm; }
+body.quick .box ol { columns: 2; margin-top: 6pt; font-size: 11pt; }
+/* 快速開始的步驟：一頁一步 —— 大號碼、一張大圖、一句話（像組裝說明書那樣） */
+body.quick h2 { break-before: page; margin-top: 0; }
+body.quick h2:first-of-type { break-before: auto; margin-top: 12pt; }
+body.quick ol.steps { margin: 0; }
+body.quick ol.steps > li { break-before: page; break-inside: avoid; border: 0; padding: 46pt 0 0; }
+body.quick ol.steps > li:first-child { break-before: auto; padding-top: 50pt; }
+body.quick ol.steps > li::before { left: 0; top: 0; width: 38pt; height: 38pt; line-height: 38pt; font-size: 22pt; }
+body.quick ol.steps > li:first-child::before { top: 4pt; }
+body.quick li.haspic > .row { display: flex; flex-direction: column-reverse; }
+body.quick ol.steps > li .txt { font-size: 12pt; line-height: 1.55; margin-top: 10pt; }
+body.quick ol.steps > li .txt strong { display: block; font-size: 15pt; line-height: 1.4; margin-bottom: 4pt; }
+body.quick li .pics figure { margin: 0; }
+body.quick li .pics figure img { width: 100%; max-width: none; height: 58mm; object-fit: cover; border-radius: 8pt; }
+body.quick li .pics figcaption { display: none; }
+body.quick ol.steps + p { margin-top: 14pt; font-size: 12pt; }
+body.quick .three { display: block; }
+body.quick .three > div { margin-bottom: 6pt; }
+body.quick .help { display: block; }
+body.quick .help > div { margin-bottom: 8pt; }
+body.quick table { font-size: 10.8pt; }
+body.quick .pagebreak { display: none; }
+body.quick li.haspic > .row { align-items: stretch; }
+body.quick li .pics, body.quick li .pics figure, body.quick ol.steps > li .txt { width: 100%; text-align: left; }
+body.quick ol.steps > li .txt p { margin: 0; }
+/* 手機網頁版（make_pdf.py --web）。接在 manual.css、mobile.css 後面：沿用它們的
+ * 提示框、步驟、卡片式表格，換成螢幕用的尺寸，並加上固定在上面的導覽列。 */
+html { font-size: 17px; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #eef1f4; }
+#out { max-width: 640px; margin: 0 auto; background: #fff; min-height: 100vh; padding: 68px 18px 40px; box-sizing: border-box; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.35rem; margin: 6px 0 14px; }
+h2 .num { min-width: 34px; height: 34px; font-size: 1.15rem; border-radius: 8px; }
+h3 { font-size: 1.12rem; margin: 26px 0 10px; scroll-margin-top: 66px; }
+h4 { font-size: 1rem; }
+.lead { font-size: 1rem; }
+figure.screen img, figure.photo img, figure.wide img, li .pics figure img { width: 100%; max-width: 420px; height: auto; }
+figcaption { font-size: .8rem; }
+table { font-size: .95rem; }
+td[data-label]::before { font-size: .74rem; }
+tr { padding: 8px 12px; margin-bottom: 8px; border-radius: 10px; }
+blockquote { padding: 10px 12px 10px 44px; border-radius: 10px; }
+blockquote::before { left: 11px; top: 11px; width: 23px; height: 23px; line-height: 23px; font-size: 15px; }
+ol.steps > li { padding: 12px 0 12px 42px; }
+ol.steps > li::before { width: 30px; height: 30px; line-height: 30px; font-size: 1rem; top: 12px; }
+a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* 上面固定的導覽列 */
+#bar { position: fixed; top: 0; left: 0; right: 0; z-index: 20; background: var(--accent); color: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.25); }
+#bar .in { max-width: 640px; margin: 0 auto; display: flex; align-items: center; gap: 10px; height: 54px; padding: 0 10px; box-sizing: border-box; }
+#bar button { flex: none; width: 44px; height: 44px; border: 0; border-radius: 10px; background: rgba(255,255,255,.16); color: #fff; font-size: 22px; line-height: 1; }
+#bar .where { flex: 1; min-width: 0; font-weight: 700; font-size: 1.02rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#bar .count { flex: none; font-size: .82rem; opacity: .9; }
+#prog { height: 3px; background: rgba(255,255,255,.3); }
+#prog i { display: block; height: 3px; background: #fff; width: 0; transition: width .2s; }
+
+/* 章節清單 */
+#menu { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,.45); display: none; }
+#menu.open { display: block; }
+#menu .sheet { position: absolute; top: 0; bottom: 0; left: 0; width: min(86vw, 380px); background: #fff; overflow-y: auto; padding: 14px 12px 30px; box-sizing: border-box; }
+#menu .mt { font-weight: 700; font-size: 1.1rem; padding: 8px 8px 12px; }
+#menu a { display: flex; gap: 12px; align-items: center; padding: 13px 8px; border-radius: 10px; color: var(--ink); text-decoration: none; font-size: 1.05rem; }
+#menu a.on { background: var(--accent-soft); font-weight: 700; }
+#menu a .n { flex: none; width: 28px; height: 28px; border-radius: 7px; background: var(--accent); color: #fff; font-size: .9rem; display: inline-flex; align-items: center; justify-content: center; }
+#menu a.home .n { background: var(--mute); }
+
+/* 一次只看一章 */
+section { display: none; scroll-margin-top: 70px; }
+section.on { display: block; }
+.toc { border-radius: 12px; padding: 12px 10px; }
+.toc li { padding: 0; }
+.toc li a { display: block; padding: 11px 0; flex: 1; text-decoration: none; font-size: 1.05rem; }
+.toc li .n { width: 26px; height: 26px; font-size: .85rem; align-self: center; }
+.subs { margin: 0 0 16px; padding: 10px 12px; background: #f6f8fa; border-radius: 10px; font-size: .93rem; }
+.subs b { display: block; font-size: .8rem; color: var(--mute); margin-bottom: 4px; }
+.subs a { display: block; padding: 6px 0; color: var(--accent); text-decoration: none; }
+.pager { display: flex; gap: 10px; margin-top: 34px; }
+.pager a { flex: 1; display: block; padding: 13px 12px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink); font-size: .95rem; line-height: 1.35; }
+.pager a small { display: block; color: var(--mute); font-size: .76rem; }
+.pager a.next { text-align: right; background: var(--accent); border-color: var(--accent); color: #fff; }
+.pager a.next small { color: rgba(255,255,255,.85); }
+.pager a.off { visibility: hidden; }
+
+/* 快速開始：一頁捲到底，每一步一張卡片 */
+body.quick #out { padding-top: 66px; }
+body.quick h2 { font-size: 1.2rem; margin: 30px 0 10px; }
+body.quick ol.steps > li, body.quick ol.steps > li:first-child { padding: 58px 14px 16px; margin: 0 0 14px; border: 1px solid var(--line); border-radius: 14px; }
+body.quick ol.steps > li::before, body.quick ol.steps > li:first-child::before { left: 14px; top: 12px; width: 38px; height: 38px; line-height: 38px; font-size: 1.3rem; }
+body.quick li .pics figure img { height: auto; max-height: 300px; object-fit: cover; max-width: none; }
+body.quick ol.steps > li .txt { font-size: 1rem; }
+body.quick ol.steps > li .txt strong { font-size: 1.15rem; }
+body.quick .box figure img { max-width: none; }
+body.quick .help .line { min-height: 28px; }
+
+</style></head><body class="web"><div id="bar"><div class="in"><button aria-label="รายการบท">&#9776;</button><div class="where"></div><div class="count"></div></div><div id="prog"><i></i></div></div><div id="menu"><div class="sheet"></div></div>
+<div id="out"><h1 id="กริ่งเรียกคนด้วยสายตา-คู่มือการใช้งานอย่างง่าย">กริ่งเรียกคนด้วยสายตา คู่มือการใช้งานอย่างง่าย</h1>
+<p class="lead">สำหรับครอบครัวและผู้ดูแลใช้เปิดค้นหา หากใช้เป็นครั้งแรก โปรดอ่านแผ่น “เริ่มต้นอย่างรวดเร็ว” อีกแผ่นหนึ่งก่อน ทำตาม 7 ขั้นตอนในนั้นก็ใช้ได้แล้ว</p>
+
+<blockquote class="note">
+<p><strong class="tag">คำแนะนำ</strong> คู่มือเล่มนี้ไม่ต้องอ่านตั้งแต่ต้นจนจบ อยากทำอะไรก็เปิดไปที่บทนั้นได้เลย ไฟล์อิเล็กทรอนิกส์ของ “เริ่มต้นอย่างรวดเร็ว” อยู่ที่นี่: <a href="quick-start.html">เริ่มต้นอย่างรวดเร็ว</a></p>
+</blockquote>
+<div class="toc"><div class="toc-title">สารบัญ</div><ol><li><span class="n">1</span><a href="#รู้จักเครื่อง">รู้จักเครื่อง</a></li><li><span class="n">2</span><a href="#ข้อควรรู้ด้านความปลอดภัย">ข้อควรรู้ด้านความปลอดภัย</a></li><li><span class="n">3</span><a href="#การติดตั้งครั้งแรก">การติดตั้งครั้งแรก</a></li><li><span class="n">4</span><a href="#การใช้งานประจำวัน">การใช้งานประจำวัน</a></li><li><span class="n">5</span><a href="#เลือกวิธีเรียกคน">เลือกวิธีเรียกคน</a></li><li><span class="n">6</span><a href="#ตั้งค่าลำโพง">ตั้งค่าลำโพง</a></li><li><span class="n">7</span><a href="#การตั้งค่าอื่น-ๆ">การตั้งค่าอื่น ๆ</a></li><li><span class="n">8</span><a href="#เชื่อมต่อเครือข่ายและโทรศัพท์">เชื่อมต่อเครือข่ายและโทรศัพท์</a></li><li><span class="n">9</span><a href="#การดูแลประจำวัน">การดูแลประจำวัน</a></li><li><span class="n">10</span><a href="#เมื่อเกิดปัญหา">เมื่อเกิดปัญหา</a></li><li><span class="n">11</span><a href="#ข้อมูลจำเพาะ">ข้อมูลจำเพาะ</a></li><li><span class="n">12</span><a href="#การซ่อมบำรุงและการติดต่อ">การซ่อมบำรุงและการติดต่อ</a></li></ol></div><h2 id="รู้จักเครื่อง"><span class="num">1</span><span>รู้จักเครื่อง</span></h2>
+<h3 id="ในกล่องมีอะไรบ้าง">ในกล่องมีอะไรบ้าง</h3>
+<figure class="photo"><img src="../img/rpi4_user_guide/parts_labeled.jpg" alt="ของที่อยู่ในกล่อง หมายเลขตรงกับคำอธิบายด้านล่าง"><figcaption>ของที่อยู่ในกล่อง หมายเลขตรงกับคำอธิบายด้านล่าง</figcaption></figure>
+<ol class="steps">
+<li><strong>เซนเซอร์</strong> คือชิ้นสีขาวที่มีไฟดวงเล็กอยู่ที่มุมทั้งสาม มุมละหนึ่งชุด หันเข้าหาใบหน้าผู้ป่วย เพื่อมองดวงตาของผู้ป่วย</li>
+<li><strong>ขาตั้ง</strong> คือแขนข้อต่อสีดำที่ติดอยู่กับเซนเซอร์ ปลายมีตัวหนีบ ใช้หนีบกับขอบเตียงหรือขอบโต๊ะ</li>
+<li><strong>สาย USB สองเส้น</strong> ยาวเส้นละประมาณ 3 เมตร ออกมาจากเซนเซอร์และต่อเข้ากับตัวเครื่องหลัก สายยาวพอ จึงวางตัวเครื่องหลักไว้ในที่ที่คุณมองและกดได้สะดวก</li>
+<li><strong>ตัวเครื่องหลัก</strong> คือกล่องเล็กสีดำ ด้านหน้าเป็นจอสัมผัส ใช้ดูสถานะและสั่งงาน</li>
+<li><strong>อะแดปเตอร์ไฟ</strong> คือก้อนสี่เหลี่ยมสีขาวกับสายสีขาว เสียบแล้วเครื่องจะเปิด ถอดออกเครื่องจะปิด</li>
+<li><strong>ลำโพง</strong> (โปรดเตรียมเอง ไม่มีในรูป) ใช้ส่งเสียงกริ่ง ลำโพงแบบสายต่อที่ช่องกลมของตัวเครื่องหลัก หรือจะใช้ลำโพง Bluetooth ก็ได้</li>
+</ol>
+<p>เมื่อเปิดกล่อง โปรดตรวจนับ: เซนเซอร์พร้อมขาตั้งและสาย USB สองเส้น 1 ชุด ตัวเครื่องหลัก 1 เครื่อง อะแดปเตอร์ไฟ 1 ตัว คู่มือเล่มนี้และ “เริ่มต้นอย่างรวดเร็ว” ลำโพงไม่ได้ให้มาด้วย โปรดเตรียมเองหนึ่งตัว: ลำโพงแบบสายที่มีหัวเสียบ 3.5 mm หรือลำโพง Bluetooth หากของไม่ครบหรือมีส่วนชำรุด โปรดติดต่อเจ้าหน้าที่ซ่อมบำรุงก่อน และอย่าใช้งาน</p>
+<blockquote class="caution">
+<p><strong class="tag">ข้อควรระวัง</strong> เซนเซอร์ ขาตั้ง และสาย USB ทั้งสองเส้นประกอบมาจากโรงงานแล้ว ไม่ต้องประกอบเอง และโปรดอย่าถอดแยกออกจากกัน</p>
+</blockquote>
+<h3 id="บนเซนเซอร์มีอะไรบ้าง">บนเซนเซอร์มีอะไรบ้าง</h3>
+<ul>
+<li>รูกลมตรงกลางคือกล้อง</li>
+<li>มุมทั้งสามคือไฟดวงเล็กที่ผู้ป่วยต้องมอง แต่ละมุมมีไฟสองชนิด ชนิดหนึ่งคือไฟอินฟราเรด ซึ่งติดอยู่ตลอดเวลา ตามองเห็นเป็นเพียงจุดสีแดงจาง ๆ อีกชนิดหนึ่งคือไฟสัญญาณที่มองเห็นได้ ปกติจะไม่ติด เมื่อเครื่องรับรู้ว่าผู้ป่วยมองมุมนี้แล้ว ไฟสัญญาณจะกะพริบสองครั้ง</li>
+<li>ช่องหน้าต่างสีดำเล็ก ๆ ด้านล่างคือจอเล็ก ซึ่งจะแสดงว่าผู้ป่วยมองมาถึงขั้นที่เท่าไรแล้ว</li>
+</ul>
+<h3 id="สองเรื่องที่ควรรู้ก่อน">สองเรื่องที่ควรรู้ก่อน</h3>
+<ul>
+<li>“การเฝ้าดู” หมายความว่า เครื่องกำลังมองดวงตาของผู้ป่วยอยู่ และผู้ป่วยเรียกคนได้</li>
+<li>จอสัมผัสของตัวเครื่องหลักต้องใช้เล็บ (หรือปากกาสำหรับจอสัมผัส) กดแรง ๆ ถ้าแตะเบา ๆ จออาจไม่ตอบสนอง</li>
+</ul>
+<h2 id="ข้อควรรู้ด้านความปลอดภัย"><span class="num">2</span><span>ข้อควรรู้ด้านความปลอดภัย</span></h2>
+<h3 id="คำเตือน">คำเตือน</h3>
+<blockquote class="warn">
+<p><strong class="tag">คำเตือน</strong> ถ้าไม่ทำตามส่วนนี้ ผู้ป่วยอาจเรียกคนไม่ได้ หรืออาจมีคนบาดเจ็บ</p>
+</blockquote>
+<ul>
+<li><strong>เครื่องนี้ใช้แทนการดูแลเฝ้าไข้โดยคนไม่ได้</strong> เครื่องนี้เป็นเพียงวิธีเรียกคนที่เพิ่มขึ้นมาอีกหนึ่งวิธี ไม่ใช่อุปกรณ์พยุงชีพ และไม่ใช่อุปกรณ์กู้ชีพฉุกเฉิน ยังต้องเดินไปดูผู้ป่วยเป็นประจำตามปกติ และโปรดเตรียมวิธีเรียกคนอีกวิธีหนึ่งไว้ให้ผู้ป่วยด้วย</li>
+<li><strong>ในกรณีต่อไปนี้กริ่งจะไม่ดัง และเครื่องก็อาจไม่เตือนคุณ:</strong> ไฟดับหรืออะแดปเตอร์ไฟถูกถอดออก ลำโพงไม่ได้เปิด แบตเตอรี่ลำโพงหมด หรือเสียงเบาเกินไป มีคนกด “STOP MONITORING” (หยุดเฝ้าดู) แล้วลืมกดกลับ เซนเซอร์ถูกชนจนเอียงหรือผู้ป่วยเปลี่ยนตำแหน่งจนดวงตาไม่อยู่ในภาพ มีสิ่งของบังอยู่ระหว่างเซนเซอร์กับใบหน้า สาย USB หลวม</li>
+<li><strong>เครื่องนี้ไม่มีแบตเตอรี่</strong> เมื่อไฟดับ เครื่องจะไม่ทำงานเลย เมื่อไฟมา เครื่องจะเปิดเอง และกลับมาเฝ้าดูอีกครั้งหลังจากนั้นประมาณ 1 นาที โปรดตรวจว่าหน้าจอหลักเขียนว่า “Monitoring” (กำลังเฝ้าดู) แล้วขอให้ผู้ป่วยลองเรียกอีกหนึ่งครั้ง โปรดอย่าเสียบอะแดปเตอร์ไฟกับปลั๊กพ่วงที่มีสวิตช์ซึ่งอาจถูกปิดโดยไม่ตั้งใจ</li>
+<li><strong>เซนเซอร์อยู่ตรงหน้าใบหน้าผู้ป่วย ต้องหนีบให้แน่นและล็อกให้แน่นเสมอ</strong> เมื่อหนีบแล้ว ให้ใช้มือดึงเซนเซอร์และขาตั้งเบา ๆ เพื่อตรวจว่าจะไม่หลุด ไม่ห้อยตกลงมา และไม่หล่นใส่ตัวผู้ป่วย อย่าหนีบตัวหนีบกับส่วนที่โยกได้หรือปรับขึ้นลงได้ (เช่น ราวกั้นเตียงที่ขยับได้) หากหนีบได้เฉพาะตรงนั้น ต้องตรวจซ้ำทุกครั้งหลังปรับเตียง</li>
+<li><strong>ระหว่างเซนเซอร์กับใบหน้าผู้ป่วยต้องไม่มีสิ่งใดบังเลย</strong> แสงอินฟราเรดต้องส่องถึงดวงตา เครื่องจึงจะรับรู้ได้ ถ้าผ้าห่มที่ดึงขึ้นสูงเกินไป ผ้าขนหนู หมอน ราวกั้นเตียง หรือสายท่อของเครื่องช่วยหายใจมาบังอยู่ตรงกลาง เครื่องจะรับรู้ไม่ได้ และจะไม่เตือนคุณด้วย หลังห่มผ้า พลิกตัว หรือเช็ดหน้าให้ผู้ป่วย โปรดมองตรวจดูหนึ่งครั้ง</li>
+<li><strong>ให้ใบหน้าผู้ป่วยกับเซนเซอร์ห่างกัน 40 ถึง 60 เซนติเมตร อย่าให้ใกล้กว่า 40 เซนติเมตร</strong> ไฟดวงเล็กปล่อยแสงอินฟราเรดย่านใกล้ ซึ่งไม่แสบตา คนจึงไม่หลบเองโดยอัตโนมัติ ที่ระยะ 40 เซนติเมตรขึ้นไป ผู้ป่วยมองไฟดวงเล็กเพื่อเรียกคนได้ แต่ที่ระยะใกล้กว่า 40 เซนติเมตรยังไม่ได้รับการยืนยันว่าปลอดภัย การจ้องตรง ๆ ในระยะใกล้เป็นเวลานานอาจเป็นอันตรายต่อดวงตา อย่าดึงเซนเซอร์เข้ามาใกล้เพียงเพื่อให้เครื่องรับรู้ง่ายขึ้น ตอนที่คุณปรับขาตั้ง การเข้าใกล้ชั่วครู่ไม่เป็นไร แต่อย่ายื่นหน้าเข้าไปจ้องไฟดวงเล็กใกล้ ๆ และอย่าให้เด็กทำเช่นนั้น</li>
+<li><strong>เก็บสายให้เรียบร้อย</strong> อย่าให้สาย USB และสายไฟพาดผ่านคอของผู้ป่วย เหนือลำตัวผู้ป่วย หรือข้างสายท่อของเครื่องช่วยหายใจ และอย่าพาดขวางทางเดิน เพื่อไม่ให้สายพันตัวคนหรือทำให้คนสะดุดล้ม</li>
+<li><strong>ขณะดูแลผู้ป่วย อย่าให้เครื่องขวางทาง</strong> เมื่อต้องช่วยชีวิตฉุกเฉินหรือเคลื่อนย้ายผู้ป่วย ให้ผลักขาตั้งออกหรือถอดออกได้ทันที ไม่ต้องห่วงเครื่อง</li>
+</ul>
+<h3 id="ข้อควรระวัง">ข้อควรระวัง</h3>
+<blockquote class="caution">
+<p><strong class="tag">ข้อควรระวัง</strong> ถ้าไม่ทำตามส่วนนี้ เครื่องอาจเสียหาย หรือผู้ป่วยอาจไม่สบายตา</p>
+</blockquote>
+<ul>
+<li>หากผู้ป่วยตาแห้ง ตาล้า หรือไม่สบายตา ให้หยุดใช้ก่อน และแจ้งเจ้าหน้าที่ซ่อมบำรุงกับบุคลากรทางการแพทย์</li>
+<li>หากผู้ป่วยมีประวัติเป็นโรคลมชักที่ไวต่อแสง โปรดถามแพทย์ก่อนใช้</li>
+<li>ใช้เฉพาะอะแดปเตอร์ไฟที่ให้มากับเครื่องเท่านั้น อย่าถอดแยกเครื่อง ดัดแปลงเครื่อง หรือนำสายไปต่อกับอุปกรณ์อื่นด้วยตัวเอง</li>
+<li>ทั้งเครื่องและอะแดปเตอร์ไฟไม่ถูกกับน้ำ อย่าวางในที่ที่น้ำอาจสาดหรือหยดใส่ และอย่าใช้มือเปียกเสียบหรือถอดอะแดปเตอร์ไฟ</li>
+<li>เครื่องจะมีความร้อน ต้องวางในที่ที่อากาศถ่ายเท อย่าเอาผ้าห่มหรือเสื้อผ้าคลุมไว้</li>
+<li>อย่าให้เด็กและสัตว์เลี้ยงเล่นสายและขาตั้ง</li>
+</ul>
+<h2 id="การติดตั้งครั้งแรก"><span class="num">3</span><span>การติดตั้งครั้งแรก</span></h2>
+<p>ส่วนนี้คือฉบับละเอียดของ “เริ่มต้นอย่างรวดเร็ว” โดยเพิ่มขั้นตอนเลือกวิธีเรียกคน รวมทั้งหมด 8 ขั้นตอน ให้ทำตามลำดับ</p>
+<ol class="steps">
+<li class="haspic long"><div class="row"><div class="txt"><p><strong>ยึดขาตั้งให้มั่นคง</strong> ใช้ตัวหนีบที่ปลายขาตั้งหนีบกับขอบเตียงหรือขอบโต๊ะ แล้วหนีบให้แน่น ปุ่มหมุนสีแดงบนขาตั้งใช้ล็อกข้อต่อ คลายออกเพื่อปรับมุม ปรับเสร็จแล้วให้ล็อกให้แน่น</p>
+<p>วางเซนเซอร์ไว้ตรงหน้าดวงตาผู้ป่วย ห่าง 40 ถึง 60 เซนติเมตร ให้ด้านหน้าหันเข้าหาใบหน้า อย่าให้ใกล้กว่า 40 เซนติเมตร ระยะ 40 ถึง 60 เซนติเมตรยาวประมาณปลายแขนรวมฝ่ามือของผู้ใหญ่ จะใช้ไม้บรรทัดวัดดูสักครั้งก็ได้</p>
+<p>ระหว่างเซนเซอร์กับใบหน้าผู้ป่วยต้องไม่มีสิ่งใดบัง ผ้าห่ม หมอน ผ้าขนหนู ราวกั้นเตียง สายท่อของเครื่องช่วยหายใจ ตุ๊กตา และเส้นผมที่ห้อยลงมา ล้วนนับว่าบังทั้งสิ้น</p>
+<p>ตรวจให้แน่ใจว่าเซนเซอร์จะไม่หล่นใส่ตัวผู้ป่วย และสายจะไม่ทำให้คนสะดุด</p>
+
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_setup.jpg" alt="ลักษณะเมื่อติดตั้งเสร็จแล้ว"><figcaption>ลักษณะเมื่อติดตั้งเสร็จแล้ว</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p><strong>เสียบสาย USB ทั้งสองเส้นของเซนเซอร์เข้ากับตัวเครื่องหลัก</strong> ด้านข้างของตัวเครื่องหลักมีช่อง USB สี่ช่อง จะเสียบสองช่องไหนก็ได้</p>
+<p>ตัวเครื่องหลักวางบนโต๊ะได้ สาย USB ยาว 3 เมตร ให้วางในที่ที่ผู้ดูแลมองและกดได้สะดวก และไม่ถูกชนตก ไม่จำเป็นต้องวางบนเตียง</p>
+
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_usb.jpg" alt="ช่อง USB"><figcaption>ช่อง USB</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p><strong>เสียบอะแดปเตอร์ไฟ</strong> เสียบสายไฟสีขาวเข้ากับช่องริมสุดของตัวเครื่องหลัก (ช่องกลมที่อยู่ข้าง ๆ ใช้ต่อลำโพงแบบสาย) รอประมาณ 1 นาที จอจะแสดงหน้าจอหลัก</p>
+
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_power.jpg" alt="อะแดปเตอร์ไฟเสียบที่ช่องริมสุด ช่องกลมเป็นช่องลำโพง"><figcaption>อะแดปเตอร์ไฟเสียบที่ช่องริมสุด ช่องกลมเป็นช่องลำโพง</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p><strong>ดูหน้าจอหลัก</strong> ถ้าไฟหน้าคำว่า “Camera” (กล้อง) และ “Control box” (กล่องควบคุม) เป็นสีเขียวทั้งคู่ และตรงกลางเขียนว่า “Monitoring” (กำลังเฝ้าดู) แสดงว่าปกติ “Control box” หมายถึงไฟดวงเล็กและจอเล็กที่อยู่บนเซนเซอร์</p>
+<p>ถ้าไม่ใช่ไฟเขียว หรือไม่ได้เขียนว่า “Monitoring”: ดูบทที่ 4 “การใช้งานประจำวัน” หัวข้อ “หน้าจอและไฟแสดงสถานะหมายความว่าอะไร”</p>
+
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_main.jpg" alt="หน้าจอหลักของเครื่องจริง"><figcaption>หน้าจอหลักของเครื่องจริง</figcaption></figure></div></div></li>
+<li class="long"><p><strong>ต่อลำโพง แล้วลองฟัง</strong> เลือกใช้ลำโพงแบบสายหรือลำโพง Bluetooth อย่างใดอย่างหนึ่ง หรือจะต่อทั้งสองแบบก็ได้</p>
+<ul>
+<li>ลำโพงแบบสาย: เสียบสายเข้ากับช่องกลมที่อยู่ข้างช่องเสียบอะแดปเตอร์ไฟของตัวเครื่องหลัก เสียบให้สุด ถ้าลำโพงต้องเสียบไฟหรือชาร์จไฟแยกต่างหาก โปรดต่อให้เรียบร้อย เปิดลำโพง แล้วเร่งเสียงที่ตัวลำโพงให้ดัง</li>
+<li>ลำโพง Bluetooth: จับคู่ตามบทที่ 6 “ตั้งค่าลำโพง” หัวข้อ “ลำโพง Bluetooth”</li>
+</ul>
+<p>เมื่อต่อแล้ว ให้กด “Settings” (ตั้งค่า) แล้วกด <code>&gt;</code> ที่มุมขวาบนเพื่อไปหน้า 2 กด “Sound” (เสียง) แล้วกด “Test” (ลองฟัง) ลำโพงจะเริ่มเล่นเสียงกริ่งที่เลือกไว้ เมื่อได้ยินแล้วให้กดอีกครั้งเพื่อหยุด ถ้าเคยจับคู่ลำโพง Bluetooth ไว้ ลำโพงแบบสายและลำโพง Bluetooth จะดังพร้อมกัน (ใน “Sound” หน้า 3 มีปุ่ม “Test sound” (ทดลองเสียง) อีกปุ่มหนึ่ง ซึ่งให้ลำโพง Bluetooth ดังบี๊บสามครั้งเท่านั้น ใช้ตรวจว่าเชื่อมต่ออยู่) ภาพหน้าจอของแต่ละขั้นอยู่ในบทที่ 6 “ตั้งค่าลำโพง”</p>
+<p>ถ้าไม่มีเสียงหรือเสียงเบาเกินไป: ให้ดูบทที่ 6 “ตั้งค่าลำโพง” เช่นกัน ฟังเสร็จแล้วกด “Back” (กลับ) กดไปจนกลับถึงหน้าจอหลัก</p>
+</li>
+<li><p><strong>เลือกวิธีเรียกคน</strong> ค่าที่ตั้งมาจากโรงงานคือ “Right→Left” (ขวา→ซ้าย): ผู้ป่วยมองไฟดวงเล็กด้านขวาของตัวเองก่อน แล้วมองดวงด้านซ้าย ตัวหนังสือสีเหลืองใต้คำว่า “Monitoring” บนหน้าจอหลักคือลำดับที่ใช้อยู่ตอนนี้</p>
+<p>ลำดับนี้ปรับตามความถนัดของผู้ป่วยได้ ให้ถามผู้ป่วย (หรือบุคลากรทางการแพทย์) ก่อนว่ากลอกตาไปทางไหนได้บ้าง และมองแบบไหนถนัดที่สุด:</p>
+<ul>
+<li>ถ้า “Right→Left” ที่ตั้งมาจากโรงงานใช้ได้ดีอยู่แล้ว: ไม่ต้องเปลี่ยน ทำขั้นตอนถัดไปได้เลย</li>
+<li>ถ้ากลอกตาไปด้านใดด้านหนึ่งไม่ได้ หรือผู้ป่วยถนัดลำดับอื่น: เปลี่ยนตามบทที่ 5 “เลือกวิธีเรียกคน”</li>
+</ul>
+</li>
+<li class="haspic long"><div class="row"><div class="txt"><p><strong>เล็งให้ตรงใบหน้า</strong> กด “Focus” (โฟกัส) บนหน้าจอหลัก ปุ่มนี้ใช้ดูว่ากล้องเล็งตรงใบหน้าหรือไม่ กล้องจะปรับโฟกัสเอง ไม่ต้องหมุนอะไรทั้งสิ้น</p>
+<p>ขยับขาตั้ง ให้ดวงตาของผู้ป่วยอย่างน้อยหนึ่งข้าง (หรือทั้งใบหน้า) อยู่ในกรอบเส้นประ ขั้นตอนนี้ผู้ป่วยหลับตาอยู่ก็จัดตำแหน่งไว้ก่อนได้</p>
+
+<p>เมื่อผู้ป่วยลืมตา ภาพจะขยายเข้าไปที่ดวงตาเอง ถ้าเห็นวงกลมสีเขียว (รูม่านตา) และสามเหลี่ยมเล็กสีเหลือง (แสงสะท้อนของไฟดวงเล็กทั้งสามชุด) ปรากฏขึ้น แสดงว่าเล็งได้แล้ว</p>
+
+<ul>
+<li>ภาพเล็กที่มุมจอคือทั้งใบหน้า ช่วยให้คุณรู้ว่าตอนนี้ภาพขยายอยู่ที่ตาข้างไหน</li>
+<li>ไม่ต้องสนใจสัญลักษณ์ทางด้านขวา ส่วน ⇄ ที่มุมซ้ายบนเพียงแค่กลับภาพซ้ายขวา ไม่ต้องกด</li>
+<li>กด “Back” (กลับ) เพื่อกลับไปหน้าจอหลัก</li>
+</ul>
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_focus_face.jpg" alt="ให้ดวงตาอย่างน้อยหนึ่งข้างอยู่ในกรอบเส้นประ"><figcaption>ให้ดวงตาอย่างน้อยหนึ่งข้างอยู่ในกรอบเส้นประ</figcaption></figure><figure class="photo"><img src="../img/rpi4_user_guide/real_focus_eye.jpg" alt="ภาพขยายเข้าไปที่ดวงตาเอง"><figcaption>ภาพขยายเข้าไปที่ดวงตาเอง</figcaption></figure></div></div></li>
+<li class="haspic long"><div class="row"><div class="txt"><p><strong>ลองเรียกจริงหนึ่งครั้ง</strong> ที่มุมซ้ายบนของหน้าจอหลักมีรูปไฟสามดวง ซึ่งวาดตามทิศทางที่ผู้ป่วยมองเห็น: สองดวงบนคือซ้ายและขวา ดวงล่างคือตรงกลาง วงกลมที่เขียนเลข 1 คือดวงแรกที่ต้องมอง วงกลมที่เขียนเลข 2 คือดวงที่สอง วิธีเรียกที่ตั้งมาจากโรงงานคือ มองดวงที่อยู่ทางขวามือของผู้ป่วยเองก่อน แล้วมองดวงทางซ้ายมือ ถ้าเปลี่ยนไว้ในขั้นตอนที่ 6 ให้มองตามเลข 1, 2, 3 ในรูป</p>
+
+<p>ขอให้ผู้ป่วยมองดวงแรกก่อน ค้างไว้ประมาณ 1 วินาที เมื่อเครื่องรับรู้แล้ว ไฟสัญญาณของดวงนั้นจะกะพริบสองครั้ง เมื่อเห็นไฟกะพริบแล้วจึงมองดวงที่สอง ค้างไว้ประมาณ 1 วินาที ไฟสัญญาณของดวงที่สองก็จะกะพริบสองครั้งเช่นกัน จากนั้นกริ่งจะดัง ถ้ามีดวงที่สามก็มองต่อไปแบบเดียวกัน</p>
+<p>เมื่อกริ่งดัง และคุณอยู่ห้องอื่นก็ยังได้ยิน ถือว่าติดตั้งเสร็จแล้ว แตะตรงไหนก็ได้บนหน้าจอหนึ่งครั้ง กริ่งก็จะปิด</p>
+<p>ถ้ากริ่งไม่ดัง: ดูบทที่ 10 “เมื่อเกิดปัญหา”</p>
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/main.png" alt="หน้าจอหลัก"><figcaption>หน้าจอหลัก</figcaption></figure></div></div></li>
+</ol>
+<h2 id="การใช้งานประจำวัน"><span class="num">4</span><span>การใช้งานประจำวัน</span></h2>
+<blockquote class="note">
+<p><strong class="tag">คำแนะนำ</strong> หลังเปิดเครื่อง ให้ตรวจเพียงเรื่องเดียว: หน้าจอหลักเขียนว่า “Monitoring” (กำลังเฝ้าดู)</p>
+</blockquote>
+<h3 id="ผู้ป่วยเรียกคนอย่างไร">ผู้ป่วยเรียกคนอย่างไร</h3>
+<p>มองไฟดวงเล็กตามลำดับในรูปที่มุมซ้ายบนของหน้าจอหลัก (ค่าจากโรงงานคือมองด้านขวาก่อน แล้วมองด้านซ้าย) ค้างไว้ดวงละประมาณ 1 วินาที กริ่งก็จะดัง ถ้าแค่เหลือบมองผ่าน ๆ หรือมองผิดลำดับ กริ่งจะไม่ดัง ถ้าอยากเปลี่ยนลำดับ ดูบทที่ 5 “เลือกวิธีเรียกคน”</p>
+<p>ที่แต่ละมุมของเซนเซอร์ นอกจากไฟดวงเล็กที่ต้องมองแล้ว ยังมีไฟสัญญาณที่มองเห็นได้อีกหนึ่งดวง ซึ่งปกติจะไม่ติด ผู้ป่วยดูไฟนี้เพื่อรู้ว่าเครื่องรับรู้แล้วหรือยัง:</p>
+<table>
+<thead>
+<tr>
+<th>ไฟสัญญาณ</th>
+<th>หมายความว่า</th>
+<th>ผู้ป่วยต้องทำอะไร</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ดวงที่ถูกมองกะพริบสองครั้ง</td>
+<td data-label="หมายความว่า">เครื่องรับรู้ขั้นนี้แล้ว</td>
+<td data-label="ผู้ป่วยต้องทำอะไร">มองดวงถัดไปต่อ ถ้าเป็นดวงสุดท้ายแล้ว กริ่งจะดัง</td>
+</tr>
+<tr>
+<td>ทั้งสามดวงกะพริบเร็ว ๆ พร้อมกันสามครั้ง</td>
+<td data-label="หมายความว่า">ครั้งนี้ไม่นับ (มองผิดดวง หรือเว้นนานเกินไปโดยไม่มองดวงถัดไป)</td>
+<td data-label="ผู้ป่วยต้องทำอะไร">เริ่มมองใหม่ตั้งแต่ดวงแรก</td>
+</tr>
+<tr>
+<td>มองแล้วแต่ไม่มีดวงไหนกะพริบเลย</td>
+<td data-label="หมายความว่า">เครื่องยังไม่รับรู้</td>
+<td data-label="ผู้ป่วยต้องทำอะไร">มองดวงนั้นต่อไปให้นานขึ้นอีกหน่อย ถ้ายังไม่กะพริบ ขอให้ผู้ดูแลกด “Focus” (โฟกัส) เพื่อตรวจ</td>
+</tr>
+</tbody></table>
+<p>ตอนกลางคืน (สี่ทุ่มถึงเจ็ดโมงเช้า คือ 22:00 น. ถึง 07:00 น.) ต้องมองค้างไว้ดวงละประมาณ 2 วินาที กริ่งจึงจะดัง เพื่อให้กริ่งดังผิดในตอนกลางคืนน้อยลง ตัวเครื่องหลักต้องเชื่อมต่อเครือข่ายก่อน จึงจะแยกช่วงกลางคืนได้ (วิธีทำอยู่ในบทที่ 8 “เชื่อมต่อเครือข่ายและโทรศัพท์”) ถ้าไม่ได้เชื่อมต่อ จะเป็น 1 วินาทีตลอดทั้งวัน</p>
+<h3 id="มองไปได้ครึ่งทางแล้วไม่อยากเรียก-ยกเลิกอย่างไร">มองไปได้ครึ่งทางแล้วไม่อยากเรียก: ยกเลิกอย่างไร</h3>
+<p>ถ้าผู้ป่วยมองดวงแรกไปแล้ว แต่ต่อมาไม่อยากเรียก หรือเผลอมองโดยไม่ตั้งใจ ก็ยกเลิกได้ตลอดจนกว่าจะมองดวงสุดท้ายครบ มีสองวิธี:</p>
+<table>
+<thead>
+<tr>
+<th>วิธี</th>
+<th>ผู้ป่วยทำอย่างไร</th>
+<th>ยกเลิกเมื่อไร</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ไม่มองไฟดวงเล็กต่อ</td>
+<td data-label="ผู้ป่วยทำอย่างไร">ละสายตาออก ไม่มองไฟดวงเล็กดวงใดเลย จะหลับตาก็ได้</td>
+<td data-label="ยกเลิกเมื่อไร">เมื่อเกิน 5 วินาที (ค่าจากโรงงาน)</td>
+</tr>
+<tr>
+<td>มองดวงอื่น</td>
+<td data-label="ผู้ป่วยทำอย่างไร">มองไฟดวงเล็กที่ “ไม่ใช่ดวงถัดไป” เช่น ใน “Right→Left” (ขวา→ซ้าย) ที่ตั้งมาจากโรงงาน เมื่อมองด้านขวาแล้วให้เปลี่ยนไปมองดวงล่าง</td>
+<td data-label="ยกเลิกเมื่อไร">ประมาณ 1 วินาที ยกเลิกทันที</td>
+</tr>
+</tbody></table>
+<p>ตอนที่ยกเลิก ไฟสัญญาณทั้งสามดวงจะกะพริบเร็ว ๆ พร้อมกันสามครั้ง หลังจากนั้นถ้าจะเรียกคน ให้เริ่มมองใหม่ตั้งแต่ดวงแรก</p>
+<p>เรื่องที่ควรจำ:</p>
+<ul>
+<li>ถ้าจ้องดวงที่เพิ่งมองเสร็จค้างไว้โดยไม่ขยับ จะไม่ยกเลิกทันที แต่เวลายังนับต่อไป เมื่อเกิน 5 วินาทีก็ยกเลิกเช่นกัน</li>
+<li>เวลา 5 วินาทีนี้เปลี่ยนได้ (3 ถึง 15 วินาที) ที่ “How to call” (วิธีเรียกคน) หน้า 1 ในแถว “After one light, seconds allowed before the next” (หลังมองดวงหนึ่งแล้ว ต้องมองดวงถัดไปภายในกี่วินาที) (ดูบทที่ 5 “เลือกวิธีเรียกคน”) ถ้าผู้ป่วยกลอกตาช้า ให้ปรับให้นานขึ้น ถ้ากริ่งดังผิดบ่อย ให้ปรับให้สั้นลง</li>
+<li><strong>เมื่อกริ่งดังแล้ว ผู้ป่วยยกเลิกเองไม่ได้</strong> กริ่งจะดังต่อไปเรื่อย ๆ ต้องมีคนกดจอของตัวเครื่องหลัก (หรือกดจากโทรศัพท์) กริ่งจึงจะหยุด เราตั้งใจออกแบบไว้เช่นนี้: เมื่อกริ่งดัง ต้องมีคนมาดูผู้ป่วย</li>
+</ul>
+<h3 id="สิ่งที่ผู้ดูแลต้องทำ">สิ่งที่ผู้ดูแลต้องทำ</h3>
+<table>
+<thead>
+<tr>
+<th>สิ่งที่อยากทำ</th>
+<th>ทำอย่างไร</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ปิดเสียงกริ่ง</td>
+<td data-label="ทำอย่างไร">เมื่อกริ่งดัง ทั้งหน้าจอจะเปลี่ยนเป็นสีแดง และเขียนว่า “SILENCE THE BELL” (ปิดเสียงกริ่ง) ให้แตะตรงไหนก็ได้บนหน้าจอหนึ่งครั้ง</td>
+</tr>
+<tr>
+<td>ไม่ให้กริ่งดังชั่วคราว (เช่น ตอนเช็ดหน้าให้ผู้ป่วย)</td>
+<td data-label="ทำอย่างไร">กด “STOP MONITORING” (หยุดเฝ้าดู) ค้างไว้อย่างน้อย 1 วินาทีแล้วปล่อย</td>
+</tr>
+<tr>
+<td>กลับมาเฝ้าดูต่อ</td>
+<td data-label="ทำอย่างไร">กด “START MONITORING” (เริ่มเฝ้าดู)</td>
+</tr>
+</tbody></table>
+<figure class="photo"><img src="../img/rpi4_user_guide/real_bell_tap.jpg" alt="เมื่อกริ่งดัง หน้าจอเปลี่ยนสี แตะหนึ่งครั้งก็ปิดได้"><figcaption>เมื่อกริ่งดัง หน้าจอเปลี่ยนสี แตะหนึ่งครั้งก็ปิดได้</figcaption></figure>
+<blockquote class="warn">
+<p><strong class="tag">คำเตือน</strong> ขณะหยุดเฝ้าดู ผู้ป่วยจะเรียกคนไม่ได้ เมื่อทำธุระเสร็จแล้ว ต้องกดกลับเป็น “START MONITORING” ทุกครั้ง</p>
+</blockquote>
+<ul>
+<li><strong>ทุกวันขอให้ผู้ป่วยลองเรียกหนึ่งครั้ง</strong> ลักษณะที่ถือว่าผ่าน: หน้าจอเปลี่ยนสี ลำโพงดัง คุณได้ยินจากจุดที่คุณอยู่เป็นประจำ และเมื่อแตะหน้าจอหนึ่งครั้งกริ่งก็หยุด ถ้ามีข้อใดไม่ถูกต้อง ให้ดูบทที่ 10 “เมื่อเกิดปัญหา”</li>
+<li>ในช่วงเวลาต่อไปนี้ให้ลองเรียกเพิ่มอีกหนึ่งครั้ง: หลังไฟดับหรือหลังถอดปลั๊ก หลังขยับขาตั้งหรือลำโพง หลังเปลี่ยนการตั้งค่า และหลังผู้ป่วยเปลี่ยนท่าหรือเปลี่ยนเตียง</li>
+<li>กริ่งจะดังไปจนกว่าจะมีคนกดปิด เมื่อกดปิดแล้ว เครื่องจะเฝ้าดูต่อ และผู้ป่วยเรียกได้อีก</li>
+<li>หลังผู้ป่วยพลิกตัว เปลี่ยนตำแหน่ง หรือเครื่องถูกชน โปรดกด “Focus” อีกครั้ง เพื่อตรวจว่าดวงตายังอยู่ในกรอบเส้นประ และระหว่างกลางไม่มีผ้าห่ม ผ้าขนหนู หรือสายท่อมาบัง</li>
+<li>เมื่อผ่านไป 5 นาที หน้าจอจะดับเป็นสีดำเอง (ไฟส่องหลังจอก็จะปิดด้วย ตอนกลางคืนจึงไม่ส่องโดนผู้ป่วย) เรื่องนี้เป็นปกติ เครื่องยังเฝ้าดูอยู่ แตะหน้าจอหนึ่งครั้งจอก็สว่าง การแตะครั้งนี้เพียงทำให้จอสว่างเท่านั้น ถ้าจะกดปุ่ม โปรดกดอีกครั้ง</li>
+</ul>
+<h3 id="หน้าจอและไฟแสดงสถานะหมายความว่าอะไร">หน้าจอและไฟแสดงสถานะหมายความว่าอะไร</h3>
+<table>
+<thead>
+<tr>
+<th>สิ่งที่คุณเห็น</th>
+<th>หมายความว่า</th>
+<th>ต้องทำอะไร</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>กลางหน้าจอหลักเขียนว่า “Monitoring”</td>
+<td data-label="หมายความว่า">ปกติ ผู้ป่วยเรียกคนได้</td>
+<td data-label="ต้องทำอะไร">ไม่ต้องทำอะไร</td>
+</tr>
+<tr>
+<td>กลางหน้าจอหลักเขียนว่า “Standby (preview)” (รอ แสดงภาพ)</td>
+<td data-label="หมายความว่า">มีคนกด “STOP MONITORING” ไว้ ผู้ป่วยเรียกคนไม่ได้</td>
+<td data-label="ต้องทำอะไร">กด “START MONITORING”</td>
+</tr>
+<tr>
+<td><span class="dot g"></span>ไฟหน้าคำว่า “Camera” (กล้อง) และ “Control box” (กล่องควบคุม) เป็นสีเขียว</td>
+<td data-label="หมายความว่า">เซนเซอร์ต่ออยู่เรียบร้อยดี</td>
+<td data-label="ต้องทำอะไร">ไม่ต้องทำอะไร</td>
+</tr>
+<tr>
+<td><span class="dot r"></span>มีดวงหนึ่งเป็นไฟแดง</td>
+<td data-label="หมายความว่า">เซนเซอร์ต่อไม่แน่น ผู้ป่วยเรียกคนไม่ได้</td>
+<td data-label="ต้องทำอะไร">เสียบสาย USB ทั้งสองเส้นใหม่ให้แน่น หรือเปลี่ยนไปเสียบช่อง USB อื่น</td>
+</tr>
+<tr>
+<td>ทั้งหน้าจอเปลี่ยนเป็นสีแดง เขียนว่า “SILENCE THE BELL”</td>
+<td data-label="หมายความว่า">ผู้ป่วยกำลังเรียกคน</td>
+<td data-label="ต้องทำอะไร">ไปดูผู้ป่วย แล้วแตะหน้าจอหนึ่งครั้งเพื่อปิดกริ่ง</td>
+</tr>
+<tr>
+<td>บนหน้าจอหลักมีแถบสีแดง เขียนว่า “The call bell is NOT working right now” (ขณะนี้กริ่งเรียกคนไม่ทำงาน) และมีเสียงเตือน</td>
+<td data-label="หมายความว่า">เครื่องมีปัญหา ผู้ป่วยเรียกคนไม่ได้</td>
+<td data-label="ต้องทำอะไร">ดูบทที่ 10 “เมื่อเกิดปัญหา” หัวข้อ “หน้าจอขึ้นคำเตือนสีแดง”</td>
+</tr>
+<tr>
+<td><span class="dot w"></span>เวลาบนหน้าจอหลักเป็นสีขาว</td>
+<td data-label="หมายความว่า">เชื่อมต่อเครือข่ายแล้ว และตั้งเวลาตรงแล้ว</td>
+<td data-label="ต้องทำอะไร">ไม่ต้องทำอะไร</td>
+</tr>
+<tr>
+<td><span class="dot y"></span>เวลาบนหน้าจอหลักเป็นสีเหลือง และมี “?” ต่อท้าย</td>
+<td data-label="หมายความว่า">ไม่ได้เชื่อมต่อเครือข่าย เวลาไม่ตรง</td>
+<td data-label="ต้องทำอะไร">ยังเรียกคนได้ตามปกติ ถ้าอยากตั้งเวลาให้ตรง ดูบทที่ 8 “เชื่อมต่อเครือข่ายและโทรศัพท์”</td>
+</tr>
+<tr>
+<td>หน้าจอเขียนว่า “Connecting...” (กำลังเชื่อมต่อ)</td>
+<td data-label="หมายความว่า">เพิ่งเปิดเครื่อง ยังเตรียมตัวอยู่</td>
+<td data-label="ต้องทำอะไร">รอ 1 นาที</td>
+</tr>
+<tr>
+<td><span class="dot k"></span>หน้าจอดำ</td>
+<td data-label="หมายความว่า">ผ่านไป 5 นาทีจอดับเอง เครื่องยังเฝ้าดูอยู่</td>
+<td data-label="ต้องทำอะไร">แตะหนึ่งครั้งจอก็สว่าง ถ้าไม่สว่าง ดูบทที่ 10 “เมื่อเกิดปัญหา”</td>
+</tr>
+<tr>
+<td>บนจอเล็กของเซนเซอร์มีตัวเลขหนึ่งตัว</td>
+<td data-label="หมายความว่า">ผู้ป่วยมองมาถึงขั้นที่เท่าไร</td>
+<td data-label="ต้องทำอะไร">ไม่ต้องทำอะไร</td>
+</tr>
+<tr>
+<td>บนจอเล็กของเซนเซอร์เขียนว่า WiFi และมีตัวอักษรภาษาอังกฤษ</td>
+<td data-label="หมายความว่า">ตัวเครื่องหลักยังไม่ได้เชื่อมต่อเครือข่าย และกำลังรอให้คุณตั้งค่า Wi-Fi</td>
+<td data-label="ต้องทำอะไร">ยังเรียกคนได้ตามปกติ ถ้าไม่อยากตั้งค่าก็ไม่ต้องสนใจ</td>
+</tr>
+<tr>
+<td>ไฟดวงเล็กของเซนเซอร์มีจุดสีแดงจาง ๆ</td>
+<td data-label="หมายความว่า">ไฟอินฟราเรดติดอยู่ตามปกติ</td>
+<td data-label="ต้องทำอะไร">ไม่ต้องทำอะไร</td>
+</tr>
+<tr>
+<td>ไฟสัญญาณที่มุมหนึ่งของเซนเซอร์กะพริบสองครั้ง</td>
+<td data-label="หมายความว่า">เครื่องรับรู้ว่าผู้ป่วยมองดวงนั้นแล้ว เสร็จหนึ่งขั้น</td>
+<td data-label="ต้องทำอะไร">ไม่ต้องทำอะไร</td>
+</tr>
+<tr>
+<td>ไฟสัญญาณทั้งสามมุมของเซนเซอร์กะพริบเร็ว ๆ พร้อมกันสามครั้ง</td>
+<td data-label="หมายความว่า">ผู้ป่วยมองผิดดวงหรือเว้นนานเกินไป ครั้งนี้ไม่นับ</td>
+<td data-label="ต้องทำอะไร">ผู้ป่วยเริ่มมองใหม่ตั้งแต่ดวงแรก</td>
+</tr>
+</tbody></table>
+<h2 id="เลือกวิธีเรียกคน"><span class="num">5</span><span>เลือกวิธีเรียกคน</span></h2>
+<p>“How to call” (วิธีเรียกคน) คือลำดับที่ผู้ป่วยต้องมองไฟดวงเล็ก กริ่งจึงจะดัง</p>
+<p><strong>ค่าที่ตั้งมาจากโรงงานคือ “Right→Left” (ขวา→ซ้าย)</strong>: มองดวงด้านขวาก่อน แล้วมองดวงด้านซ้าย คุณปรับตามความถนัดของผู้ป่วยได้ โดยเลือกจากแบบสำเร็จ 9 แบบ หรือจัดลำดับเองก็ได้</p>
+<p>ตอนติดตั้ง ให้เลือกแบบที่เหมาะกับผู้ป่วยรายนี้ไว้ก่อนเลย ภายหลังถ้าพบกรณีต่อไปนี้ ก็กลับมาเปลี่ยนที่บทนี้เช่นกัน:</p>
+<ul>
+<li>ผู้ป่วยกลอกตาไปด้านใดด้านหนึ่งไม่ได้ หรือกลอกไปได้แต่ลำบากมาก ให้เปลี่ยนไปใช้เฉพาะดวงที่มองได้</li>
+<li>กริ่งดังบ่อยทั้งที่ไม่ได้เรียก ให้เปลี่ยนเป็นแบบที่มีขั้นมากขึ้น</li>
+<li>ผู้ป่วยรู้สึกว่ายากเกินไป หรือเรียกไม่ติดบ่อย ให้เปลี่ยนเป็นแบบที่มีขั้นน้อยลง และใช้ทิศทางที่กลอกตาได้ง่าย</li>
+</ul>
+<p>“Left” (ซ้าย) และ “Right” (ขวา) หมายถึงซ้ายและขวาตามที่ผู้ป่วยเองมองเห็น ส่วน “Middle” (กลาง) คือดวงล่าง</p>
+<h3 id="เข้าไปอย่างไร">เข้าไปอย่างไร</h3>
+<p>กด “Settings” (ตั้งค่า) บนหน้าจอหลัก จะเห็นเมนูตั้งค่า ให้กดรายการที่สอง “How to call”</p>
+<figure class="screen"><img src="../img/rpi4_user_guide/menu.png" alt="เมนูตั้งค่า"><figcaption>เมนูตั้งค่า</figcaption></figure>
+<p>“How to call” มีทั้งหมด 4 หน้า ใช้ <code>&lt;</code> และ <code>&gt;</code> ที่มุมขวาบนเพื่อเปลี่ยนหน้า กด “Back” (กลับ) เพื่อย้อนขึ้นไปหนึ่งระดับ ข้อความ “How to call 1/4” ตรงกลางหมายความว่าตอนนี้อยู่หน้า 1 จาก 4 หน้า</p>
+<table>
+<thead>
+<tr>
+<th>หน้า</th>
+<th>บนหน้านั้นมีอะไร</th>
+<th>ใช้ทำอะไร</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td data-label="บนหน้านั้นมีอะไร">“How to call” (วิธีเรียกคน), “Pupil-detection sensitivity” (ความไวในการตรวจจับรูม่านตา), “After one light, seconds allowed before the next” (หลังมองดวงหนึ่งแล้ว ต้องมองดวงถัดไปภายในกี่วินาที)</td>
+<td data-label="ใช้ทำอะไร">เลือกลำดับแบบสำเร็จ</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="บนหน้านั้นมีอะไร">“Night false-ring guard” (ป้องกันกริ่งดังผิดตอนกลางคืน), “Daytime: hold each step (s)” (กลางวัน: มองค้างแต่ละขั้น), “Night: hold each step (s)” (กลางคืน: มองค้างแต่ละขั้น)</td>
+<td data-label="ใช้ทำอะไร">ต้องมองแต่ละดวงนานเท่าไร</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="บนหน้านั้นมีอะไร">ปุ่มสามปุ่ม “Left” (ซ้าย), “Middle” (กลาง), “Right” (ขวา)</td>
+<td data-label="ใช้ทำอะไร">จัดลำดับเอง</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="บนหน้านั้นมีอะไร">“Your own order” (จัดเอง), “Apply” (ใช้ค่านี้), “Clear” (ล้าง)</td>
+<td data-label="ใช้ทำอะไร">จัดลำดับเอง</td>
+</tr>
+</tbody></table>
+<h3 id="วิธีที่หนึ่ง-เลือกลำดับแบบสำเร็จ-แนะนำให้ใช้วิธีนี้ก่อน">วิธีที่หนึ่ง: เลือกลำดับแบบสำเร็จ (แนะนำให้ใช้วิธีนี้ก่อน)</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/call1.png" alt="หน้า 1 ของวิธีเรียกคน"><figcaption>หน้า 1 ของวิธีเรียกคน</figcaption></figure>
+<ol>
+<li>ที่หน้า 1 ข้อความตรงกลางของแถวบนสุดคือลำดับที่ใช้อยู่ตอนนี้ (ในรูปคือ “Right→Left”)</li>
+<li>กด + ทางขวาเพื่อเปลี่ยนเป็นแบบถัดไป กด − ทางซ้ายเพื่อกลับไปแบบก่อนหน้า มีทั้งหมด 9 แบบ เมื่อกดถึงแบบสุดท้ายแล้วจะวนกลับไปแบบแรก</li>
+<li>เมื่อข้อความตรงกลางเป็นลำดับที่คุณต้องการแล้ว ก็หยุดกดได้ ไม่ต้องกดยืนยัน เปลี่ยนแล้วมีผลทันที</li>
+<li>กด “Back” กดไปจนกลับถึงหน้าจอหลัก</li>
+</ol>
+<p>เมื่อกด + แต่ละแบบจะปรากฏตามลำดับด้านล่างนี้:</p>
+<table>
+<thead>
+<tr>
+<th>แบบที่</th>
+<th>บนหน้าจอเขียนว่า</th>
+<th>ผู้ป่วยต้องมองอย่างไร</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td data-label="บนหน้าจอเขียนว่า">Right→Left (ค่าจากโรงงาน)</td>
+<td data-label="ผู้ป่วยต้องมองอย่างไร">มองด้านขวาก่อน แล้วมองด้านซ้าย</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="บนหน้าจอเขียนว่า">Left→Right</td>
+<td data-label="ผู้ป่วยต้องมองอย่างไร">มองด้านซ้ายก่อน แล้วมองด้านขวา</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="บนหน้าจอเขียนว่า">Left→Left</td>
+<td data-label="ผู้ป่วยต้องมองอย่างไร">มองเฉพาะดวงด้านซ้าย มองค้างไว้ตลอด อย่าละสายตา ประมาณ 2 วินาที</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="บนหน้าจอเขียนว่า">Right→Right</td>
+<td data-label="ผู้ป่วยต้องมองอย่างไร">มองเฉพาะดวงด้านขวา มองค้างไว้ตลอด อย่าละสายตา ประมาณ 2 วินาที</td>
+</tr>
+<tr>
+<td>5</td>
+<td data-label="บนหน้าจอเขียนว่า">Left→Right→Left→Right</td>
+<td data-label="ผู้ป่วยต้องมองอย่างไร">ซ้าย ขวา ซ้าย ขวา รวมสี่ขั้น กริ่งดังผิดยากที่สุด แต่ก็ออกแรงมากที่สุด</td>
+</tr>
+<tr>
+<td>6</td>
+<td data-label="บนหน้าจอเขียนว่า">Middle→Middle→Middle→Middle→Middle</td>
+<td data-label="ผู้ป่วยต้องมองอย่างไร">มองเฉพาะดวงล่าง มองค้างไว้ตลอด อย่าละสายตา ประมาณ 5 วินาที</td>
+</tr>
+<tr>
+<td>7</td>
+<td data-label="บนหน้าจอเขียนว่า">Left→Middle</td>
+<td data-label="ผู้ป่วยต้องมองอย่างไร">มองด้านซ้ายก่อน แล้วมองดวงล่าง</td>
+</tr>
+<tr>
+<td>8</td>
+<td data-label="บนหน้าจอเขียนว่า">Right→Middle</td>
+<td data-label="ผู้ป่วยต้องมองอย่างไร">มองด้านขวาก่อน แล้วมองดวงล่าง</td>
+</tr>
+<tr>
+<td>9</td>
+<td data-label="บนหน้าจอเขียนว่า">Left→Right→Middle</td>
+<td data-label="ผู้ป่วยต้องมองอย่างไร">ซ้าย ขวา ดวงล่าง รวมสามขั้น</td>
+</tr>
+</tbody></table>
+<p>เครื่องนับแบบนี้:</p>
+<ul>
+<li><strong>แต่ละขั้นคือการมองดวงนั้นต่อเนื่องประมาณ 1 วินาที</strong> เมื่อมองครบเวลาจะนับว่าเสร็จหนึ่งขั้น ไฟสัญญาณของดวงนั้นจะกะพริบสองครั้ง แล้วจึงนับขั้นถัดไป</li>
+<li><strong>ถ้าดวงเดียวกันเขียนซ้ำกี่ครั้ง ก็คือมองดวงนั้นค้างไว้นานเท่านั้นวินาที</strong> ไม่ต้องละสายตาแล้วกลับมามองใหม่ “Left→Left” คือจ้องดวงด้านซ้ายประมาณ 2 วินาที ไฟสัญญาณจะกะพริบสองรอบ ส่วน “Middle→Middle→Middle→Middle→Middle” คือจ้องดวงล่างประมาณ 5 วินาที ไฟสัญญาณจะกะพริบห้ารอบ</li>
+<li><strong>ตอนกลางคืนต้องมองแต่ละขั้นประมาณ 2 วินาที</strong> เวลาข้างต้นทั้งหมดต้องคูณสอง (“Left→Left” ประมาณ 4 วินาที) ตัวเครื่องหลักต้องเชื่อมต่อเครือข่ายก่อน จึงจะแยกช่วงกลางคืนได้ ดูหัวข้อ “ต้องมองแต่ละดวงนานเท่าไร และเว้นช่วงได้นานเท่าไร”</li>
+<li>แบบที่ 3, 4 และ 6 มีไว้สำหรับผู้ป่วยที่กลอกตาได้ทิศทางเดียว แบบเหล่านี้ใช้ไฟเพียงดวงเดียว กริ่งจึงดังผิดได้ง่ายกว่าเมื่อผู้ป่วยบังเอิญมองไปทางนั้นพอดี ในจำนวนนี้ แบบ “Middle” ห้าครั้งต้องมองนานที่สุด และกริ่งดังผิดยากที่สุด</li>
+<li>ตัวเลขบนจอเล็กของเซนเซอร์คือ “เสร็จไปแล้วกี่ขั้น” ทั้งผู้ป่วยและคุณดูตัวเลขนี้ได้ เพื่อรู้ว่าเครื่องนับแล้วหรือยัง</li>
+</ul>
+<p>วิธีดูไฟสัญญาณ และวิธียกเลิกเมื่อมองไปได้ครึ่งทาง อยู่ในบทที่ 4 “การใช้งานประจำวัน”</p>
+<h3 id="วิธีที่สอง-จัดลำดับเอง">วิธีที่สอง: จัดลำดับเอง</h3>
+<p>ใช้เมื่อแบบสำเร็จทั้ง 9 แบบไม่เหมาะเท่านั้น จัดได้มากที่สุด 16 ขั้น</p>
+<ol>
+<li class="haspic"><div class="row"><div class="txt"><p>กด <code>&gt;</code> เพื่อไปหน้า 3 แล้วกด “Left” (ซ้าย) “Middle” (กลาง) “Right” (ขวา) ทีละดวงตามลำดับที่คุณต้องการ เมื่อกดแล้วหน้าจอจะไม่มีอะไรเปลี่ยน เรื่องนี้เป็นปกติ</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/call3.png" alt="หน้า 3 ของวิธีเรียกคน"><figcaption>หน้า 3 ของวิธีเรียกคน</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p>กด <code>&gt;</code> เพื่อไปหน้า 4 แถวบนสุด “Your own order” (จัดเอง) จะแสดงลำดับที่คุณเพิ่งกดไป (ในรูปคือ “Left→Middle→Right”)</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/call4.png" alt="หน้า 4 ของวิธีเรียกคน"><figcaption>หน้า 4 ของวิธีเรียกคน</figcaption></figure></div></div></li>
+<li><p>ถ้าลำดับถูกต้องแล้ว ให้กด “Apply” (ใช้ค่านี้) ต้องกดก่อนจึงจะมีผล</p>
+</li>
+<li><p>ถ้ากดผิด: กด “Clear” (ล้าง) แล้วกลับไปหน้า 3 เพื่อกดใหม่ “Clear” เพียงล้างสิ่งที่คุณเพิ่งกดไปเท่านั้น ไม่ได้เปลี่ยนลำดับที่กำลังใช้อยู่</p>
+</li>
+<li><p>ถ้าอยากกลับไปใช้ลำดับแบบสำเร็จ: กลับไปหน้า 1 แล้วใช้ − และ + เลือก</p>
+</li>
+</ol>
+<h3 id="สามอย่างที่ต้องทำทุกครั้งหลังเปลี่ยน">สามอย่างที่ต้องทำทุกครั้งหลังเปลี่ยน</h3>
+<ol class="steps">
+<li class="haspic"><div class="row"><div class="txt"><p><strong>กลับไปหน้าจอหลัก แล้วดูรูปที่มุมซ้ายบน</strong> เลข 1, 2, 3 ในวงกลมคือลำดับก่อนหลังของการมอง และตัวหนังสือสีเหลืองใต้คำว่า “Monitoring” ก็เขียนลำดับไว้เช่นกัน รูปด้านล่างนี้คือหน้าจอหลังเปลี่ยนเป็น “Left→Right→Middle” (ซ้าย→ขวา→กลาง)</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/main_lmr.png" alt="หน้าจอหลักหลังเปลี่ยนเป็น ซ้าย→ขวา→กลาง"><figcaption>หน้าจอหลักหลังเปลี่ยนเป็น ซ้าย→ขวา→กลาง</figcaption></figure></div></div></li>
+<li><p><strong>บอกลำดับใหม่ให้ผู้ป่วยรู้</strong> และบอกคนอื่น ๆ ที่ดูแลผู้ป่วยด้วย จะเขียนใส่กระดาษแล้วติดไว้ข้างเตียงก็ได้</p>
+</li>
+<li><p><strong>ขอให้ผู้ป่วยลองเรียกจริงหนึ่งครั้ง</strong> เพื่อตรวจว่ากริ่งดัง ในการติดตั้งครั้งแรก ให้เก็บขั้นนี้ไว้ทำพร้อมกับขั้นตอนสุดท้ายของการติดตั้ง</p>
+</li>
+</ol>
+<h3 id="ต้องมองแต่ละดวงนานเท่าไร-และเว้นช่วงได้นานเท่าไร">ต้องมองแต่ละดวงนานเท่าไร และเว้นช่วงได้นานเท่าไร</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/call2.png" alt="หน้า 2 ของวิธีเรียกคน"><figcaption>หน้า 2 ของวิธีเรียกคน</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>อยู่ที่ไหน</th>
+<th>แถว</th>
+<th>หมายความว่า</th>
+<th>ค่าจากโรงงาน</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>หน้า 1</td>
+<td data-label="แถว">“After one light, seconds allowed before the next” (หลังมองดวงหนึ่งแล้ว ต้องมองดวงถัดไปภายในกี่วินาที)</td>
+<td data-label="หมายความว่า">หลังมองดวงหนึ่งเสร็จแล้ว ถ้าเกินเวลานี้แล้วยังไม่มองดวงถัดไป เครื่องจะถือว่าไม่ได้ต้องการเรียกคน และต้องเริ่มใหม่ตั้งแต่ต้น ถ้าผู้ป่วยกลอกตาช้า ให้ปรับค่าให้มากขึ้น ปรับได้ตั้งแต่ 3 ถึง 15 วินาที</td>
+<td data-label="ค่าจากโรงงาน">5 วินาที</td>
+</tr>
+<tr>
+<td>หน้า 2</td>
+<td data-label="แถว">“Night false-ring guard” (ป้องกันกริ่งดังผิดตอนกลางคืน)</td>
+<td data-label="หมายความว่า">“Night hours” (ช่วงกลางคืน) คือต้องมองนานขึ้นเฉพาะช่วงสี่ทุ่มถึงเจ็ดโมงเช้า (22:00 น. ถึง 07:00 น.) ส่วน “All day” (ทั้งวัน) คือต้องมองนานขึ้นตลอดทั้งวัน และ “Off” (ปิด) คือไม่ต้องมองนานขึ้นเลยทั้งวัน</td>
+<td data-label="ค่าจากโรงงาน">Night hours</td>
+</tr>
+<tr>
+<td>หน้า 2</td>
+<td data-label="แถว">“Daytime: hold each step (s)” (กลางวัน: มองค้างแต่ละขั้น เป็นวินาที)</td>
+<td data-label="หมายความว่า">ตอนกลางวันต้องมองแต่ละดวงต่อเนื่องกี่วินาทีจึงจะนับ ปรับได้ตั้งแต่ 1 ถึง 3 วินาที</td>
+<td data-label="ค่าจากโรงงาน">1 วินาที</td>
+</tr>
+<tr>
+<td>หน้า 2</td>
+<td data-label="แถว">“Night: hold each step (s)” (กลางคืน: มองค้างแต่ละขั้น เป็นวินาที)</td>
+<td data-label="หมายความว่า">ตอนกลางคืนต้องมองแต่ละดวงต่อเนื่องกี่วินาทีจึงจะนับ ปรับได้ตั้งแต่ 1 ถึง 3 วินาที</td>
+<td data-label="ค่าจากโรงงาน">2 วินาที</td>
+</tr>
+</tbody></table>
+<ul>
+<li>ถ้ากริ่งดังบ่อยทั้งที่ไม่ได้เรียก: ปรับค่า “hold each step” ให้มากขึ้น 1 วินาที หรือเปลี่ยน “Night false-ring guard” เป็น “All day”</li>
+<li>ถ้าผู้ป่วยมองนานขนาดนั้นไม่ไหว และเรียกไม่ติดบ่อย: ปรับค่า “hold each step” ให้น้อยลง</li>
+<li>“Night hours” จะแยกกลางวันกับกลางคืนได้ก็ต่อเมื่อตัวเครื่องหลักเชื่อมต่อเครือข่ายและตั้งเวลาตรงแล้ว (ดูบทที่ 8 “เชื่อมต่อเครือข่ายและโทรศัพท์”)</li>
+</ul>
+<p>“Pupil-detection sensitivity” (ความไวในการตรวจจับรูม่านตา) ในหน้า 1 มีคำอธิบายอยู่ในบทที่ 7 “การตั้งค่าอื่น ๆ”</p>
+<h2 id="ตั้งค่าลำโพง"><span class="num">6</span><span>ตั้งค่าลำโพง</span></h2>
+<p>เครื่องนี้คือกริ่งเรียกคน ถ้าลำโพงไม่มีเสียง ผู้ป่วยเรียกแล้วก็ไม่มีใครรู้ โปรดเตรียมลำโพงเอง: เลือกใช้ลำโพงแบบสาย (หัวเสียบ 3.5 mm) หรือลำโพง Bluetooth อย่างใดอย่างหนึ่ง หรือจะต่อทั้งสองแบบก็ได้ เสียงกริ่งจะออกจากทั้งสองตัวพร้อมกัน ถ้าตอนติดตั้งลองฟังแล้วไม่มีเสียง เสียงเบาเกินไป หรือต้องการจับคู่ลำโพง Bluetooth ให้ดูที่บทนี้</p>
+<h3 id="เข้าไปที่-sound-อย่างไร">เข้าไปที่ “Sound” อย่างไร</h3>
+<ol>
+<li>กด “Settings” (ตั้งค่า) บนหน้าจอหลัก</li>
+<li>กด <code>&gt;</code> ที่มุมขวาบน ไปยังหน้าที่ตรงกลางเขียนว่า “Settings 2/5”</li>
+<li>กด “Sound” (เสียง)</li>
+</ol>
+<figure class="screen"><img src="../img/rpi4_user_guide/menu2.png" alt="หน้า 2 ของการตั้งค่า"><figcaption>หน้า 2 ของการตั้งค่า</figcaption></figure>
+<p>“Sound” มีทั้งหมด 3 หน้า ใช้ <code>&lt;</code> และ <code>&gt;</code> ที่มุมขวาบนเพื่อเปลี่ยนหน้า ข้อความ “Sound 1/3” ตรงกลางหมายความว่าตอนนี้อยู่หน้า 1</p>
+<table>
+<thead>
+<tr>
+<th>หน้า</th>
+<th>บนหน้านั้นมีอะไร</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td data-label="บนหน้านั้นมีอะไร">เสียงกริ่ง, “Volume” (ระดับเสียง), “Test” (ลองฟัง)</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="บนหน้านั้นมีอะไร">สถานะของลำโพง Bluetooth, “Search” (ค้นหา), เลือกลำโพง</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="บนหน้านั้นมีอะไร">“Pair” (จับคู่), “Test sound” (ทดลองเสียงลำโพง Bluetooth), “Unpair” (ยกเลิกการจับคู่)</td>
+</tr>
+</tbody></table>
+<h3 id="ลำโพงแบบสาย">ลำโพงแบบสาย</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/sound1.png" alt="หน้า 1 ของเสียง"><figcaption>หน้า 1 ของเสียง</figcaption></figure>
+<ol>
+<li>ตรวจว่าสายลำโพงเสียบอยู่ที่ช่องกลมของตัวเครื่องหลัก (อยู่ด้านเดียวกับช่องเสียบอะแดปเตอร์ไฟ) และเสียบสุดแล้ว</li>
+<li>ตรวจว่าลำโพงเปิดอยู่ มีไฟ และเร่งเสียงที่ตัวลำโพงให้ดังแล้ว</li>
+<li>เข้าไปที่หน้า 1 ของ “Sound” แล้วกด “Test” (ลองฟัง) ลำโพงจะเล่นเสียงกริ่งที่เลือกอยู่ตอนนี้ซ้ำไปเรื่อย ๆ กดอีกครั้ง (แถวนั้นจะเปลี่ยนเป็น “■ Stop” (หยุด)) เสียงก็จะหยุด การกด “ลองฟัง” บนหน้าเว็บในโทรศัพท์ก็ให้ผลแบบเดียวกัน: เสียงออกจากลำโพงของเครื่องเหมือนกัน (ตัวโทรศัพท์เองก็ดังด้วย) ปุ่มของทั้งสองฝั่งจะเปลี่ยนเป็น “Stop” (บนโทรศัพท์คือ “หยุด”) พร้อมกัน และกดหยุดจากฝั่งไหนก็ได้ ถ้าลืมกดหยุด เสียงจะหยุดเองหลังผ่านไปห้านาที</li>
+<li>ถ้าเสียงเบาเกินไป: ที่แถวกลาง “Volume” (ระดับเสียง) ให้กด + เพื่อเพิ่มเสียง แล้วลองฟังอีกครั้ง เดินไปยังที่ที่คุณอยู่เป็นประจำ (ห้องครัว ห้องนั่งเล่น หรืออีกห้องหนึ่ง) แล้วฟังดูว่าดังพอหรือไม่</li>
+<li>ถ้าอยากเปลี่ยนเสียงกริ่ง: ที่แถวบนสุดให้กด − หรือ + เพื่อเปลี่ยน มีทั้งหมดสิบสองแบบ เปลี่ยนแล้วกด “Test” เสียงที่ได้ยินคือเสียงกริ่งที่เพิ่งเลือก อย่าเลือก “Silent” (เงียบ) เพราะถ้าเลือกแล้วกริ่งจะไม่มีเสียง และลองฟังไม่ได้ด้วย</li>
+</ol>
+<h3 id="ลำโพง-bluetooth">ลำโพง Bluetooth</h3>
+<p>จะใช้ลำโพง Bluetooth เพียงอย่างเดียว หรือใช้ร่วมกับลำโพงแบบสายก็ได้ (เช่น วางเพิ่มอีกหนึ่งตัวในอีกห้องหนึ่ง) เมื่อต่อทั้งสองแบบ เสียงกริ่งจะออกจากทั้งสองตัวพร้อมกัน</p>
+<blockquote class="caution">
+<p><strong class="tag">ข้อควรระวัง</strong> ลำโพง Bluetooth อาจแบตเตอรี่หมด และอาจหลุดการเชื่อมต่อได้ ถ้าใช้ลำโพง Bluetooth เพียงอย่างเดียว โปรดเสียบชาร์จไว้ตลอดเวลา วางไว้ใกล้ตัวเครื่องหลัก และตรวจว่าลำโพงดังทุกครั้งที่ลองเรียกประจำวัน ถ้าทำได้ ให้ต่อลำโพงแบบสายอีกหนึ่งตัวไว้เป็นตัวสำรอง</p>
+</blockquote>
+<ol>
+<li><p>เปิดลำโพง Bluetooth แล้วทำให้ลำโพงเข้าสู่โหมดจับคู่ โดยทั่วไปคือกดปุ่ม Bluetooth บนลำโพงค้างไว้ จนไฟกะพริบเร็วหรือได้ยินเสียงสัญญาณ (ลำโพงแต่ละรุ่นไม่เหมือนกัน โปรดดูคู่มือของลำโพง) วางลำโพงไว้ข้างตัวเครื่องหลัก</p>
+</li>
+<li><p>เข้าไปที่ “Sound” แล้วกด <code>&gt;</code> ที่มุมขวาบนเพื่อไปหน้า 2</p>
+</li>
+<li><p>กด “Search” (ค้นหา) ที่อยู่ตรงกลาง แล้วรอประมาณ 15 วินาที</p>
+</li>
+<li class="haspic"><div class="row"><div class="txt"><p>ที่แถวล่างสุดของหน้าเดียวกัน ให้กด − หรือ + จนถึงชื่อลำโพงของคุณ</p>
+
+<p>“JBL GO 3” ในรูปเป็นเพียงตัวอย่าง คุณจะเห็นชื่อลำโพงของคุณเอง</p>
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/sound2.png" alt="หน้า 2 ของเสียง หลังพบลำโพงแล้ว"><figcaption>หน้า 2 ของเสียง หลังพบลำโพงแล้ว</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p>กด <code>&gt;</code> เพื่อไปหน้า 3 กด “Pair” (จับคู่) แล้วรอประมาณ 30 วินาที</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/sound3.png" alt="หน้า 3 ของเสียง"><figcaption>หน้า 3 ของเสียง</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p>กด <code>&lt;</code> เพื่อกลับไปหน้า 2 แถวบนสุดซึ่งเดิมเขียนว่า “No Bluetooth speaker paired yet” (ยังไม่ได้จับคู่ลำโพง Bluetooth) ถ้าเปลี่ยนเป็นชื่อลำโพง แสดงว่าจับคู่สำเร็จแล้ว</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/sound2_paired.png" alt="เมื่อจับคู่สำเร็จ แถวบนสุดเปลี่ยนเป็นชื่อลำโพง"><figcaption>เมื่อจับคู่สำเร็จ แถวบนสุดเปลี่ยนเป็นชื่อลำโพง</figcaption></figure></div></div></li>
+<li><p>ไปที่หน้า 3 แล้วกด “Test sound” (ทดลองเสียง) ลำโพง Bluetooth จะดังบี๊บสามครั้ง (หลังกดแล้วต้องรอหนึ่งถึงสองวินาทีเสียงจึงออก) แสดงว่าเชื่อมต่อแล้ว จากนั้นกลับไปหน้า 1 แล้วกด “Test” ฟังดูว่าเสียงกริ่งที่ออกจากลำโพง Bluetooth ดังพอหรือไม่</p>
+</li>
+<li><p>ขอให้ผู้ป่วยลองเรียกจริงหนึ่งครั้ง เพื่อตรวจว่าลำโพงดังทั้งสองตัว</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>สถานการณ์</th>
+<th>ต้องทำอย่างไร</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>หาลำโพงไม่พบ</td>
+<td data-label="ต้องทำอย่างไร">ลำโพงอาจออกจากโหมดจับคู่ไปแล้ว ทำให้ลำโพงเข้าสู่โหมดจับคู่ใหม่ แล้วกด “Search” อีกครั้ง</td>
+</tr>
+<tr>
+<td>เขียนว่า “That did not work” (ไม่สำเร็จ)</td>
+<td data-label="ต้องทำอย่างไร">ตรวจว่าลำโพงมีไฟ อยู่ในโหมดจับคู่ และวางอยู่ข้างตัวเครื่องหลัก แล้วทำใหม่ตั้งแต่ขั้นตอนที่ 3</td>
+</tr>
+<tr>
+<td>จับคู่แล้วแต่ลำโพง Bluetooth ไม่มีเสียง</td>
+<td data-label="ต้องทำอย่างไร">ลำโพงปิดอยู่ แบตเตอรี่หมด หรืออยู่ไกลเกินไป ให้เปิดลำโพงและนำมาวางใกล้ขึ้น เครื่องจะเชื่อมต่อใหม่เอง จากนั้นกด “Test sound” อีกครั้งเพื่อตรวจ</td>
+</tr>
+<tr>
+<td>ไม่อยากใช้แล้ว หรือจะเปลี่ยนลำโพง</td>
+<td data-label="ต้องทำอย่างไร">ที่หน้า 3 กด “Unpair” (ยกเลิกการจับคู่) ปุ่มจะเปลี่ยนเป็นสีแดงและเขียนว่า “Press again to confirm” (กดอีกครั้งเพื่อยืนยัน) ให้กดอีกหนึ่งครั้ง</td>
+</tr>
+</tbody></table>
+<p>การจับคู่ทำเพียงครั้งเดียว หลังจากนั้นเมื่อเปิดลำโพง เครื่องจะเชื่อมต่อเอง โปรดเสียบชาร์จลำโพง Bluetooth ไว้ขณะใช้งาน และทุกครั้งที่ลองเรียกประจำวัน ให้ฟังไปด้วยว่าลำโพงดังหรือไม่</p>
+<h2 id="การตั้งค่าอื่น-ๆ"><span class="num">7</span><span>การตั้งค่าอื่น ๆ</span></h2>
+<p>สิ่งที่ปรับได้ทั้งหมดอยู่ใน “Settings” (ตั้งค่า) บนหน้าจอหลัก ในเมนูตั้งค่า ใช้ <code>&lt;</code> และ <code>&gt;</code> ที่มุมขวาบนเพื่อเปลี่ยนหน้า กด “Back” (กลับ) เพื่อย้อนขึ้นไปหนึ่งระดับ ทุกแถวในนั้นใช้วิธีเดียวกัน: − ทางซ้ายและ + ทางขวาใช้เปลี่ยนค่า ส่วนตรงกลางคือค่าที่ตั้งอยู่ตอนนี้</p>
+<p><strong>เปลี่ยนแล้วต้องขอให้ผู้ป่วยลองเรียกจริงหนึ่งครั้งเสมอ</strong> เพื่อตรวจว่ายังเรียกได้</p>
+<p>รายการที่ไม่ได้อธิบายไว้ในคู่มือเล่มนี้มีไว้สำหรับงานซ่อมบำรุง โปรดอย่าเปลี่ยนเอง ถ้ากดไปเจอปุ่มที่เปลี่ยนเป็นสีแดงและเขียนว่า “Press again to confirm” (กดอีกครั้งเพื่อยืนยัน) หากไม่แน่ใจ อย่ากดครั้งที่สอง</p>
+<h3 id="เจอสถานการณ์แบบไหน-ไปปรับที่ไหน">เจอสถานการณ์แบบไหน ไปปรับที่ไหน</h3>
+<table>
+<thead>
+<tr>
+<th>สถานการณ์</th>
+<th>ไปปรับที่ไหน</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>อยากเปลี่ยนลำดับการมองไฟดวงเล็ก หรือเวลาที่ต้องมองแต่ละดวง</td>
+<td data-label="ไปปรับที่ไหน">ดูบทที่ 5 “เลือกวิธีเรียกคน”</td>
+</tr>
+<tr>
+<td>เรียกไม่ติดบ่อย</td>
+<td data-label="ไปปรับที่ไหน">ก่อนอื่นตรวจว่าเซนเซอร์เล็งตรง และระหว่างกลางไม่มีสิ่งใดบัง จากนั้นไปที่ “How to call” (วิธีเรียกคน) หน้า 1 แล้วกด + ที่ “Pupil-detection sensitivity” (ความไวในการตรวจจับรูม่านตา) เพื่อเพิ่มขึ้นหนึ่งระดับ ถ้ายังไม่ได้ ให้เปลี่ยนเป็นอีกแบบหนึ่งตามบทที่ 5 “เลือกวิธีเรียกคน” หรือติดต่อเจ้าหน้าที่ซ่อมบำรุง</td>
+</tr>
+<tr>
+<td>กริ่งดังบ่อยทั้งที่ไม่ได้เรียก</td>
+<td data-label="ไปปรับที่ไหน">กด − ที่ “Pupil-detection sensitivity” เพื่อลดลงหนึ่งระดับ หรือทำตามบทที่ 5 “เลือกวิธีเรียกคน” โดยเปลี่ยนเป็นแบบที่มีขั้นมากขึ้น และปรับเวลาที่ต้องมองแต่ละดวงให้นานขึ้น</td>
+</tr>
+<tr>
+<td>เสียงกริ่งเบาเกินไป อยากเปลี่ยนเสียงกริ่ง หรือจะต่อลำโพง Bluetooth</td>
+<td data-label="ไปปรับที่ไหน">“Sound” (เสียง) วิธีทำอยู่ในบทที่ 6 “ตั้งค่าลำโพง”</td>
+</tr>
+<tr>
+<td>อ่านภาษาบนหน้าจอไม่ออก เปลี่ยนโทรศัพท์ เปลี่ยน Wi-Fi หรือปรับจนสับสนแล้วอยากคืนค่าเดิม</td>
+<td data-label="ไปปรับที่ไหน">“系統” (ระบบ) (หน้า 5 ของการตั้งค่า) ดูหัวข้อ “系統 (ระบบ)” ด้านล่าง</td>
+</tr>
+<tr>
+<td>ตอนกลางคืนหน้าจอสว่างเกินไป</td>
+<td data-label="ไปปรับที่ไหน">“Display” (หน้าจอ) (หน้า 2 ของการตั้งค่า) ใช้ลดความสว่างของจอ และเปลี่ยนเวลาก่อนที่จอจะดับได้</td>
+</tr>
+<tr>
+<td>เซนเซอร์ติดตั้งกลับหัว (ภาพกลับบนลงล่าง)</td>
+<td data-label="ไปปรับที่ไหน">ที่ “Camera” (กล้อง) (หน้า 2 ของการตั้งค่า) ในแถว “Camera angle” (มุมกล้อง) ให้เลือก 180</td>
+</tr>
+</tbody></table>
+<h3 id="ในเมนูตั้งค่ามีอะไรบ้าง">ในเมนูตั้งค่ามีอะไรบ้าง</h3>
+<p>มีทั้งหมด 5 หน้า 13 รายการ คุณจะได้ใช้เฉพาะรายการที่มีเครื่องหมายถูก ส่วนรายการอื่นมีไว้สำหรับเจ้าหน้าที่ซ่อมบำรุงและงานวิจัย</p>
+<table>
+<thead>
+<tr>
+<th>หน้า</th>
+<th>รายการ</th>
+<th>ใช้ทำอะไร</th>
+<th>คุณจะได้ใช้หรือไม่</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td data-label="รายการ">“How to use” (วิธีใช้งาน)</td>
+<td data-label="ใช้ทำอะไร">สแกนโค้ดเพื่ออ่านคู่มือบนโทรศัพท์ และวิธีเชื่อมต่อเครือข่าย</td>
+<td data-label="คุณจะได้ใช้หรือไม่">✓</td>
+</tr>
+<tr>
+<td>1</td>
+<td data-label="รายการ">“How to call” (วิธีเรียกคน)</td>
+<td data-label="ใช้ทำอะไร">ลำดับการมองไฟดวงเล็ก เวลาที่ต้องมองแต่ละดวง และความไว</td>
+<td data-label="คุณจะได้ใช้หรือไม่">✓</td>
+</tr>
+<tr>
+<td>1</td>
+<td data-label="รายการ">“Adjust to this patient” (ปรับตามผู้ป่วยรายนี้)</td>
+<td data-label="ใช้ทำอะไร">ขนาดรูม่านตา และการตรวจจับจุดสะท้อนแสง</td>
+<td data-label="คุณจะได้ใช้หรือไม่">เจ้าหน้าที่ซ่อมบำรุง</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="รายการ">“Sound” (เสียง)</td>
+<td data-label="ใช้ทำอะไร">เสียงกริ่ง ระดับเสียง และลำโพง Bluetooth</td>
+<td data-label="คุณจะได้ใช้หรือไม่">✓</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="รายการ">“Display” (หน้าจอ)</td>
+<td data-label="ใช้ทำอะไร">ความสว่าง และเวลาก่อนที่จอจะดับ</td>
+<td data-label="คุณจะได้ใช้หรือไม่">✓</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="รายการ">“Camera” (กล้อง)</td>
+<td data-label="ใช้ทำอะไร">มุมกล้อง และค่าแสง</td>
+<td data-label="คุณจะได้ใช้หรือไม่">ใช้เฉพาะ “Camera angle” (มุมกล้อง)</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="รายการ">“Control box (ESP32)” (กล่องควบคุม)</td>
+<td data-label="ใช้ทำอะไร">การเชื่อมต่อและการปรับเทียบของเซนเซอร์</td>
+<td data-label="คุณจะได้ใช้หรือไม่">เจ้าหน้าที่ซ่อมบำรุง</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="รายการ">“偵測參數” (พารามิเตอร์การตรวจจับ)</td>
+<td data-label="ใช้ทำอะไร">พารามิเตอร์ของการจดจำภาพ</td>
+<td data-label="คุณจะได้ใช้หรือไม่">เจ้าหน้าที่ซ่อมบำรุง</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="รายการ">“Environment profiles” (โปรไฟล์สภาพแวดล้อม)</td>
+<td data-label="ใช้ทำอะไร">บันทึกการตั้งค่าทั้งชุดเก็บไว้ แล้วโหลดกลับมาใช้ภายหลัง</td>
+<td data-label="คุณจะได้ใช้หรือไม่">เจ้าหน้าที่ซ่อมบำรุง</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="รายการ">“Replay a recording” (เล่นซ้ำการบันทึก)</td>
+<td data-label="ใช้ทำอะไร">บันทึกภาพช่วงหนึ่ง แล้วเล่นซ้ำเพื่อตรวจสอบภายหลัง</td>
+<td data-label="คุณจะได้ใช้หรือไม่">เจ้าหน้าที่ซ่อมบำรุง</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="รายการ">“Experiment” (การทดลอง)</td>
+<td data-label="ใช้ทำอะไร">ใช้เก็บข้อมูลในงานวิจัย</td>
+<td data-label="คุณจะได้ใช้หรือไม่">นักวิจัย</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="รายการ">“進階參數” (พารามิเตอร์ขั้นสูง)</td>
+<td data-label="ใช้ทำอะไร">พารามิเตอร์ของการจดจำภาพ</td>
+<td data-label="คุณจะได้ใช้หรือไม่">เจ้าหน้าที่ซ่อมบำรุง</td>
+</tr>
+<tr>
+<td>5</td>
+<td data-label="รายการ">“系統” (ระบบ)</td>
+<td data-label="ใช้ทำอะไร">ภาษา การจับคู่โทรศัพท์ Wi-Fi และการคืนค่าจากโรงงาน</td>
+<td data-label="คุณจะได้ใช้หรือไม่">✓ (ดูด้านล่าง)</td>
+</tr>
+</tbody></table>
+<figure class="screen"><img src="../img/rpi4_user_guide/menu3.png" alt="หน้า 3 ของการตั้งค่า"><figcaption>หน้า 3 ของการตั้งค่า</figcaption></figure>
+<p>ถ้าเผลอกดเข้าไปในรายการของหน้า 3 และ 4 ให้กด “Back” ที่มุมซ้ายบนเพื่อออกมา และอย่าเปลี่ยนตัวเลขข้างใน</p>
+<h3 id="pupil-detection-sensitivity-ความไวในการตรวจจับรูม่านตา">“Pupil-detection sensitivity” (ความไวในการตรวจจับรูม่านตา)</h3>
+<p>อยู่ที่แถวที่สองในหน้า 1 ของ “How to call” (ภาพหน้าจออยู่ในบทที่ 5 “เลือกวิธีเรียกคน”) ตัวเลขยิ่งมากยิ่งเรียกติดง่าย และกริ่งก็ยิ่งดังผิดง่าย ตัวเลขยิ่งน้อยก็ตรงกันข้าม ให้ปรับครั้งละหนึ่งระดับเท่านั้น ปรับเสร็จแล้วขอให้ผู้ป่วยลองเรียก</p>
+<h3 id="display-หน้าจอ">“Display” (หน้าจอ)</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/display1.png" alt="หน้าจอ"><figcaption>หน้าจอ</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>แถว</th>
+<th>หมายความว่า</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>“Blank when idle” (จอดับเมื่อไม่ได้ใช้)</td>
+<td data-label="หมายความว่า">เมื่อไม่มีคนกดหน้าจอ นานเท่าไรจอจึงจะดับเอง ในรูปคือ 5 นาที</td>
+</tr>
+<tr>
+<td>“Brightness” (ความสว่าง)</td>
+<td data-label="หมายความว่า">หน้าจอสว่างแค่ไหน ถ้าตอนกลางคืนสว่างเกินไป ให้กด − เพื่อลดความสว่าง</td>
+</tr>
+<tr>
+<td>“Control box display sleeps too” (จอเล็กของกล่องควบคุมดับตามด้วย)</td>
+<td data-label="หมายความว่า">ถ้าเลือก ON เมื่อจอของตัวเครื่องหลักดับ จอเล็กบนเซนเซอร์ก็จะดับไปพร้อมกัน ตอนกลางคืนแสงจึงส่องโดนผู้ป่วยน้อยลง</td>
+</tr>
+</tbody></table>
+<p>จอดับไม่มีผลต่อการเรียกคน เครื่องยังเฝ้าดูอยู่ตามปกติ</p>
+<h3 id="camera-กล้อง">“Camera” (กล้อง)</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/camera1.png" alt="กล้อง"><figcaption>กล้อง</figcaption></figure>
+<p>มีเพียง “Camera angle” (มุมกล้อง) ในหน้า 1 เท่านั้นที่ให้คุณใช้: เมื่อภาพในหน้าจอโฟกัสกลับบนลงล่าง ให้กด − หรือ + เพื่อเปลี่ยนเป็น 180° ส่วน “Patient view” (มุมมองผู้ป่วย) “Exposure” (ค่าแสง) และอีกสองหน้าถัดไป โปรดอย่าแตะต้อง</p>
+<h3 id="系統-ระบบ">系統 (ระบบ)</h3>
+<p>“系統” (ระบบ) อยู่ในหน้า 5 ของการตั้งค่า ข้างในมี 3 หน้า</p>
+<figure class="screen"><img src="../img/rpi4_user_guide/system1.png" alt="หน้า 1 ของ “系統” (ระบบ)"><figcaption>หน้า 1 ของ “系統” (ระบบ)</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>อยู่ที่ไหน</th>
+<th>แถว</th>
+<th>ใช้ทำอะไร</th>
+<th>ใช้เมื่อไร</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>หน้า 1</td>
+<td data-label="แถว">“Language” (ภาษา)</td>
+<td data-label="ใช้ทำอะไร">เปลี่ยนตัวหนังสือบนหน้าจอ กด − หรือ + เพื่อเปลี่ยน เปลี่ยนแล้วมีผลทันที</td>
+<td data-label="ใช้เมื่อไร">เมื่อคนที่ดูแลอ่านภาษาบนหน้าจอไม่ออก</td>
+</tr>
+<tr>
+<td>หน้า 1</td>
+<td data-label="แถว">“Remove all pairings” (ล้างการจับคู่ทั้งหมด)</td>
+<td data-label="ใช้ทำอะไร">ทำให้โทรศัพท์ทุกเครื่องที่เคยจับคู่ไว้ใช้ไม่ได้ ต้องป้อนรหัสจับคู่ใหม่จึงจะเชื่อมต่อได้อีก</td>
+<td data-label="ใช้เมื่อไร">เมื่อโทรศัพท์หาย หรือเปลี่ยนคนดูแล</td>
+</tr>
+<tr>
+<td>หน้า 1</td>
+<td data-label="แถว">“OK, silence the alarm for 10 minutes” (รับทราบ ปิดเสียงเตือนชั่วคราว)</td>
+<td data-label="ใช้ทำอะไร">หยุดเสียงของคำเตือนสีแดง 10 นาที หน้าจอคำเตือนยังอยู่ ถ้าปัญหายังไม่ได้แก้ เสียงจะดังอีกครั้งหลัง 10 นาที</td>
+<td data-label="ใช้เมื่อไร">เมื่อรู้ปัญหาแล้ว และกำลังแก้ไขอยู่</td>
+</tr>
+<tr>
+<td>หน้า 2</td>
+<td data-label="แถว">“Reset FSA” (รีเซ็ต FSA)</td>
+<td data-label="ใช้ทำอะไร">ตั้งค่า “ผู้ป่วยมองมาถึงขั้นที่เท่าไร” กลับเป็นศูนย์</td>
+<td data-label="ใช้เมื่อไร">ปกติไม่ได้ใช้</td>
+</tr>
+<tr>
+<td>หน้า 2</td>
+<td data-label="แถว">“Auto update” (อัปเดตอัตโนมัติ)</td>
+<td data-label="ใช้ทำอะไร">โปรดอย่าแตะต้อง</td>
+<td data-label="ใช้เมื่อไร">—</td>
+</tr>
+<tr>
+<td>หน้า 2</td>
+<td data-label="แถว">“Restore factory settings” (คืนค่าจากโรงงาน)</td>
+<td data-label="ใช้ทำอะไร">เปลี่ยนการตั้งค่าที่เคยปรับไว้ทั้งหมดกลับเป็นค่าจากโรงงาน</td>
+<td data-label="ใช้เมื่อไร">เมื่อปรับจนสับสน และไม่รู้ว่าจะปรับกลับอย่างไร</td>
+</tr>
+<tr>
+<td>หน้า 3</td>
+<td data-label="แถว">“Forget all Wi-Fi” (ลืม Wi-Fi ทั้งหมด)</td>
+<td data-label="ใช้ทำอะไร">ให้ตัวเครื่องหลักลืม Wi-Fi ที่จำไว้ กลับไปเป็นเหมือนตอนเพิ่งเปิดกล่อง</td>
+<td data-label="ใช้เมื่อไร">เมื่อย้ายเครื่องไปบ้านอื่น หรือเปลี่ยนเราเตอร์</td>
+</tr>
+</tbody></table>
+<p>แถวภาษาแสดงเป็นรหัส ตามตารางด้านล่าง ค่าจากโรงงานคือ “Follow system” (ตามระบบ)</p>
+<table>
+<thead>
+<tr>
+<th>บนหน้าจอเขียนว่า</th>
+<th>ภาษา</th>
+<th>บนหน้าจอเขียนว่า</th>
+<th>ภาษา</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>zh-TW</td>
+<td data-label="ภาษา">จีนตัวเต็ม</td>
+<td data-label="บนหน้าจอเขียนว่า">fil</td>
+<td data-label="ภาษา">ฟิลิปปินส์</td>
+</tr>
+<tr>
+<td>en</td>
+<td data-label="ภาษา">อังกฤษ</td>
+<td data-label="บนหน้าจอเขียนว่า">th</td>
+<td data-label="ภาษา">ไทย</td>
+</tr>
+<tr>
+<td>vi</td>
+<td data-label="ภาษา">เวียดนาม</td>
+<td data-label="บนหน้าจอเขียนว่า">km</td>
+<td data-label="ภาษา">เขมร</td>
+</tr>
+<tr>
+<td>id</td>
+<td data-label="ภาษา">อินโดนีเซีย</td>
+<td data-label="บนหน้าจอเขียนว่า">my</td>
+<td data-label="ภาษา">พม่า</td>
+</tr>
+<tr>
+<td>ms</td>
+<td data-label="ภาษา">มาเลย์</td>
+<td data-label="บนหน้าจอเขียนว่า">lo</td>
+<td data-label="ภาษา">ลาว</td>
+</tr>
+</tbody></table>
+<p>เมื่อเปลี่ยนภาษา ตัวหนังสือบนจอของตัวเครื่องหลักจะเปลี่ยนตามทั้งหมด ชื่อปุ่มบนจอสัมผัสที่เขียนในคู่มือเล่มนี้เป็นภาษาอังกฤษ (ชื่อปุ่มบนโทรศัพท์เป็นภาษาไทย) และรูปภาพในคู่มือเป็นภาพหน้าจอภาษาจีนตัวเต็ม ส่วนภาษาของแผงควบคุมบนโทรศัพท์นั้นเลือกเองบนโทรศัพท์ แยกจากตัวเครื่องหลัก</p>
+<p>เมื่อกด “Remove all pairings” “Restore factory settings” หรือ “Forget all Wi-Fi” ปุ่มจะเปลี่ยนเป็นสีแดงและเขียนว่า “Press again to confirm” ต้องกดอีกครั้งภายใน 3 วินาทีเครื่องจึงจะทำ ถ้าไม่กดก็เป็นการยกเลิก</p>
+<ul>
+<li><strong>หลังคืนค่าจากโรงงาน</strong>: เสียงกริ่ง ระดับเสียง ภาษา ค่าแสง พารามิเตอร์การตรวจจับ และลำดับการมองไฟดวงเล็ก จะกลับเป็นค่าจากโรงงานทั้งหมด (ลำดับกลับเป็น “Right→Left” คือขวา→ซ้าย) มุมกล้องและ Wi-Fi จะไม่เปลี่ยน เมื่อทำเสร็จแล้ว โปรดลองฟังลำโพงใหม่ และขอให้ผู้ป่วยลองเรียกจริงหนึ่งครั้ง</li>
+<li><strong>หลังลืม Wi-Fi ทั้งหมด</strong>: กด “Phone” (โทรศัพท์) บนหน้าจอหลัก แล้วตั้งค่าใหม่ตามขั้นแรกของบทที่ 8 “เชื่อมต่อเครือข่ายและโทรศัพท์” ถ้าเครื่องทำไม่ได้ หน้าจอจะเขียนว่า “Could not do it. Restart and try again” (ทำไม่ได้ โปรดเปิดเครื่องใหม่แล้วลองอีกครั้ง) ให้ถอดอะแดปเตอร์ไฟ รอ 10 วินาที แล้วเสียบใหม่</li>
+</ul>
+<h3 id="how-to-use-วิธีใช้งาน-บนเครื่อง">“How to use” (วิธีใช้งาน) บนเครื่อง</h3>
+<p>เมื่อคู่มือไม่ได้อยู่ใกล้มือ ให้ใช้โทรศัพท์สแกนโค้ดบนเครื่อง ก็เปิดคู่มือบนเว็บไซต์ได้</p>
+<p>กด “Settings” บนหน้าจอหลัก แล้วกดรายการแรก “How to use” รายการนี้มีทั้งหมด 2 หน้า ไม่มีอะไรให้ปรับ และจะไม่เปลี่ยนการตั้งค่าใด ๆ</p>
+<ul>
+<li>กด <code>&gt;</code> ที่มุมขวาบนเพื่อดูหน้าถัดไป กด <code>&lt;</code> เพื่อดูหน้าก่อน</li>
+<li>ข้อความ “How to use 1/2” ตรงกลางหมายความว่าตอนนี้อยู่หน้า 1 จาก 2 หน้า</li>
+<li>กด “Back” ที่มุมซ้ายบนเพื่อกลับไปเมนูตั้งค่า กด “Back” อีกครั้งเพื่อกลับไปหน้าจอหลัก</li>
+<li>ถ้ากริ่งดังขณะกำลังอ่านอยู่ ทั้งหน้าจอจะเปลี่ยนเป็นสีแดงเหมือนเดิม แตะหนึ่งครั้งก็ปิดกริ่งได้</li>
+</ul>
+<h4 id="หน้า-1-how-to-use-วิธีใช้">หน้า 1: “How to use” (วิธีใช้)</h4>
+<figure class="screen"><img src="../img/rpi4_user_guide/help1.png" alt="หน้า 1 ของวิธีใช้งาน"><figcaption>หน้า 1 ของวิธีใช้งาน</figcaption></figure>
+<p>ใช้กล้องของโทรศัพท์ส่องไปที่โค้ดด้านซ้าย จะเปิดเว็บไซต์ของ CRCL-Bell ซึ่งมี “เริ่มต้นอย่างรวดเร็ว” และคู่มือเล่มนี้ในรูปแบบหน้าเว็บ โทรศัพท์ใช้อินเทอร์เน็ตของตัวเองก็เปิดได้ ตัวเครื่องหลักไม่จำเป็นต้องเชื่อมต่อเครือข่าย</p>
+<p>ถ้าสแกนไม่ได้ ให้พิมพ์ที่อยู่เว็บบรรทัดที่แสดงบนหน้าจอลงในเบราว์เซอร์ของโทรศัพท์: cychiang-ntpu.github.io/CRCL-Bell</p>
+<h4 id="หน้า-2-connecting-to-the-internet-วิธีเชื่อมต่อเครือข่าย">หน้า 2: “Connecting to the internet” (วิธีเชื่อมต่อเครือข่าย)</h4>
+<figure class="screen"><img src="../img/rpi4_user_guide/help2.png" alt="หน้า 2 ของวิธีใช้งาน"><figcaption>หน้า 2 ของวิธีใช้งาน</figcaption></figure>
+<p>เนื้อหาของหน้านี้จะเปลี่ยนตามสถานะของตัวเครื่องหลัก และเป็นหน้าเดียวกับที่เห็นเมื่อกด “Phone” (โทรศัพท์) บนหน้าจอหลัก:</p>
+<table>
+<thead>
+<tr>
+<th>หน้านี้เขียนว่าอะไร</th>
+<th>หมายความว่า</th>
+<th>ต้องทำอะไร</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>“Not connected yet” (ยังไม่ได้เชื่อมต่อเครือข่าย) และไม่มีโค้ดสี่เหลี่ยม</td>
+<td data-label="หมายความว่า">เพิ่งเปิดเครื่อง หรือเพิ่งหลุดการเชื่อมต่อ</td>
+<td data-label="ต้องทำอะไร">รอประมาณ 1 นาที หน้านี้จะเปลี่ยนเอง</td>
+</tr>
+<tr>
+<td>มีโค้ดสี่เหลี่ยม และเขียนว่า “…join this device's Wi-Fi” (เข้า Wi-Fi ของเครื่องนี้)</td>
+<td data-label="หมายความว่า">ตัวเครื่องหลักยังไม่ได้เชื่อมต่อ Wi-Fi ที่บ้าน และกำลังรอให้คุณตั้งค่า</td>
+<td data-label="ต้องทำอะไร">ทำตามขั้นแรกของบทที่ 8 “เชื่อมต่อเครือข่ายและโทรศัพท์”</td>
+</tr>
+<tr>
+<td>มีโค้ดสี่เหลี่ยม และเขียนว่า “Join the Wi-Fi … on your phone…” (ให้โทรศัพท์ต่อ Wi-Fi ก่อน) (รูปด้านบนนี้)</td>
+<td data-label="หมายความว่า">ตัวเครื่องหลักเชื่อมต่อเครือข่ายแล้ว</td>
+<td data-label="ต้องทำอะไร">ทำตามขั้นที่สองของบทที่ 8 “เชื่อมต่อเครือข่ายและโทรศัพท์” เพื่อใช้โทรศัพท์เชื่อมต่อเฝ้าดู</td>
+</tr>
+</tbody></table>
+<p>“MyHome” และตัวอักษรชุดต่าง ๆ ในรูปเป็นเพียงตัวอย่าง เครื่องของคุณจะแสดงชื่อ Wi-Fi ที่บ้านคุณ และหมายเลขของเครื่องคุณเอง</p>
+<p>โค้ดของสองหน้านี้ไม่เหมือนกัน: โค้ดในหน้า 1 เปิดคู่มือ ส่วนโค้ดในหน้า 2 เปิดแผงควบคุมของเครื่องนี้</p>
+<h2 id="เชื่อมต่อเครือข่ายและโทรศัพท์"><span class="num">8</span><span>เชื่อมต่อเครือข่ายและโทรศัพท์</span></h2>
+<blockquote class="note">
+<p><strong class="tag">คำแนะนำ</strong> บทนี้จะไม่ทำก็ได้ ถึงไม่เชื่อมต่อเครือข่าย เครื่องก็ยังใช้เรียกคนได้ตามปกติ</p>
+</blockquote>
+<p>เมื่อตัวเครื่องหลักเชื่อมต่อ Wi-Fi ที่บ้านแล้ว จะได้ประโยชน์เพิ่มสองข้อ:</p>
+<p><strong>เวลาจะตั้งตรงเอง</strong> ในตัวเครื่องหลักไม่มีแบตเตอรี่สำหรับนาฬิกา ทุกครั้งที่เปิดเครื่องจึงต้องอาศัยเครือข่ายในการตั้งเวลา เมื่อตั้งเวลาตรงแล้ว:</p>
+<ul>
+<li>เวลาบนหน้าจอหลักจึงจะถูกต้อง</li>
+<li>เครื่องจึงจะแยกกลางวันกับกลางคืนได้ ตอนกลางคืนต้องมองไฟดวงเล็กแต่ละดวงประมาณ 2 วินาทีกริ่งจึงจะดัง กริ่งจึงดังผิดน้อยลง ถ้ายังไม่ได้ตั้งเวลา เครื่องจะถือว่าเป็นกลางวันตลอดทั้งวัน</li>
+<li>บันทึกที่เก็บไว้จึงจะมีเวลาที่ถูกต้อง</li>
+</ul>
+<p><strong>ใช้โทรศัพท์เชื่อมต่อเฝ้าดูได้</strong> ใช้โทรศัพท์ดูภาพจากกล้อง ปิดกริ่ง และปรับการตั้งค่าได้ โดยไม่ต้องเดินไปที่ตัวเครื่องหลัก หน้าที่เปิดขึ้นบนโทรศัพท์นี้ ต่อไปจะเรียกว่า “แผงควบคุมบนโทรศัพท์”</p>
+<h3 id="ขั้นแรก-ให้ตัวเครื่องหลักเชื่อมต่อ-wi-fi-ที่บ้าน">ขั้นแรก: ให้ตัวเครื่องหลักเชื่อมต่อ Wi-Fi ที่บ้าน</h3>
+<ol>
+<li>หลังเปิดตัวเครื่องหลัก ให้รออย่างน้อย 1 นาที แล้วจึงกด “Phone” (โทรศัพท์) บนหน้าจอหลัก บนหน้าจอจะมีโค้ดสี่เหลี่ยมปรากฏขึ้น ถ้ามีแต่ตัวหนังสือ ไม่มีโค้ด ให้รออีก 1 นาที</li>
+<li>ใช้กล้องของโทรศัพท์ส่องไปที่โค้ดนั้น เพื่อเข้า Wi-Fi ที่เครื่องเปิดขึ้นเอง ถ้าสแกนไม่ได้ ให้เลือกชื่อที่แสดงบนหน้าจอ (ขึ้นต้นด้วย CallBell) ในรายการ Wi-Fi ของโทรศัพท์ แล้วป้อนรหัสผ่านที่แสดงบนหน้าจอ</li>
+<li>โทรศัพท์จะเปิดหน้าตั้งค่าขึ้นมา ให้เลือก Wi-Fi ที่บ้าน แล้วป้อนรหัสผ่าน</li>
+<li>รอประมาณ 1 นาที เมื่อด้านขวาของหน้าจอหลักมีตัวเลขชุดหนึ่งปรากฏขึ้น (เช่น 192.168.1.23) และเวลาเปลี่ยนเป็นสีขาว ไม่มี “?” แสดงว่าเชื่อมต่อแล้ว และตั้งเวลาตรงแล้วด้วย</li>
+</ol>
+<figure class="screen"><img src="../img/rpi4_user_guide/wifi_setup.png" alt="ตั้งค่า Wi-Fi"><figcaption>ตั้งค่า Wi-Fi</figcaption></figure>
+<p>ทำเพียงครั้งเดียว หลังจากนั้นเมื่อเปิดเครื่อง ตัวเครื่องหลักจะเชื่อมต่อเองและตั้งเวลาเอง</p>
+<p>ถ้าที่บ้านเปลี่ยน Wi-Fi หรือเปลี่ยนรหัสผ่าน: เมื่อตัวเครื่องหลักเชื่อมต่อ Wi-Fi เดิมไม่ได้ประมาณ 2 นาที เครื่องจะเปิด Wi-Fi ของตัวเองขึ้นมาอีกครั้ง ตอนนั้นให้ทำตามขั้นตอนข้างต้นอีกหนึ่งรอบ ถ้าไม่อยากรอ หรือ Wi-Fi เดิมยังอยู่แต่อยากเปลี่ยนไปใช้อันอื่น: ไปที่ “系統” (ระบบ) ในหน้า 5 ของ “Settings” (ตั้งค่า) แล้วที่หน้า 3 ให้กด “Forget all Wi-Fi” (ลืม Wi-Fi ทั้งหมด) (วิธีทำอยู่ในบทที่ 7 “การตั้งค่าอื่น ๆ” หัวข้อ “系統 (ระบบ)”)</p>
+<h3 id="ขั้นที่สอง-ใช้โทรศัพท์เชื่อมต่อเพื่อเฝ้าดู">ขั้นที่สอง: ใช้โทรศัพท์เชื่อมต่อเพื่อเฝ้าดู</h3>
+<ol>
+<li>ให้โทรศัพท์เชื่อมต่อ Wi-Fi เดียวกันกับที่บ้าน</li>
+<li>กด “Phone” บนหน้าจอหลัก แล้วใช้กล้องของโทรศัพท์ส่องไปที่โค้ดบนหน้าจอ โทรศัพท์จะเปิดแผงควบคุมขึ้นมา</li>
+<li>ในการเชื่อมต่อครั้งแรก โทรศัพท์จะขอรหัสจับคู่ 6 หลัก ให้กด “แสดงรหัสจับคู่บนจอเล็ก” บนโทรศัพท์ แล้วเดินไปที่ข้างเตียง ดูจอเล็กที่อยู่ด้านล่างของเซนเซอร์ บนจอจะมีตัวเลข 6 ตัวปรากฏขึ้น ให้ป้อนตัวเลขนั้นลงในโทรศัพท์ภายใน 2 นาที</li>
+</ol>
+<figure class="screen"><img src="../img/rpi4_user_guide/phone_online.png" alt="การเชื่อมต่อจากโทรศัพท์"><figcaption>การเชื่อมต่อจากโทรศัพท์</figcaption></figure>
+<blockquote class="warn">
+<p><strong class="tag">คำเตือน</strong> ห้ามใช้โทรศัพท์เป็นช่องทางแจ้งเตือนเพียงช่องทางเดียว เมื่อโทรศัพท์ล็อกอยู่ หรือไม่ได้เปิดหน้าแผงควบคุมค้างไว้ โทรศัพท์อาจไม่ดัง เสียงกริ่งยังต้องอาศัยลำโพง</p>
+</blockquote>
+<h3 id="ใช้โทรศัพท์เปลี่ยนเสียงกริ่ง-ปรับระดับเสียง-และลองฟัง">ใช้โทรศัพท์เปลี่ยนเสียงกริ่ง ปรับระดับเสียง และลองฟัง</h3>
+<p>ไม่ต้องเดินไปที่ตัวเครื่องหลัก ทำบนแผงควบคุมบนโทรศัพท์ได้เลย และเป็นการตั้งค่าชุดเดียวกับ “Sound” (เสียง) หน้า 1 ของตัวเครื่องหลัก:</p>
+<ol>
+<li>บนแผงควบคุมบนโทรศัพท์ ให้กด “ตั้งค่าการเรียก” แล้วเลื่อนลงไปหาส่วน “เสียง”</li>
+<li>ใช้เมนูเลือกเพื่อเปลี่ยนเสียงกริ่ง และเลื่อนแถบ “ระดับเสียง” เพื่อปรับเสียงดังเบา</li>
+<li>กด “ลองฟัง” เสียงจะออกจากลำโพงของตัวเครื่องหลัก (ถ้าจับคู่ลำโพง Bluetooth ไว้ ลำโพง Bluetooth ก็จะดังด้วย) และตัวโทรศัพท์เองก็จะเล่นเสียงกริ่งเดียวกัน ปุ่มจะเปลี่ยนเป็น “หยุด” สีแดง กดอีกครั้งเสียงก็หยุด</li>
+</ol>
+<p>สิ่งที่เปลี่ยนบนโทรศัพท์ จะเปลี่ยนตามบนจอของตัวเครื่องหลักด้วย และสิ่งที่เปลี่ยนบนตัวเครื่องหลัก ก็จะเปลี่ยนตามบนโทรศัพท์ด้วย การลองฟังก็เช่นกัน: เมื่อเริ่มจากฝั่งหนึ่ง ปุ่มของอีกฝั่งก็จะเปลี่ยนเป็น “หยุด” (บนตัวเครื่องหลักคือ “Stop”) และกดหยุดจากฝั่งไหนก็ได้ ถ้าเปลี่ยนเสียงกริ่งหรือระดับเสียงระหว่างลองฟัง เครื่องจะเล่นเสียงใหม่ต่อทันที ถ้าลืมกดหยุด เสียงจะหยุดเองหลังผ่านไปห้านาที ถ้าผู้ป่วยเรียกคนจริงระหว่างที่กำลังลองฟัง การลองฟังจะหลีกทางให้ และกริ่งจะดังตามปกติ</p>
+<p>ถ้าเลือก “เงียบ” หรือปรับระดับเสียงเป็น 0 ใต้ส่วนนี้จะมีข้อความเตือนปรากฏขึ้น: เมื่อกริ่งดังจะไม่มีเสียง</p>
+<h3 id="ทิศทางซ้ายขวาของภาพ-โทรศัพท์และตัวเครื่องหลักเปลี่ยนไปด้วยกัน">ทิศทางซ้ายขวาของภาพ: โทรศัพท์และตัวเครื่องหลักเปลี่ยนไปด้วยกัน</h3>
+<p>ปุ่ม ⇄ (“มุมมองผู้ป่วย”) บนแผงควบคุมบนโทรศัพท์ กับปุ่ม ⇄ ที่มุมซ้ายบนของหน้าจอโฟกัสบนตัวเครื่องหลัก เป็นสวิตช์ตัวเดียวกัน เพียงแค่กลับภาพซ้ายขวา ไม่มีผลต่อการเรียกคน เมื่อกดบนโทรศัพท์ ภาพบนตัวเครื่องหลักก็จะกลับตาม และในทางกลับกันก็เช่นกัน ปกติไม่ต้องกด ถ้าเผลอกดไป กดอีกครั้งก็กลับเป็นเหมือนเดิม</p>
+<h2 id="การดูแลประจำวัน"><span class="num">9</span><span>การดูแลประจำวัน</span></h2>
+<h3 id="การทำความสะอาด">การทำความสะอาด</h3>
+<ul>
+<li>ก่อนอื่นกด “STOP MONITORING” (หยุดเฝ้าดู) ค้างไว้อย่างน้อย 1 วินาทีแล้วปล่อย เช็ดเสร็จแล้วจึงกด “START MONITORING” (เริ่มเฝ้าดู) ไม่ต้องถอดปลั๊ก</li>
+<li>ใช้ผ้านุ่มที่แห้ง หรือผ้านุ่มชุบน้ำเล็กน้อยแล้วบิดให้หมาด เช็ดหน้าจอ กล้องตรงกลางเซนเซอร์ และตัวเครื่องด้านนอก</li>
+<li>อย่าฉีดแอลกอฮอล์ น้ำยาฟอกขาว หรือน้ำยาทำความสะอาดใส่โดยตรง อย่าให้น้ำไหลเข้าไปในช่องต่าง ๆ และอย่าใช้ของแหลมขูดกล้อง</li>
+<li>เช็ดเสร็จแล้วกด “Focus” (โฟกัส) เพื่อตรวจว่าเซนเซอร์ไม่ได้ถูกชนจนเอียง</li>
+</ul>
+<h3 id="วางไว้ที่ไหน">วางไว้ที่ไหน</h3>
+<ul>
+<li>ใช้ภายในอาคาร วางในที่ที่อากาศถ่ายเทและแห้ง อย่าคลุมเครื่อง และให้ห่างจากน้ำ ช่องลมร้อนของเครื่องทำความร้อน และริมหน้าต่างที่แดดส่องตรง</li>
+<li>ถ้าแสงแดดหรือไฟที่สว่างมากส่องตรงไปที่ใบหน้าผู้ป่วยหรือเซนเซอร์ เครื่องอาจรับรู้ไม่ได้ ให้ปิดผ้าม่าน หรือเปลี่ยนมุม</li>
+</ul>
+<h3 id="อะแดปเตอร์ไฟ">อะแดปเตอร์ไฟ</h3>
+<ul>
+<li>การถอดปลั๊กคือการปิดเครื่อง โปรดถอดเฉพาะตอนที่ไม่จำเป็นต้องเรียกคนเท่านั้น</li>
+<li>ใช้เฉพาะอะแดปเตอร์ไฟที่ให้มากับเครื่องเท่านั้น</li>
+</ul>
+<h3 id="การเก็บหรือเคลื่อนย้าย">การเก็บหรือเคลื่อนย้าย</h3>
+<ul>
+<li>ถอดอะแดปเตอร์ไฟก่อน แล้วจึงถอดสาย USB ม้วนสายหลวม ๆ อย่าหักพับแรง ๆ</li>
+<li>ล็อกข้อต่อของขาตั้งให้แน่นก่อนเคลื่อนย้าย อย่าหิ้วที่เซนเซอร์หรือที่สาย</li>
+<li>เมื่อติดตั้งกลับ ให้ทำตามบทที่ 3 “การติดตั้งครั้งแรก” ใหม่ตั้งแต่ต้น และสุดท้ายต้องลองเรียกเสมอ</li>
+</ul>
+<h3 id="อื่น-ๆ">อื่น ๆ</h3>
+<ul>
+<li>การอัปเดตซอฟต์แวร์ไม่ต้องให้คุณทำอะไรเลย</li>
+<li>โปรดเก็บสติกเกอร์ชื่อและรหัสผ่าน Wi-Fi ที่ติดอยู่บนตัวเครื่องหลักไว้ เพราะต้องใช้ตอนตั้งค่า Wi-Fi</li>
+<li>เมื่อไม่ใช้เครื่องแล้ว โปรดส่งคืนให้หน่วยงานที่จัดหาเครื่องให้ อย่าทิ้งเป็นขยะทั่วไป เพราะในเครื่องมีภาพของผู้ป่วยเก็บอยู่</li>
+</ul>
+<h3 id="เครื่องเก็บภาพอะไรไว้บ้าง">เครื่องเก็บภาพอะไรไว้บ้าง</h3>
+<p>เพื่อให้ตรวจสอบย้อนหลังได้ว่า “ทำไมกริ่งดัง” หรือ “ทำไมกริ่งไม่ดัง” เครื่องจะเก็บภาพที่กล้องถ่ายได้ไว้</p>
+<blockquote class="caution">
+<p><strong class="tag">ข้อควรระวัง</strong> ในภาพมีใบหน้าและดวงตาของผู้ป่วย โปรดบอกให้ทั้งผู้ป่วยและครอบครัวทราบเรื่องนี้</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>เก็บอะไร</th>
+<th>เก็บมากแค่ไหน</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>คลิปสั้นตั้งแต่ 10 วินาทีก่อนกริ่งดังจนถึง 5 วินาทีหลังกริ่งดัง ทุกครั้งที่กริ่งดัง</td>
+<td data-label="เก็บมากแค่ไหน">50 คลิปล่าสุด คลิปเก่าจะถูกลบโดยอัตโนมัติ</td>
+</tr>
+<tr>
+<td>ภาพนิ่งหนึ่งภาพทุก 5 วินาที</td>
+<td data-label="เก็บมากแค่ไหน">ประมาณ 8 ชั่วโมงล่าสุด ภาพเก่าจะถูกลบโดยอัตโนมัติ</td>
+</tr>
+</tbody></table>
+<ul>
+<li>ภาพเก็บอยู่ในเครื่องนี้เท่านั้น จะไม่ถูกส่งขึ้นอินเทอร์เน็ต</li>
+<li>เมื่อต้องตรวจสอบปัญหา เจ้าหน้าที่ซ่อมบำรุงอาจขอความยินยอมจากคุณเพื่อนำภาพออกมาดู</li>
+<li>ถ้าไม่อยากให้เก็บ: ใช้แผงควบคุมบนโทรศัพท์ กด “ตั้งค่าการเรียก” ก่อน แล้วกด “ป้องกันกริ่งดังผิดตอนกลางคืน” จากนั้นกด “การตั้งค่าอื่น” แล้วปิด “บันทึกวิดีโอช่วงที่กริ่งดัง” เมื่อปิดแล้ว เครื่องจะไม่เก็บทั้งคลิปสั้นและภาพนิ่งอีก บนจอสัมผัสไม่มีสวิตช์นี้ ถ้าไม่ได้ใช้โทรศัพท์ โปรดติดต่อเจ้าหน้าที่ซ่อมบำรุง</li>
+</ul>
+<h2 id="เมื่อเกิดปัญหา"><span class="num">10</span><span>เมื่อเกิดปัญหา</span></h2>
+<h3 id="หน้าจอขึ้นคำเตือนสีแดง">หน้าจอขึ้นคำเตือนสีแดง</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/alarm.png" alt="หน้าจอคำเตือน"><figcaption>หน้าจอคำเตือน</figcaption></figure>
+<blockquote class="warn">
+<p><strong class="tag">คำเตือน</strong> เมื่อได้ยินเสียงเตือน และหน้าจอหลักขึ้นข้อความ “The call bell is NOT working right now” (ขณะนี้กริ่งเรียกคนไม่ทำงาน) ในตอนนั้นผู้ป่วยเรียกคนไม่ได้</p>
+</blockquote>
+<ol>
+<li>ดูแลผู้ป่วยด้วยวิธีอื่นก่อน</li>
+<li>ตรวจว่าสาย USB ทั้งสองเส้นของเซนเซอร์หลวมหรือไม่ ต้องดูทั้งสองเส้น บนหน้าจออาจเขียนว่า “black USB cable” (สาย USB สีดำ) หรือ “white USB cable” (สาย USB สีขาว) แต่สายทั้งสองเส้นของเครื่องนี้เป็นสีดำ เมื่อเสียบกลับเข้าไป เครื่องจะกลับมาทำงานเอง</li>
+<li>ถ้าเสียบกลับแล้วยังไม่ได้: ติดต่อเจ้าหน้าที่ซ่อมบำรุง (ช่องทางติดต่ออยู่ในบทที่ 12 “การซ่อมบำรุงและการติดต่อ”)</li>
+</ol>
+<p>ถ้าเสียงเตือนดังรบกวนเกินไป กดที่แถบสีแดงเพื่อให้เสียงหยุด 10 นาทีได้ แม้เสียงหยุดแล้ว ปัญหาก็ยังอยู่ และผู้ป่วยยังคงเรียกคนไม่ได้</p>
+<h3 id="เมื่อเกิดปัญหา-ให้ดูที่นี่ก่อน">เมื่อเกิดปัญหา ให้ดูที่นี่ก่อน</h3>
+<table>
+<thead>
+<tr>
+<th>สถานการณ์</th>
+<th>ต้องทำอย่างไร</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>หน้าจอหลักขึ้นคำเตือนสีแดง และมีเสียงเตือน</td>
+<td data-label="ต้องทำอย่างไร">ดูหัวข้อ “หน้าจอขึ้นคำเตือนสีแดง” ด้านบน ในตอนนั้นผู้ป่วยเรียกคนไม่ได้</td>
+</tr>
+<tr>
+<td>ไฟเพิ่งดับไป</td>
+<td data-label="ต้องทำอย่างไร">เมื่อไฟมา เครื่องจะเปิดเอง รอ 1 นาที ตรวจว่าเขียนว่า “Monitoring” (กำลังเฝ้าดู) แล้วขอให้ผู้ป่วยลองเรียกหนึ่งครั้ง</td>
+</tr>
+<tr>
+<td>หน้าจอไม่มีภาพ</td>
+<td data-label="ต้องทำอย่างไร">จออาจแค่ดับไป ให้แตะหนึ่งครั้งก่อน ถ้ายังไม่มีภาพ ให้รอ 1 นาที ถ้ายังไม่มีอีก ให้ถอดปลั๊กแล้วเสียบใหม่</td>
+</tr>
+<tr>
+<td>หน้าจอเขียนว่า “Connecting...” (กำลังเชื่อมต่อ)</td>
+<td data-label="ต้องทำอย่างไร">รอ 1 นาที ถ้ายังเป็นแบบนี้อยู่ตลอด ให้ถอดปลั๊กแล้วเสียบใหม่</td>
+</tr>
+<tr>
+<td>“Camera” (กล้อง) หรือ “Control box” (กล่องควบคุม) เป็นไฟแดง</td>
+<td data-label="ต้องทำอย่างไร">เสียบสาย USB ทั้งสองเส้นของเซนเซอร์ใหม่ให้แน่น หรือเปลี่ยนไปเสียบช่อง USB อื่น ขณะไฟแดง ผู้ป่วยเรียกคนไม่ได้</td>
+</tr>
+<tr>
+<td>กดแล้วไม่ตอบสนอง</td>
+<td data-label="ต้องทำอย่างไร">ใช้เล็บกดแรง ๆ ถ้าเดิมหน้าจอดับอยู่ การกดครั้งแรกเพียงทำให้จอสว่าง ต้องกดอีกครั้ง ส่วน “STOP MONITORING” (หยุดเฝ้าดู) ต้องกดค้างไว้อย่างน้อย 1 วินาทีแล้วปล่อย</td>
+</tr>
+<tr>
+<td>กริ่งดังแล้ว (หน้าจอเปลี่ยนสี) แต่ไม่มีเสียง</td>
+<td data-label="ต้องทำอย่างไร">ตรวจว่าลำโพงเปิดอยู่หรือไม่ ระดับเสียงเป็นอย่างไร สายเสียบแน่นหรือไม่ (ลำโพง Bluetooth ให้ดูว่ามีไฟและเชื่อมต่ออยู่หรือไม่) และเสียงกริ่งถูกเลือกเป็น “Silent” (เงียบ) หรือไม่ วิธีทำอยู่ในบทที่ 6 “ตั้งค่าลำโพง”</td>
+</tr>
+<tr>
+<td>ผู้ป่วยมองไฟดวงเล็กแล้วแต่กริ่งไม่ดังบ่อย ๆ</td>
+<td data-label="ต้องทำอย่างไร">ดูไฟสัญญาณก่อน: ถ้ามองแล้วไม่กะพริบเลย คือเครื่องยังไม่รับรู้ ถ้าทั้งสามดวงกะพริบเร็ว ๆ พร้อมกันบ่อย ๆ คือมองผิดดวงหรือเว้นนานเกินไป จากนั้นดูว่าระหว่างเซนเซอร์กับใบหน้ามีสิ่งใดบังหรือไม่ แล้วกด “Focus” (โฟกัส) เพื่อตรวจว่าดวงตายังอยู่ในกรอบเส้นประ ตอนกลางคืนต้องมองแต่ละดวงประมาณ 2 วินาที ถ้ายังเป็นเหมือนเดิม ดูบทที่ 5 “เลือกวิธีเรียกคน” และบทที่ 7 “การตั้งค่าอื่น ๆ”</td>
+</tr>
+<tr>
+<td>กริ่งดังทั้งที่ไม่ได้เรียก</td>
+<td data-label="ต้องทำอย่างไร">ดูบทที่ 5 “เลือกวิธีเรียกคน” และบทที่ 7 “การตั้งค่าอื่น ๆ”</td>
+</tr>
+<tr>
+<td>ผู้ป่วยมองไปได้ครึ่งทางแล้วไม่อยากเรียก</td>
+<td data-label="ต้องทำอย่างไร">ไม่มองไฟดวงเล็กต่อเกิน 5 วินาที หรือเปลี่ยนไปมองดวงอื่น ดูบทที่ 4 “การใช้งานประจำวัน”</td>
+</tr>
+<tr>
+<td>ปิดกริ่งไม่ได้</td>
+<td data-label="ต้องทำอย่างไร">ถ้าตั้งค่าโทรศัพท์ไว้ ให้ปิดจากโทรศัพท์ ถ้ายังไม่ได้อีก ให้ถอดปลั๊กแล้วเสียบใหม่</td>
+</tr>
+<tr>
+<td>ภาพในหน้าจอโฟกัสไม่ขยายเข้าไปที่ดวงตาเสียที</td>
+<td data-label="ต้องทำอย่างไร">ตรวจว่าหน้าจอหลักเป็น “Monitoring” ตรวจว่าระหว่างเซนเซอร์กับใบหน้าไม่มีสิ่งใดบัง แล้วปรับขาตั้งอีกครั้ง ให้ดวงตาอยู่ในกรอบเส้นประ และห่าง 40 ถึง 60 เซนติเมตร</td>
+</tr>
+<tr>
+<td>เครื่องรับรู้ไม่ได้เมื่อผู้ป่วยใส่แว่น</td>
+<td data-label="ต้องทำอย่างไร">เลนส์แว่นสะท้อนแสง ลองเปลี่ยนมุมของเซนเซอร์เล็กน้อย</td>
+</tr>
+<tr>
+<td>เวลาบนหน้าจอหลักเป็นสีเหลือง และมี “?” ต่อท้าย</td>
+<td data-label="ต้องทำอย่างไร">ตัวเครื่องหลักไม่ได้เชื่อมต่อเครือข่าย เวลายังไม่ตรง ยังเรียกคนได้ตามปกติ เพียงแต่เครื่องจะถือว่าเป็นกลางวันตลอดทั้งวัน กริ่งจึงดังผิดได้ง่ายขึ้นในตอนกลางคืน ดูบทที่ 8 “เชื่อมต่อเครือข่ายและโทรศัพท์”</td>
+</tr>
+<tr>
+<td>โทรศัพท์เชื่อมต่อไม่ได้</td>
+<td data-label="ต้องทำอย่างไร">ตรวจว่าโทรศัพท์กับตัวเครื่องหลักอยู่ใน Wi-Fi เดียวกัน กริ่งยังดังตามปกติ</td>
+</tr>
+</tbody></table>
+<p>ทุกครั้งหลังถอดปลั๊กแล้วเสียบใหม่: รอ 1 นาที ตรวจว่าเขียนว่า “Monitoring” แล้วขอให้ผู้ป่วยลองเรียกจริงหนึ่งครั้ง</p>
+<p>เมื่อแก้ไขเองไม่ได้ ให้ดูแลผู้ป่วยด้วยวิธีอื่นก่อน แล้วจึงติดต่อเจ้าหน้าที่ซ่อมบำรุง (ช่องทางติดต่ออยู่ในบทที่ 12 “การซ่อมบำรุงและการติดต่อ”)</p>
+<h3 id="ก่อนติดต่อเจ้าหน้าที่ซ่อมบำรุง">ก่อนติดต่อเจ้าหน้าที่ซ่อมบำรุง</h3>
+<p>โปรดเตรียมสิ่งต่อไปนี้ไว้ก่อน:</p>
+<ol>
+<li>ตอนติดต่อ ควรอยู่ข้างเครื่อง</li>
+<li>รุ่นซอฟต์แวร์ที่ขึ้นต้นด้วย <code>v</code> ซึ่งอยู่ทางซ้ายของหน้าจอหลัก ใต้รูปไฟสามดวง และหมายเลขเครื่องที่เขียนอยู่บนสติกเกอร์ของตัวเครื่องหลัก</li>
+<li>ตอนนี้หน้าจอเขียนว่าอะไร และไฟดวงไหนเป็นสีแดง ถ้าถ่ายรูปไว้ได้หนึ่งรูปจะดีที่สุด</li>
+<li>เริ่มเป็นตั้งแต่เมื่อไร และก่อนหน้านั้นได้ทำอะไรไปบ้าง (เคลื่อนย้าย ไฟดับ เปลี่ยนการตั้งค่า)</li>
+</ol>
+<h2 id="ข้อมูลจำเพาะ"><span class="num">11</span><span>ข้อมูลจำเพาะ</span></h2>
+<table>
+<thead>
+<tr>
+<th>รายการ</th>
+<th>รายละเอียด</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ระยะจากเซนเซอร์ถึงดวงตา</td>
+<td data-label="รายละเอียด">40 ถึง 60 เซนติเมตร อย่าให้ใกล้กว่า 40 เซนติเมตร</td>
+</tr>
+<tr>
+<td>ไฟดวงเล็กของเซนเซอร์</td>
+<td data-label="รายละเอียด">LED อินฟราเรดย่านใกล้ (850 nm) ตามองเห็นเป็นเพียงจุดสีแดงจาง ๆ และมีไฟสัญญาณที่มองเห็นได้ ซึ่งจะกะพริบสองครั้งเมื่อเครื่องรับรู้หนึ่งขั้น</td>
+</tr>
+<tr>
+<td>สายของเซนเซอร์</td>
+<td data-label="รายละเอียด">สาย USB สองเส้น ยาวเส้นละประมาณ 3 เมตร</td>
+</tr>
+<tr>
+<td>จอของตัวเครื่องหลัก</td>
+<td data-label="รายละเอียด">จอสัมผัสขนาด 3.5 นิ้ว</td>
+</tr>
+<tr>
+<td>อะแดปเตอร์ไฟ</td>
+<td data-label="รายละเอียด">อะแดปเตอร์ไฟ USB-C ที่ให้มากับเครื่อง ต่อกับเต้ารับไฟบ้าน ไม่มีแบตเตอรี่</td>
+</tr>
+<tr>
+<td>เสียง</td>
+<td data-label="รายละเอียด">ลำโพงแบบสาย (ช่องกลม 3.5 mm) หรือลำโพง Bluetooth เลือกอย่างใดอย่างหนึ่งหรือต่อทั้งสองแบบ (โปรดเตรียมลำโพงเอง)</td>
+</tr>
+<tr>
+<td>เครือข่าย</td>
+<td data-label="รายละเอียด">Wi-Fi จะไม่ใช้ก็ได้ เมื่อเชื่อมต่อแล้วเครื่องจะตั้งเวลาเองโดยอัตโนมัติ และใช้โทรศัพท์เชื่อมต่อเฝ้าดูได้</td>
+</tr>
+<tr>
+<td>ภาพที่เก็บอยู่ในเครื่อง</td>
+<td data-label="รายละเอียด">คลิปสั้นตอนกริ่งดัง 50 คลิปล่าสุด และภาพนิ่งหนึ่งภาพทุก 5 วินาที ประมาณ 8 ชั่วโมงล่าสุด</td>
+</tr>
+<tr>
+<td>สถานที่ใช้งาน</td>
+<td data-label="รายละเอียด">ภายในอาคาร</td>
+</tr>
+</tbody></table>
+<h2 id="การซ่อมบำรุงและการติดต่อ"><span class="num">12</span><span>การซ่อมบำรุงและการติดต่อ</span></h2>
+<p><strong>เมื่อเครื่องมีปัญหาและแก้ไขเองไม่ได้ ให้ดูแลผู้ป่วยด้วยวิธีอื่นก่อน แล้วจึงติดต่อบุคคลด้านล่างนี้</strong></p>
+<table class="kv">
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>เจ้าหน้าที่ซ่อมบำรุง</td>
+<td>Assoc. Prof. Chen-Yu Chiang (Department of Communication Engineering, National Taipei University)</td>
+</tr>
+<tr>
+<td>อีเมล</td>
+<td><a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a></td>
+</tr>
+<tr>
+<td>หมายเลขเครื่อง</td>
+<td>(โปรดกรอก หรือดูสติกเกอร์บนตัวเครื่องหลัก)</td>
+</tr>
+<tr>
+<td>วันที่ส่งมอบ</td>
+<td>(โปรดกรอก)</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>เรื่องอะไร</th>
+<th>ติดต่อใคร</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>เครื่องเสีย ใช้ไม่เป็น หรืออยากปรับตั้ง</td>
+<td data-label="ติดต่อใคร">เจ้าหน้าที่ซ่อมบำรุงข้างต้น</td>
+</tr>
+<tr>
+<td>ขอทดลองใช้ ขอยืม และส่งคืน</td>
+<td data-label="ติดต่อใคร">Taiwan Motor Neuron Disease Association (สมาคมผู้ป่วยโรคเซลล์ประสาทสั่งการเสื่อมแห่งไต้หวัน)</td>
+</tr>
+<tr>
+<td>แจ้งปัญหาซอฟต์แวร์ เรื่องทางเทคนิค และความร่วมมือ</td>
+<td data-label="ติดต่อใคร">เจ้าหน้าที่ซ่อมบำรุงข้างต้น (SMSPL Lab, Department of Communication Engineering, National Taipei University)</td>
+</tr>
+</tbody></table>
+<p>เมื่อเขียนอีเมลแจ้งปัญหา โปรดแนบหมายเลขเครื่อง รุ่นซอฟต์แวร์ที่แสดงบนหน้าจอหลัก รวมทั้งเวลาและสถานการณ์ที่เกิดปัญหา ถ้าแนบรูปถ่ายหน้าจอมาด้วยหนึ่งรูปจะดีที่สุด</p>
+<p>เครื่องนี้พัฒนาโดย “โครงการวิจัยและพัฒนากริ่งเรียกคนด้วยสายตาของ Taiwan Motor Neuron Disease Association” (SMSPL Lab, Department of Communication Engineering, National Taipei University × Taiwan Motor Neuron Disease Association, 2026)</p>
+<p>คู่มือฉบับนี้: ฉบับ 2026-12-17 สำหรับซอฟต์แวร์ 1.1.1</p>
+</div>
+
+<script>
+window.__labels = {"toc": "สารบัญ", "chapter": "บทที่ {n}", "count": "บทที่ {i} จากทั้งหมด {n} บท", "prev": "← บทก่อนหน้า", "next": "บทถัดไป →", "subs": "ในบทนี้มี", "menu": "รายการบท", "warn": "คำเตือน", "caution": "ข้อควรระวัง", "note": "คำแนะนำ", "edition": "ฉบับ {date} · สำหรับซอฟต์แวร์ {version}", "page": "หน้า {p} จาก {n}", "images_note": "ภาพหน้าจอในรูปเป็นภาษาจีนตัวเต็ม ส่วนจอสัมผัสของเครื่องจะแสดงเป็นภาษาอังกฤษ หรือภาษาที่คุณเลือกไว้", "sep": " ", "quote": ""};
+// 手機網頁版的導覽（make_pdf.py --web 會把這一段放進輸出的 HTML）。
+// 內容已經是排好的 HTML；這裡只做：一章一頁、上面的導覽列、章節清單、上一章／下一章。
+(function () {
+  // 介面上的字：中文是預設；其他語言由 make_pdf.py --lang 從 labels.json 帶進來（window.__labels）
+  const L = Object.assign({ toc: '目錄', chapter: '第 {n} 章', count: '第 {i} 章，共 {n} 章', prev: '← 上一章', next: '下一章 →',
+                            subs: '這一章有', sep: '　', quote: '(?:「[^」]+」)?' }, window.__labels || {});
+  const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const CH = reEsc(L.chapter).replace('\\{n\\}', '(\\d+)');          // 「第 N 章」在這個語言的寫法
+  const out = document.getElementById('out');
+  const bar = document.getElementById('bar');
+  const where = bar.querySelector('.where'), count = bar.querySelector('.count'), prog = document.querySelector('#prog i');
+  const docTitle = (out.querySelector('h1') || {}).textContent || document.title;
+  if (document.body.classList.contains('quick')) {          // 快速開始：只有一頁
+    where.textContent = docTitle; count.textContent = ''; bar.querySelector('button').style.display = 'none';
+    addEventListener('scroll', () => { const h = document.documentElement; prog.style.width = (100 * h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) + '%'; });
+    return;
+  }
+  // 依 h2 切成一章一個 section；第一個是封面與目錄
+  const secs = []; let cur = document.createElement('section'); secs.push(cur);
+  [...out.childNodes].forEach((n) => {
+    if (n.nodeType === 1 && n.tagName === 'H2') { cur = document.createElement('section'); secs.push(cur); }
+    cur.appendChild(n);
+  });
+  const titles = [L.toc];
+  secs.forEach((s, i) => { s.id = i ? 'ch' + i : 'home'; out.appendChild(s); if (i) titles.push(s.querySelector('h2 span:last-child').textContent); });
+  const total = secs.length - 1;
+
+  // 目錄與內文裡的「第 N 章」都變成可以點的連結
+  out.querySelectorAll('.toc li').forEach((li, i) => { const a = li.querySelector('a'); if (a) a.setAttribute('href', '#ch' + (i + 1)); });
+  const walker = document.createTreeWalker(out, NodeFilter.SHOW_TEXT);
+  const hits = []; while (walker.nextNode()) { const t = walker.currentNode; if (new RegExp(CH).test(t.nodeValue) && !t.parentNode.closest('a, h2, .toc')) hits.push(t); }
+  hits.forEach((t) => {
+    const frag = document.createDocumentFragment();
+    t.nodeValue.split(new RegExp('(' + CH.replace('(\\d+)', '\\d+') + L.quote + ')')).forEach((part) => {
+      const m = part.match(new RegExp('^' + CH));
+      if (m && +m[1] >= 1 && +m[1] <= total) { const a = document.createElement('a'); a.href = '#ch' + m[1]; a.textContent = part; frag.appendChild(a); }
+      else frag.appendChild(document.createTextNode(part));
+    });
+    t.replaceWith(frag);
+  });
+
+  // 每一章：開頭列出這一章有哪些小節，結尾放上一章／下一章
+  secs.forEach((s, i) => {
+    if (!i) return;
+    const h3 = [...s.querySelectorAll('h3')];
+    if (h3.length > 1) {
+      const box = document.createElement('div'); box.className = 'subs'; box.innerHTML = '<b></b>'; box.firstChild.textContent = L.subs;
+      h3.forEach((h, k) => { h.id = 'ch' + i + '-' + (k + 1); const a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.textContent; box.appendChild(a); });
+      s.querySelector('h2').after(box);
+    }
+    const p = document.createElement('div'); p.className = 'pager';
+    const link = (j, cls, label) => '<a class="' + cls + (j < 0 || j > total ? ' off' : '') + '" href="#' + (j > 0 ? 'ch' + j : 'home') + '"><small>' + label + '</small>' + (j >= 0 && j <= total ? (j ? j + L.sep : '') + titles[j] : '') + '</a>';
+    p.innerHTML = link(i - 1, 'prev', L.prev) + link(i + 1, 'next', L.next);
+    s.appendChild(p);
+  });
+
+  // 章節清單
+  const menu = document.getElementById('menu'), sheet = menu.querySelector('.sheet');
+  sheet.innerHTML = '<div class="mt"></div>'; sheet.firstChild.textContent = docTitle;
+  titles.forEach((t, i) => { const a = document.createElement('a'); a.href = '#' + (i ? 'ch' + i : 'home'); if (!i) a.className = 'home';
+    a.innerHTML = '<span class="n">' + (i || '≡') + '</span><span></span>'; a.lastChild.textContent = t; sheet.appendChild(a); });
+  bar.querySelector('button').addEventListener('click', () => menu.classList.toggle('open'));
+  menu.addEventListener('click', (e) => { if (e.target === menu || e.target.closest('a')) menu.classList.remove('open'); });
+
+  function show() {
+    const id = decodeURIComponent(location.hash.slice(1)) || 'home';
+    const m = id.match(/^ch(\d+)(-\d+)?$/);
+    const i = m ? Math.min(+m[1], total) : 0;
+    secs.forEach((s, k) => s.classList.toggle('on', k === i));
+    sheet.querySelectorAll('a').forEach((a, k) => a.classList.toggle('on', k === i));
+    where.textContent = i ? i + L.sep + titles[i] : docTitle;
+    count.textContent = i ? L.count.replace('{i}', i).replace('{n}', total) : '';
+    prog.style.width = (100 * i / total) + '%';
+    const target = m && m[2] ? document.getElementById(id) : null;
+    const go = () => { if (target) target.scrollIntoView(); else scrollTo(0, 0); };
+    go(); setTimeout(go, 60);          // 瀏覽器自己捲到錨點之後再捲一次，章名才不會被導覽列蓋住
+  }
+  addEventListener('hashchange', show); show();
+})();
+</script><style>
+/* 網站的外殼：和首頁同一份清單、同樣的字型與底色 */
+body.web { background: #fff; font-family: system-ui, "Segoe UI", "Noto Sans", "Leelawadee UI", "Noto Sans Thai", "Noto Sans Lao", "Khmer UI", "Noto Sans Khmer", "Myanmar Text", "Noto Sans Myanmar", sans-serif; }
+#bar .in { max-width: none; }
+#bar .where a { color: #fff; text-decoration: none; }
+@media (max-width: 520px) { #bar .count { display: none; } }
+#menu .sheet { display: flex; flex-direction: column; width: min(86vw, 360px); }
+#menu .sheet > * { flex: none; order: 2; }
+#menu .sheet > .mt, #menu .sheet > .s1 { order: 1; }
+#menu .sheet > .s3 { order: 3; }
+#menu .grp { font-size: .8rem; color: var(--mute); padding: 14px 8px 4px; letter-spacing: .05em; }
+#menu a { padding: 11px 8px; font-size: 1.03rem; line-height: 1.4; }
+#menu a.sub { padding: 8px 8px 8px 48px; font-size: .97rem; color: var(--accent); }
+#menu a.sub::before { content: "\21B3"; color: var(--mute); margin-right: -4px; }
+#menu a.sub.cur { background: var(--accent-soft); font-weight: 700; }
+#menu .sheet > a:not(.site) { padding: 7px 8px 7px 62px; font-size: .95rem; gap: 10px; }      /* 說明書的章節 */
+#menu .sheet > a:not(.site) .n { width: 24px; height: 24px; font-size: .8rem; background: none; color: var(--mute); border: 1px solid var(--line); }
+@media (min-width: 1000px) {
+  html { font-size: 18px; }
+  #bar button { display: none !important; }
+  #bar .in { padding-left: 20px; }
+  #menu { display: block; inset: 57px auto 0 0; width: 300px; background: none; z-index: 5; border-right: 1px solid #d5dbe2; }
+  #menu .sheet { width: 100%; }
+  #out { max-width: 760px; margin-left: calc(300px + max(24px, (100vw - 300px - 760px) / 2)); margin-right: 24px; }
+}
+@media print { #menu { display: none !important; } #out { margin: 0 auto; } }
+</style>
+<script>
+(function () {
+  var PAGES = [["home", "\u0e2b\u0e19\u0e49\u0e32\u0e41\u0e23\u0e01"], ["manual", "\u0e27\u0e34\u0e18\u0e35\u0e43\u0e0a\u0e49 (\u0e04\u0e39\u0e48\u0e21\u0e37\u0e2d)"], ["who", "\u0e02\u0e2d\u0e23\u0e31\u0e1a\u0e44\u0e14\u0e49\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e44\u0e23"], ["download", "\u0e0b\u0e2d\u0e1f\u0e15\u0e4c\u0e41\u0e27\u0e23\u0e4c\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a Windows"], ["what", "\u0e19\u0e35\u0e48\u0e04\u0e37\u0e2d\u0e2d\u0e30\u0e44\u0e23"], ["how", "\u0e2b\u0e25\u0e31\u0e01\u0e01\u0e32\u0e23\u0e17\u0e33\u0e07\u0e32\u0e19\u0e41\u0e25\u0e30\u0e04\u0e27\u0e32\u0e21\u0e1b\u0e25\u0e2d\u0e14\u0e20\u0e31\u0e22"], ["team", "\u0e42\u0e04\u0e23\u0e07\u0e01\u0e32\u0e23\u0e41\u0e25\u0e30\u0e17\u0e35\u0e21\u0e07\u0e32\u0e19"], ["status", "\u0e2a\u0e16\u0e32\u0e19\u0e30\u0e1b\u0e31\u0e08\u0e08\u0e38\u0e1a\u0e31\u0e19\u0e41\u0e25\u0e30\u0e04\u0e33\u0e0a\u0e35\u0e49\u0e41\u0e08\u0e07"], ["support", "\u0e2a\u0e19\u0e31\u0e1a\u0e2a\u0e19\u0e38\u0e19\u0e41\u0e25\u0e30\u0e23\u0e48\u0e27\u0e21\u0e21\u0e37\u0e2d"], ["contact", "\u0e15\u0e34\u0e14\u0e15\u0e48\u0e2d"]], GROUPS = {"manual": "\u0e01\u0e32\u0e23\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19", "what": "\u0e23\u0e39\u0e49\u0e08\u0e31\u0e01 CRCL-Bell", "support": "\u0e2a\u0e19\u0e31\u0e1a\u0e2a\u0e19\u0e38\u0e19\u0e41\u0e25\u0e30\u0e15\u0e34\u0e14\u0e15\u0e48\u0e2d"}, HERE = "user-guide", T = {"site": "CRCL-Bell \u0e01\u0e23\u0e34\u0e48\u0e07\u0e40\u0e23\u0e35\u0e22\u0e01\u0e04\u0e19\u0e14\u0e49\u0e27\u0e22\u0e2a\u0e32\u0e22\u0e15\u0e32", "quick": "\u0e40\u0e23\u0e34\u0e48\u0e21\u0e15\u0e49\u0e19\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e23\u0e27\u0e14\u0e40\u0e23\u0e47\u0e27", "guide": "\u0e04\u0e39\u0e48\u0e21\u0e37\u0e2d\u0e01\u0e32\u0e23\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e07\u0e48\u0e32\u0e22", "home": "../../?lang=th#", "font": "system-ui, \"Segoe UI\", \"Noto Sans\", \"Leelawadee UI\", \"Noto Sans Thai\", \"Noto Sans Lao\", \"Khmer UI\", \"Noto Sans Khmer\", \"Myanmar Text\", \"Noto Sans Myanmar\", sans-serif"};
+  var menu = document.getElementById('menu'), sheet = menu.querySelector('.sheet'), btn = document.querySelector('#bar button');
+  var quick = document.body.classList.contains('quick');
+  function add(tag, cls, html, href) {
+    var e = document.createElement(tag); e.className = cls; e.innerHTML = html; if (href) e.href = href; sheet.appendChild(e); return e;
+  }
+  var mt = sheet.querySelector('.mt') || add('div', 'mt', '');
+  mt.textContent = T.site;
+  var slot = 's1';
+  PAGES.forEach(function (p, i) {
+    if (GROUPS[p[0]]) add('div', 'grp ' + slot, GROUPS[p[0]]);
+    add('a', 'site ' + slot + (i ? '' : ' home'), '<span class="n">' + (i || '\u2261') + '</span><span>' + p[1] + '</span>', T.home + p[0]);
+    if (p[0] === 'manual') {
+      add('a', 'site sub ' + slot + (HERE === 'quick-start' ? ' cur' : ''), T.quick, 'quick-start.html');
+      add('a', 'site sub ' + slot + (HERE === 'user-guide' ? ' cur' : ''), T.guide, 'user-guide.html');
+      slot = 's3';          /* 說明書自己的章節（order 2）排在這裡 */
+    }
+  });
+  if (quick) {              /* 快速開始原本沒有清單：把按鈕接上 */
+    btn.style.display = '';
+    btn.addEventListener('click', function () { menu.classList.toggle('open'); });
+    menu.addEventListener('click', function (e) { if (e.target === menu || e.target.closest('a')) menu.classList.remove('open'); });
+  }
+})();
+</script>
+</body></html>

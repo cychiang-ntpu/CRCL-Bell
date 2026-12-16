@@ -20,7 +20,7 @@
   "footer": "SMSPL Lab, Department of Communication Engineering, National Taipei University × Taiwan Motor Neuron Disease Association · Sponsor: Taiwan MND Association · Ang installer at mga tala ng release ay nasa <a href=\"https://github.com/cychiang-ntpu/calling_bell-releases/releases\">GitHub</a>",
   "rev": "Huling update ng website: {date} · Pinakabagong bersyon ng software {version}",
   "rev_log": "Tala ng mga update sa website",
-  "manual_note": "Sa ngayon, nasa Traditional Chinese lang ang manwal; nasa Chinese din ang mga larawan at pangalan ng mga button sa loob nito.",
+  "manual_note": "Naisalin na sa Filipino ang manwal; ang mga larawan sa loob nito ay nagpapakita pa rin ng screen na nasa Traditional Chinese.",
   "translation_note": "Ang salin ng pahinang ito ay ginawa ng development team at hindi pa nasusuri ng katutubong nagsasalita ng wika. Kapag may nakita kang mali, sumulat at sabihin sa amin. Kapag may pagkakaiba sa nilalaman, ang bersyong Traditional Chinese ang susundin.",
   "pages": {
     "home": {
@@ -62,5 +62,10 @@
       "title": "Makipag-ugnayan",
       "blurb": "Gusto mang sumubok, magtanong, o makipagtulungan, malugod kayong sumulat"
     }
-  }
+  },
+  "manual_versions": "Mga gabay para sa ibang bersyon",
+  "manual_versions_hint": "Ina-update ang mga gabay kasabay ng software. Kung hindi pa na-update ang makina ninyo, basahin ang gabay na may kaparehong numero ng bersyon ng nasa makina; nasa pangunahing screen ang numero ng bersyon at nagsisimula ito sa v.",
+  "manual_current": "Kasalukuyang bersyon",
+  "manual_archived": "Ito ang naka-archive na gabay para sa software {version}.",
+  "manual_latest": "Tingnan ang pinakabagong bersyon"
 }

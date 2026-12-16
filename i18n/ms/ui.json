@@ -20,7 +20,7 @@
   "footer": "SMSPL Lab, Department of Communication Engineering, National Taipei University × Persatuan Penyakit Neuron Motor Taiwan (Taiwan Motor Neuron Disease Association) · Ditaja oleh Persatuan MND Taiwan · Pemasang dan nota keluaran ada di <a href=\"https://github.com/cychiang-ntpu/calling_bell-releases/releases\">GitHub</a>",
   "rev": "Kemas kini terakhir laman web: {date} · Versi perisian terkini {version}",
   "rev_log": "Rekod kemas kini laman web",
-  "manual_note": "Buat masa ini buku panduan hanya ada dalam bahasa Cina Tradisional; gambar dan nama butang di dalamnya juga dalam bahasa Cina.",
+  "manual_note": "Buku panduan sudah diterjemahkan ke dalam bahasa Melayu; gambar di dalamnya masih menunjukkan skrin dalam bahasa Cina Tradisional.",
   "translation_note": "Terjemahan halaman ini dibuat oleh pasukan pembangun dan belum disemak oleh penutur asli. Jika anda menemui kesilapan, sila tulis e-mel kepada kami. Jika ada perbezaan kandungan, versi bahasa Cina Tradisional yang diguna pakai.",
   "pages": {
     "home": {
@@ -62,5 +62,10 @@
       "title": "Hubungi",
       "blurb": "Mahu mencuba, mahu tahu lebih lanjut atau mahu bekerjasama, semuanya dialu-alukan menulis kepada kami"
     }
-  }
+  },
+  "manual_versions": "Buku panduan untuk versi lain",
+  "manual_versions_hint": "Buku panduan dikemas kini bersama perisian. Jika alat anda belum dikemas kini, baca panduan dengan nombor versi yang sama seperti pada alat anda; nombor versi ada pada skrin utama, bermula dengan huruf v.",
+  "manual_current": "Versi semasa",
+  "manual_archived": "Ini arkib buku panduan untuk perisian {version}.",
+  "manual_latest": "Lihat versi terkini"
 }

@@ -231,7 +231,7 @@
 <ul>
   <li><strong>第一次用</strong>：只看「快速開始」就可以開始用。</li>
   <li><strong>想查東西</strong>：「簡易使用手冊」分 12 章，按左上角的 ☰ 可以跳到任何一章（換叫人方式、接藍牙喇叭、用手機看、出問題的時候）。</li>
-  <li><strong>要印出來</strong>（會另開一頁，這一頁不會跑掉）：<a href="manual/quick-start.pdf" target="_blank" rel="noopener">快速開始 PDF</a>（A4 一張正反兩面）、<a href="manual/user-guide.pdf" target="_blank" rel="noopener">簡易使用手冊 PDF</a>（A4，30 頁）。</li>
+  <li><strong>要印出來</strong>（會另開一頁，這一頁不會跑掉）：<a href="manual/quick-start.pdf" target="_blank" rel="noopener">快速開始 PDF</a>、<a href="manual/user-guide.pdf" target="_blank" rel="noopener">簡易使用手冊 PDF</a>。</li>
 </ul>
 <div class="note">獨立版還在試用中，說明書會跟著機器更新；內容以隨機器拿到的版本為準。</div>
 </section>
@@ -356,7 +356,7 @@
 <h3 id="sitelog">網站更新紀錄</h3>
 <p>本網站由國立臺北大學通訊工程學系 SMSPL 實驗室維護。網站內容有實質修改時，在這裡記一筆，最新的在最上面；錯字與排版的小修不列。每一頁最下方的「網站最後更新」就是這張表第一列的日期。軟體各版的變化請看<a href="#changelog">版本紀錄</a>；說明書自己的版次寫在說明書的開頭。</p>
 <table class="log">
-  <tr><th>2026-12-17</th><td>配合軟體 v1.1.1 發布：更新版本紀錄與現況，十一種語言的頁面加上新版內容。下載頁新增「用手機連線」的步驟。說明書補上用手機換鈴聲、調音量、試聽，以及畫面左右方向在手機與主機上一起切換。新增這份網站更新紀錄，並在每一頁最下方標示網站最後更新的日期。其他十一種語言從一頁精簡版改成和中文相同的完整十頁，也有版本紀錄與這份網站更新紀錄。</td></tr>
+  <tr><th>2026-12-17</th><td>配合軟體 v1.1.1 發布：更新版本紀錄與現況，十一種語言的頁面加上新版內容。下載頁新增「用手機連線」的步驟。說明書補上用手機換鈴聲、調音量、試聽，以及畫面左右方向在手機與主機上一起切換。新增這份網站更新紀錄，並在每一頁最下方標示網站最後更新的日期。其他十一種語言從一頁精簡版改成和中文相同的完整十頁，也有版本紀錄與這份網站更新紀錄。《快速開始》與《簡易使用手冊》翻成其他十一種語言，各有網頁版與 PDF；裡面的圖片仍是繁體中文的畫面。「怎麼用」那一頁新增「其他版本的說明書」，保留已發行各版的說明書，機器還沒更新的人可以找到和自己版本相符的那一份。</td></tr>
   <tr><th>2026-12-16</th><td>配合軟體 v1.1.0 發布：更新版本紀錄、現況與「這是什麼」，其他語言的頁面加上新版內容。首頁大圖換成獨立版的實機照片，補上夜裡關燈使用的說明。贊助頁、聯絡頁與「怎麼取得」補上協會官網、信箱、說明書與下載的連結。說明書的連結修正，維修聯絡人改為計畫主持人。</td></tr>
   <tr><th>2026-12-15</th><td>網站上線：中文完整版、十一種語言的精簡版、獨立版的《快速開始》與《簡易使用手冊》。同日改成一次看一頁的版面，首頁加上「怎麼用，三張圖看懂」，建議使用距離改為 40 到 60 公分。</td></tr>
 </table>
@@ -409,7 +409,9 @@ window.siteNav = (() => {
   const pages = [...document.querySelectorAll('#page-zh section.page')], total = pages.length - 1;
   const GROUPS = { manual: '使用', what: '認識 CRCL-Bell', support: '支持與聯絡' };
   const ZH = { site: 'CRCL-Bell 眼控叫人鈴', menu: '頁面清單', groups: GROUPS, quick: '快速開始', guide: '簡易使用手冊',
-               prev: '← 上一頁', next: '下一頁 →', count: '第 {i} 頁，共 {n} 頁', dl: '下載 {version} 安裝檔', prerelease: '（候選版）' };
+               prev: '← 上一頁', next: '下一頁 →', count: '第 {i} 頁，共 {n} 頁', dl: '下載 {version} 安裝檔', prerelease: '（候選版）',
+               manual_versions: '其他版本的說明書', manual_current: '目前這一版',
+               manual_versions_hint: '說明書會跟著軟體更新。機器還沒有更新的話，請看和機器上的版本號相同的那一份；版本號在主畫面上，v 開頭。' };
   // 中文原文留一份，切回中文時放回去
   const orig = pages.map(p => ({ html: p.innerHTML, title: p.dataset.title, blurb: p.dataset.blurb || '' }));
   const H1_ZH = h1.innerHTML, F_ZH = ftext.innerHTML, DOC_ZH = document.title;
@@ -417,8 +419,28 @@ window.siteNav = (() => {
   const revX = document.querySelector('#rev .rev-x');
   const REV_DATE = document.querySelector('#rev time').getAttribute('datetime');
   const REV_VER = document.querySelector('#rev .rev-zh a').textContent;
-  let T = ZH, code = 'zh-TW', latest = null;
+  let T = ZH, code = 'zh-TW', latest = null, mdir = 'manual/';      // mdir：這個語言的說明書網頁版放在哪裡
   const esc = (t) => String(t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  // 各個已發行版本的說明書存檔（manual/v<版本>/）。這一行由 tools/freeze_manual.py 改，不要手改。
+  const MANUAL_VERSIONS = [{"v": "1.1.1", "langs": ["en", "fil", "id", "km", "lo", "ms", "my", "pt", "tet", "th", "vi"]}, {"v": "1.1.0", "langs": []}];
+  // 「怎麼用」那一頁最後列出各版本的說明書：第一個是目前這一版（連到 manual/），其餘連到存檔。
+  // 存檔裡沒有這個語言的話，連到中文那一份並標明。
+  function addVersions(p) {
+    if (!p || !MANUAL_VERSIONS.length) return;
+    let h = '<h2>' + esc(T.manual_versions) + '</h2><p>' + esc(T.manual_versions_hint) + '</p><ul class="mver">';
+    MANUAL_VERSIONS.forEach((x, i) => {
+      const own = code === 'zh-TW' || x.langs.indexOf(code) >= 0;
+      const dir = i === 0 ? mdir : 'manual/v' + x.v + '/' + (code !== 'zh-TW' && own ? code + '/' : '');
+      const zhOnly = (i === 0 ? mdir === 'manual/' : !own) && code !== 'zh-TW';
+      h += '<li><strong>v' + esc(x.v) + '</strong>' + (i === 0 ? ' (' + esc(T.manual_current) + ')' : '') + ' — ' +
+           '<a href="' + dir + 'quick-start.html">' + esc(T.quick) + '</a> · <a href="' + dir + 'user-guide.html">' + esc(T.guide) + '</a>' +
+           (zhOnly ? ' <span lang="zh-Hant">（繁體中文）</span>' : '') + '</li>';
+    });
+    const d = document.createElement('div'); d.innerHTML = h + '</ul>';
+    p.appendChild(d);
+  }
+  addVersions(document.getElementById('manual'));
+
 
   function build() {
     let html = '<div class="mt">' + esc(T.site) + '</div>';
@@ -426,8 +448,8 @@ window.siteNav = (() => {
       if (T.groups[p.id]) html += '<div class="grp">' + esc(T.groups[p.id]) + '</div>';
       html += '<a data-id="' + p.id + '" href="#' + p.id + '"' + (i ? '' : ' class="home"') + '><span class="n">' + (i || '≡') +
               '</span><span>' + esc(p.dataset.title) + '</span></a>';
-      if (p.id === 'manual') html += '<a class="sub" href="manual/quick-start.html">' + esc(T.quick) + '</a>' +
-                                     '<a class="sub" href="manual/user-guide.html">' + esc(T.guide) + '</a>';
+      if (p.id === 'manual') html += '<a class="sub" href="' + mdir + 'quick-start.html">' + esc(T.quick) + '</a>' +
+                                     '<a class="sub" href="' + mdir + 'user-guide.html">' + esc(T.guide) + '</a>';
       const link = (j, cls, label) => '<a class="' + cls + (j < 0 || j > total ? ' off' : '') + '" href="#' +
         (pages[j] ? pages[j].id : 'home') + '"><small>' + esc(label) + '</small>' + (pages[j] ? esc(pages[j].dataset.title) : '') + '</a>';
       const pg = document.createElement('div'); pg.className = 'pager';
@@ -475,6 +497,7 @@ window.siteNav = (() => {
 
   function setLang(c, L) {
     code = L ? c : 'zh-TW'; T = L ? L.ui : ZH;
+    mdir = L && L.manuals ? 'manual/' + code + '/' : 'manual/';
     const zh = !L;
     document.documentElement.lang = zh ? 'zh-Hant' : code;
     document.body.classList.toggle('zh', zh);
@@ -482,12 +505,15 @@ window.siteNav = (() => {
       const tr = L && L.pages[p.id], names = (L && L.ui.pages[p.id]) || orig[i];
       p.innerHTML = tr || orig[i].html;
       p.dataset.title = names.title; p.dataset.blurb = names.blurb || '';
-      if (zh) return;
+      if (zh) { if (p.id === 'manual') addVersions(p); return; }
+      // 說明書有這個語言的翻譯就連過去（網頁版與 PDF）
+      p.querySelectorAll('a[href^="manual/"]').forEach(a => a.setAttribute('href', a.getAttribute('href').replace('manual/', mdir)));
       // 每一頁最後說明翻譯的狀況；說明書那一頁另外說明說明書只有中文
       const note = document.createElement('p'); note.className = 'tnote'; note.textContent = T.translation_note;
       p.appendChild(note);
       const links = p.id === 'manual' && p.querySelector('.links');
       if (links) { const n = document.createElement('div'); n.className = 'note'; n.textContent = T.manual_note; links.after(n); }
+      if (p.id === 'manual') addVersions(p);
     });
     if (zh) h1.innerHTML = H1_ZH; else h1.textContent = T.h1;
     document.title = zh ? DOC_ZH : T.doc_title;

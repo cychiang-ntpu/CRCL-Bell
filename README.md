@@ -20,4 +20,6 @@ CRCL-Bell 紅外線非接觸式眼控叫人鈴的**網站**：
 - `index.html`：中文完整版，一次顯示一頁（上方導覽列、☰ 清單、上一頁／下一頁），和說明書網頁版同一套做法；頁面就是裡面的 `<section class="page">`，清單、首頁卡片與頁尾連結都由它們自動產生。
 - **其他語言**：改了 `index.html` 的中文之後，執行 `python tools/lang.py extract` 更新原文，再 `python tools/lang.py check`，它會列出哪幾頁的翻譯過期了。把那幾頁的 `i18n/<語言>/<頁>.html` 照新的中文改好（HTML 骨架要和中文一樣），`check` 沒有錯誤後執行 `python tools/lang.py accept` 與 `python tools/lang.py build`。`lang/*.js` 是產生出來的，不要直接改。翻譯都沒有經過母語者審閱。團隊成員的姓名保留中文原名，括號裡是漢語拼音的讀音，不是本人確認過的拼法。
 - `manual/`：說明書。更新時執行 `python tools/sync_manual.py`，它會從主 repo 的 `docs/user/` 複製網頁版與 PDF，並加上「回 CRCL-Bell 網站」的連結。
+  - **其他語言的說明書**在 `manual/<語言>/`（網頁版與 PDF），來源是主 repo 的 `docs/user/i18n/<語言>/`，同一個指令一起複製；網頁版共用 `manual/img/` 的圖（圖仍是中文畫面）。複製之後要再跑一次 `python tools/lang.py build`，網站才知道那個語言有說明書可連。
+  - **各版本的存檔**在 `manual/v<版本>/`，凍結之後不再改。`manual/` 永遠是最新版；每次發新版、說明書同步好之後，執行 `python tools/freeze_manual.py <版本>` 存一份（中文的網頁版與 PDF、各語言的網頁版；各語言的 PDF 不存，太大）。「怎麼用」那一頁最後的「其他版本的說明書」讀 `index.html` 的 `MANUAL_VERSIONS`，那一行由這支工具改。舊版的說明書不要因為新版改了就跟著改，使用者的機器不一定更新了。
 - **網站的版本資訊**：`index.html`「現況與聲明」那一頁的〈網站更新紀錄〉（`id="sitelog"`）是手寫的。網站內容有實質修改時，在那張表最上面加一列（同一天就補在當天那一列），再執行 `python tools/stamp.py`，它會把每一頁最下方的「網站最後更新」日期與軟體版本對齊那張表與〈版本紀錄〉的第一列。錯字與排版的小修不必記。

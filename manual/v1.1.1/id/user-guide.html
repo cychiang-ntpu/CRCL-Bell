@@ -1,0 +1,1546 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Panduan pengguna ringkas Bel Panggil Kendali Mata</title>
+<style>
+body { font-family: system-ui, "Segoe UI", "Noto Sans", "Leelawadee UI", "Noto Sans Thai", "Noto Sans Lao", "Khmer UI", "Noto Sans Khmer", "Myanmar Text", "Noto Sans Myanmar", sans-serif; }
+table { border-collapse: collapse; width: 100%; } img { max-width: 100%; } code { font-family: Consolas, monospace; }
+/* 使用說明書的版面（make_pdf.py --manual／--quick 才會載入）。
+ * 依據：對照十二份居家產品的快速開始與手冊後整理的做法 ——
+ * 章節編號加目錄、每章換頁、警告放進有圖示的框、圖片固定寬度並綁在步驟旁、
+ * 粗體只留給步驟標題、表格只用在排除問題與規格。 */
+:root { --accent: #0b5cab; --accent-soft: #e8f1fb; --ink: #1a1a1a; --mute: #5b6470; --line: #c9d1da;
+        --warn: #b3261e; --warn-soft: #fdecea; --caution: #8a5a00; --caution-soft: #fff4d6; }
+html { font-size: 11pt; }
+body { color: var(--ink); line-height: 1.62; }
+h1 { font-size: 24pt; text-align: left; margin: 0 0 4pt; padding-bottom: 8pt; border-bottom: 3px solid var(--accent); letter-spacing: .02em; }
+h2 { font-size: 17pt; border: 0; padding: 0; margin: 0 0 12pt; break-before: page; break-after: avoid;
+     display: flex; align-items: center; gap: 9pt; }
+h2 .num { flex: none; min-width: 27pt; height: 27pt; border-radius: 6pt; background: var(--accent); color: #fff;
+          font-size: 15pt; display: inline-flex; align-items: center; justify-content: center; padding: 0 3pt; box-sizing: border-box; }
+h3 { font-size: 12.5pt; margin: 18pt 0 7pt; padding-left: 8pt; border-left: 4px solid var(--accent); line-height: 1.35; }
+h4 { font-size: 11pt; margin: 13pt 0 4pt; color: var(--accent); }
+p { margin: 6pt 0; }
+ul, ol { padding-left: 17pt; margin: 6pt 0; }
+li { margin: 3pt 0; }
+li > p { margin: 3pt 0; }
+strong { font-weight: 700; }
+a { color: var(--accent); }
+
+/* 目錄 */
+.toc { margin: 16pt 0 0; padding: 12pt 16pt; border: 1px solid var(--line); border-radius: 8pt; }
+.toc .toc-title { font-weight: 700; font-size: 12.5pt; margin-bottom: 6pt; }
+.toc ol { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 20pt; }
+.toc li { margin: 0; padding: 3.5pt 0; break-inside: avoid; display: flex; gap: 8pt; align-items: baseline; }
+.toc li .n { flex: none; width: 17pt; height: 17pt; border-radius: 4pt; background: var(--accent); color: #fff; font-size: 9.5pt;
+             display: inline-flex; align-items: center; justify-content: center; }
+.toc li a { color: var(--ink); }
+
+/* 三種提示框：警告（可能叫不到人或受傷）、注意（可能弄壞機器或不舒服）、提示 */
+blockquote { margin: 10pt 0; padding: 8pt 12pt 8pt 40pt; border: 0; border-radius: 7pt; background: var(--accent-soft);
+             position: relative; break-inside: avoid; color: var(--ink); }
+blockquote::before { content: "i"; position: absolute; left: 11pt; top: 9pt; width: 19pt; height: 19pt; border-radius: 50%;
+                     background: var(--accent); color: #fff; font-weight: 700; font-size: 12pt; line-height: 19pt; text-align: center;
+                     font-family: Georgia, "Times New Roman", serif; }
+blockquote.warn { background: var(--warn-soft); }
+blockquote.warn::before { content: "!"; background: var(--warn); font-family: inherit; }
+blockquote.caution { background: var(--caution-soft); }
+blockquote.caution::before { content: "!"; background: var(--caution); font-family: inherit; }
+blockquote .tag { font-weight: 700; margin-right: 2pt; }
+blockquote.warn .tag { color: var(--warn); }
+blockquote.caution .tag { color: var(--caution); }
+blockquote.note .tag { color: var(--accent); }
+blockquote p { margin: 2pt 0; }
+blockquote ul { margin: 3pt 0; padding-left: 14pt; }
+blockquote.long { break-inside: auto; }
+
+/* 圖：固定寬度、有圖說；步驟裡的圖靠右，文字在左 */
+figure { margin: 9pt auto; text-align: center; break-inside: avoid; }
+figure img { display: block; margin: 0 auto; border: 1px solid var(--line); border-radius: 5pt; }
+figure.screen img { width: 66mm; }
+figure.photo img { width: 64mm; }
+figure.wide img { width: 120mm; }
+figcaption { font-size: 8.8pt; color: var(--mute); margin-top: 3pt; line-height: 1.4; }
+li.haspic > .row { display: grid; grid-template-columns: 1fr auto; column-gap: 12pt; align-items: start; }
+li.haspic .txt > :first-child { margin-top: 0; }
+li .pics figure { margin: 2pt 0 6pt; }
+li .pics figure img { width: 58mm; }
+li .pics figcaption { max-width: 58mm; }
+
+/* 步驟：大號的數字當錨點 */
+ol.steps { list-style: none; padding: 0; counter-reset: step; }
+ol.steps > li { counter-increment: step; position: relative; padding: 7pt 0 7pt 34pt; margin: 0; border-top: 1px solid var(--line);
+                break-inside: avoid; }
+ol.steps > li:first-child { border-top: 0; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 6pt; width: 24pt; height: 24pt; border-radius: 50%;
+                        background: var(--accent); color: #fff; font-weight: 700; font-size: 13pt; line-height: 24pt; text-align: center; }
+ol.steps > li.long { break-inside: auto; }
+
+/* 表格：只留橫線 */
+table { font-size: 9.6pt; line-height: 1.5; margin: 8pt 0 12pt; border-top: 2px solid var(--accent); }
+th, td { border: 0; border-bottom: 1px solid var(--line); padding: 5pt 7pt; }
+th { background: var(--accent-soft); text-align: left; color: var(--ink); }
+table.kv th { display: none; }
+table.kv td:first-child { font-weight: 700; width: 30%; background: #f6f8fa; }
+
+/* 燈號的色點 */
+.dot { display: inline-block; width: 9pt; height: 9pt; border-radius: 50%; vertical-align: -1pt; margin-right: 3pt; border: 1px solid rgba(0,0,0,.25); }
+.dot.g { background: #2faa4f; } .dot.r { background: #d93025; } .dot.y { background: #f2b600; } .dot.w { background: #fff; }
+.dot.k { background: #222; } .dot.b { background: #3b6fe0; }
+.key { display: inline-block; padding: 0 5pt; border: 1px solid #8b95a1; border-radius: 4pt; background: #f3f5f7; font-size: .93em; white-space: nowrap; }
+.pagebreak { break-before: page; height: 0; }
+.lead { font-size: 12pt; color: var(--mute); margin: 6pt 0 0; }
+.stamp { font-size: 9pt; color: var(--mute); margin-top: 14pt; }
+
+/* ---------- 快速開始：一張紙的正反兩面 ---------- */
+body.quick h1 { font-size: 22pt; margin-bottom: 2pt; }
+body.quick h2 { break-before: auto; font-size: 14pt; margin: 12pt 0 6pt; padding-left: 8pt; border-left: 5px solid var(--accent); display: block; }
+body.quick { line-height: 1.55; }
+body.quick ol.steps > li { padding: 2.5pt 0 2.5pt 40pt; }
+body.quick ol.steps > li::before { width: 30pt; height: 30pt; line-height: 30pt; font-size: 17pt; top: 7pt; }
+body.quick ol.steps > li .txt { font-size: 12pt; align-self: center; }
+body.quick li .pics figure { margin: 0; }
+body.quick li .pics figure img { width: 36mm; height: 22mm; object-fit: cover; }
+body.quick li .pics figcaption { display: none; }
+body.quick .box { display: grid; grid-template-columns: 50mm 1fr; gap: 12pt; align-items: center; margin: 6pt 0 2pt; }
+body.quick .box figure { margin: 0; }
+body.quick .box figure img { width: 50mm; }
+body.quick .box figure figcaption { display: none; }
+body.quick .box ol { margin: 0; columns: 2; column-gap: 14pt; font-size: 11pt; }
+body.quick table { font-size: 10.3pt; }
+body.quick blockquote { font-size: 11pt; }
+body.quick .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8pt; margin: 6pt 0; }
+body.quick .three > div { border: 1px solid var(--line); border-radius: 7pt; padding: 8pt 9pt; font-size: 10.5pt; line-height: 1.5; }
+body.quick .three b { display: block; color: var(--accent); font-size: 12pt; margin-bottom: 2pt; }
+body.quick .help { margin-top: 10pt; border: 2px solid var(--accent); border-radius: 8pt; padding: 9pt 12pt; display: grid;
+                   grid-template-columns: 1fr 1fr; gap: 6pt 16pt; font-size: 11pt; }
+body.quick .help .line { border-bottom: 1px solid var(--mute); min-height: 20pt; }
+body.quick .help .full { grid-column: 1 / -1; }
+/* 手機版（make_pdf.py --mobile，和 --manual 或 --quick 一起用）。
+ * 內容與 A4 版是同一份 Markdown，只換排版：頁面是手機螢幕的比例、單欄、字放大、
+ * 圖和步驟上下疊、表格拆成一張一張的卡片，不用放大縮小就能讀。 */
+
+html { font-size: 11.5pt; }
+body { line-height: 1.6; }
+h1 { font-size: 19pt; }
+h2 { font-size: 15.5pt; margin-bottom: 9pt; }
+h2 .num { min-width: 24pt; height: 24pt; font-size: 13.5pt; }
+h3 { font-size: 12.5pt; margin: 14pt 0 6pt; }
+h4 { font-size: 11.5pt; }
+.lead { font-size: 11.5pt; }
+.toc { padding: 9pt 11pt; }
+.toc ol { columns: 1; }
+.toc li { padding: 5pt 0; font-size: 12pt; }
+blockquote { padding: 7pt 9pt 7pt 33pt; }
+blockquote::before { left: 8pt; top: 8pt; width: 17pt; height: 17pt; line-height: 17pt; font-size: 11pt; }
+
+/* 圖：佔滿寬度；步驟裡的圖放到文字下面 */
+figure.screen img, figure.photo img, figure.wide img { width: 100%; max-width: 78mm; }
+li.haspic > .row { display: block; }
+li .pics figure { margin: 6pt 0 4pt; }
+li .pics figure img { width: 100%; max-width: 78mm; }
+li .pics figcaption { max-width: none; }
+ol.steps > li { padding: 8pt 0 8pt 30pt; break-inside: avoid; }
+ol.steps > li.long { break-inside: auto; }
+ol.steps > li::before { width: 22pt; height: 22pt; line-height: 22pt; font-size: 12pt; top: 8pt; }
+figure { break-inside: avoid; }
+
+/* 表格拆成卡片：每一列一張，欄名寫在每一格前面 */
+table, thead, tbody, tr, th, td { display: block; }
+table { border-top: 0; font-size: 10.8pt; margin: 6pt 0 10pt; }
+thead { display: none; }
+tr { border: 1px solid var(--line); border-radius: 6pt; padding: 5pt 8pt; margin: 0 0 6pt; break-inside: avoid; }
+td { border: 0; padding: 2pt 0; }
+td:empty { display: none; }
+td[data-label]::before { content: attr(data-label); display: block; font-size: 8.6pt; color: var(--mute); line-height: 1.3; }
+td:first-child { font-weight: 700; }
+table.kv td:first-child { width: auto; background: none; }
+th:first-child, td:first-child { min-width: 0; }
+
+/* 快速開始 */
+body.quick h1 { font-size: 19pt; }
+body.quick h2 { font-size: 13.5pt; }
+body.quick .box { display: block; }
+body.quick .box figure img { width: 100%; max-width: 78mm; }
+body.quick .box ol { columns: 2; margin-top: 6pt; font-size: 11pt; }
+/* 快速開始的步驟：一頁一步 —— 大號碼、一張大圖、一句話（像組裝說明書那樣） */
+body.quick h2 { break-before: page; margin-top: 0; }
+body.quick h2:first-of-type { break-before: auto; margin-top: 12pt; }
+body.quick ol.steps { margin: 0; }
+body.quick ol.steps > li { break-before: page; break-inside: avoid; border: 0; padding: 46pt 0 0; }
+body.quick ol.steps > li:first-child { break-before: auto; padding-top: 50pt; }
+body.quick ol.steps > li::before { left: 0; top: 0; width: 38pt; height: 38pt; line-height: 38pt; font-size: 22pt; }
+body.quick ol.steps > li:first-child::before { top: 4pt; }
+body.quick li.haspic > .row { display: flex; flex-direction: column-reverse; }
+body.quick ol.steps > li .txt { font-size: 12pt; line-height: 1.55; margin-top: 10pt; }
+body.quick ol.steps > li .txt strong { display: block; font-size: 15pt; line-height: 1.4; margin-bottom: 4pt; }
+body.quick li .pics figure { margin: 0; }
+body.quick li .pics figure img { width: 100%; max-width: none; height: 58mm; object-fit: cover; border-radius: 8pt; }
+body.quick li .pics figcaption { display: none; }
+body.quick ol.steps + p { margin-top: 14pt; font-size: 12pt; }
+body.quick .three { display: block; }
+body.quick .three > div { margin-bottom: 6pt; }
+body.quick .help { display: block; }
+body.quick .help > div { margin-bottom: 8pt; }
+body.quick table { font-size: 10.8pt; }
+body.quick .pagebreak { display: none; }
+body.quick li.haspic > .row { align-items: stretch; }
+body.quick li .pics, body.quick li .pics figure, body.quick ol.steps > li .txt { width: 100%; text-align: left; }
+body.quick ol.steps > li .txt p { margin: 0; }
+/* 手機網頁版（make_pdf.py --web）。接在 manual.css、mobile.css 後面：沿用它們的
+ * 提示框、步驟、卡片式表格，換成螢幕用的尺寸，並加上固定在上面的導覽列。 */
+html { font-size: 17px; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #eef1f4; }
+#out { max-width: 640px; margin: 0 auto; background: #fff; min-height: 100vh; padding: 68px 18px 40px; box-sizing: border-box; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.35rem; margin: 6px 0 14px; }
+h2 .num { min-width: 34px; height: 34px; font-size: 1.15rem; border-radius: 8px; }
+h3 { font-size: 1.12rem; margin: 26px 0 10px; scroll-margin-top: 66px; }
+h4 { font-size: 1rem; }
+.lead { font-size: 1rem; }
+figure.screen img, figure.photo img, figure.wide img, li .pics figure img { width: 100%; max-width: 420px; height: auto; }
+figcaption { font-size: .8rem; }
+table { font-size: .95rem; }
+td[data-label]::before { font-size: .74rem; }
+tr { padding: 8px 12px; margin-bottom: 8px; border-radius: 10px; }
+blockquote { padding: 10px 12px 10px 44px; border-radius: 10px; }
+blockquote::before { left: 11px; top: 11px; width: 23px; height: 23px; line-height: 23px; font-size: 15px; }
+ol.steps > li { padding: 12px 0 12px 42px; }
+ol.steps > li::before { width: 30px; height: 30px; line-height: 30px; font-size: 1rem; top: 12px; }
+a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* 上面固定的導覽列 */
+#bar { position: fixed; top: 0; left: 0; right: 0; z-index: 20; background: var(--accent); color: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.25); }
+#bar .in { max-width: 640px; margin: 0 auto; display: flex; align-items: center; gap: 10px; height: 54px; padding: 0 10px; box-sizing: border-box; }
+#bar button { flex: none; width: 44px; height: 44px; border: 0; border-radius: 10px; background: rgba(255,255,255,.16); color: #fff; font-size: 22px; line-height: 1; }
+#bar .where { flex: 1; min-width: 0; font-weight: 700; font-size: 1.02rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#bar .count { flex: none; font-size: .82rem; opacity: .9; }
+#prog { height: 3px; background: rgba(255,255,255,.3); }
+#prog i { display: block; height: 3px; background: #fff; width: 0; transition: width .2s; }
+
+/* 章節清單 */
+#menu { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,.45); display: none; }
+#menu.open { display: block; }
+#menu .sheet { position: absolute; top: 0; bottom: 0; left: 0; width: min(86vw, 380px); background: #fff; overflow-y: auto; padding: 14px 12px 30px; box-sizing: border-box; }
+#menu .mt { font-weight: 700; font-size: 1.1rem; padding: 8px 8px 12px; }
+#menu a { display: flex; gap: 12px; align-items: center; padding: 13px 8px; border-radius: 10px; color: var(--ink); text-decoration: none; font-size: 1.05rem; }
+#menu a.on { background: var(--accent-soft); font-weight: 700; }
+#menu a .n { flex: none; width: 28px; height: 28px; border-radius: 7px; background: var(--accent); color: #fff; font-size: .9rem; display: inline-flex; align-items: center; justify-content: center; }
+#menu a.home .n { background: var(--mute); }
+
+/* 一次只看一章 */
+section { display: none; scroll-margin-top: 70px; }
+section.on { display: block; }
+.toc { border-radius: 12px; padding: 12px 10px; }
+.toc li { padding: 0; }
+.toc li a { display: block; padding: 11px 0; flex: 1; text-decoration: none; font-size: 1.05rem; }
+.toc li .n { width: 26px; height: 26px; font-size: .85rem; align-self: center; }
+.subs { margin: 0 0 16px; padding: 10px 12px; background: #f6f8fa; border-radius: 10px; font-size: .93rem; }
+.subs b { display: block; font-size: .8rem; color: var(--mute); margin-bottom: 4px; }
+.subs a { display: block; padding: 6px 0; color: var(--accent); text-decoration: none; }
+.pager { display: flex; gap: 10px; margin-top: 34px; }
+.pager a { flex: 1; display: block; padding: 13px 12px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink); font-size: .95rem; line-height: 1.35; }
+.pager a small { display: block; color: var(--mute); font-size: .76rem; }
+.pager a.next { text-align: right; background: var(--accent); border-color: var(--accent); color: #fff; }
+.pager a.next small { color: rgba(255,255,255,.85); }
+.pager a.off { visibility: hidden; }
+
+/* 快速開始：一頁捲到底，每一步一張卡片 */
+body.quick #out { padding-top: 66px; }
+body.quick h2 { font-size: 1.2rem; margin: 30px 0 10px; }
+body.quick ol.steps > li, body.quick ol.steps > li:first-child { padding: 58px 14px 16px; margin: 0 0 14px; border: 1px solid var(--line); border-radius: 14px; }
+body.quick ol.steps > li::before, body.quick ol.steps > li:first-child::before { left: 14px; top: 12px; width: 38px; height: 38px; line-height: 38px; font-size: 1.3rem; }
+body.quick li .pics figure img { height: auto; max-height: 300px; object-fit: cover; max-width: none; }
+body.quick ol.steps > li .txt { font-size: 1rem; }
+body.quick ol.steps > li .txt strong { font-size: 1.15rem; }
+body.quick .box figure img { max-width: none; }
+body.quick .help .line { min-height: 28px; }
+
+</style></head><body class="web"><div id="bar"><div class="in"><button aria-label="Daftar bab">&#9776;</button><div class="where"></div><div class="count"></div></div><div id="prog"><i></i></div></div><div id="menu"><div class="sheet"></div></div>
+<div id="out"><h1 id="panduan-pengguna-ringkas-bel-panggil-kendali-mata">Panduan pengguna ringkas Bel Panggil Kendali Mata</h1>
+<p class="lead">Untuk dibaca keluarga dan perawat saat perlu mencari keterangan. Untuk pemakaian pertama, baca dulu lembar terpisah "Mulai cepat"; ikuti 7 langkahnya dan alat sudah bisa dipakai.</p>
+
+<blockquote class="note">
+<p><strong class="tag">Tips</strong> Buku ini tidak perlu dibaca dari awal sampai akhir. Buka saja bab yang sesuai dengan hal yang ingin Anda lakukan. Versi elektronik "Mulai cepat" ada di sini: <a href="quick-start.html">Mulai cepat</a>.</p>
+</blockquote>
+<div class="toc"><div class="toc-title">Daftar isi</div><ol><li><span class="n">1</span><a href="#mengenal-alat">Mengenal alat</a></li><li><span class="n">2</span><a href="#petunjuk-keselamatan">Petunjuk keselamatan</a></li><li><span class="n">3</span><a href="#memasang-alat-pertama-kali">Memasang alat pertama kali</a></li><li><span class="n">4</span><a href="#pemakaian-sehari-hari">Pemakaian sehari-hari</a></li><li><span class="n">5</span><a href="#memilih-cara-memanggil">Memilih cara memanggil</a></li><li><span class="n">6</span><a href="#mengatur-speaker">Mengatur speaker</a></li><li><span class="n">7</span><a href="#pengaturan-lain">Pengaturan lain</a></li><li><span class="n">8</span><a href="#menyambung-ke-jaringan-dan-ponsel">Menyambung ke jaringan dan ponsel</a></li><li><span class="n">9</span><a href="#perawatan-alat-sehari-hari">Perawatan alat sehari-hari</a></li><li><span class="n">10</span><a href="#saat-ada-masalah">Saat ada masalah</a></li><li><span class="n">11</span><a href="#spesifikasi">Spesifikasi</a></li><li><span class="n">12</span><a href="#servis-dan-kontak">Servis dan kontak</a></li></ol></div><h2 id="mengenal-alat"><span class="num">1</span><span>Mengenal alat</span></h2>
+<h3 id="isi-kotak">Isi kotak</h3>
+<figure class="photo"><img src="../img/rpi4_user_guide/parts_labeled.jpg" alt="Isi kotak. Nomornya sesuai dengan keterangan di bawah"><figcaption>Isi kotak. Nomornya sesuai dengan keterangan di bawah</figcaption></figure>
+<ol class="steps">
+<li><strong>Sensor.</strong> Kotak putih yang di ketiga sudutnya masing-masing ada sekelompok lampu kecil. Diarahkan ke wajah pasien untuk melihat mata pasien.</li>
+<li><strong>Penyangga.</strong> Lengan bersendi berwarna hitam yang tersambung ke sensor. Di ujungnya ada penjepit, untuk dijepitkan ke tepi tempat tidur atau tepi meja.</li>
+<li><strong>Dua kabel USB</strong>, masing-masing sekitar 3 meter, keluar dari sensor dan disambungkan ke unit utama. Kabelnya cukup panjang, jadi unit utama bisa diletakkan di tempat yang mudah Anda lihat dan tekan.</li>
+<li><strong>Unit utama.</strong> Kotak kecil hitam. Bagian depannya layar sentuh, untuk melihat keadaan alat dan mengoperasikannya.</li>
+<li><strong>Adaptor daya.</strong> Kotak putih dengan kabel putih. Dicolokkan berarti alat menyala, dicabut berarti alat mati.</li>
+<li><strong>Speaker</strong> (harap sediakan sendiri, tidak ada di foto). Mengeluarkan bunyi bel. Speaker kabel dicolokkan ke lubang bulat pada unit utama, atau pakai speaker Bluetooth.</li>
+</ol>
+<p>Saat membuka kotak, harap periksa isinya: 1 set sensor beserta penyangga dan dua kabel USB, 1 unit utama, 1 adaptor daya, buku panduan ini, dan "Mulai cepat". Speaker tidak disertakan, harap sediakan sendiri satu buah: speaker kabel dengan colokan 3.5 mm, atau speaker Bluetooth. Jika ada yang kurang atau rusak, hubungi dulu petugas servis dan jangan pakai alatnya.</p>
+<blockquote class="caution">
+<p><strong class="tag">Perhatian</strong> Sensor, penyangga, dan dua kabel USB sudah dirakit dari pabrik. Tidak perlu dipasang sendiri, dan mohon jangan dibongkar.</p>
+</blockquote>
+<h3 id="apa-saja-yang-ada-pada-sensor">Apa saja yang ada pada sensor</h3>
+<ul>
+<li>Lubang bulat di tengah adalah kamera.</li>
+<li>Di ketiga sudut ada lampu kecil yang harus dilihat pasien. Tiap sudut punya dua jenis lampu: yang satu lampu inframerah, selalu menyala, dan mata hanya melihatnya sebagai titik merah redup; yang lain lampu penanda yang terlihat, biasanya tidak menyala, dan berkedip dua kali saat alat mengenali bahwa pasien melihat sudut itu.</li>
+<li>Jendela hitam kecil di bagian bawah adalah layar kecil, yang menunjukkan pasien sudah sampai langkah keberapa.</li>
+</ul>
+<h3 id="dua-hal-yang-perlu-diketahui-dulu">Dua hal yang perlu diketahui dulu</h3>
+<ul>
+<li>"Pemantauan" artinya: alat sedang melihat mata pasien, dan pasien bisa memanggil orang.</li>
+<li>Layar sentuh unit utama harus ditekan kuat dengan kuku (atau pena sentuh); sentuhan ringan mungkin tidak ditanggapi.</li>
+</ul>
+<h2 id="petunjuk-keselamatan"><span class="num">2</span><span>Petunjuk keselamatan</span></h2>
+<h3 id="peringatan">Peringatan</h3>
+<blockquote class="warn">
+<p><strong class="tag">Peringatan</strong> Jika bagian ini tidak diikuti, pasien bisa tidak dapat memanggil orang, atau orang bisa terluka.</p>
+</blockquote>
+<ul>
+<li><strong>Alat ini tidak dapat menggantikan pengawasan oleh manusia.</strong> Alat ini adalah satu cara tambahan untuk memanggil orang, bukan alat penunjang hidup, dan bukan alat pertolongan darurat. Pemeriksaan rutin tetap harus dilakukan, dan mohon sediakan satu cara lain bagi pasien untuk memanggil orang.</li>
+<li><strong>Dalam keadaan berikut bel tidak akan berbunyi, dan alat mungkin juga tidak memberi tahu Anda:</strong> listrik padam atau adaptor daya tercabut; speaker tidak dinyalakan, kehabisan daya, atau volumenya terlalu kecil; ada yang menekan "HENTIKAN PEMANTAUAN" lalu lupa menekan kembali untuk memulai; sensor tersenggol sampai miring atau pasien bergeser sehingga matanya tidak ada di dalam gambar; ada benda yang menghalangi di antara sensor dan wajah; kabel USB longgar.</li>
+<li><strong>Alat ini tidak punya baterai.</strong> Saat listrik padam alat sama sekali tidak bekerja. Saat listrik kembali, alat menyala sendiri dan pemantauan pulih setelah sekitar 1 menit. Pastikan layar utama bertuliskan "Memantau", lalu minta pasien mencoba memanggil satu kali. Jangan colokkan adaptor daya ke kabel sambungan (terminal listrik) yang bersakelar dan mudah dimatikan tanpa sengaja.</li>
+<li><strong>Sensor berada di depan wajah pasien, jadi harus dijepit kuat dan dikunci kencang.</strong> Setelah dijepit, tarik sensor dan penyangga pelan-pelan dengan tangan untuk memastikan tidak akan lepas, turun, atau jatuh menimpa pasien. Jangan jepitkan penjepit pada bagian yang bergoyang atau bisa naik-turun (misalnya pagar tempat tidur yang bisa bergerak). Jika hanya bisa dijepit di sana, periksa lagi setiap kali selesai mengatur tempat tidur.</li>
+<li><strong>Tidak boleh ada benda apa pun yang menghalangi di antara sensor dan wajah pasien.</strong> Cahaya inframerah harus sampai ke mata agar alat bisa mengenali. Jika selimut ditarik terlalu tinggi, atau handuk, bantal, pagar tempat tidur, atau selang alat bantu napas menghalangi di tengah, alat tidak bisa mengenali, dan alat tidak akan memberi tahu Anda. Lihat sebentar setiap kali selesai menyelimuti, membalik badan, atau menyeka wajah pasien.</li>
+<li><strong>Jaga jarak 40 sampai 60 cm antara wajah pasien dan sensor, jangan lebih dekat dari 40 cm.</strong> Lampu kecil memancarkan inframerah-dekat yang tidak menyilaukan, sehingga orang tidak akan menghindar dengan sendirinya. Pada jarak 40 cm atau lebih, pasien boleh melihat lampu kecil untuk memanggil orang; jarak kurang dari 40 cm belum dipastikan aman, dan menatap langsung dari jarak dekat dalam waktu lama dapat merusak mata. Jangan mendekatkan sensor supaya lebih mudah dikenali. Tidak apa-apa jika Anda mendekat sebentar saat mengatur penyangga, tetapi jangan mendekatkan wajah lalu menatap lampu kecil, dan jangan biarkan anak-anak melakukannya.</li>
+<li><strong>Kabel harus dirapikan.</strong> Kabel USB dan kabel daya jangan melewati leher pasien, di atas tubuh pasien, atau dekat selang alat bantu napas, dan jangan melintang di jalan lewat, agar tidak melilit orang atau membuat orang tersandung.</li>
+<li><strong>Saat merawat pasien, jangan biarkan alat menghalangi.</strong> Jika pasien perlu pertolongan darurat atau perlu dipindahkan, langsung dorong penyangga ke samping atau lepaskan; tidak perlu memikirkan alatnya.</li>
+</ul>
+<h3 id="perhatian">Perhatian</h3>
+<blockquote class="caution">
+<p><strong class="tag">Perhatian</strong> Jika bagian ini tidak diikuti, alat bisa rusak, atau mata bisa terasa tidak nyaman.</p>
+</blockquote>
+<ul>
+<li>Jika mata pasien kering, pegal, atau tidak nyaman, hentikan dulu pemakaian, dan beri tahu petugas servis serta tenaga kesehatan.</li>
+<li>Jika pasien mempunyai riwayat epilepsi fotosensitif (epilepsi yang dipicu cahaya), tanyakan dulu kepada dokter sebelum memakai.</li>
+<li>Pakai hanya adaptor daya bawaan. Jangan membongkar atau mengubah alat sendiri, dan jangan menyambungkan kabelnya ke perangkat lain.</li>
+<li>Alat dan adaptor daya tidak tahan air. Jangan letakkan di tempat yang bisa terciprat atau tersiram air, dan jangan mencolok atau mencabut adaptor daya dengan tangan basah.</li>
+<li>Alat menjadi panas saat bekerja. Letakkan di tempat yang berventilasi, jangan ditutupi selimut atau pakaian.</li>
+<li>Jangan biarkan anak-anak dan hewan peliharaan bermain dengan kabel dan penyangga.</li>
+</ul>
+<h2 id="memasang-alat-pertama-kali"><span class="num">3</span><span>Memasang alat pertama kali</span></h2>
+<p>Ini versi terperinci dari "Mulai cepat", ditambah langkah memilih cara memanggil, seluruhnya 8 langkah. Kerjakan berurutan.</p>
+<ol class="steps">
+<li class="haspic long"><div class="row"><div class="txt"><p><strong>Pasang penyangga dengan kuat.</strong> Jepitkan penjepit di ujung penyangga ke tepi tempat tidur atau tepi meja, sampai kencang. Kenop merah pada penyangga adalah pengunci sendi: dilonggarkan untuk mengatur sudut, lalu dikencangkan lagi setelah pas.</p>
+<p>Letakkan sensor 40 sampai 60 cm di depan mata pasien, menghadap lurus ke wajah, jangan lebih dekat dari 40 cm. Jarak 40 sampai 60 cm kira-kira sepanjang lengan bawah ditambah telapak tangan orang dewasa; boleh diukur satu kali dengan penggaris.</p>
+<p>Tidak boleh ada benda yang menghalangi di antara sensor dan wajah pasien. Selimut, bantal, handuk, pagar tempat tidur, selang alat bantu napas, boneka, dan rambut yang menjuntai semuanya termasuk.</p>
+<p>Pastikan sensor tidak akan jatuh menimpa pasien dan kabel tidak akan membuat orang tersandung.</p>
+
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_setup.jpg" alt="Tampilan setelah terpasang"><figcaption>Tampilan setelah terpasang</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p><strong>Colokkan dua kabel USB sensor ke unit utama.</strong> Di sisi unit utama ada empat lubang USB; boleh dicolokkan ke dua lubang mana saja.</p>
+<p>Unit utama boleh diletakkan di meja. Kabel USB panjangnya 3 meter, jadi cukup letakkan di tempat yang mudah dilihat dan ditekan perawat serta tidak mudah tersenggol jatuh; tidak perlu diletakkan di tempat tidur.</p>
+
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_usb.jpg" alt="Lubang USB"><figcaption>Lubang USB</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p><strong>Colokkan adaptor daya.</strong> Colokkan kabel daya putih ke lubang paling pinggir pada unit utama (lubang bulat di sebelahnya untuk speaker kabel). Tunggu sekitar 1 menit, dan layar utama akan muncul.</p>
+
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_power.jpg" alt="Adaptor daya dicolokkan ke lubang paling pinggir, lubang bulat untuk speaker"><figcaption>Adaptor daya dicolokkan ke lubang paling pinggir, lubang bulat untuk speaker</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p><strong>Lihat layar utama.</strong> Jika lampu di depan "Kamera" dan "Kotak kontrol" keduanya hijau dan di tengah tertulis "Memantau", berarti normal. "Kotak kontrol" maksudnya lampu kecil dan layar kecil pada sensor.</p>
+<p>Jika lampunya tidak hijau, atau tidak tertulis "Memantau": lihat Bab 4 "Pemakaian sehari-hari" bagian "Arti tampilan layar dan lampu".</p>
+
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_main.jpg" alt="Layar utama pada alat sebenarnya"><figcaption>Layar utama pada alat sebenarnya</figcaption></figure></div></div></li>
+<li class="long"><p><strong>Sambungkan speaker, lalu coba suaranya.</strong> Pilih salah satu, speaker kabel atau speaker Bluetooth; boleh juga menyambungkan keduanya.</p>
+<ul>
+<li>Speaker kabel: colokkan kabelnya ke lubang bulat di sebelah lubang daya unit utama, sampai masuk penuh. Jika speaker perlu dicolokkan ke listrik atau diisi dayanya sendiri, sambungkan. Nyalakan speaker dan besarkan volume pada speaker itu sendiri.</li>
+<li>Speaker Bluetooth: pasangkan dengan mengikuti Bab 6 "Mengatur speaker" bagian "Speaker Bluetooth".</li>
+</ul>
+<p>Setelah tersambung, tekan "Pengaturan", lalu tekan <code>&gt;</code> di kanan atas untuk ke halaman 2, tekan "Suara", lalu tekan "Coba". Speaker akan mulai memutar nada bel yang dipilih; setelah terdengar, tekan sekali lagi untuk menghentikannya. Jika speaker Bluetooth sudah dipasangkan, speaker kabel dan speaker Bluetooth berbunyi bersama (di halaman 3 "Suara" ada satu tombol lain, "Coba suara", yang hanya membuat speaker Bluetooth berbunyi bip tiga kali, untuk memastikan sambungannya). Tampilan layar tiap langkah ada di Bab 6 "Mengatur speaker".</p>
+<p>Jika tidak ada suara atau terlalu pelan: lihat juga Bab 6 "Mengatur speaker". Setelah selesai mendengarkan, tekan "Kembali" berulang-ulang sampai kembali ke layar utama.</p>
+</li>
+<li class="long"><p><strong>Pilih cara memanggil.</strong> Pengaturan bawaan pabrik adalah "Kanan→Kiri": pasien melihat dulu lampu kecil di sebelah kanannya sendiri, lalu lampu di sebelah kirinya. Tulisan kuning di bawah "Memantau" pada layar utama menunjukkan urutan yang sedang dipakai.</p>
+<p>Urutan ini bisa disesuaikan dengan kebiasaan pasien. Tanyakan dulu kepada pasien (atau tenaga kesehatan) ke arah mana saja matanya bisa digerakkan, dan cara melihat mana yang paling lancar:</p>
+<ul>
+<li>Jika "Kanan→Kiri" bawaan pabrik sudah cocok: tidak perlu diubah, langsung ke langkah berikutnya.</li>
+<li>Jika mata tidak bisa digerakkan ke salah satu sisi, atau pasien terbiasa dengan urutan lain: ubah dengan mengikuti Bab 5 "Memilih cara memanggil".</li>
+</ul>
+</li>
+<li class="haspic long"><div class="row"><div class="txt"><p><strong>Arahkan ke wajah.</strong> Tekan "Fokus" di layar utama. Tombol ini untuk melihat apakah kamera sudah mengarah ke wajah. Kamera memfokus sendiri; tidak ada yang perlu diputar.</p>
+<p>Geser penyangga sampai setidaknya satu mata pasien (atau seluruh wajahnya) berada di dalam bingkai putus-putus. Pada langkah ini posisi bisa diatur dulu walaupun mata pasien tertutup.</p>
+
+<p>Setelah pasien membuka mata, gambar akan membesar sendiri ke mata. Jika muncul lingkaran hijau (pupil) dan segitiga-segitiga kecil kuning (pantulan tiga kelompok lampu kecil), berarti sudah pas.</p>
+
+<ul>
+<li>Gambar kecil di sudut menampilkan seluruh wajah, supaya Anda tahu mata mana yang sedang diperbesar.</li>
+<li>Ikon-ikon di sebelah kanan tidak perlu dihiraukan. Tombol ⇄ di kiri atas hanya membalik gambar kiri-kanan; tidak perlu ditekan.</li>
+<li>Tekan "Kembali" untuk kembali ke layar utama.</li>
+</ul>
+</div><div class="pics"><figure class="photo"><img src="../img/rpi4_user_guide/real_focus_face.jpg" alt="Setidaknya satu mata berada di dalam bingkai putus-putus"><figcaption>Setidaknya satu mata berada di dalam bingkai putus-putus</figcaption></figure><figure class="photo"><img src="../img/rpi4_user_guide/real_focus_eye.jpg" alt="Gambar membesar sendiri ke mata"><figcaption>Gambar membesar sendiri ke mata</figcaption></figure></div></div></li>
+<li class="haspic long"><div class="row"><div class="txt"><p><strong>Coba memanggil sungguhan satu kali.</strong> Di kiri atas layar utama ada gambar tiga lampu, digambar sesuai arah yang dilihat pasien: dua di atas adalah kiri dan kanan, satu di bawah adalah tengah. Lingkaran bertuliskan 1 adalah lampu pertama yang harus dilihat, yang bertuliskan 2 adalah lampu kedua. Cara bawaan pabrik: lihat dulu lampu di sebelah tangan kanan pasien sendiri, lalu lampu di sebelah tangan kirinya; jika sudah diubah di langkah 6, lihat sesuai angka 1, 2, 3 pada gambar.</p>
+
+<p>Minta pasien melihat lampu pertama dan menahan pandangan sekitar 1 detik. Jika alat mengenalinya, lampu penanda di sudut itu berkedip dua kali. Setelah melihatnya berkedip, lihat lampu kedua dan tahan sekitar 1 detik; lampu penanda lampu kedua juga berkedip dua kali, lalu bel berbunyi. Jika ada lampu ketiga, lanjutkan dengan cara yang sama.</p>
+<p>Jika bel berbunyi dan Anda bisa mendengarnya dari ruangan lain, alat sudah selesai dipasang. Tekan sekali di bagian mana pun pada layar, dan bel akan mati.</p>
+<p>Jika tidak berbunyi: lihat Bab 10 "Saat ada masalah".</p>
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/main.png" alt="Layar utama"><figcaption>Layar utama</figcaption></figure></div></div></li>
+</ol>
+<h2 id="pemakaian-sehari-hari"><span class="num">4</span><span>Pemakaian sehari-hari</span></h2>
+<blockquote class="note">
+<p><strong class="tag">Tips</strong> Setelah alat menyala, cukup pastikan satu hal: layar utama bertuliskan "Memantau".</p>
+</blockquote>
+<h3 id="cara-pasien-memanggil-orang">Cara pasien memanggil orang</h3>
+<p>Lihat lampu kecil sesuai urutan pada gambar di kiri atas layar utama (bawaan pabrik: kanan dulu, lalu kiri), tahan sekitar 1 detik pada tiap lampu, dan bel akan berbunyi. Lirikan sekilas atau urutan yang salah tidak akan membunyikan bel. Jika ingin mengganti urutan, lihat Bab 5 "Memilih cara memanggil".</p>
+<p>Di tiap sudut sensor, selain lampu kecil yang harus dilihat, ada satu lampu penanda yang terlihat, yang biasanya tidak menyala. Pasien bisa melihatnya untuk mengetahui apakah alat sudah mengenali:</p>
+<table>
+<thead>
+<tr>
+<th>Lampu penanda</th>
+<th>Arti</th>
+<th>Yang harus dilakukan pasien</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Lampu yang sedang dilihat berkedip dua kali</td>
+<td data-label="Arti">Langkah ini sudah dikenali</td>
+<td data-label="Yang harus dilakukan pasien">Lanjut melihat lampu berikutnya. Jika itu sudah lampu terakhir, bel akan berbunyi</td>
+</tr>
+<tr>
+<td>Ketiga lampu berkedip cepat tiga kali bersamaan</td>
+<td data-label="Arti">Percobaan ini tidak dihitung (salah lampu, atau terlalu lama tidak melihat lampu berikutnya)</td>
+<td data-label="Yang harus dilakukan pasien">Mulai lagi dari lampu pertama</td>
+</tr>
+<tr>
+<td>Sudah dilihat tetapi tidak ada yang berkedip</td>
+<td data-label="Arti">Alat belum mengenali</td>
+<td data-label="Yang harus dilakukan pasien">Terus lihat lampu itu lebih lama. Jika tetap tidak berkedip, minta perawat menekan "Fokus" untuk memeriksa</td>
+</tr>
+</tbody></table>
+<p>Pada malam hari (pukul 10 malam sampai pukul 7 pagi) tiap lampu harus ditahan sekitar 2 detik baru bel berbunyi, supaya pada malam hari bel tidak mudah berbunyi tanpa sengaja. Unit utama harus tersambung ke jaringan agar bisa membedakan malam hari (caranya ada di Bab 8 "Menyambung ke jaringan dan ponsel"); jika tidak tersambung, sepanjang hari tetap 1 detik.</p>
+<h3 id="batal-memanggil-di-tengah-jalan-cara-membatalkan">Batal memanggil di tengah jalan: cara membatalkan</h3>
+<p>Jika pasien sudah melihat lampu pertama lalu tidak jadi ingin memanggil, atau tidak sengaja melihatnya, panggilan bisa dibatalkan kapan saja sebelum lampu terakhir selesai dilihat. Ada dua cara:</p>
+<table>
+<thead>
+<tr>
+<th>Cara</th>
+<th>Yang dilakukan pasien</th>
+<th>Berapa lama sampai batal</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tidak melihat lampu kecil lagi</td>
+<td data-label="Yang dilakukan pasien">Alihkan pandangan dan jangan melihat lampu kecil mana pun; memejamkan mata juga boleh</td>
+<td data-label="Berapa lama sampai batal">Lebih dari 5 detik (pengaturan bawaan pabrik)</td>
+</tr>
+<tr>
+<td>Melihat lampu lain</td>
+<td data-label="Yang dilakukan pasien">Lihat lampu kecil yang "bukan lampu berikutnya". Misalnya pada "Kanan→Kiri" bawaan pabrik, setelah melihat lampu kanan, lihat lampu yang di bawah</td>
+<td data-label="Berapa lama sampai batal">Sekitar 1 detik, langsung batal</td>
+</tr>
+</tbody></table>
+<p>Saat dibatalkan, ketiga lampu penanda berkedip cepat tiga kali bersamaan. Setelah itu, jika ingin memanggil, mulai lagi dari lampu pertama.</p>
+<p>Beberapa hal yang perlu diingat:</p>
+<ul>
+<li>Jika pasien terus menatap lampu yang baru selesai dilihat tanpa berpindah, panggilan tidak langsung batal, tetapi waktunya tetap dihitung; lewat dari 5 detik tetap batal.</li>
+<li>Waktu 5 detik ini bisa diubah (3 sampai 15 detik), di halaman 1 "Cara memanggil" pada baris "Setelah satu lampu, berapa detik untuk melihat lampu berikutnya" (lihat Bab 5 "Memilih cara memanggil"). Jika gerak mata pasien lambat, panjangkan; jika bel sering berbunyi tanpa sengaja, pendekkan.</li>
+<li><strong>Begitu bel berbunyi, pasien tidak bisa membatalkannya sendiri.</strong> Bel akan terus berbunyi, dan baru berhenti jika ada orang yang menekan layar unit utama (atau memakai ponsel). Ini disengaja: jika bel berbunyi, harus ada orang yang datang melihat.</li>
+</ul>
+<h3 id="yang-harus-dilakukan-perawat">Yang harus dilakukan perawat</h3>
+<table>
+<thead>
+<tr>
+<th>Yang ingin dilakukan</th>
+<th>Caranya</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Mematikan bunyi bel</td>
+<td data-label="Caranya">Saat bel berbunyi seluruh layar menjadi merah dan bertuliskan "MATIKAN BEL". Tekan sekali di bagian mana pun pada layar</td>
+</tr>
+<tr>
+<td>Membuat bel tidak berbunyi untuk sementara (misalnya saat menyeka wajah pasien)</td>
+<td data-label="Caranya">Tekan dan tahan "HENTIKAN PEMANTAUAN" setidaknya 1 detik, lalu lepaskan</td>
+</tr>
+<tr>
+<td>Memulai kembali</td>
+<td data-label="Caranya">Tekan "MULAI PEMANTAUAN"</td>
+</tr>
+</tbody></table>
+<figure class="photo"><img src="../img/rpi4_user_guide/real_bell_tap.jpg" alt="Saat bel berbunyi layar berubah warna, tekan sekali untuk mematikannya"><figcaption>Saat bel berbunyi layar berubah warna, tekan sekali untuk mematikannya</figcaption></figure>
+<blockquote class="warn">
+<p><strong class="tag">Peringatan</strong> Selama pemantauan dihentikan, pasien tidak bisa memanggil orang. Setelah selesai, Anda harus menekan kembali "MULAI PEMANTAUAN".</p>
+</blockquote>
+<ul>
+<li><strong>Setiap hari, minta pasien mencoba memanggil satu kali.</strong> Tanda bahwa semuanya baik: layar berubah warna, speaker berbunyi, Anda bisa mendengarnya dari tempat Anda biasa berada, dan bel berhenti saat layar ditekan sekali. Jika ada satu saja yang tidak sesuai, lihat Bab 10 "Saat ada masalah".</li>
+<li>Lakukan satu kali coba memanggil tambahan pada saat-saat berikut: setelah listrik padam atau adaptor daya dicabut, setelah penyangga atau speaker diubah posisinya, setelah pengaturan diubah, dan setelah pasien berganti posisi atau pindah tempat tidur.</li>
+<li>Bel terus berbunyi sampai ada yang mematikannya. Setelah dimatikan, alat melanjutkan pemantauan dan pasien bisa memanggil lagi.</li>
+<li>Setelah pasien dibalik atau digeser, atau setelah alat tersenggol, tekan lagi "Fokus" untuk memastikan mata masih berada di dalam bingkai putus-putus dan tidak terhalang selimut, handuk, atau selang.</li>
+<li>Setelah 5 menit layar menjadi gelap sendiri (lampu latar di belakangnya juga mati, sehingga pada malam hari tidak menyinari pasien). Ini normal, dan alat tetap memantau. Tekan layar sekali dan layar menyala; tekanan itu hanya menyalakan layar, jadi untuk menekan tombol, tekan sekali lagi.</li>
+</ul>
+<h3 id="arti-tampilan-layar-dan-lampu">Arti tampilan layar dan lampu</h3>
+<table>
+<thead>
+<tr>
+<th>Yang Anda lihat</th>
+<th>Arti</th>
+<th>Yang harus dilakukan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Di tengah layar utama tertulis "Memantau"</td>
+<td data-label="Arti">Normal, pasien bisa memanggil orang</td>
+<td data-label="Yang harus dilakukan">Tidak perlu melakukan apa-apa</td>
+</tr>
+<tr>
+<td>Di tengah layar utama tertulis "Siaga (pratinjau)"</td>
+<td data-label="Arti">Ada yang menekan "HENTIKAN PEMANTAUAN", pasien tidak bisa memanggil orang</td>
+<td data-label="Yang harus dilakukan">Tekan "MULAI PEMANTAUAN"</td>
+</tr>
+<tr>
+<td><span class="dot g"></span>Lampu di depan "Kamera" dan "Kotak kontrol" hijau</td>
+<td data-label="Arti">Sensor tersambung dengan baik</td>
+<td data-label="Yang harus dilakukan">Tidak perlu melakukan apa-apa</td>
+</tr>
+<tr>
+<td><span class="dot r"></span>Salah satunya merah</td>
+<td data-label="Arti">Sensor tidak tersambung dengan baik, pasien tidak bisa memanggil orang</td>
+<td data-label="Yang harus dilakukan">Colokkan ulang kedua kabel USB sampai kencang, atau pindahkan ke lubang USB lain</td>
+</tr>
+<tr>
+<td>Seluruh layar menjadi merah dan bertuliskan "MATIKAN BEL"</td>
+<td data-label="Arti">Pasien sedang memanggil orang</td>
+<td data-label="Yang harus dilakukan">Datangi pasien, lalu tekan layar sekali untuk mematikan bel</td>
+</tr>
+<tr>
+<td>Di layar utama ada kotak merah bertuliskan "Bel panggil saat ini TIDAK berfungsi", disertai bunyi alarm</td>
+<td data-label="Arti">Alat bermasalah, pasien tidak bisa memanggil orang</td>
+<td data-label="Yang harus dilakukan">Lihat Bab 10 "Saat ada masalah" bagian "Peringatan merah muncul di layar"</td>
+</tr>
+<tr>
+<td><span class="dot w"></span>Jam di layar utama berwarna putih</td>
+<td data-label="Arti">Sudah tersambung ke jaringan dan jam sudah disetel</td>
+<td data-label="Yang harus dilakukan">Tidak perlu melakukan apa-apa</td>
+</tr>
+<tr>
+<td><span class="dot y"></span>Jam di layar utama berwarna kuning dan diikuti "?"</td>
+<td data-label="Arti">Tidak tersambung ke jaringan, jam tidak tepat</td>
+<td data-label="Yang harus dilakukan">Tetap bisa memanggil orang. Jika ingin menyetel jam, lihat Bab 8 "Menyambung ke jaringan dan ponsel"</td>
+</tr>
+<tr>
+<td>Layar bertuliskan "Menghubungkan..."</td>
+<td data-label="Arti">Baru menyala, masih bersiap</td>
+<td data-label="Yang harus dilakukan">Tunggu 1 menit</td>
+</tr>
+<tr>
+<td><span class="dot k"></span>Layar gelap</td>
+<td data-label="Arti">Menjadi gelap sendiri setelah 5 menit, alat tetap memantau</td>
+<td data-label="Yang harus dilakukan">Tekan sekali dan layar menyala; jika tidak menyala, lihat Bab 10 "Saat ada masalah"</td>
+</tr>
+<tr>
+<td>Ada sebuah angka di layar kecil sensor</td>
+<td data-label="Arti">Pasien sudah sampai langkah keberapa</td>
+<td data-label="Yang harus dilakukan">Tidak perlu melakukan apa-apa</td>
+</tr>
+<tr>
+<td>Di layar kecil sensor tertulis WiFi dan tulisan berbahasa Inggris</td>
+<td data-label="Arti">Unit utama belum tersambung ke jaringan dan sedang menunggu Anda mengatur Wi-Fi</td>
+<td data-label="Yang harus dilakukan">Tetap bisa memanggil orang. Jika tidak ingin mengatur, abaikan saja</td>
+</tr>
+<tr>
+<td>Ada titik merah redup pada lampu kecil sensor</td>
+<td data-label="Arti">Lampu inframerah menyala normal</td>
+<td data-label="Yang harus dilakukan">Tidak perlu melakukan apa-apa</td>
+</tr>
+<tr>
+<td>Lampu penanda di salah satu sudut sensor berkedip dua kali</td>
+<td data-label="Arti">Alat mengenali bahwa pasien melihat lampu itu, satu langkah selesai</td>
+<td data-label="Yang harus dilakukan">Tidak perlu melakukan apa-apa</td>
+</tr>
+<tr>
+<td>Lampu penanda di ketiga sudut sensor berkedip cepat tiga kali bersamaan</td>
+<td data-label="Arti">Pasien salah lampu atau terlalu lama, percobaan ini tidak dihitung</td>
+<td data-label="Yang harus dilakukan">Pasien mulai lagi dari lampu pertama</td>
+</tr>
+</tbody></table>
+<h2 id="memilih-cara-memanggil"><span class="num">5</span><span>Memilih cara memanggil</span></h2>
+<p>"Cara memanggil" adalah urutan lampu kecil yang harus dilihat pasien agar bel berbunyi.</p>
+<p><strong>Pengaturan bawaan pabrik adalah "Kanan→Kiri"</strong>: lihat dulu lampu kanan, lalu lampu kiri. Anda bisa menyesuaikannya dengan kebiasaan pasien: pilih salah satu dari 9 urutan yang sudah tersedia, atau susun sendiri sebuah urutan.</p>
+<p>Saat memasang alat, pilih dulu yang cocok untuk pasien ini. Setelah itu, jika menemui keadaan berikut, kembalilah ke bagian ini untuk mengubahnya:</p>
+<ul>
+<li>Mata pasien tidak bisa digerakkan ke salah satu sisi, atau sangat berat untuk digerakkan ke sana. Ganti dengan urutan yang memakai lampu-lampu yang masih bisa dilihat.</li>
+<li>Bel sering berbunyi padahal pasien tidak memanggil. Ganti dengan urutan yang langkahnya lebih banyak.</li>
+<li>Pasien merasa terlalu sulit dan sering gagal memanggil. Ganti dengan urutan yang langkahnya lebih sedikit dan arahnya mudah bagi mata.</li>
+</ul>
+<p>"Kiri" dan "Kanan" selalu berarti kiri dan kanan menurut pandangan pasien sendiri; "Tengah" adalah lampu yang di bawah.</p>
+<h3 id="cara-masuk">Cara masuk</h3>
+<p>Tekan "Pengaturan" di layar utama, dan menu pengaturan akan muncul. Tekan butir kedua, "Cara memanggil".</p>
+<figure class="screen"><img src="../img/rpi4_user_guide/menu.png" alt="Menu pengaturan"><figcaption>Menu pengaturan</figcaption></figure>
+<p>"Cara memanggil" terdiri atas 4 halaman. Ganti halaman dengan <code>&lt;</code> dan <code>&gt;</code> di kanan atas, dan tekan "Kembali" untuk naik satu tingkat. Tulisan "Cara memanggil 1/4" tepat di tengah berarti sekarang halaman 1 dari 4 halaman.</p>
+<table>
+<thead>
+<tr>
+<th>Halaman</th>
+<th>Isinya</th>
+<th>Kegunaannya</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td data-label="Isinya">Cara memanggil; Sensitivitas deteksi pupil; Setelah satu lampu, berapa detik untuk melihat lampu berikutnya</td>
+<td data-label="Kegunaannya">Memilih urutan yang sudah tersedia</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="Isinya">Pencegah bel palsu malam hari; Siang: tahan tiap langkah; Malam: tahan tiap langkah</td>
+<td data-label="Kegunaannya">Berapa lama tiap lampu harus dilihat</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="Isinya">Tiga tombol: Kiri, Tengah, Kanan</td>
+<td data-label="Kegunaannya">Menyusun urutan sendiri</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="Isinya">Susun sendiri, Terapkan, Hapus</td>
+<td data-label="Kegunaannya">Menyusun urutan sendiri</td>
+</tr>
+</tbody></table>
+<h3 id="cara-pertama-memilih-urutan-yang-sudah-tersedia-disarankan-dicoba-lebih-dulu">Cara pertama: memilih urutan yang sudah tersedia (disarankan dicoba lebih dulu)</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/call1.png" alt="Halaman 1 Cara memanggil"><figcaption>Halaman 1 Cara memanggil</figcaption></figure>
+<ol>
+<li>Di halaman 1, tulisan di tengah baris paling atas adalah urutan yang sedang dipakai (pada gambar: "Kanan→Kiri").</li>
+<li>Tekan + di kanan untuk pindah ke urutan berikutnya, tekan − di kiri untuk kembali ke urutan sebelumnya. Seluruhnya ada 9 urutan; setelah urutan terakhir, kembali lagi ke urutan pertama.</li>
+<li>Jika tulisan di tengah sudah urutan yang Anda inginkan, berhenti. Tidak perlu menekan tombol konfirmasi; begitu diganti langsung berlaku.</li>
+<li>Tekan "Kembali" berulang-ulang sampai kembali ke layar utama.</li>
+</ol>
+<p>Setiap kali + ditekan, urutan muncul satu per satu seperti di bawah ini:</p>
+<table>
+<thead>
+<tr>
+<th>Urutan ke-</th>
+<th>Tulisan di layar</th>
+<th>Cara pasien melihat</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td data-label="Tulisan di layar">Kanan→Kiri (bawaan pabrik)</td>
+<td data-label="Cara pasien melihat">Lihat kanan dulu, lalu kiri</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="Tulisan di layar">Kiri→Kanan</td>
+<td data-label="Cara pasien melihat">Lihat kiri dulu, lalu kanan</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="Tulisan di layar">Kiri→Kiri</td>
+<td data-label="Cara pasien melihat">Hanya lihat lampu kiri, terus ditatap tanpa berpindah, sekitar 2 detik</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="Tulisan di layar">Kanan→Kanan</td>
+<td data-label="Cara pasien melihat">Hanya lihat lampu kanan, terus ditatap tanpa berpindah, sekitar 2 detik</td>
+</tr>
+<tr>
+<td>5</td>
+<td data-label="Tulisan di layar">Kiri→Kanan→Kiri→Kanan</td>
+<td data-label="Cara pasien melihat">Kiri, kanan, kiri, kanan, empat langkah. Paling kecil kemungkinannya berbunyi tanpa sengaja, tetapi juga paling melelahkan</td>
+</tr>
+<tr>
+<td>6</td>
+<td data-label="Tulisan di layar">Tengah→Tengah→Tengah→Tengah→Tengah</td>
+<td data-label="Cara pasien melihat">Hanya lihat lampu yang di bawah, terus ditatap tanpa berpindah, sekitar 5 detik</td>
+</tr>
+<tr>
+<td>7</td>
+<td data-label="Tulisan di layar">Kiri→Tengah</td>
+<td data-label="Cara pasien melihat">Lihat kiri dulu, lalu yang di bawah</td>
+</tr>
+<tr>
+<td>8</td>
+<td data-label="Tulisan di layar">Kanan→Tengah</td>
+<td data-label="Cara pasien melihat">Lihat kanan dulu, lalu yang di bawah</td>
+</tr>
+<tr>
+<td>9</td>
+<td data-label="Tulisan di layar">Kiri→Kanan→Tengah</td>
+<td data-label="Cara pasien melihat">Kiri, kanan, bawah, tiga langkah</td>
+</tr>
+</tbody></table>
+<p>Beginilah cara alat menghitung:</p>
+<ul>
+<li><strong>Satu langkah berarti terus menatap satu lampu selama sekitar 1 detik.</strong> Setelah waktunya penuh, satu langkah dianggap selesai, lampu penanda di sudut itu berkedip dua kali, lalu langkah berikutnya mulai dihitung.</li>
+<li><strong>Jika lampu yang sama tertulis beberapa kali, artinya lampu itu terus ditatap selama sekian detik.</strong> Tidak perlu mengalihkan pandangan lalu melihat lagi. "Kiri→Kiri" berarti menatap lampu kiri sekitar 2 detik, dan lampu penanda berkedip dalam dua putaran; "Tengah→Tengah→Tengah→Tengah→Tengah" berarti menatap lampu yang di bawah sekitar 5 detik, dan lampu penanda berkedip dalam lima putaran.</li>
+<li><strong>Pada malam hari tiap langkah harus dilihat sekitar 2 detik</strong>, jadi semua waktu di atas menjadi dua kali lipat ("Kiri→Kiri" sekitar 4 detik). Unit utama harus tersambung ke jaringan agar bisa membedakan malam hari; lihat "Berapa lama tiap lampu dilihat dan berapa lama boleh berhenti di antaranya".</li>
+<li>Urutan ke-3, ke-4, dan ke-6 adalah untuk pasien yang matanya hanya bisa digerakkan ke satu arah. Urutan itu hanya memakai satu lampu, sehingga bel lebih mudah berbunyi tanpa sengaja saat pasien kebetulan melihat ke arah itu; di antaranya, "Tengah" lima kali harus dilihat paling lama dan paling kecil kemungkinannya berbunyi tanpa sengaja.</li>
+<li>Angka di layar kecil sensor menunjukkan "sudah berapa langkah yang selesai"; pasien dan Anda bisa melihatnya untuk mengetahui apakah langkah sudah terhitung.</li>
+</ul>
+<p>Cara membaca lampu penanda dan cara membatalkan di tengah jalan ada di Bab 4 "Pemakaian sehari-hari".</p>
+<h3 id="cara-kedua-menyusun-urutan-sendiri">Cara kedua: menyusun urutan sendiri</h3>
+<p>Hanya diperlukan jika dari 9 urutan yang tersedia tidak ada yang cocok. Paling banyak bisa disusun 16 langkah.</p>
+<ol>
+<li class="haspic"><div class="row"><div class="txt"><p>Tekan <code>&gt;</code> untuk ke halaman 3. Tekan "Kiri", "Tengah", "Kanan" satu per satu sesuai urutan yang Anda inginkan. Saat ditekan, tampilan layar tidak berubah; ini normal.</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/call3.png" alt="Halaman 3 Cara memanggil"><figcaption>Halaman 3 Cara memanggil</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p>Tekan <code>&gt;</code> untuk ke halaman 4. Baris paling atas, "Susun sendiri", menampilkan urutan yang baru saja Anda tekan (pada gambar: "Kiri→Tengah→Kanan").</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/call4.png" alt="Halaman 4 Cara memanggil"><figcaption>Halaman 4 Cara memanggil</figcaption></figure></div></div></li>
+<li><p>Jika urutannya sudah benar, tekan "Terapkan". Urutan baru berlaku hanya setelah tombol ini ditekan.</p>
+</li>
+<li><p>Jika salah tekan: tekan "Hapus", lalu kembali ke halaman 3 dan tekan ulang. "Hapus" hanya menghapus yang baru saja Anda tekan, tidak mengubah urutan yang sedang dipakai.</p>
+</li>
+<li><p>Jika ingin kembali ke urutan yang sudah tersedia: kembali ke halaman 1, lalu pilih dengan − dan +.</p>
+</li>
+</ol>
+<h3 id="tiga-hal-yang-wajib-dilakukan-setelah-mengubah">Tiga hal yang wajib dilakukan setelah mengubah</h3>
+<ol class="steps">
+<li class="haspic"><div class="row"><div class="txt"><p><strong>Kembali ke layar utama dan lihat gambar di kiri atas.</strong> Angka 1, 2, 3 di dalam lingkaran menunjukkan urutan melihat, dan tulisan kuning di bawah "Memantau" juga menuliskan urutannya. Gambar di bawah ini adalah tampilan setelah diubah menjadi "Kiri→Kanan→Tengah".</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/main_lmr.png" alt="Layar utama setelah diubah menjadi Kiri→Kanan→Tengah"><figcaption>Layar utama setelah diubah menjadi Kiri→Kanan→Tengah</figcaption></figure></div></div></li>
+<li><p><strong>Beri tahu pasien urutan yang baru</strong>, dan beri tahu juga orang lain yang ikut merawat pasien. Boleh ditulis di kertas dan ditempel di samping tempat tidur.</p>
+</li>
+<li><p><strong>Minta pasien memanggil sungguhan satu kali</strong> untuk memastikan bel berbunyi. Saat memasang alat pertama kali, langkah ini dilakukan sekaligus pada langkah terakhir pemasangan alat.</p>
+</li>
+</ol>
+<h3 id="berapa-lama-tiap-lampu-dilihat-dan-berapa-lama-boleh-berhenti-di-antaranya">Berapa lama tiap lampu dilihat dan berapa lama boleh berhenti di antaranya</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/call2.png" alt="Halaman 2 Cara memanggil"><figcaption>Halaman 2 Cara memanggil</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Letaknya</th>
+<th>Baris</th>
+<th>Arti</th>
+<th>Bawaan pabrik</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Halaman 1</td>
+<td data-label="Baris">Setelah satu lampu, berapa detik untuk melihat lampu berikutnya</td>
+<td data-label="Arti">Setelah satu lampu selesai dilihat, jika lewat dari waktu ini lampu berikutnya belum dilihat, dianggap tidak bermaksud memanggil dan harus mulai dari awal. Jika gerak mata pasien lambat, perbesar; bisa diatur 3 sampai 15 detik</td>
+<td data-label="Bawaan pabrik">5 detik</td>
+</tr>
+<tr>
+<td>Halaman 2</td>
+<td data-label="Baris">Pencegah bel palsu malam hari</td>
+<td data-label="Arti">"Jam malam": hanya dari pukul 10 malam sampai pukul 7 pagi lampu harus dilihat lebih lama; "Sepanjang hari": sepanjang hari lampu harus dilihat lebih lama; "Mati": sepanjang hari tidak perlu lebih lama</td>
+<td data-label="Bawaan pabrik">Jam malam</td>
+</tr>
+<tr>
+<td>Halaman 2</td>
+<td data-label="Baris">Siang: tahan tiap langkah (detik)</td>
+<td data-label="Arti">Pada siang hari, berapa detik tiap lampu harus dilihat terus-menerus agar dihitung. Bisa diatur 1 sampai 3 detik</td>
+<td data-label="Bawaan pabrik">1 detik</td>
+</tr>
+<tr>
+<td>Halaman 2</td>
+<td data-label="Baris">Malam: tahan tiap langkah (detik)</td>
+<td data-label="Arti">Pada malam hari, berapa detik tiap lampu harus dilihat terus-menerus agar dihitung. Bisa diatur 1 sampai 3 detik</td>
+<td data-label="Bawaan pabrik">2 detik</td>
+</tr>
+</tbody></table>
+<ul>
+<li>Bel sering berbunyi padahal pasien tidak memanggil: perbesar "tahan tiap langkah" sebanyak 1 detik, atau ubah "Pencegah bel palsu malam hari" menjadi "Sepanjang hari".</li>
+<li>Pasien tidak sanggup melihat selama itu dan sering gagal memanggil: perkecil "tahan tiap langkah".</li>
+<li>"Jam malam" baru bisa membedakan siang dan malam jika unit utama tersambung ke jaringan dan jamnya sudah tepat (lihat Bab 8 "Menyambung ke jaringan dan ponsel").</li>
+</ul>
+<p>"Sensitivitas deteksi pupil" di halaman 1 dijelaskan di Bab 7 "Pengaturan lain".</p>
+<h2 id="mengatur-speaker"><span class="num">6</span><span>Mengatur speaker</span></h2>
+<p>Ini bel panggil: jika speaker tidak bersuara, pasien memanggil pun tidak ada yang tahu. Speaker harap disediakan sendiri: pilih salah satu, speaker kabel (colokan 3.5 mm) atau speaker Bluetooth; boleh juga menyambungkan keduanya, dan bunyi bel akan keluar dari keduanya sekaligus. Jika saat memasang alat suara percobaan tidak terdengar atau terlalu pelan, atau jika ingin memasangkan speaker Bluetooth, lihat bagian ini.</p>
+<h3 id="cara-masuk-ke-suara">Cara masuk ke "Suara"</h3>
+<ol>
+<li>Tekan "Pengaturan" di layar utama.</li>
+<li>Tekan <code>&gt;</code> di kanan atas, sampai ke halaman yang tepat di tengahnya tertulis "Pengaturan 2/5".</li>
+<li>Tekan "Suara".</li>
+</ol>
+<figure class="screen"><img src="../img/rpi4_user_guide/menu2.png" alt="Halaman 2 Pengaturan"><figcaption>Halaman 2 Pengaturan</figcaption></figure>
+<p>"Suara" terdiri atas 3 halaman; ganti halaman dengan <code>&lt;</code> dan <code>&gt;</code> di kanan atas. Tulisan "Suara 1/3" tepat di tengah berarti sekarang halaman 1.</p>
+<table>
+<thead>
+<tr>
+<th>Halaman</th>
+<th>Isinya</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td data-label="Isinya">Nada bel, Volume, Coba</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="Isinya">Status speaker Bluetooth, Cari, memilih speaker</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="Isinya">Pasangkan, Coba suara (untuk speaker Bluetooth), Lepaskan</td>
+</tr>
+</tbody></table>
+<h3 id="speaker-kabel">Speaker kabel</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/sound1.png" alt="Halaman 1 Suara"><figcaption>Halaman 1 Suara</figcaption></figure>
+<ol>
+<li>Pastikan kabel speaker tercolok di lubang bulat unit utama (di sisi yang sama dengan lubang daya), sampai masuk penuh.</li>
+<li>Pastikan speaker menyala dan ada dayanya, dan volume pada speaker itu sendiri dibesarkan.</li>
+<li>Masuk ke halaman 1 "Suara" dan tekan "Coba". Speaker akan memutar berulang-ulang nada bel yang sedang dipilih; tekan sekali lagi (baris itu berubah menjadi "■ Berhenti") untuk menghentikannya. Menekan "Coba" di halaman ponsel sama saja: suara tetap keluar dari speaker alat (ponsel itu sendiri juga berbunyi), tombol di kedua tempat sama-sama berubah menjadi "Berhenti", dan bisa dihentikan dari tempat mana pun. Jika lupa menghentikan, bunyi berhenti sendiri setelah lima menit.</li>
+<li>Jika terlalu pelan: pada baris tengah, "Volume", tekan + untuk membesarkan, lalu coba lagi. Berjalanlah ke tempat Anda biasa berada (dapur, ruang tamu, kamar lain) dan dengarkan apakah cukup keras.</li>
+<li>Jika ingin mengganti nada bel: pada baris paling atas tekan − atau + untuk mengganti; seluruhnya ada dua belas pilihan. Setelah mengganti, tekan "Coba"; yang terdengar adalah nada bel yang baru dipilih. Jangan pilih "Senyap": jika dipilih, bel tidak bersuara, dan juga tidak bisa dicoba.</li>
+</ol>
+<h3 id="speaker-bluetooth">Speaker Bluetooth</h3>
+<p>Anda bisa memakai speaker Bluetooth saja, atau memakainya bersama speaker kabel (misalnya menaruh satu lagi di kamar lain). Jika keduanya tersambung, bunyi bel keluar dari keduanya sekaligus.</p>
+<blockquote class="caution">
+<p><strong class="tag">Perhatian</strong> Speaker Bluetooth bisa kehabisan daya dan bisa terputus. Jika hanya memakai speaker Bluetooth, biarkan terus tercolok mengisi daya, letakkan di dekat unit utama, dan setiap hari saat mencoba memanggil pastikan speaker itu berbunyi. Jika bisa, pasang juga satu speaker kabel sebagai cadangan.</p>
+</blockquote>
+<ol>
+<li><p>Nyalakan speaker Bluetooth dan buat speaker masuk ke mode pemasangan (pairing). Biasanya dengan menekan lama tombol Bluetooth pada speaker sampai lampunya berkedip cepat atau terdengar nada tanda (tiap speaker berbeda, lihat petunjuk speaker Anda). Letakkan speaker di samping unit utama.</p>
+</li>
+<li><p>Masuk ke "Suara", lalu tekan <code>&gt;</code> di kanan atas untuk ke halaman 2.</p>
+</li>
+<li><p>Tekan "Cari" di tengah, lalu tunggu sekitar 15 detik.</p>
+</li>
+<li class="haspic"><div class="row"><div class="txt"><p>Pada baris paling bawah di halaman yang sama, tekan − atau + sampai muncul nama speaker Anda.</p>
+
+<p>"JBL GO 3" pada gambar hanya contoh; Anda akan melihat nama speaker Anda sendiri.</p>
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/sound2.png" alt="Halaman 2 Suara, setelah speaker ditemukan"><figcaption>Halaman 2 Suara, setelah speaker ditemukan</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p>Tekan <code>&gt;</code> untuk ke halaman 3, tekan "Pasangkan", lalu tunggu sekitar 30 detik.</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/sound3.png" alt="Halaman 3 Suara"><figcaption>Halaman 3 Suara</figcaption></figure></div></div></li>
+<li class="haspic"><div class="row"><div class="txt"><p>Tekan <code>&lt;</code> untuk kembali ke halaman 2. Baris paling atas yang semula bertuliskan "Belum ada speaker Bluetooth yang dipasangkan" berubah menjadi nama speaker; itu berarti speaker sudah berhasil dipasangkan.</p>
+
+</div><div class="pics"><figure class="screen"><img src="../img/rpi4_user_guide/sound2_paired.png" alt="Setelah berhasil dipasangkan, baris paling atas berubah menjadi nama speaker"><figcaption>Setelah berhasil dipasangkan, baris paling atas berubah menjadi nama speaker</figcaption></figure></div></div></li>
+<li><p>Ke halaman 3 dan tekan "Coba suara"; speaker Bluetooth akan berbunyi bip tiga kali (setelah ditekan, tunggu satu sampai dua detik sampai bunyinya keluar), tanda sudah tersambung. Lalu kembali ke halaman 1 dan tekan "Coba", untuk mendengar apakah bunyi bel dari speaker Bluetooth cukup keras.</p>
+</li>
+<li><p>Minta pasien memanggil sungguhan satu kali, untuk memastikan kedua speaker berbunyi.</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Keadaan</th>
+<th>Yang harus dilakukan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Speaker tidak ditemukan</td>
+<td data-label="Yang harus dilakukan">Speaker mungkin sudah keluar dari mode pemasangan (pairing). Buat speaker masuk lagi ke mode pemasangan (pairing), lalu tekan "Cari" sekali lagi</td>
+</tr>
+<tr>
+<td>Tertulis "Tidak berhasil"</td>
+<td data-label="Yang harus dilakukan">Pastikan speaker ada dayanya, dalam mode pemasangan (pairing), dan diletakkan di samping unit utama, lalu ulangi dari langkah 3</td>
+</tr>
+<tr>
+<td>Sudah dipasangkan tetapi speaker Bluetooth tidak bersuara</td>
+<td data-label="Yang harus dilakukan">Speaker mati, kehabisan daya, atau terlalu jauh. Nyalakan speaker dan dekatkan; alat akan menyambung lagi sendiri. Lalu tekan "Coba" untuk memastikan</td>
+</tr>
+<tr>
+<td>Tidak ingin memakainya lagi, atau ingin ganti speaker</td>
+<td data-label="Yang harus dilakukan">Di halaman 3 tekan "Lepaskan"; tombol menjadi merah dan bertuliskan "Tekan lagi untuk konfirmasi", lalu tekan sekali lagi</td>
+</tr>
+</tbody></table>
+<p>Memasangkan speaker cukup dilakukan satu kali. Setelah itu, begitu speaker dinyalakan, alat menyambung sendiri. Pakailah speaker Bluetooth sambil tercolok mengisi daya; setiap hari saat mencoba memanggil, dengarkan juga apakah speaker itu berbunyi.</p>
+<h2 id="pengaturan-lain"><span class="num">7</span><span>Pengaturan lain</span></h2>
+<p>Semua yang bisa diatur ada di "Pengaturan" pada layar utama. Di menu pengaturan, ganti halaman dengan <code>&lt;</code> dan <code>&gt;</code> di kanan atas, dan tekan "Kembali" untuk naik satu tingkat. Cara memakai tiap baris di dalamnya sama: − di kiri dan + di kanan untuk mengganti, dan di tengah adalah pengaturan saat ini.</p>
+<p><strong>Setelah mengubah, Anda harus meminta pasien memanggil sungguhan satu kali</strong>, untuk memastikan pasien masih bisa memanggil.</p>
+<p>Butir yang tidak dijelaskan dalam buku panduan ini adalah untuk keperluan servis; mohon jangan diubah sendiri. Jika Anda menekan tombol yang berubah merah dan bertuliskan "Tekan lagi untuk konfirmasi", dan Anda tidak yakin, jangan tekan untuk kedua kalinya.</p>
+<h3 id="keadaan-apa-diatur-di-mana">Keadaan apa, diatur di mana</h3>
+<table>
+<thead>
+<tr>
+<th>Keadaan</th>
+<th>Diatur di mana</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ingin mengganti urutan melihat lampu kecil, atau berapa lama tiap lampu dilihat</td>
+<td data-label="Diatur di mana">Lihat Bab 5 "Memilih cara memanggil"</td>
+</tr>
+<tr>
+<td>Sering gagal memanggil</td>
+<td data-label="Diatur di mana">Pastikan dulu sensor mengarah dengan tepat dan tidak ada benda yang menghalangi. Lalu di halaman 1 "Cara memanggil", tekan + pada "Sensitivitas deteksi pupil" untuk menaikkannya satu tingkat. Jika masih gagal, ganti ke cara lain dengan mengikuti Bab 5 "Memilih cara memanggil", atau hubungi petugas servis</td>
+</tr>
+<tr>
+<td>Bel sering berbunyi padahal pasien tidak memanggil</td>
+<td data-label="Diatur di mana">Tekan − pada "Sensitivitas deteksi pupil" untuk menurunkannya satu tingkat, atau ikuti Bab 5 "Memilih cara memanggil" untuk mengganti ke urutan yang langkahnya lebih banyak dan memperpanjang waktu melihat tiap lampu</td>
+</tr>
+<tr>
+<td>Bunyi bel terlalu pelan, ingin mengganti nada bel, ingin menyambungkan speaker Bluetooth</td>
+<td data-label="Diatur di mana">"Suara"; caranya ada di Bab 6 "Mengatur speaker"</td>
+</tr>
+<tr>
+<td>Tidak bisa membaca bahasa yang tampil di layar, ganti ponsel, ganti Wi-Fi, pengaturan kacau dan ingin dikembalikan</td>
+<td data-label="Diatur di mana">"系統" (Sistem), di halaman 5 Pengaturan; lihat bagian "系統 (Sistem)" di bawah</td>
+</tr>
+<tr>
+<td>Layar terlalu terang pada malam hari</td>
+<td data-label="Diatur di mana">Di "Layar" (halaman 2 Pengaturan) layar bisa diredupkan dan waktu sampai layar gelap bisa diubah</td>
+</tr>
+<tr>
+<td>Sensor terpasang terbalik (gambar terbalik atas-bawah)</td>
+<td data-label="Diatur di mana">Di "Kamera" (halaman 2 Pengaturan), pilih 180 pada "Sudut kamera"</td>
+</tr>
+</tbody></table>
+<h3 id="isi-menu-pengaturan">Isi menu pengaturan</h3>
+<p>Seluruhnya ada 5 halaman dan 13 butir. Yang akan Anda pakai hanya butir yang bertanda centang; yang lain untuk petugas servis dan penelitian.</p>
+<table>
+<thead>
+<tr>
+<th>Halaman</th>
+<th>Butir</th>
+<th>Kegunaan</th>
+<th>Apakah Anda memakainya</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td data-label="Butir">Cara pakai</td>
+<td data-label="Kegunaan">Memindai kode untuk membaca buku panduan di ponsel; cara menyambung ke jaringan</td>
+<td data-label="Apakah Anda memakainya">✓</td>
+</tr>
+<tr>
+<td>1</td>
+<td data-label="Butir">Cara memanggil</td>
+<td data-label="Kegunaan">Urutan melihat lampu kecil, berapa lama tiap lampu dilihat, sensitivitas</td>
+<td data-label="Apakah Anda memakainya">✓</td>
+</tr>
+<tr>
+<td>1</td>
+<td data-label="Butir">Sesuaikan dengan pasien ini</td>
+<td data-label="Kegunaan">Ukuran pupil, deteksi titik pantulan</td>
+<td data-label="Apakah Anda memakainya">Petugas servis</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="Butir">Suara</td>
+<td data-label="Kegunaan">Nada bel, volume, speaker Bluetooth</td>
+<td data-label="Apakah Anda memakainya">✓</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="Butir">Layar</td>
+<td data-label="Kegunaan">Kecerahan, waktu sampai layar gelap</td>
+<td data-label="Apakah Anda memakainya">✓</td>
+</tr>
+<tr>
+<td>2</td>
+<td data-label="Butir">Kamera</td>
+<td data-label="Kegunaan">Sudut kamera, eksposur</td>
+<td data-label="Apakah Anda memakainya">Hanya "Sudut kamera"</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="Butir">Kotak kontrol (ESP32)</td>
+<td data-label="Kegunaan">Sambungan dan kalibrasi sensor</td>
+<td data-label="Apakah Anda memakainya">Petugas servis</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="Butir">偵測參數 (Parameter deteksi)</td>
+<td data-label="Kegunaan">Parameter pengenalan gambar</td>
+<td data-label="Apakah Anda memakainya">Petugas servis</td>
+</tr>
+<tr>
+<td>3</td>
+<td data-label="Butir">Profil lingkungan</td>
+<td data-label="Kegunaan">Menyimpan seluruh set pengaturan untuk dimuat lagi nanti</td>
+<td data-label="Apakah Anda memakainya">Petugas servis</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="Butir">Putar ulang rekaman</td>
+<td data-label="Kegunaan">Merekam sepotong gambar untuk diputar ulang dan diperiksa nanti</td>
+<td data-label="Apakah Anda memakainya">Petugas servis</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="Butir">Eksperimen</td>
+<td data-label="Kegunaan">Mengumpulkan data saat penelitian</td>
+<td data-label="Apakah Anda memakainya">Peneliti</td>
+</tr>
+<tr>
+<td>4</td>
+<td data-label="Butir">進階參數 (Parameter lanjutan)</td>
+<td data-label="Kegunaan">Parameter pengenalan gambar</td>
+<td data-label="Apakah Anda memakainya">Petugas servis</td>
+</tr>
+<tr>
+<td>5</td>
+<td data-label="Butir">系統 (Sistem)</td>
+<td data-label="Kegunaan">Bahasa, pemasangan (pairing) ponsel, Wi-Fi, memulihkan pengaturan pabrik</td>
+<td data-label="Apakah Anda memakainya">✓ (lihat di bawah)</td>
+</tr>
+</tbody></table>
+<figure class="screen"><img src="../img/rpi4_user_guide/menu3.png" alt="Halaman 3 Pengaturan"><figcaption>Halaman 3 Pengaturan</figcaption></figure>
+<p>Jika Anda tidak sengaja masuk ke butir di halaman 3 atau 4, cukup tekan "Kembali" di kiri atas untuk keluar; jangan mengubah angka di dalamnya.</p>
+<h3 id="sensitivitas-deteksi-pupil">Sensitivitas deteksi pupil</h3>
+<p>Ada di baris kedua halaman 1 "Cara memanggil" (tampilan layarnya ada di Bab 5 "Memilih cara memanggil"). Makin besar angkanya, makin mudah memanggil, tetapi bel juga makin mudah berbunyi tanpa sengaja; makin kecil, sebaliknya. Ubah satu tingkat saja setiap kali, lalu minta pasien mencoba memanggil.</p>
+<h3 id="layar">Layar</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/display1.png" alt="Layar"><figcaption>Layar</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Baris</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Gelap saat diam</td>
+<td data-label="Arti">Jika tidak ada yang menekan layar, berapa lama sampai layar gelap sendiri. Pada gambar: 5 menit</td>
+</tr>
+<tr>
+<td>Kecerahan</td>
+<td data-label="Arti">Seberapa terang layar. Jika terlalu terang pada malam hari, tekan − untuk meredupkan</td>
+</tr>
+<tr>
+<td>Layar kotak kontrol ikut mati</td>
+<td data-label="Arti">Jika dipilih ON, saat layar unit utama menjadi gelap, layar kecil pada sensor ikut gelap, sehingga pada malam hari tidak mudah menyinari pasien</td>
+</tr>
+</tbody></table>
+<p>Layar yang gelap tidak memengaruhi pemanggilan; alat tetap memantau.</p>
+<h3 id="kamera">Kamera</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/camera1.png" alt="Kamera"><figcaption>Kamera</figcaption></figure>
+<p>Hanya "Sudut kamera" di halaman 1 yang untuk Anda: jika gambar di layar Fokus terbalik atas-bawah, tekan − atau + untuk mengubahnya menjadi 180°. "Sudut pandang pasien", "Eksposur", dan dua halaman berikutnya mohon jangan diubah.</p>
+<h3 id="系統-sistem">系統 (Sistem)</h3>
+<p>Ada di halaman 5 Pengaturan, dan di dalamnya ada 3 halaman.</p>
+<figure class="screen"><img src="../img/rpi4_user_guide/system1.png" alt="Halaman 1 系統 (Sistem)"><figcaption>Halaman 1 系統 (Sistem)</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Letaknya</th>
+<th>Baris</th>
+<th>Kegunaan</th>
+<th>Kapan dipakai</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Halaman 1</td>
+<td data-label="Baris">Bahasa</td>
+<td data-label="Kegunaan">Mengganti bahasa tulisan di layar. Tekan − atau + untuk mengganti; langsung berlaku</td>
+<td data-label="Kapan dipakai">Saat orang yang merawat tidak bisa membaca bahasa yang tampil di layar</td>
+</tr>
+<tr>
+<td>Halaman 1</td>
+<td data-label="Baris">Hapus semua pemasangan</td>
+<td data-label="Kegunaan">Membuat semua ponsel yang pernah dipasangkan tidak berlaku lagi; kode pemasangan harus dimasukkan lagi agar bisa tersambung kembali</td>
+<td data-label="Kapan dipakai">Ponsel hilang, perawat berganti</td>
+</tr>
+<tr>
+<td>Halaman 1</td>
+<td data-label="Baris">Mengerti, senyapkan alarm 10 menit</td>
+<td data-label="Kegunaan">Bunyi peringatan merah berhenti 10 menit. Tampilan peringatan tetap ada; jika masalah belum teratasi, alarm berbunyi lagi setelah 10 menit</td>
+<td data-label="Kapan dipakai">Sudah tahu masalahnya dan sedang menanganinya</td>
+</tr>
+<tr>
+<td>Halaman 2</td>
+<td data-label="Baris">Reset FSA</td>
+<td data-label="Kegunaan">Mengembalikan "pasien sudah sampai langkah keberapa" ke nol</td>
+<td data-label="Kapan dipakai">Biasanya tidak diperlukan</td>
+</tr>
+<tr>
+<td>Halaman 2</td>
+<td data-label="Baris">Pembaruan otomatis</td>
+<td data-label="Kegunaan">Mohon jangan diubah</td>
+<td data-label="Kapan dipakai">—</td>
+</tr>
+<tr>
+<td>Halaman 2</td>
+<td data-label="Baris">Pulihkan pengaturan pabrik</td>
+<td data-label="Kegunaan">Mengembalikan semua pengaturan yang pernah diubah ke keadaan bawaan pabrik</td>
+<td data-label="Kapan dipakai">Pengaturan kacau dan tidak tahu cara mengembalikannya</td>
+</tr>
+<tr>
+<td>Halaman 3</td>
+<td data-label="Baris">Lupakan semua Wi-Fi</td>
+<td data-label="Kegunaan">Membuat unit utama melupakan Wi-Fi yang diingatnya, kembali seperti baru dibuka dari kotak</td>
+<td data-label="Kapan dipakai">Alat dipindahkan ke rumah lain, atau router diganti</td>
+</tr>
+</tbody></table>
+<p>Baris bahasa menampilkan kode; padanannya seperti di bawah. Bawaan pabrik adalah "Ikuti sistem".</p>
+<table>
+<thead>
+<tr>
+<th>Tulisan di layar</th>
+<th>Bahasa</th>
+<th>Tulisan di layar</th>
+<th>Bahasa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>zh-TW</td>
+<td data-label="Bahasa">Mandarin Tradisional</td>
+<td data-label="Tulisan di layar">fil</td>
+<td data-label="Bahasa">Filipina</td>
+</tr>
+<tr>
+<td>en</td>
+<td data-label="Bahasa">Inggris</td>
+<td data-label="Tulisan di layar">th</td>
+<td data-label="Bahasa">Thai</td>
+</tr>
+<tr>
+<td>vi</td>
+<td data-label="Bahasa">Vietnam</td>
+<td data-label="Tulisan di layar">km</td>
+<td data-label="Bahasa">Khmer</td>
+</tr>
+<tr>
+<td>id</td>
+<td data-label="Bahasa">Indonesia</td>
+<td data-label="Tulisan di layar">my</td>
+<td data-label="Bahasa">Myanmar</td>
+</tr>
+<tr>
+<td>ms</td>
+<td data-label="Bahasa">Melayu</td>
+<td data-label="Tulisan di layar">lo</td>
+<td data-label="Bahasa">Lao</td>
+</tr>
+</tbody></table>
+<p>Setelah bahasa diganti, semua tulisan di layar unit utama ikut berganti; nama tombol yang ditulis di buku panduan ini adalah nama dalam bahasa Indonesia, sedangkan gambar-gambarnya menampilkan layar berbahasa Mandarin Tradisional. Bahasa konsol ponsel dipilih sendiri di ponsel, terpisah dari unit utama.</p>
+<p>Tombol "Hapus semua pemasangan", "Pulihkan pengaturan pabrik", dan "Lupakan semua Wi-Fi" menjadi merah dan bertuliskan "Tekan lagi untuk konfirmasi" saat ditekan; baru dijalankan jika ditekan sekali lagi dalam 3 detik. Jika tidak ditekan, batal.</p>
+<ul>
+<li><strong>Setelah memulihkan pengaturan pabrik</strong>: nada bel, volume, bahasa, eksposur, parameter deteksi, dan urutan melihat lampu kecil semuanya kembali ke keadaan bawaan pabrik (urutan kembali ke "Kanan→Kiri"). Sudut kamera dan Wi-Fi tidak berubah. Setelah selesai, coba lagi suara speaker, dan minta pasien memanggil sungguhan satu kali.</li>
+<li><strong>Setelah melupakan semua Wi-Fi</strong>: tekan "Ponsel" di layar utama, lalu atur ulang dengan mengikuti langkah pertama di Bab 8 "Menyambung ke jaringan dan ponsel". Jika tidak bisa dilakukan, layar akan menampilkan "Gagal. Mulai ulang lalu coba lagi"; cabut adaptor daya, tunggu 10 detik, lalu colokkan lagi.</li>
+</ul>
+<h3 id="cara-pakai-pada-alat">"Cara pakai" pada alat</h3>
+<p>Saat buku panduan tidak ada di dekat Anda, pindai kode pada alat dengan ponsel untuk membuka buku panduan di situs web.</p>
+<p>Tekan "Pengaturan" di layar utama, lalu tekan butir pertama, "Cara pakai". Isinya 2 halaman, tidak ada yang bisa diatur, dan tidak akan mengubah pengaturan apa pun.</p>
+<ul>
+<li><code>&gt;</code> di kanan atas untuk melihat halaman berikutnya, <code>&lt;</code> untuk halaman sebelumnya.</li>
+<li>Tulisan "Cara pakai 1/2" tepat di tengah berarti sekarang halaman 1 dari 2 halaman.</li>
+<li>"Kembali" di kiri atas untuk kembali ke menu pengaturan; tekan "Kembali" sekali lagi untuk kembali ke layar utama.</li>
+<li>Jika bel berbunyi saat Anda sedang membaca, seluruh layar tetap menjadi merah, dan bel bisa dimatikan dengan sekali tekan.</li>
+</ul>
+<h4 id="halaman-1-cara-pakai">Halaman 1: Cara pakai</h4>
+<figure class="screen"><img src="../img/rpi4_user_guide/help1.png" alt="Halaman 1 Cara pakai"><figcaption>Halaman 1 Cara pakai</figcaption></figure>
+<p>Arahkan kamera ponsel ke kode di sebelah kiri, dan situs CRCL-Bell akan terbuka; di dalamnya ada "Mulai cepat" dan versi web buku panduan ini. Ponsel cukup memakai jaringannya sendiri; unit utama tidak perlu tersambung ke jaringan.</p>
+<p>Jika tidak bisa dipindai, ketik alamat yang tertulis di layar pada peramban ponsel: cychiang-ntpu.github.io/CRCL-Bell</p>
+<h4 id="halaman-2-menyambung-ke-internet">Halaman 2: Menyambung ke internet</h4>
+<figure class="screen"><img src="../img/rpi4_user_guide/help2.png" alt="Halaman 2 Cara pakai"><figcaption>Halaman 2 Cara pakai</figcaption></figure>
+<p>Isi halaman ini berubah mengikuti keadaan unit utama, dan sama dengan halaman yang tampil saat "Ponsel" di layar utama ditekan:</p>
+<table>
+<thead>
+<tr>
+<th>Tulisan di halaman ini</th>
+<th>Arti</th>
+<th>Yang harus dilakukan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>"Belum tersambung", tanpa kode berbentuk kotak</td>
+<td data-label="Arti">Baru menyala, atau baru terputus</td>
+<td data-label="Yang harus dilakukan">Tunggu sekitar 1 menit; halaman ini akan berganti sendiri</td>
+</tr>
+<tr>
+<td>Ada kode berbentuk kotak, dengan tulisan "masuk ke Wi-Fi alat ini"</td>
+<td data-label="Arti">Unit utama belum tersambung ke Wi-Fi rumah dan sedang menunggu Anda mengatur</td>
+<td data-label="Yang harus dilakukan">Ikuti langkah pertama di Bab 8 "Menyambung ke jaringan dan ponsel"</td>
+</tr>
+<tr>
+<td>Ada kode berbentuk kotak, dengan tulisan "Sambungkan ponsel ke Wi-Fi…" (gambar di atas)</td>
+<td data-label="Arti">Unit utama sudah tersambung ke jaringan</td>
+<td data-label="Yang harus dilakukan">Ikuti langkah kedua di Bab 8 "Menyambung ke jaringan dan ponsel" untuk memantau lewat ponsel</td>
+</tr>
+</tbody></table>
+<p>"MyHome" dan deretan huruf serta angka pada gambar hanya contoh; alat Anda akan menampilkan nama Wi-Fi rumah Anda dan nomor alat itu sendiri.</p>
+<p>Kode di kedua halaman itu berbeda: kode di halaman 1 membuka buku panduan, kode di halaman 2 membuka konsol alat ini.</p>
+<h2 id="menyambung-ke-jaringan-dan-ponsel"><span class="num">8</span><span>Menyambung ke jaringan dan ponsel</span></h2>
+<blockquote class="note">
+<p><strong class="tag">Tips</strong> Bab ini boleh tidak dikerjakan. Tanpa jaringan pun, alat tetap bisa dipakai untuk memanggil orang.</p>
+</blockquote>
+<p>Setelah unit utama tersambung ke Wi-Fi rumah, ada dua manfaat tambahan:</p>
+<p><strong>Jam akan disetel sendiri.</strong> Di dalam unit utama tidak ada baterai untuk jam, jadi setiap kali menyala jam harus disetel lewat jaringan. Setelah jam disetel:</p>
+<ul>
+<li>Jam di layar utama baru benar.</li>
+<li>Alat baru bisa membedakan siang dan malam. Pada malam hari tiap lampu kecil harus dilihat sekitar 2 detik baru bel berbunyi, sehingga bel tidak mudah berbunyi tanpa sengaja. Selama jam belum disetel, alat menganggap sepanjang hari adalah siang.</li>
+<li>Waktu pada catatan yang tersimpan baru benar.</li>
+</ul>
+<p><strong>Bisa memantau lewat ponsel.</strong> Dengan ponsel Anda bisa melihat gambar kamera, mematikan bel, dan mengubah pengaturan, tanpa berjalan ke depan unit utama. Halaman yang terbuka di ponsel ini selanjutnya disebut "konsol ponsel".</p>
+<h3 id="langkah-pertama-menyambungkan-unit-utama-ke-wi-fi-rumah">Langkah pertama: menyambungkan unit utama ke Wi-Fi rumah</h3>
+<ol>
+<li>Setelah unit utama menyala, tunggu 1 menit atau lebih, lalu tekan "Ponsel" di layar utama. Di layar akan muncul sebuah kode berbentuk kotak. Jika hanya ada tulisan tanpa kode, tunggu 1 menit lagi.</li>
+<li>Arahkan kamera ponsel ke kode itu untuk masuk ke Wi-Fi yang dibuka oleh alat itu sendiri. Jika tidak bisa dipindai, pilih di daftar Wi-Fi ponsel nama yang tertulis di layar (diawali CallBell), lalu masukkan kata sandi yang tertulis di layar.</li>
+<li>Di ponsel akan muncul halaman pengaturan; pilih Wi-Fi rumah dan masukkan kata sandinya.</li>
+<li>Tunggu sekitar 1 menit. Jika di sebelah kanan layar utama muncul deretan angka (misalnya 192.168.1.23) dan jam menjadi putih tanpa "?", berarti sudah tersambung dan jam juga sudah disetel.</li>
+</ol>
+<figure class="screen"><img src="../img/rpi4_user_guide/wifi_setup.png" alt="Mengatur Wi-Fi"><figcaption>Mengatur Wi-Fi</figcaption></figure>
+<p>Cukup dilakukan satu kali. Setelah itu, setiap kali menyala, unit utama menyambung sendiri dan menyetel jam sendiri.</p>
+<p>Jika Wi-Fi atau kata sandi di rumah diganti: sekitar 2 menit setelah unit utama tidak bisa tersambung ke Wi-Fi yang lama, unit utama membuka lagi Wi-Fi miliknya sendiri. Saat itu, ulangi langkah-langkah di atas. Jika tidak ingin menunggu, atau Wi-Fi lama masih ada tetapi ingin ganti ke yang lain: buka "系統" (Sistem) di halaman 5 "Pengaturan", lalu di halaman 3 tekan "Lupakan semua Wi-Fi" (caranya ada di Bab 7 "Pengaturan lain" bagian "系統 (Sistem)").</p>
+<h3 id="langkah-kedua-memantau-lewat-ponsel">Langkah kedua: memantau lewat ponsel</h3>
+<ol>
+<li>Sambungkan ponsel ke Wi-Fi rumah yang sama.</li>
+<li>Tekan "Ponsel" di layar utama, lalu arahkan kamera ponsel ke kode di layar; ponsel akan membuka konsol.</li>
+<li>Pada sambungan pertama, ponsel meminta kode pemasangan (pairing) 6 digit. Di ponsel tekan "Tampilkan kode pemasangan di layar kecil", lalu berjalanlah ke samping tempat tidur dan lihat layar kecil di bagian bawah sensor; di sana akan muncul 6 angka. Masukkan ke ponsel dalam waktu 2 menit.</li>
+</ol>
+<figure class="screen"><img src="../img/rpi4_user_guide/phone_online.png" alt="Sambungan ponsel"><figcaption>Sambungan ponsel</figcaption></figure>
+<blockquote class="warn">
+<p><strong class="tag">Peringatan</strong> Ponsel tidak boleh dijadikan satu-satunya pemberitahuan. Saat ponsel terkunci, atau halaman konsol tidak sedang terbuka, ponsel mungkin tidak berbunyi. Bunyi bel tetap harus mengandalkan speaker.</p>
+</blockquote>
+<h3 id="mengganti-nada-bel-mengatur-volume-dan-mencoba-suara-lewat-ponsel">Mengganti nada bel, mengatur volume, dan mencoba suara lewat ponsel</h3>
+<p>Tidak perlu berjalan ke depan unit utama; semuanya bisa dilakukan di konsol ponsel, dan ini kelompok pengaturan yang sama dengan halaman 1 "Suara" di unit utama:</p>
+<ol>
+<li>Di konsol ponsel tekan "Pengaturan panggilan", lalu gulir ke bawah sampai menemukan bagian "Suara".</li>
+<li>Ganti nada bel lewat menu pilihan, dan geser batang "Volume" untuk mengatur keras-pelannya.</li>
+<li>Tekan "Coba". Suara keluar dari speaker unit utama (jika ada speaker Bluetooth yang dipasangkan, speaker itu juga berbunyi), dan ponsel itu sendiri juga memutar nada bel yang sama. Tombol berubah menjadi "Berhenti" berwarna merah; tekan sekali lagi untuk menghentikannya.</li>
+</ol>
+<p>Yang diubah di ponsel ikut berubah di layar unit utama; yang diubah di unit utama ikut berubah di ponsel. Mencoba suara juga begitu: jika dimulai di satu tempat, tombol di tempat lain juga berubah menjadi "Berhenti", dan bisa dihentikan dari tempat mana pun. Jika nada bel atau volume diganti saat suara sedang dicoba, bunyi dilanjutkan dengan yang baru. Jika lupa menghentikan, bunyi berhenti sendiri setelah lima menit. Jika pasien benar-benar memanggil saat suara sedang dicoba, percobaan suara mengalah dan bel berbunyi seperti biasa.</p>
+<p>Jika "Senyap" dipilih atau volume diatur ke 0, di bawah bagian ini muncul pengingat: saat bel berbunyi tidak akan ada suara.</p>
+<h3 id="arah-kiri-kanan-gambar-ponsel-dan-unit-utama-berubah-bersama">Arah kiri-kanan gambar: ponsel dan unit utama berubah bersama</h3>
+<p>Tombol ⇄ (Sudut pandang pasien) di konsol ponsel dan tombol ⇄ di kiri atas layar Fokus unit utama adalah sakelar yang sama. Tombol itu hanya membalik gambar kiri-kanan dan tidak memengaruhi pemanggilan. Jika ditekan di ponsel, gambar di unit utama ikut terbalik, dan begitu pula sebaliknya. Biasanya tidak perlu ditekan; jika tidak sengaja tertekan, tekan sekali lagi untuk mengembalikannya.</p>
+<h2 id="perawatan-alat-sehari-hari"><span class="num">9</span><span>Perawatan alat sehari-hari</span></h2>
+<h3 id="membersihkan">Membersihkan</h3>
+<ul>
+<li>Tekan dan tahan dulu "HENTIKAN PEMANTAUAN" setidaknya 1 detik lalu lepaskan; setelah selesai menyeka, tekan "MULAI PEMANTAUAN". Adaptor daya tidak perlu dicabut.</li>
+<li>Pakai kain lembut yang kering, atau yang dibasahi sedikit lalu diperas, untuk menyeka layar, kamera di tengah sensor, dan badan alat.</li>
+<li>Jangan menyemprotkan alkohol, pemutih, atau cairan pembersih secara langsung; jangan sampai air masuk ke lubang; jangan menggores kamera dengan benda tajam.</li>
+<li>Setelah selesai menyeka, tekan "Fokus" untuk memastikan sensor tidak tersenggol sampai miring.</li>
+</ul>
+<h3 id="tempat-meletakkan">Tempat meletakkan</h3>
+<ul>
+<li>Untuk dipakai di dalam ruangan. Letakkan di tempat yang berventilasi dan kering, jangan ditutupi, dan jauhkan dari air, lubang keluar udara pemanas, dan tepi jendela yang terkena sinar matahari langsung.</li>
+<li>Jika sinar matahari atau lampu yang sangat terang langsung mengenai wajah pasien atau sensor, alat mungkin tidak bisa mengenali. Tutuplah tirai, atau ubah sudutnya.</li>
+</ul>
+<h3 id="daya">Daya</h3>
+<ul>
+<li>Mencabut adaptor daya berarti mematikan alat. Cabutlah hanya saat pasien tidak perlu memanggil orang.</li>
+<li>Pakai hanya adaptor daya bawaan.</li>
+</ul>
+<h3 id="menyimpan-atau-memindahkan">Menyimpan atau memindahkan</h3>
+<ul>
+<li>Cabut dulu adaptor daya, baru cabut kabel USB. Gulung kabel dengan longgar; jangan ditekuk kuat-kuat.</li>
+<li>Kencangkan sendi penyangga sebelum memindahkan; jangan mengangkat alat dengan memegang sensor atau kabelnya.</li>
+<li>Saat memasang kembali, ulangi dari awal mengikuti Bab 3 "Memasang alat pertama kali", dan pada akhirnya Anda harus melakukan coba memanggil.</li>
+</ul>
+<h3 id="lain-lain">Lain-lain</h3>
+<ul>
+<li>Pembaruan perangkat lunak tidak memerlukan tindakan apa pun dari Anda.</li>
+<li>Stiker nama dan kata sandi Wi-Fi yang ditempel di unit utama harap dibiarkan; diperlukan saat mengatur Wi-Fi.</li>
+<li>Jika tidak dipakai lagi, kembalikan kepada lembaga yang menyediakan alat. Jangan dibuang sebagai sampah biasa; di dalam alat tersimpan gambar pasien.</li>
+</ul>
+<h3 id="gambar-apa-saja-yang-disimpan-alat">Gambar apa saja yang disimpan alat</h3>
+<p>Agar kelak bisa diperiksa "mengapa bel berbunyi" atau "mengapa bel tidak berbunyi", alat menyimpan gambar yang ditangkap kamera.</p>
+<blockquote class="caution">
+<p><strong class="tag">Perhatian</strong> Gambar itu berisi wajah dan mata pasien; pastikan pasien dan keluarga sama-sama mengetahui hal ini.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Yang disimpan</th>
+<th>Berapa banyak</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Video pendek dari 10 detik sebelum sampai 5 detik sesudah setiap kali bel berbunyi</td>
+<td data-label="Berapa banyak">50 video terakhir; yang lama dihapus otomatis</td>
+</tr>
+<tr>
+<td>Satu foto setiap 5 detik</td>
+<td data-label="Berapa banyak">Sekitar 8 jam terakhir; yang lama dihapus otomatis</td>
+</tr>
+</tbody></table>
+<ul>
+<li>Hanya disimpan di dalam alat ini, tidak dikirim ke internet.</li>
+<li>Saat perlu memeriksa masalah, petugas servis mungkin meminta persetujuan Anda untuk mengambil gambar itu dan melihatnya.</li>
+<li>Jika tidak ingin disimpan: pakai konsol ponsel, tekan dulu "Pengaturan panggilan", lalu "Pencegah bel palsu malam hari", lalu "Setelan lain", dan matikan "Simpan video di sekitar setiap bel". Setelah dimatikan, video pendek dan foto tidak disimpan lagi. Di layar sentuh tidak ada sakelar ini; jika tidak memakai ponsel, hubungi petugas servis.</li>
+</ul>
+<h2 id="saat-ada-masalah"><span class="num">10</span><span>Saat ada masalah</span></h2>
+<h3 id="peringatan-merah-muncul-di-layar">Peringatan merah muncul di layar</h3>
+<figure class="screen"><img src="../img/rpi4_user_guide/alarm.png" alt="Tampilan peringatan"><figcaption>Tampilan peringatan</figcaption></figure>
+<blockquote class="warn">
+<p><strong class="tag">Peringatan</strong> Jika terdengar bunyi alarm dan di layar utama muncul "Bel panggil saat ini TIDAK berfungsi", pada saat itu pasien tidak bisa memanggil orang.</p>
+</blockquote>
+<ol>
+<li>Pertama, jaga dan awasi pasien dengan cara lain.</li>
+<li>Periksa apakah dua kabel USB sensor ada yang longgar; keduanya harus diperiksa. Di layar mungkin tertulis "kabel USB hitam" atau "kabel USB putih"; pada alat ini kedua kabelnya hitam. Setelah dicolokkan kembali, alat pulih sendiri.</li>
+<li>Jika setelah dicolokkan kembali masih bermasalah: hubungi petugas servis (cara menghubungi ada di Bab 12 "Servis dan kontak").</li>
+</ol>
+<p>Jika bunyi alarm terlalu mengganggu, tekan kotak merah untuk menghentikannya selama 10 menit. Bunyinya berhenti, tetapi masalahnya masih ada, dan pasien tetap tidak bisa memanggil orang.</p>
+<h3 id="saat-ada-masalah-lihat-di-sini-dulu">Saat ada masalah, lihat di sini dulu</h3>
+<table>
+<thead>
+<tr>
+<th>Keadaan</th>
+<th>Yang harus dilakukan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Peringatan merah muncul di layar utama, disertai bunyi alarm</td>
+<td data-label="Yang harus dilakukan">Lihat "Peringatan merah muncul di layar" di atas. Pada saat ini pasien tidak bisa memanggil orang</td>
+</tr>
+<tr>
+<td>Listrik baru saja padam</td>
+<td data-label="Yang harus dilakukan">Saat listrik kembali, alat menyala sendiri. Tunggu 1 menit, pastikan tertulis "Memantau", lalu minta pasien mencoba memanggil satu kali</td>
+</tr>
+<tr>
+<td>Layar tidak menampilkan apa-apa</td>
+<td data-label="Yang harus dilakukan">Mungkin hanya gelap; tekan sekali dulu. Jika tetap tidak ada, tunggu 1 menit; jika masih tidak ada, cabut adaptor daya lalu colokkan lagi</td>
+</tr>
+<tr>
+<td>Layar bertuliskan "Menghubungkan..."</td>
+<td data-label="Yang harus dilakukan">Tunggu 1 menit. Jika terus begitu, cabut adaptor daya lalu colokkan lagi</td>
+</tr>
+<tr>
+<td>Lampu "Kamera" atau "Kotak kontrol" merah</td>
+<td data-label="Yang harus dilakukan">Colokkan ulang kedua kabel USB sensor sampai kencang, atau pindahkan ke lubang USB lain. Selama lampu merah, pasien tidak bisa memanggil orang</td>
+</tr>
+<tr>
+<td>Ditekan tetapi tidak ada tanggapan</td>
+<td data-label="Yang harus dilakukan">Tekan kuat dengan kuku. Jika layar tadinya gelap, tekanan pertama hanya menyalakan layar; tekan sekali lagi. "HENTIKAN PEMANTAUAN" harus ditekan dan ditahan setidaknya 1 detik lalu dilepaskan</td>
+</tr>
+<tr>
+<td>Bel berbunyi (layar berubah warna) tetapi tidak ada suara</td>
+<td data-label="Yang harus dilakukan">Periksa apakah speaker menyala, volumenya, dan apakah kabelnya tercolok dengan baik (untuk speaker Bluetooth: apakah ada dayanya dan apakah tersambung), serta apakah nada bel dipilih "Senyap". Caranya ada di Bab 6 "Mengatur speaker"</td>
+</tr>
+<tr>
+<td>Pasien sudah melihat lampu kecil tetapi bel sering tidak berbunyi</td>
+<td data-label="Yang harus dilakukan">Lihat dulu lampu penanda: jika sudah dilihat tetapi tidak berkedip, alat belum mengenali; jika ketiganya sering berkedip cepat bersamaan, berarti salah lampu atau terlalu lama. Lalu periksa apakah ada benda yang menghalangi di antara sensor dan wajah, dan tekan "Fokus" untuk memastikan mata masih di dalam bingkai putus-putus. Pada malam hari tiap lampu harus dilihat sekitar 2 detik. Jika masih sama, lihat Bab 5 "Memilih cara memanggil" dan Bab 7 "Pengaturan lain"</td>
+</tr>
+<tr>
+<td>Bel berbunyi padahal pasien tidak memanggil</td>
+<td data-label="Yang harus dilakukan">Lihat Bab 5 "Memilih cara memanggil" dan Bab 7 "Pengaturan lain"</td>
+</tr>
+<tr>
+<td>Pasien batal memanggil di tengah jalan</td>
+<td data-label="Yang harus dilakukan">Tidak melihat lampu kecil lebih dari 5 detik, atau beralih melihat lampu lain; lihat Bab 4 "Pemakaian sehari-hari"</td>
+</tr>
+<tr>
+<td>Bel tidak bisa dimatikan</td>
+<td data-label="Yang harus dilakukan">Jika ponsel sudah diatur, matikan lewat ponsel; jika tetap tidak bisa, cabut adaptor daya lalu colokkan lagi</td>
+</tr>
+<tr>
+<td>Gambar di layar Fokus tidak kunjung membesar ke mata</td>
+<td data-label="Yang harus dilakukan">Pastikan layar utama bertuliskan "Memantau". Pastikan tidak ada benda yang menghalangi di antara sensor dan wajah. Lalu atur penyangga supaya mata berada di dalam bingkai putus-putus pada jarak 40 sampai 60 cm</td>
+</tr>
+<tr>
+<td>Tidak dikenali saat pasien memakai kacamata</td>
+<td data-label="Yang harus dilakukan">Lensa kacamata memantulkan cahaya. Coba ubah sedikit sudut sensor</td>
+</tr>
+<tr>
+<td>Jam di layar utama berwarna kuning dan diikuti "?"</td>
+<td data-label="Yang harus dilakukan">Unit utama tidak tersambung ke jaringan dan jam belum disetel. Tetap bisa memanggil orang, hanya saja alat menganggap sepanjang hari adalah siang, sehingga pada malam hari bel lebih mudah berbunyi tanpa sengaja. Lihat Bab 8 "Menyambung ke jaringan dan ponsel"</td>
+</tr>
+<tr>
+<td>Ponsel tidak bisa tersambung</td>
+<td data-label="Yang harus dilakukan">Pastikan ponsel dan unit utama berada di Wi-Fi yang sama. Bel tetap berbunyi seperti biasa</td>
+</tr>
+</tbody></table>
+<p>Setiap kali setelah adaptor daya dicabut lalu dicolokkan lagi: tunggu 1 menit, pastikan tertulis "Memantau", lalu minta pasien memanggil sungguhan satu kali.</p>
+<p>Jika tidak bisa diatasi, jaga dan awasi dulu pasien dengan cara lain, lalu hubungi petugas servis (cara menghubungi ada di Bab 12 "Servis dan kontak").</p>
+<h3 id="sebelum-menghubungi-petugas-servis">Sebelum menghubungi petugas servis</h3>
+<p>Siapkan dulu hal-hal berikut:</p>
+<ol>
+<li>Saat menghubungi, sebaiknya Anda berada di samping alat.</li>
+<li>Versi yang diawali <code>v</code>, di sebelah kiri layar utama, di bawah gambar tiga lampu; juga nomor alat yang tertulis pada stiker di unit utama.</li>
+<li>Apa yang sekarang tertulis di layar, dan lampu mana yang merah. Lebih baik lagi jika bisa difoto.</li>
+<li>Sejak kapan mulai terjadi, dan apa yang dilakukan sebelumnya (dipindahkan, listrik padam, pengaturan diubah).</li>
+</ol>
+<h2 id="spesifikasi"><span class="num">11</span><span>Spesifikasi</span></h2>
+<table>
+<thead>
+<tr>
+<th>Butir</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Jarak dari sensor ke mata</td>
+<td data-label="Keterangan">40 sampai 60 cm. Jangan lebih dekat dari 40 cm</td>
+</tr>
+<tr>
+<td>Lampu kecil sensor</td>
+<td data-label="Keterangan">LED inframerah-dekat (850 nm), mata hanya melihat titik merah redup; ada juga lampu penanda yang terlihat, yang berkedip dua kali saat satu langkah dikenali</td>
+</tr>
+<tr>
+<td>Kabel sensor</td>
+<td data-label="Keterangan">Dua kabel USB, masing-masing sekitar 3 meter</td>
+</tr>
+<tr>
+<td>Layar unit utama</td>
+<td data-label="Keterangan">Layar sentuh 3.5 inci</td>
+</tr>
+<tr>
+<td>Daya</td>
+<td data-label="Keterangan">Adaptor daya USB-C bawaan, dicolokkan ke stopkontak rumah. Tanpa baterai</td>
+</tr>
+<tr>
+<td>Suara</td>
+<td data-label="Keterangan">Speaker kabel (lubang bulat 3.5 mm) atau speaker Bluetooth, salah satu atau keduanya (speaker harap sediakan sendiri)</td>
+</tr>
+<tr>
+<td>Jaringan</td>
+<td data-label="Keterangan">Wi-Fi. Boleh tidak dipakai; setelah tersambung, jam disetel otomatis dan alat bisa dipantau lewat ponsel</td>
+</tr>
+<tr>
+<td>Gambar yang tersimpan di dalam alat</td>
+<td data-label="Keterangan">50 video pendek bel terakhir; satu foto setiap 5 detik, sekitar 8 jam terakhir</td>
+</tr>
+<tr>
+<td>Tempat pemakaian</td>
+<td data-label="Keterangan">Di dalam ruangan</td>
+</tr>
+</tbody></table>
+<h2 id="servis-dan-kontak"><span class="num">12</span><span>Servis dan kontak</span></h2>
+<p><strong>Jika alat bermasalah dan tidak bisa Anda atasi, jaga dan awasi dulu pasien dengan cara lain, lalu hubungi orang di bawah ini.</strong></p>
+<table class="kv">
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Petugas servis</td>
+<td>Assoc. Prof. Chen-Yu Chiang (Department of Communication Engineering, National Taipei University)</td>
+</tr>
+<tr>
+<td>Surel</td>
+<td><a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a></td>
+</tr>
+<tr>
+<td>Nomor alat</td>
+<td>(harap diisi, atau lihat stiker di unit utama)</td>
+</tr>
+<tr>
+<td>Tanggal serah terima</td>
+<td>(harap diisi)</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Keperluan</th>
+<th>Hubungi siapa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Alat rusak, tidak tahu cara memakai, ingin menyesuaikan</td>
+<td data-label="Hubungi siapa">Petugas servis di atas</td>
+</tr>
+<tr>
+<td>Mengajukan uji coba, peminjaman dan pengembalian</td>
+<td data-label="Hubungi siapa">Taiwan Motor Neuron Disease Association (Asosiasi MND Taiwan)</td>
+</tr>
+<tr>
+<td>Melaporkan masalah perangkat lunak, urusan teknis dan kerja sama</td>
+<td data-label="Hubungi siapa">Petugas servis di atas (SMSPL Lab, Department of Communication Engineering, National Taipei University)</td>
+</tr>
+</tbody></table>
+<p>Saat menulis surel untuk melaporkan masalah, sertakan nomor alat, versi yang tertulis di layar utama, serta waktu dan keadaan saat kejadian; lebih baik lagi jika disertai foto layar.</p>
+<p>Alat ini dikembangkan oleh "Proyek Penelitian dan Pengembangan Bel Panggil Kendali Mata Asosiasi MND Taiwan" (SMSPL Lab, Department of Communication Engineering, National Taipei University × Taiwan Motor Neuron Disease Association, 2026).</p>
+<p>Buku panduan ini: edisi 2026-12-17, untuk perangkat lunak 1.1.1.</p>
+</div>
+
+<script>
+window.__labels = {"toc": "Daftar isi", "chapter": "Bab {n}", "count": "Bab {i} dari {n}", "prev": "← Bab sebelumnya", "next": "Bab berikutnya →", "subs": "Dalam bab ini", "menu": "Daftar bab", "warn": "Peringatan", "caution": "Perhatian", "note": "Tips", "edition": "Edisi {date} · untuk perangkat lunak {version}", "page": "Halaman {p} dari {n}", "images_note": "Gambar layar di buku ini memakai bahasa Mandarin Tradisional; tulisan di alat akan tampil dalam bahasa yang Anda pilih.", "sep": " ", "quote": ""};
+// 手機網頁版的導覽（make_pdf.py --web 會把這一段放進輸出的 HTML）。
+// 內容已經是排好的 HTML；這裡只做：一章一頁、上面的導覽列、章節清單、上一章／下一章。
+(function () {
+  // 介面上的字：中文是預設；其他語言由 make_pdf.py --lang 從 labels.json 帶進來（window.__labels）
+  const L = Object.assign({ toc: '目錄', chapter: '第 {n} 章', count: '第 {i} 章，共 {n} 章', prev: '← 上一章', next: '下一章 →',
+                            subs: '這一章有', sep: '　', quote: '(?:「[^」]+」)?' }, window.__labels || {});
+  const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const CH = reEsc(L.chapter).replace('\\{n\\}', '(\\d+)');          // 「第 N 章」在這個語言的寫法
+  const out = document.getElementById('out');
+  const bar = document.getElementById('bar');
+  const where = bar.querySelector('.where'), count = bar.querySelector('.count'), prog = document.querySelector('#prog i');
+  const docTitle = (out.querySelector('h1') || {}).textContent || document.title;
+  if (document.body.classList.contains('quick')) {          // 快速開始：只有一頁
+    where.textContent = docTitle; count.textContent = ''; bar.querySelector('button').style.display = 'none';
+    addEventListener('scroll', () => { const h = document.documentElement; prog.style.width = (100 * h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) + '%'; });
+    return;
+  }
+  // 依 h2 切成一章一個 section；第一個是封面與目錄
+  const secs = []; let cur = document.createElement('section'); secs.push(cur);
+  [...out.childNodes].forEach((n) => {
+    if (n.nodeType === 1 && n.tagName === 'H2') { cur = document.createElement('section'); secs.push(cur); }
+    cur.appendChild(n);
+  });
+  const titles = [L.toc];
+  secs.forEach((s, i) => { s.id = i ? 'ch' + i : 'home'; out.appendChild(s); if (i) titles.push(s.querySelector('h2 span:last-child').textContent); });
+  const total = secs.length - 1;
+
+  // 目錄與內文裡的「第 N 章」都變成可以點的連結
+  out.querySelectorAll('.toc li').forEach((li, i) => { const a = li.querySelector('a'); if (a) a.setAttribute('href', '#ch' + (i + 1)); });
+  const walker = document.createTreeWalker(out, NodeFilter.SHOW_TEXT);
+  const hits = []; while (walker.nextNode()) { const t = walker.currentNode; if (new RegExp(CH).test(t.nodeValue) && !t.parentNode.closest('a, h2, .toc')) hits.push(t); }
+  hits.forEach((t) => {
+    const frag = document.createDocumentFragment();
+    t.nodeValue.split(new RegExp('(' + CH.replace('(\\d+)', '\\d+') + L.quote + ')')).forEach((part) => {
+      const m = part.match(new RegExp('^' + CH));
+      if (m && +m[1] >= 1 && +m[1] <= total) { const a = document.createElement('a'); a.href = '#ch' + m[1]; a.textContent = part; frag.appendChild(a); }
+      else frag.appendChild(document.createTextNode(part));
+    });
+    t.replaceWith(frag);
+  });
+
+  // 每一章：開頭列出這一章有哪些小節，結尾放上一章／下一章
+  secs.forEach((s, i) => {
+    if (!i) return;
+    const h3 = [...s.querySelectorAll('h3')];
+    if (h3.length > 1) {
+      const box = document.createElement('div'); box.className = 'subs'; box.innerHTML = '<b></b>'; box.firstChild.textContent = L.subs;
+      h3.forEach((h, k) => { h.id = 'ch' + i + '-' + (k + 1); const a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.textContent; box.appendChild(a); });
+      s.querySelector('h2').after(box);
+    }
+    const p = document.createElement('div'); p.className = 'pager';
+    const link = (j, cls, label) => '<a class="' + cls + (j < 0 || j > total ? ' off' : '') + '" href="#' + (j > 0 ? 'ch' + j : 'home') + '"><small>' + label + '</small>' + (j >= 0 && j <= total ? (j ? j + L.sep : '') + titles[j] : '') + '</a>';
+    p.innerHTML = link(i - 1, 'prev', L.prev) + link(i + 1, 'next', L.next);
+    s.appendChild(p);
+  });
+
+  // 章節清單
+  const menu = document.getElementById('menu'), sheet = menu.querySelector('.sheet');
+  sheet.innerHTML = '<div class="mt"></div>'; sheet.firstChild.textContent = docTitle;
+  titles.forEach((t, i) => { const a = document.createElement('a'); a.href = '#' + (i ? 'ch' + i : 'home'); if (!i) a.className = 'home';
+    a.innerHTML = '<span class="n">' + (i || '≡') + '</span><span></span>'; a.lastChild.textContent = t; sheet.appendChild(a); });
+  bar.querySelector('button').addEventListener('click', () => menu.classList.toggle('open'));
+  menu.addEventListener('click', (e) => { if (e.target === menu || e.target.closest('a')) menu.classList.remove('open'); });
+
+  function show() {
+    const id = decodeURIComponent(location.hash.slice(1)) || 'home';
+    const m = id.match(/^ch(\d+)(-\d+)?$/);
+    const i = m ? Math.min(+m[1], total) : 0;
+    secs.forEach((s, k) => s.classList.toggle('on', k === i));
+    sheet.querySelectorAll('a').forEach((a, k) => a.classList.toggle('on', k === i));
+    where.textContent = i ? i + L.sep + titles[i] : docTitle;
+    count.textContent = i ? L.count.replace('{i}', i).replace('{n}', total) : '';
+    prog.style.width = (100 * i / total) + '%';
+    const target = m && m[2] ? document.getElementById(id) : null;
+    const go = () => { if (target) target.scrollIntoView(); else scrollTo(0, 0); };
+    go(); setTimeout(go, 60);          // 瀏覽器自己捲到錨點之後再捲一次，章名才不會被導覽列蓋住
+  }
+  addEventListener('hashchange', show); show();
+})();
+</script><style>
+/* 網站的外殼：和首頁同一份清單、同樣的字型與底色 */
+body.web { background: #fff; font-family: system-ui, "Segoe UI", "Noto Sans", "Leelawadee UI", "Noto Sans Thai", "Noto Sans Lao", "Khmer UI", "Noto Sans Khmer", "Myanmar Text", "Noto Sans Myanmar", sans-serif; }
+#bar .in { max-width: none; }
+#bar .where a { color: #fff; text-decoration: none; }
+@media (max-width: 520px) { #bar .count { display: none; } }
+#menu .sheet { display: flex; flex-direction: column; width: min(86vw, 360px); }
+#menu .sheet > * { flex: none; order: 2; }
+#menu .sheet > .mt, #menu .sheet > .s1 { order: 1; }
+#menu .sheet > .s3 { order: 3; }
+#menu .grp { font-size: .8rem; color: var(--mute); padding: 14px 8px 4px; letter-spacing: .05em; }
+#menu a { padding: 11px 8px; font-size: 1.03rem; line-height: 1.4; }
+#menu a.sub { padding: 8px 8px 8px 48px; font-size: .97rem; color: var(--accent); }
+#menu a.sub::before { content: "\21B3"; color: var(--mute); margin-right: -4px; }
+#menu a.sub.cur { background: var(--accent-soft); font-weight: 700; }
+#menu .sheet > a:not(.site) { padding: 7px 8px 7px 62px; font-size: .95rem; gap: 10px; }      /* 說明書的章節 */
+#menu .sheet > a:not(.site) .n { width: 24px; height: 24px; font-size: .8rem; background: none; color: var(--mute); border: 1px solid var(--line); }
+@media (min-width: 1000px) {
+  html { font-size: 18px; }
+  #bar button { display: none !important; }
+  #bar .in { padding-left: 20px; }
+  #menu { display: block; inset: 57px auto 0 0; width: 300px; background: none; z-index: 5; border-right: 1px solid #d5dbe2; }
+  #menu .sheet { width: 100%; }
+  #out { max-width: 760px; margin-left: calc(300px + max(24px, (100vw - 300px - 760px) / 2)); margin-right: 24px; }
+}
+@media print { #menu { display: none !important; } #out { margin: 0 auto; } }
+</style>
+<script>
+(function () {
+  var PAGES = [["home", "Beranda"], ["manual", "Cara pakai (buku panduan)"], ["who", "Cara mendapatkannya"], ["download", "Perangkat lunak Windows"], ["what", "Apa ini"], ["how", "Cara kerja dan keamanan"], ["team", "Proyek dan tim"], ["status", "Keadaan saat ini dan pernyataan"], ["support", "Sponsor dan kerja sama"], ["contact", "Kontak"]], GROUPS = {"manual": "Pemakaian", "what": "Mengenal CRCL-Bell", "support": "Dukungan dan kontak"}, HERE = "user-guide", T = {"site": "CRCL-Bell Bel Panggil Kendali Mata", "quick": "Mulai cepat", "guide": "Panduan pengguna ringkas", "home": "../../../?lang=id#", "font": "system-ui, \"Segoe UI\", \"Noto Sans\", \"Leelawadee UI\", \"Noto Sans Thai\", \"Noto Sans Lao\", \"Khmer UI\", \"Noto Sans Khmer\", \"Myanmar Text\", \"Noto Sans Myanmar\", sans-serif"};
+  var menu = document.getElementById('menu'), sheet = menu.querySelector('.sheet'), btn = document.querySelector('#bar button');
+  var quick = document.body.classList.contains('quick');
+  function add(tag, cls, html, href) {
+    var e = document.createElement(tag); e.className = cls; e.innerHTML = html; if (href) e.href = href; sheet.appendChild(e); return e;
+  }
+  var mt = sheet.querySelector('.mt') || add('div', 'mt', '');
+  mt.textContent = T.site;
+  var slot = 's1';
+  PAGES.forEach(function (p, i) {
+    if (GROUPS[p[0]]) add('div', 'grp ' + slot, GROUPS[p[0]]);
+    add('a', 'site ' + slot + (i ? '' : ' home'), '<span class="n">' + (i || '\u2261') + '</span><span>' + p[1] + '</span>', T.home + p[0]);
+    if (p[0] === 'manual') {
+      add('a', 'site sub ' + slot + (HERE === 'quick-start' ? ' cur' : ''), T.quick, 'quick-start.html');
+      add('a', 'site sub ' + slot + (HERE === 'user-guide' ? ' cur' : ''), T.guide, 'user-guide.html');
+      slot = 's3';          /* 說明書自己的章節（order 2）排在這裡 */
+    }
+  });
+  if (quick) {              /* 快速開始原本沒有清單：把按鈕接上 */
+    btn.style.display = '';
+    btn.addEventListener('click', function () { menu.classList.toggle('open'); });
+    menu.addEventListener('click', function (e) { if (e.target === menu || e.target.closest('a')) menu.classList.remove('open'); });
+  }
+})();
+</script>
+<div style="position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff7d6;border-top:1px solid #d9b100;padding:8px 14px;font-size:.9rem;line-height:1.4;text-align:center">Ini arsip buku panduan untuk perangkat lunak 1.1.1. <a href="../../id/user-guide.html">Lihat versi terbaru</a></div><div style="height:60px"></div></body></html>
