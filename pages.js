@@ -28,6 +28,10 @@ const PAGES = {
 <li>If a blue “Windows protected your PC” screen appears: click <strong>More info → Run anyway</strong>.</li>
 <li>The first time, the computer needs internet once: press the button in the program to install the control-box driver.</li>
 <li>When a new version exists, the program shows a notice at the top; press “Download and install”. Upgrading keeps your settings.</li></ol>`],
+      ["New in version 1.1.1 (17 December 2026)", `<ul><li><strong>Phones can connect to the Windows version</strong> (off by default). Turn on the switch in “About”; the window shows an address, a QR code and a pairing code. Scan the code with a phone on the same Wi-Fi and enter the pairing code. The connection is not encrypted and the phone can see the patient's picture, so turn it on only on a network you trust.</li>
+<li>“Test sound” now plays the real bell, and the computer and the phone stay in step: start it on one, and you can stop it on either.</li>
+<li>The phone rings with the same bell sound as the computer. The pause between repeats of the bell is now 1 second.</li>
+<li>Not yet fully tested on real phones (especially iPhone) — please tell us if something goes wrong.</li></ul>`],
       ["New in version 1.1.0 (16 December 2026)", `<ul><li>Works with a 5 MP autofocus camera: the program finds the eyes by itself, so there is no focus ring to adjust; one eye is enough to call, and it can be set up while the patient's eyes are closed.</li>
 <li>Twelve bell sounds to choose from.</li>
 <li>Fixed: the bell could not be turned off when the camera or the control box stopped responding.</li>
@@ -37,7 +41,7 @@ const PAGES = {
       ["Contact", `<ul><li><strong>Technical and cooperation</strong>: Prof. Chen-Yu Chiang, National Taipei University — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a> · <a href="https://web.ntpu.edu.tw/~cychiang/" target="_blank" rel="noopener">web.ntpu.edu.tw/~cychiang</a></li>
 <li><strong>Patients applying for a trial</strong>: the Taiwan Motor Neuron Disease Association.</li>
 <li><strong>Software problems</strong>: e-mail the log file (callbell.log in the program folder) with the time and what happened.</li></ul>
-<p>Status: the software is at version 1.1.0; the device is still under field testing; it is an assistive call device, <strong>not a medical device</strong>, and does not replace human care and checks. Translations have not been reviewed by native speakers — please report mistakes.</p>`]
+<p>Status: the software is at version 1.1.1; the device is still under field testing; it is an assistive call device, <strong>not a medical device</strong>, and does not replace human care and checks. Translations have not been reviewed by native speakers — please report mistakes.</p>`]
     ]
   },
   "vi": {
@@ -63,6 +67,10 @@ const PAGES = {
 <li>Nếu hiện màn hình xanh “Windows đã bảo vệ PC của bạn”: bấm <strong>Thông tin khác → Vẫn chạy</strong>.</li>
 <li>Lần đầu dùng, máy cần có internet một lần: bấm nút trong chương trình để cài driver hộp điều khiển.</li>
 <li>Khi có phiên bản mới, chương trình báo ở đầu màn hình; bấm “Tải và cài đặt”. Nâng cấp không làm mất cài đặt của bạn.</li></ol>`],
+      ["Điểm mới trong phiên bản 1.1.1 (17/12/2026)", `<ul><li><strong>Điện thoại có thể kết nối với bản Windows</strong> (mặc định tắt). Bật công tắc trong “Giới thiệu”; cửa sổ sẽ hiện địa chỉ, mã QR và mã ghép nối. Dùng điện thoại cùng mạng Wi-Fi quét mã rồi nhập mã ghép nối. Kết nối không được mã hóa và điện thoại xem được hình ảnh của người bệnh, nên chỉ bật trên mạng mà bạn tin cậy.</li>
+<li>“Nghe thử” nay phát đúng tiếng chuông thật, và máy tính với điện thoại luôn đồng bộ: bật ở một bên thì dừng được ở cả hai bên.</li>
+<li>Điện thoại đổ cùng một tiếng chuông như máy tính. Khoảng nghỉ giữa các lần lặp chuông nay là 1 giây.</li>
+<li>Chưa được thử đầy đủ trên điện thoại thật (nhất là iPhone) — nếu gặp lỗi xin báo cho chúng tôi.</li></ul>`],
       ["Điểm mới trong phiên bản 1.1.0 (16/12/2026)", `<ul><li>Dùng được với camera 5 MP tự lấy nét: chương trình tự tìm mắt, không cần vặn vòng lấy nét; chỉ một mắt cũng gọi được, và có thể lắp đặt khi người bệnh đang nhắm mắt.</li>
 <li>Có mười hai kiểu chuông để chọn.</li>
 <li>Đã sửa: không tắt được chuông khi camera hoặc hộp điều khiển ngừng phản hồi.</li>
@@ -72,7 +80,7 @@ const PAGES = {
       ["Liên hệ", `<ul><li><strong>Kỹ thuật và hợp tác</strong>: PGS. Chen-Yu Chiang, Đại học Quốc lập Đài Bắc — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a> · <a href="https://web.ntpu.edu.tw/~cychiang/" target="_blank" rel="noopener">web.ntpu.edu.tw/~cychiang</a></li>
 <li><strong>Người bệnh đăng ký dùng thử</strong>: Hiệp hội bệnh nhân bệnh thần kinh vận động Đài Loan.</li>
 <li><strong>Lỗi phần mềm</strong>: gửi e-mail kèm tệp nhật ký (callbell.log trong thư mục chương trình), thời điểm và tình huống xảy ra.</li></ul>
-<p>Tình trạng: phần mềm ở phiên bản 1.1.0; thiết bị vẫn đang dùng thử thực tế; là thiết bị hỗ trợ gọi người, <strong>không phải thiết bị y tế</strong>, không thay thế việc chăm sóc và thăm khám của con người. Bản dịch chưa được người bản ngữ kiểm tra — xin báo lỗi nếu có.</p>`]
+<p>Tình trạng: phần mềm ở phiên bản 1.1.1; thiết bị vẫn đang dùng thử thực tế; là thiết bị hỗ trợ gọi người, <strong>không phải thiết bị y tế</strong>, không thay thế việc chăm sóc và thăm khám của con người. Bản dịch chưa được người bản ngữ kiểm tra — xin báo lỗi nếu có.</p>`]
     ]
   },
   "id": {
@@ -98,6 +106,10 @@ const PAGES = {
 <li>Jika muncul layar biru “Windows protected your PC”: klik <strong>More info → Run anyway</strong>.</li>
 <li>Saat pertama kali, komputer perlu internet sekali: tekan tombol di program untuk memasang driver kotak kontrol.</li>
 <li>Jika ada versi baru, program menampilkan pemberitahuan di bagian atas; tekan “Unduh dan pasang”. Pembaruan tidak menghapus pengaturan Anda.</li></ol>`],
+      ["Yang baru di versi 1.1.1 (17 Desember 2026)", `<ul><li><strong>Ponsel bisa terhubung ke versi Windows</strong> (bawaan: mati). Nyalakan sakelar di “Tentang”; jendela menampilkan alamat, kode QR, dan kode pemasangan. Pindai kode dengan ponsel di Wi-Fi yang sama lalu masukkan kode pemasangan. Sambungan tidak dienkripsi dan ponsel dapat melihat gambar pasien, jadi nyalakan hanya di jaringan yang Anda percaya.</li>
+<li>“Coba suara” kini memutar bel yang sebenarnya, dan komputer serta ponsel selalu seirama: mulai di salah satu, bisa dihentikan di mana saja.</li>
+<li>Ponsel berbunyi dengan suara bel yang sama seperti komputer. Jeda antar pengulangan bel kini 1 detik.</li>
+<li>Belum diuji lengkap di ponsel sungguhan (terutama iPhone) — mohon beri tahu kami jika ada masalah.</li></ul>`],
       ["Yang baru di versi 1.1.0 (16 Desember 2026)", `<ul><li>Mendukung kamera 5 MP fokus otomatis: program mencari mata sendiri, tidak perlu memutar cincin fokus; satu mata saja sudah bisa memanggil, dan alat bisa dipasang saat mata pasien terpejam.</li>
 <li>Ada dua belas pilihan bunyi bel.</li>
 <li>Diperbaiki: bel tidak bisa dimatikan ketika kamera atau kotak kontrol berhenti merespons.</li>
@@ -107,7 +119,7 @@ const PAGES = {
       ["Kontak", `<ul><li><strong>Teknis dan kerja sama</strong>: Prof. Chen-Yu Chiang, National Taipei University — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a> · <a href="https://web.ntpu.edu.tw/~cychiang/" target="_blank" rel="noopener">web.ntpu.edu.tw/~cychiang</a></li>
 <li><strong>Pasien yang ingin uji coba</strong>: Asosiasi Penyakit Neuron Motorik Taiwan.</li>
 <li><strong>Masalah perangkat lunak</strong>: kirim surel berisi berkas log (callbell.log di folder program), waktu, dan kejadiannya.</li></ul>
-<p>Status: perangkat lunak versi 1.1.0; alatnya masih dalam uji lapangan; alat bantu memanggil, <strong>bukan alat medis</strong>, tidak menggantikan perawatan dan pengawasan manusia. Terjemahan belum diperiksa penutur asli — mohon laporkan kesalahan.</p>`]
+<p>Status: perangkat lunak versi 1.1.1; alatnya masih dalam uji lapangan; alat bantu memanggil, <strong>bukan alat medis</strong>, tidak menggantikan perawatan dan pengawasan manusia. Terjemahan belum diperiksa penutur asli — mohon laporkan kesalahan.</p>`]
     ]
   },
   "ms": {
@@ -133,6 +145,10 @@ const PAGES = {
 <li>Jika skrin biru “Windows protected your PC” muncul: klik <strong>More info → Run anyway</strong>.</li>
 <li>Kali pertama, komputer perlu internet sekali: tekan butang dalam program untuk memasang pemacu kotak kawalan.</li>
 <li>Apabila ada versi baharu, program memaparkan notis di bahagian atas; tekan “Muat turun dan pasang”. Naik taraf mengekalkan tetapan anda.</li></ol>`],
+      ["Apa yang baharu dalam versi 1.1.1 (17 Disember 2026)", `<ul><li><strong>Telefon boleh bersambung ke versi Windows</strong> (lalai: tutup). Hidupkan suis dalam “Perihal”; tetingkap memaparkan alamat, kod QR dan kod padanan. Imbas kod dengan telefon pada Wi-Fi yang sama dan masukkan kod padanan. Sambungan tidak disulitkan dan telefon dapat melihat gambar pesakit, jadi hidupkan hanya pada rangkaian yang anda percayai.</li>
+<li>“Cuba bunyi” kini memainkan loceng sebenar, dan komputer serta telefon sentiasa seiring: mulakan pada satu, boleh dihentikan pada mana-mana.</li>
+<li>Telefon berbunyi dengan bunyi loceng yang sama seperti komputer. Jeda antara ulangan loceng kini 1 saat.</li>
+<li>Belum diuji sepenuhnya pada telefon sebenar (terutamanya iPhone) — sila beritahu kami jika ada masalah.</li></ul>`],
       ["Apa yang baharu dalam versi 1.1.0 (16 Disember 2026)", `<ul><li>Menyokong kamera 5 MP fokus automatik: program mencari mata sendiri, tidak perlu memutar gelang fokus; sebelah mata pun boleh memanggil, dan alat boleh dipasang semasa mata pesakit terpejam.</li>
 <li>Ada dua belas pilihan bunyi loceng.</li>
 <li>Dibaiki: loceng tidak dapat dimatikan apabila kamera atau kotak kawalan berhenti bertindak balas.</li>
@@ -142,7 +158,7 @@ const PAGES = {
       ["Hubungi", `<ul><li><strong>Teknikal dan kerjasama</strong>: Prof. Chen-Yu Chiang, National Taipei University — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a> · <a href="https://web.ntpu.edu.tw/~cychiang/" target="_blank" rel="noopener">web.ntpu.edu.tw/~cychiang</a></li>
 <li><strong>Pesakit memohon percubaan</strong>: Persatuan Penyakit Neuron Motor Taiwan.</li>
 <li><strong>Masalah perisian</strong>: e-mel fail log (callbell.log dalam folder program) bersama masa dan apa yang berlaku.</li></ul>
-<p>Status: perisian versi 1.1.0; alat masih dalam ujian lapangan; alat bantu memanggil, <strong>bukan peranti perubatan</strong>, tidak menggantikan jagaan dan pemantauan manusia. Terjemahan belum disemak penutur asli — sila laporkan kesilapan.</p>`]
+<p>Status: perisian versi 1.1.1; alat masih dalam ujian lapangan; alat bantu memanggil, <strong>bukan peranti perubatan</strong>, tidak menggantikan jagaan dan pemantauan manusia. Terjemahan belum disemak penutur asli — sila laporkan kesilapan.</p>`]
     ]
   },
   "fil": {
@@ -168,6 +184,10 @@ const PAGES = {
 <li>Kung lumabas ang asul na “Windows protected your PC”: i-click ang <strong>More info → Run anyway</strong>.</li>
 <li>Sa unang gamit, kailangan ng internet nang isang beses: pindutin ang button sa program para i-install ang driver ng control box.</li>
 <li>Kapag may bagong bersyon, may lalabas na abiso sa itaas ng program; pindutin ang “Download and install”. Hindi mabubura ang settings mo sa pag-upgrade.</li></ol>`],
+      ["Ano ang bago sa bersyon 1.1.1 (Disyembre 17, 2026)", `<ul><li><strong>Puwede nang kumonekta ang telepono sa bersyong Windows</strong> (nakapatay bilang default). Buksan ang switch sa “Tungkol”; ipapakita ng window ang address, QR code at pairing code. I-scan ang code gamit ang teleponong nasa parehong Wi-Fi at ilagay ang pairing code. Hindi naka-encrypt ang koneksyon at nakikita ng telepono ang larawan ng pasyente, kaya buksan lang ito sa network na pinagkakatiwalaan mo.</li>
+<li>Ang “Subukan ang tunog” ay tumutugtog na ng totoong bell, at laging magkasabay ang computer at telepono: simulan sa isa, puwedeng ihinto sa alinman.</li>
+<li>Pareho na ang tunog ng bell sa telepono at sa computer. 1 segundo na ang pagitan ng bawat ulit ng bell.</li>
+<li>Hindi pa lubos na nasusubok sa mga totoong telepono (lalo na sa iPhone) — pakisabi sa amin kung may problema.</li></ul>`],
       ["Ano ang bago sa bersyon 1.1.0 (Disyembre 16, 2026)", `<ul><li>Gumagana sa 5 MP na autofocus na kamera: ang program na mismo ang naghahanap ng mata, kaya walang focus ring na iaayos; sapat na ang isang mata para makatawag, at maaaring i-set up kahit nakapikit ang pasyente.</li>
 <li>May labindalawang tunog ng bell na mapagpipilian.</li>
 <li>Naayos: hindi mapatay ang bell kapag huminto sa pagtugon ang kamera o ang control box.</li>
@@ -177,7 +197,7 @@ const PAGES = {
       ["Contact", `<ul><li><strong>Teknikal at kooperasyon</strong>: Prof. Chen-Yu Chiang, National Taipei University — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a> · <a href="https://web.ntpu.edu.tw/~cychiang/" target="_blank" rel="noopener">web.ntpu.edu.tw/~cychiang</a></li>
 <li><strong>Pasyenteng mag-a-apply ng trial</strong>: Taiwan Motor Neuron Disease Association.</li>
 <li><strong>Problema sa software</strong>: i-email ang log file (callbell.log sa folder ng program) kasama ang oras at nangyari.</li></ul>
-<p>Status: nasa bersyon 1.1.0 ang software; sinusubukan pa ang device sa aktwal na gamit; assistive na pantawag ito, <strong>hindi medical device</strong>, at hindi pamalit sa pag-aalaga at pagbabantay ng tao. Hindi pa nasusuri ng native speaker ang mga salin — pakiulat ang mga mali.</p>`]
+<p>Status: nasa bersyon 1.1.1 ang software; sinusubukan pa ang device sa aktwal na gamit; assistive na pantawag ito, <strong>hindi medical device</strong>, at hindi pamalit sa pag-aalaga at pagbabantay ng tao. Hindi pa nasusuri ng native speaker ang mga salin — pakiulat ang mga mali.</p>`]
     ]
   },
   "th": {
@@ -203,6 +223,10 @@ const PAGES = {
 <li>หากขึ้นหน้าจอสีน้ำเงิน “Windows protected your PC”: คลิก <strong>More info → Run anyway</strong></li>
 <li>ครั้งแรกคอมพิวเตอร์ต้องต่ออินเทอร์เน็ตหนึ่งครั้ง: กดปุ่มในโปรแกรมเพื่อติดตั้งไดรเวอร์กล่องควบคุม</li>
 <li>เมื่อมีเวอร์ชันใหม่ โปรแกรมจะแจ้งด้านบน กด “ดาวน์โหลดและติดตั้ง” การอัปเกรดไม่ลบการตั้งค่าของคุณ</li></ol>`],
+      ["มีอะไรใหม่ในเวอร์ชัน 1.1.1 (17 ธันวาคม 2026)", `<ul><li><strong>โทรศัพท์เชื่อมต่อกับเวอร์ชัน Windows ได้</strong> (ค่าเริ่มต้นคือปิด) เปิดสวิตช์ใน “เกี่ยวกับ” หน้าต่างจะแสดงที่อยู่ คิวอาร์โค้ด และรหัสจับคู่ ใช้โทรศัพท์ที่อยู่ใน Wi-Fi เดียวกันสแกนโค้ดแล้วใส่รหัสจับคู่ การเชื่อมต่อไม่ได้เข้ารหัสและโทรศัพท์มองเห็นภาพของผู้ป่วยได้ จึงควรเปิดเฉพาะในเครือข่ายที่ไว้ใจได้</li>
+<li>“ลองฟังเสียง” จะเล่นเสียงกริ่งจริง และคอมพิวเตอร์กับโทรศัพท์ตรงกันเสมอ เริ่มที่เครื่องหนึ่งแล้วหยุดได้จากทั้งสองเครื่อง</li>
+<li>โทรศัพท์ดังด้วยเสียงกริ่งเดียวกับคอมพิวเตอร์ ช่วงเว้นระหว่างเสียงกริ่งแต่ละรอบเป็น 1 วินาที</li>
+<li>ยังไม่ได้ทดสอบครบถ้วนบนโทรศัพท์จริง (โดยเฉพาะ iPhone) หากพบปัญหาโปรดแจ้งเรา</li></ul>`],
       ["มีอะไรใหม่ในเวอร์ชัน 1.1.0 (16 ธันวาคม 2026)", `<ul><li>ใช้กับกล้อง 5 MP แบบโฟกัสอัตโนมัติได้: โปรแกรมหาดวงตาเอง ไม่ต้องหมุนวงแหวนโฟกัส ใช้ตาข้างเดียวก็เรียกได้ และติดตั้งได้แม้ผู้ป่วยหลับตาอยู่</li>
 <li>มีเสียงกริ่งให้เลือกสิบสองแบบ</li>
 <li>แก้ไขแล้ว: ปิดกริ่งไม่ได้เมื่อกล้องหรือกล่องควบคุมหยุดตอบสนอง</li>
@@ -212,7 +236,7 @@ const PAGES = {
       ["ติดต่อ", `<ul><li><strong>ด้านเทคนิคและความร่วมมือ</strong>: ศ. Chen-Yu Chiang มหาวิทยาลัยแห่งชาติไทเป — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a> · <a href="https://web.ntpu.edu.tw/~cychiang/" target="_blank" rel="noopener">web.ntpu.edu.tw/~cychiang</a></li>
 <li><strong>ผู้ป่วยสมัครทดลองใช้</strong>: สมาคมผู้ป่วยโรคเซลล์ประสาทสั่งการแห่งไต้หวัน</li>
 <li><strong>ปัญหาซอฟต์แวร์</strong>: ส่งอีเมลพร้อมไฟล์บันทึก (callbell.log ในโฟลเดอร์โปรแกรม) เวลา และเหตุการณ์</li></ul>
-<p>สถานะ: ซอฟต์แวร์เป็นเวอร์ชัน 1.1.0 อุปกรณ์ยังอยู่ระหว่างทดสอบใช้งานจริง เป็นอุปกรณ์ช่วยเรียกคน <strong>ไม่ใช่เครื่องมือแพทย์</strong> และไม่ทดแทนการดูแลและตรวจเยี่ยมโดยคน คำแปลยังไม่ผ่านการตรวจจากเจ้าของภาษา — โปรดแจ้งข้อผิดพลาด</p>`]
+<p>สถานะ: ซอฟต์แวร์เป็นเวอร์ชัน 1.1.1 อุปกรณ์ยังอยู่ระหว่างทดสอบใช้งานจริง เป็นอุปกรณ์ช่วยเรียกคน <strong>ไม่ใช่เครื่องมือแพทย์</strong> และไม่ทดแทนการดูแลและตรวจเยี่ยมโดยคน คำแปลยังไม่ผ่านการตรวจจากเจ้าของภาษา — โปรดแจ้งข้อผิดพลาด</p>`]
     ]
   },
   "km": {
@@ -238,6 +262,10 @@ const PAGES = {
 <li>បើលេចអេក្រង់ពណ៌ខៀវ “Windows protected your PC”៖ ចុច <strong>More info → Run anyway</strong>។</li>
 <li>លើកដំបូង កុំព្យូទ័រត្រូវមានអ៊ីនធឺណិតម្ដង៖ ចុចប៊ូតុងក្នុងកម្មវិធីដើម្បីដំឡើងកម្មវិធីបញ្ជាប្រអប់បញ្ជា។</li>
 <li>ពេលមានកំណែថ្មី កម្មវិធីបង្ហាញការជូនដំណឹងនៅខាងលើ ចុច «ទាញយក និងដំឡើង»។ ការធ្វើបច្ចុប្បន្នភាពរក្សាការកំណត់របស់អ្នក។</li></ol>`],
+      ["អ្វីដែលថ្មីក្នុងកំណែ 1.1.1 (17 ធ្នូ 2026)", `<ul><li><strong>ទូរស័ព្ទអាចភ្ជាប់ទៅកំណែ Windows បាន</strong> (តាមលំនាំដើមគឺបិទ)។ បើកកុងតាក់ក្នុង “អំពី” បង្អួចនឹងបង្ហាញអាសយដ្ឋាន កូដ QR និងកូដផ្គូផ្គង។ ប្រើទូរស័ព្ទដែលនៅលើ Wi-Fi តែមួយស្កេនកូដ រួចបញ្ចូលកូដផ្គូផ្គង។ ការភ្ជាប់មិនបានអ៊ិនគ្រីបទេ ហើយទូរស័ព្ទអាចមើលឃើញរូបភាពអ្នកជំងឺ ដូច្នេះសូមបើកតែលើបណ្ដាញដែលអ្នកទុកចិត្ត។</li>
+<li>“សាកស្ដាប់សំឡេង” ឥឡូវចាក់សំឡេងកណ្ដឹងពិត ហើយកុំព្យូទ័រនិងទូរស័ព្ទដើរស្របគ្នាជានិច្ច៖ ចាប់ផ្ដើមនៅម្ខាង អាចបញ្ឈប់បាននៅទាំងសងខាង។</li>
+<li>ទូរស័ព្ទរោទ៍ដោយសំឡេងកណ្ដឹងដូចកុំព្យូទ័រ។ ចន្លោះរវាងការរោទ៍ម្ដងៗឥឡូវគឺ 1 វិនាទី។</li>
+<li>មិនទាន់បានសាកល្បងពេញលេញលើទូរស័ព្ទពិត (ជាពិសេស iPhone) ទេ — បើមានបញ្ហា សូមប្រាប់យើង។</li></ul>`],
       ["អ្វីដែលថ្មីក្នុងកំណែ 1.1.0 (16 ធ្នូ 2026)", `<ul><li>ប្រើបានជាមួយកាមេរ៉ា 5 MP ដែលផ្ដោតដោយស្វ័យប្រវត្តិ៖ កម្មវិធីរកភ្នែកដោយខ្លួនឯង មិនចាំបាច់បង្វិលកងផ្ដោតទេ ភ្នែកតែមួយក៏ហៅបាន ហើយអាចដំឡើងបានទោះអ្នកជំងឺបិទភ្នែក។</li>
 <li>មានសំឡេងកណ្ដឹងដប់ពីរប្រភេទឱ្យជ្រើសរើស។</li>
 <li>បានជួសជុល៖ មិនអាចបិទកណ្ដឹងបាននៅពេលកាមេរ៉ា ឬប្រអប់បញ្ជាឈប់ឆ្លើយតប។</li>
@@ -247,7 +275,7 @@ const PAGES = {
       ["ទំនាក់ទំនង", `<ul><li><strong>បច្ចេកទេស និងកិច្ចសហការ</strong>៖ សាស្ត្រាចារ្យ Chen-Yu Chiang សាកលវិទ្យាល័យជាតិតៃប៉ិ — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a> · <a href="https://web.ntpu.edu.tw/~cychiang/" target="_blank" rel="noopener">web.ntpu.edu.tw/~cychiang</a></li>
 <li><strong>អ្នកជំងឺស្នើសុំសាកល្បង</strong>៖ សមាគមអ្នកជំងឺជំងឺណឺរ៉ូនចលនានៃតៃវ៉ាន់។</li>
 <li><strong>បញ្ហាកម្មវិធី</strong>៖ ផ្ញើអ៊ីមែលជាមួយឯកសារកំណត់ហេតុ (callbell.log ក្នុងថតកម្មវិធី) ពេលវេលា និងអ្វីដែលបានកើតឡើង។</li></ul>
-<p>ស្ថានភាព៖ កម្មវិធីជាកំណែ 1.1.0 ឧបករណ៍នៅកំពុងសាកល្បងជាក់ស្ដែង ជាឧបករណ៍ជំនួយហៅមនុស្ស <strong>មិនមែនឧបករណ៍វេជ្ជសាស្ត្រ</strong> មិនជំនួសការថែទាំ និងការត្រួតពិនិត្យដោយមនុស្សទេ។ ការបកប្រែមិនទាន់ត្រូវបានពិនិត្យដោយអ្នកនិយាយភាសាកំណើត — សូមរាយការណ៍កំហុស។</p>`]
+<p>ស្ថានភាព៖ កម្មវិធីជាកំណែ 1.1.1 ឧបករណ៍នៅកំពុងសាកល្បងជាក់ស្ដែង ជាឧបករណ៍ជំនួយហៅមនុស្ស <strong>មិនមែនឧបករណ៍វេជ្ជសាស្ត្រ</strong> មិនជំនួសការថែទាំ និងការត្រួតពិនិត្យដោយមនុស្សទេ។ ការបកប្រែមិនទាន់ត្រូវបានពិនិត្យដោយអ្នកនិយាយភាសាកំណើត — សូមរាយការណ៍កំហុស។</p>`]
     ]
   },
   "my": {
@@ -273,6 +301,10 @@ const PAGES = {
 <li>အပြာရောင် “Windows protected your PC” ပေါ်လျှင်— <strong>More info → Run anyway</strong> ကို နှိပ်ပါ။</li>
 <li>ပထမအကြိမ် ကွန်ပျူတာ အင်တာနက် တစ်ကြိမ် လိုသည်— ပရိုဂရမ်ထဲက ခလုတ်ကို နှိပ်၍ ထိန်းချုပ်သေတ္တာ ဒရိုက်ဗာ သွင်းပါ။</li>
 <li>ဗားရှင်းအသစ် ရှိလျှင် ပရိုဂရမ် ထိပ်တွင် အသိပေးသည်၊ “ဒေါင်းလုဒ်လုပ်ပြီး သွင်း” ကို နှိပ်ပါ။ အဆင့်မြှင့်ခြင်းသည် ဆက်တင်များကို မဖျက်ပါ။</li></ol>`],
+      ["ဗားရှင်း 1.1.1 တွင် အသစ်များ (၂၀၂၆ ဒီဇင်ဘာ ၁၇)", `<ul><li><strong>ဖုန်းဖြင့် Windows ဗားရှင်းသို့ ချိတ်ဆက်နိုင်ပြီ</strong> (မူလအတိုင်း ပိတ်ထားသည်)။ “အကြောင်း” ထဲရှိ ခလုတ်ကို ဖွင့်ပါ၊ ဝင်းဒိုးတွင် လိပ်စာ၊ QR ကုဒ်နှင့် တွဲချိတ်ကုဒ် ပေါ်လာမည်။ Wi-Fi တစ်ခုတည်းရှိ ဖုန်းဖြင့် ကုဒ်ကို စကင်ဖတ်ပြီး တွဲချိတ်ကုဒ်ကို ထည့်ပါ။ ချိတ်ဆက်မှုကို ကုဒ်ဝှက်မထားပါ၊ ဖုန်းမှ လူနာ၏ပုံကို မြင်နိုင်သဖြင့် ယုံကြည်ရသော ကွန်ရက်တွင်သာ ဖွင့်ပါ။</li>
+<li>“အသံစမ်းရန်” သည် ယခု တကယ့်ခေါင်းလောင်းသံကို ဖွင့်ပြီး ကွန်ပျူတာနှင့် ဖုန်း အမြဲ တစ်ပြေးညီဖြစ်သည်၊ တစ်ဖက်တွင် စလျှင် နှစ်ဖက်စလုံးမှ ရပ်နိုင်သည်။</li>
+<li>ဖုန်းသည် ကွန်ပျူတာနှင့် တူညီသော ခေါင်းလောင်းသံဖြင့် မြည်သည်။ ခေါင်းလောင်းသံ တစ်ကြိမ်နှင့်တစ်ကြိမ်ကြား ၁ စက္ကန့် ခြားသည်။</li>
+<li>တကယ့်ဖုန်းများ (အထူးသဖြင့် iPhone) တွင် အပြည့်အစုံ မစမ်းသပ်ရသေးပါ — ပြဿနာရှိလျှင် ကျွန်ုပ်တို့ကို ပြောပါ။</li></ul>`],
       ["ဗားရှင်း 1.1.0 တွင် အသစ်များ (၂၀၂၆ ဒီဇင်ဘာ ၁၆)", `<ul><li>5 MP အလိုအလျောက် ဆုံချက်ချိန် ကင်မရာနှင့် သုံးနိုင်သည်— ပရိုဂရမ်က မျက်လုံးကို ကိုယ်တိုင် ရှာသဖြင့် ဆုံချက်ကွင်း လှည့်ရန် မလိုပါ၊ မျက်လုံး တစ်ဖက်တည်းဖြင့်လည်း ခေါ်နိုင်ပြီး လူနာ မျက်စိမှိတ်ထားစဉ်လည်း တပ်ဆင်နိုင်သည်။</li>
 <li>ခေါင်းလောင်းသံ ဆယ့်နှစ်မျိုး ရွေးနိုင်သည်။</li>
 <li>ပြင်ဆင်ပြီး— ကင်မရာ သို့မဟုတ် ထိန်းချုပ်ဘူး တုံ့ပြန်မှု ရပ်သွားချိန်တွင် ခေါင်းလောင်းကို ပိတ်မရခြင်း။</li>
@@ -282,7 +314,7 @@ const PAGES = {
       ["ဆက်သွယ်ရန်", `<ul><li><strong>နည်းပညာနှင့် ပူးပေါင်းဆောင်ရွက်မှု</strong>— ပါမောက္ခ Chen-Yu Chiang၊ အမျိုးသား တိုင်ပေ တက္ကသိုလ် — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a> · <a href="https://web.ntpu.edu.tw/~cychiang/" target="_blank" rel="noopener">web.ntpu.edu.tw/~cychiang</a></li>
 <li><strong>စမ်းသုံးရန် လျှောက်ထားသော လူနာများ</strong>— ထိုင်ဝမ် မော်တာ နယူရွန် ရောဂါ အသင်း။</li>
 <li><strong>ဆော့ဖ်ဝဲ ပြဿနာ</strong>— မှတ်တမ်းဖိုင် (ပရိုဂရမ် ဖိုင်တွဲထဲက callbell.log)၊ အချိန်နှင့် ဖြစ်ပျက်ချက်ကို အီးမေးလ် ပို့ပါ။</li></ul>
-<p>အခြေအနေ— ဆော့ဖ်ဝဲသည် ဗားရှင်း 1.1.0 ဖြစ်သည်၊ ကိရိယာသည် လက်တွေ့ စမ်းသပ်ဆဲ၊ လူခေါ်ရန် အထောက်အကူ ကိရိယာ ဖြစ်ပြီး <strong>ဆေးဘက်ဆိုင်ရာ ကိရိယာ မဟုတ်ပါ</strong>၊ လူ၏ ပြုစုစောင့်ရှောက်မှုနှင့် စစ်ဆေးမှုကို အစားမထိုးပါ။ ဘာသာပြန်ကို မိခင်ဘာသာစကား ပြောသူများ မစစ်ဆေးရသေးပါ — အမှားများကို သတင်းပို့ပါ။</p>`]
+<p>အခြေအနေ— ဆော့ဖ်ဝဲသည် ဗားရှင်း 1.1.1 ဖြစ်သည်၊ ကိရိယာသည် လက်တွေ့ စမ်းသပ်ဆဲ၊ လူခေါ်ရန် အထောက်အကူ ကိရိယာ ဖြစ်ပြီး <strong>ဆေးဘက်ဆိုင်ရာ ကိရိယာ မဟုတ်ပါ</strong>၊ လူ၏ ပြုစုစောင့်ရှောက်မှုနှင့် စစ်ဆေးမှုကို အစားမထိုးပါ။ ဘာသာပြန်ကို မိခင်ဘာသာစကား ပြောသူများ မစစ်ဆေးရသေးပါ — အမှားများကို သတင်းပို့ပါ။</p>`]
     ]
   },
   "lo": {
@@ -308,6 +340,10 @@ const PAGES = {
 <li>ຖ້າຂຶ້ນໜ້າຈໍສີຟ້າ “Windows protected your PC”: ກົດ <strong>More info → Run anyway</strong>.</li>
 <li>ຄັ້ງທຳອິດ ຄອມພິວເຕີຕ້ອງຕໍ່ອິນເຕີເນັດໜຶ່ງຄັ້ງ: ກົດປຸ່ມໃນໂປຣແກຣມເພື່ອຕິດຕັ້ງໄດຣເວີກ່ອງຄວບຄຸມ.</li>
 <li>ເມື່ອມີເວີຊັນໃໝ່ ໂປຣແກຣມຈະແຈ້ງຢູ່ເທິງ ກົດ “ດາວໂຫຼດແລະຕິດຕັ້ງ”. ການອັບເກຣດບໍ່ລຶບການຕັ້ງຄ່າຂອງທ່ານ.</li></ol>`],
+      ["ມີຫຍັງໃໝ່ໃນເວີຊັນ 1.1.1 (17 ທັນວາ 2026)", `<ul><li><strong>ໂທລະສັບເຊື່ອມຕໍ່ກັບເວີຊັນ Windows ໄດ້</strong> (ຄ່າເລີ່ມຕົ້ນແມ່ນປິດ). ເປີດສະວິດໃນ “ກ່ຽວກັບ”; ໜ້າຕ່າງຈະສະແດງທີ່ຢູ່, ລະຫັດ QR ແລະລະຫັດຈັບຄູ່. ໃຊ້ໂທລະສັບທີ່ຢູ່ໃນ Wi-Fi ດຽວກັນສະແກນລະຫັດ ແລ້ວໃສ່ລະຫັດຈັບຄູ່. ການເຊື່ອມຕໍ່ບໍ່ໄດ້ເຂົ້າລະຫັດ ແລະໂທລະສັບເຫັນພາບຂອງຄົນເຈັບໄດ້ ສະນັ້ນໃຫ້ເປີດສະເພາະໃນເຄືອຂ່າຍທີ່ໄວ້ໃຈໄດ້.</li>
+<li>“ລອງຟັງສຽງ” ດຽວນີ້ຫຼິ້ນສຽງກະດິ່ງແທ້ ແລະຄອມພິວເຕີກັບໂທລະສັບກົງກັນສະເໝີ: ເລີ່ມຢູ່ເຄື່ອງໜຶ່ງ ຢຸດໄດ້ຈາກທັງສອງເຄື່ອງ.</li>
+<li>ໂທລະສັບດັງດ້ວຍສຽງກະດິ່ງດຽວກັນກັບຄອມພິວເຕີ. ໄລຍະເວັ້ນລະຫວ່າງສຽງກະດິ່ງແຕ່ລະຮອບແມ່ນ 1 ວິນາທີ.</li>
+<li>ຍັງບໍ່ໄດ້ທົດສອບຄົບຖ້ວນໃນໂທລະສັບແທ້ (ໂດຍສະເພາະ iPhone) — ຖ້າມີບັນຫາ ກະລຸນາບອກພວກເຮົາ.</li></ul>`],
       ["ມີຫຍັງໃໝ່ໃນເວີຊັນ 1.1.0 (16 ທັນວາ 2026)", `<ul><li>ໃຊ້ກັບກ້ອງ 5 MP ແບບໂຟກັສອັດຕະໂນມັດໄດ້: ໂປຣແກຣມຊອກຫາຕາເອງ ບໍ່ຕ້ອງໝຸນວົງແຫວນໂຟກັສ ໃຊ້ຕາຂ້າງດຽວກໍເອີ້ນໄດ້ ແລະຕິດຕັ້ງໄດ້ເຖິງວ່າຄົນເຈັບຫຼັບຕາຢູ່.</li>
 <li>ມີສຽງກະດິ່ງໃຫ້ເລືອກສິບສອງແບບ.</li>
 <li>ແກ້ໄຂແລ້ວ: ປິດກະດິ່ງບໍ່ໄດ້ເມື່ອກ້ອງຫຼືກ່ອງຄວບຄຸມຢຸດຕອບສະໜອງ.</li>
@@ -317,7 +353,7 @@ const PAGES = {
       ["ຕິດຕໍ່", `<ul><li><strong>ດ້ານເຕັກນິກແລະຄວາມຮ່ວມມື</strong>: ສຈ. Chen-Yu Chiang ມະຫາວິທະຍາໄລແຫ່ງຊາດໄທເປ — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a> · <a href="https://web.ntpu.edu.tw/~cychiang/" target="_blank" rel="noopener">web.ntpu.edu.tw/~cychiang</a></li>
 <li><strong>ຄົນເຈັບສະໝັກທົດລອງໃຊ້</strong>: ສະມາຄົມພະຍາດເຊລປະສາດສັ່ງການແຫ່ງໄຕ້ຫວັນ.</li>
 <li><strong>ບັນຫາຊອບແວ</strong>: ສົ່ງອີເມວພ້ອມໄຟລ໌ບັນທຶກ (callbell.log ໃນໂຟລເດີໂປຣແກຣມ) ເວລາ ແລະເຫດການ.</li></ul>
-<p>ສະຖານະ: ຊອບແວເປັນເວີຊັນ 1.1.0; ອຸປະກອນຍັງຢູ່ລະຫວ່າງທົດສອບໃຊ້ແທ້; ເປັນອຸປະກອນຊ່ວຍເອີ້ນຄົນ <strong>ບໍ່ແມ່ນອຸປະກອນການແພດ</strong> ແລະບໍ່ທົດແທນການດູແລແລະການກວດຂອງຄົນ. ຄຳແປຍັງບໍ່ຜ່ານການກວດຈາກເຈົ້າຂອງພາສາ — ກະລຸນາແຈ້ງຂໍ້ຜິດພາດ.</p>`]
+<p>ສະຖານະ: ຊອບແວເປັນເວີຊັນ 1.1.1; ອຸປະກອນຍັງຢູ່ລະຫວ່າງທົດສອບໃຊ້ແທ້; ເປັນອຸປະກອນຊ່ວຍເອີ້ນຄົນ <strong>ບໍ່ແມ່ນອຸປະກອນການແພດ</strong> ແລະບໍ່ທົດແທນການດູແລແລະການກວດຂອງຄົນ. ຄຳແປຍັງບໍ່ຜ່ານການກວດຈາກເຈົ້າຂອງພາສາ — ກະລຸນາແຈ້ງຂໍ້ຜິດພາດ.</p>`]
     ]
   },
   "tet": {
@@ -343,6 +379,10 @@ const PAGES = {
 <li>Se ekrã azul “Windows protected your PC” mosu: klik <strong>More info → Run anyway</strong>.</li>
 <li>Dala uluk, komputadór presiza internet dala ida: hanehan butaun iha programa atu instala driver kaixa kontrolu.</li>
 <li>Bainhira iha versaun foun, programa hatudu avizu iha leten; hanehan “Download and install”. Atualizasaun la hamoos ita-nia konfigurasaun.</li></ol>`],
+      ["Saida mak foun iha versaun 1.1.1 (17 Dezembru 2026)", `<ul><li><strong>Telemovel bele liga ba versaun Windows</strong> (tuir default: taka). Loke botaun iha “Kona-ba”; janela hatudu enderesu, kódigu QR no kódigu pareamentu. Uza telemovel iha Wi-Fi hanesan atu scan kódigu no hatama kódigu pareamentu. Ligasaun la enkripta no telemovel bele haree imajen pasiente nian, tan ne'e loke de'it iha rede ne'ebé Ita fiar.</li>
+<li>“Koko lian” agora toka sinu loloos, no komputadór ho telemovel la'o hamutuk: hahú iha ida, bele para iha ida ne'ebé de'it.</li>
+<li>Telemovel lian ho sinu hanesan ho komputadór. Tempu entre sinu ida ho ida seluk agora segundu 1.</li>
+<li>Seidauk koko kompletu iha telemovel loloos (liuliu iPhone) — se iha problema, favór fó-hatene mai ami.</li></ul>`],
       ["Saida mak foun iha versaun 1.1.0 (16 Dezembru 2026)", `<ul><li>Bele uza ho kámara 5 MP ho foku automátiku: programa buka rasik matan, la presiza dulas anel foku; matan ida de'it mós bele bolu, no bele monta maski pasiente taka matan hela.</li>
 <li>Iha lian sinu sanulu-resin-rua atu hili.</li>
 <li>Hadi'a ona: labele hamate sinu bainhira kámara ka kaixa kontrolu para atu hatán.</li>
@@ -352,7 +392,7 @@ const PAGES = {
       ["Kontaktu", `<ul><li><strong>Tékniku no kooperasaun</strong>: Prof. Chen-Yu Chiang, National Taipei University — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a> · <a href="https://web.ntpu.edu.tw/~cychiang/" target="_blank" rel="noopener">web.ntpu.edu.tw/~cychiang</a></li>
 <li><strong>Moras-na'in husu koko</strong>: Asosiasaun Moras Neurón Motor Taiwan.</li>
 <li><strong>Problema software</strong>: haruka email ho ficheiru log (callbell.log iha pasta programa), oras no saida mak akontese.</li></ul>
-<p>Estadu: software iha versaun 1.1.0; ekipamentu sei iha teste terenu; ekipamentu ajuda atu bolu, <strong>la'ós ekipamentu médiku</strong>, la troka kuidadu no vizita husi ema. Tradusaun seidauk revista husi ema nativu — favór relata sala.</p>`]
+<p>Estadu: software iha versaun 1.1.1; ekipamentu sei iha teste terenu; ekipamentu ajuda atu bolu, <strong>la'ós ekipamentu médiku</strong>, la troka kuidadu no vizita husi ema. Tradusaun seidauk revista husi ema nativu — favór relata sala.</p>`]
     ]
   },
   "pt": {
@@ -378,6 +418,10 @@ const PAGES = {
 <li>Se aparecer o ecrã azul “O Windows protegeu o seu PC”: clique em <strong>Mais informações → Executar mesmo assim</strong>.</li>
 <li>Na primeira utilização o computador precisa de internet uma vez: carregue no botão do programa para instalar o controlador da caixa de controlo.</li>
 <li>Quando houver uma versão nova, o programa mostra um aviso no topo; carregue em “Transferir e instalar”. A atualização mantém as suas definições.</li></ol>`],
+      ["Novidades da versão 1.1.1 (17 de dezembro de 2026)", `<ul><li><strong>O telemóvel pode ligar-se à versão Windows</strong> (desligado por predefinição). Ligue o interruptor em “Acerca”; a janela mostra um endereço, um código QR e um código de emparelhamento. Leia o código com um telemóvel na mesma rede Wi-Fi e introduza o código de emparelhamento. A ligação não é cifrada e o telemóvel vê a imagem do doente; ligue-a apenas numa rede em que confia.</li>
+<li>“Testar som” toca agora a campainha verdadeira, e o computador e o telemóvel ficam sincronizados: comece num e pode parar em qualquer um.</li>
+<li>O telemóvel toca com o mesmo som de campainha do computador. A pausa entre repetições da campainha passou a ser de 1 segundo.</li>
+<li>Ainda não foi testado por completo em telemóveis reais (sobretudo iPhone) — diga-nos se algo correr mal.</li></ul>`],
       ["Novidades da versão 1.1.0 (16 de dezembro de 2026)", `<ul><li>Funciona com uma câmara de 5 MP com focagem automática: o programa encontra os olhos sozinho, sem anel de focagem para ajustar; um só olho basta para chamar, e a instalação pode ser feita com o doente de olhos fechados.</li>
 <li>Doze sons de campainha à escolha.</li>
 <li>Corrigido: não era possível desligar a campainha quando a câmara ou a caixa de controlo deixavam de responder.</li>
@@ -387,7 +431,7 @@ const PAGES = {
       ["Contacto", `<ul><li><strong>Técnico e cooperação</strong>: Prof. Chen-Yu Chiang, Universidade Nacional de Taipei — <a href="mailto:cychiang@mail.ntpu.edu.tw">cychiang@mail.ntpu.edu.tw</a> · <a href="https://web.ntpu.edu.tw/~cychiang/" target="_blank" rel="noopener">web.ntpu.edu.tw/~cychiang</a></li>
 <li><strong>Doentes que queiram experimentar</strong>: Associação Taiwanesa de Doença do Neurónio Motor.</li>
 <li><strong>Problemas com o software</strong>: envie por e-mail o ficheiro de registo (callbell.log na pasta do programa), a hora e o que aconteceu.</li></ul>
-<p>Estado: o software está na versão 1.1.0; o dispositivo ainda está em testes no terreno; é um dispositivo de apoio à chamada, <strong>não é um dispositivo médico</strong> e não substitui os cuidados e a vigilância humana. As traduções não foram revistas por falantes nativos — agradecemos que comuniquem erros.</p>`]
+<p>Estado: o software está na versão 1.1.1; o dispositivo ainda está em testes no terreno; é um dispositivo de apoio à chamada, <strong>não é um dispositivo médico</strong> e não substitui os cuidados e a vigilância humana. As traduções não foram revistas por falantes nativos — agradecemos que comuniquem erros.</p>`]
     ]
   }
 };
