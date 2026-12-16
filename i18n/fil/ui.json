@@ -1,0 +1,66 @@
+{
+  "name": "Filipino",
+  "doc_title": "CRCL-Bell: infrared na bell na pantawag na kinokontrol ng mata",
+  "description": "CRCL-Bell: para sa mga taong may motor neuron disease (ALS) na hindi na makapagsalita at hindi na maigalaw ang kamay: sa gabi, sa “pagtingin” lang ay makakatawag na sila ng tao. Bell na pantawag na kinokontrol ng mata: near-infrared, walang dumidikit sa pasyente, at madaling ikabit at sanayin. Sponsor ang Taiwan MND Association; binuo ng National Taipei University.",
+  "h1": "CRCL-Bell: infrared at walang-dikit na bell na pantawag na kinokontrol ng mata",
+  "site": "CRCL-Bell, bell na pantawag na kinokontrol ng mata",
+  "menu": "Listahan ng mga pahina",
+  "groups": {
+    "manual": "Paggamit",
+    "what": "Kilalanin ang CRCL-Bell",
+    "support": "Suporta at pakikipag-ugnayan"
+  },
+  "quick": "Mabilisang Pagsisimula",
+  "guide": "Simpleng Gabay sa Paggamit",
+  "prev": "← Nakaraang pahina",
+  "next": "Susunod na pahina →",
+  "count": "Pahina {i} ng {n}",
+  "dl": "I-download ang installer ng {version}",
+  "prerelease": "(release candidate)",
+  "footer": "SMSPL Lab, Department of Communication Engineering, National Taipei University × Taiwan Motor Neuron Disease Association · Sponsor: Taiwan MND Association · Ang installer at mga tala ng release ay nasa <a href=\"https://github.com/cychiang-ntpu/calling_bell-releases/releases\">GitHub</a>",
+  "rev": "Huling update ng website: {date} · Pinakabagong bersyon ng software {version}",
+  "rev_log": "Tala ng mga update sa website",
+  "manual_note": "Sa ngayon, nasa Traditional Chinese lang ang manwal; nasa Chinese din ang mga larawan at pangalan ng mga button sa loob nito.",
+  "translation_note": "Ang salin ng pahinang ito ay ginawa ng development team at hindi pa nasusuri ng katutubong nagsasalita ng wika. Kapag may nakita kang mali, sumulat at sabihin sa amin. Kapag may pagkakaiba sa nilalaman, ang bersyong Traditional Chinese ang susundin.",
+  "pages": {
+    "home": {
+      "title": "Home"
+    },
+    "manual": {
+      "title": "Paano gamitin (manwal)",
+      "blurb": "Mabilisang pagsisimula at gabay sa paggamit; buksan lang sa telepono para mabasa"
+    },
+    "who": {
+      "title": "Paano makakakuha",
+      "blurb": "Mga pasyente: mag-apply sa Taiwan MND Association para subukan ito"
+    },
+    "download": {
+      "title": "Software para sa Windows",
+      "blurb": "Pag-download ng installer, mga hakbang sa pag-install, at tala ng mga bersyon"
+    },
+    "what": {
+      "title": "Ano ito",
+      "blurb": "Bakit ito ginawa at paano ito nakakatulong"
+    },
+    "how": {
+      "title": "Paano ito gumagana at kaligtasan",
+      "blurb": "Paano nakikilala ng maliliit na ilaw at ng camera ang tingin, at ang kaligtasan sa infrared"
+    },
+    "team": {
+      "title": "Proyekto at team",
+      "blurb": "Sino ang sponsor, sino ang bumuo, at saan galing ang pangalan"
+    },
+    "status": {
+      "title": "Kasalukuyang kalagayan at mga pahayag",
+      "blurb": "Kung nasaan na ito ngayon, mga dapat malaman bago gumamit, at tala ng mga update sa website"
+    },
+    "support": {
+      "title": "Pag-sponsor at pakikipagtulungan",
+      "blurb": "Kailangan ang suporta mo para mas maraming pasyente ang makagamit nito"
+    },
+    "contact": {
+      "title": "Makipag-ugnayan",
+      "blurb": "Gusto mang sumubok, magtanong, o makipagtulungan, malugod kayong sumulat"
+    }
+  }
+}

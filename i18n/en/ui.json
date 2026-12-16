@@ -1,0 +1,66 @@
+{
+  "name": "English",
+  "doc_title": "CRCL-Bell infrared eye-gaze call bell",
+  "description": "CRCL-Bell: for people with motor neuron disease (ALS) who cannot speak or move their hands, a way to call for help at night just by looking. An eye-gaze call bell that uses near-infrared light, does not touch the patient, and is simple to set up and to practise. Sponsored by the Taiwan MND Association and developed at National Taipei University.",
+  "h1": "CRCL-Bell infrared contact-free eye-gaze call bell",
+  "site": "CRCL-Bell eye-gaze call bell",
+  "menu": "List of pages",
+  "groups": {
+    "manual": "Using it",
+    "what": "About CRCL-Bell",
+    "support": "Support and contact"
+  },
+  "quick": "Quick Start",
+  "guide": "Simple User Guide",
+  "prev": "← Previous page",
+  "next": "Next page →",
+  "count": "Page {i} of {n}",
+  "dl": "Download the {version} installer",
+  "prerelease": "(release candidate)",
+  "footer": "SMSPL Lab, Department of Communication Engineering, National Taipei University × Taiwan Motor Neuron Disease Association · Sponsored by the Taiwan MND Association · Installer and release notes on <a href=\"https://github.com/cychiang-ntpu/calling_bell-releases/releases\">GitHub</a>",
+  "rev": "Website last updated: {date} · Latest software version {version}",
+  "rev_log": "Website update log",
+  "manual_note": "The manuals are available only in Traditional Chinese for now. The pictures and button names in them are also in Chinese.",
+  "translation_note": "The translation of this page was done by the development team and has not yet been reviewed by a native speaker. If you find a mistake, please write and tell us. Where the content differs, the Traditional Chinese version is the one that counts.",
+  "pages": {
+    "home": {
+      "title": "Home"
+    },
+    "manual": {
+      "title": "How to use it (manual)",
+      "blurb": "Quick Start and User Guide, open them right on your phone"
+    },
+    "who": {
+      "title": "How to get one",
+      "blurb": "Patients: please apply for a trial through the Taiwan MND Association"
+    },
+    "download": {
+      "title": "Windows software",
+      "blurb": "Download the installer, installation steps and version history"
+    },
+    "what": {
+      "title": "What it is",
+      "blurb": "Why we made it and how it helps"
+    },
+    "how": {
+      "title": "How it works and safety",
+      "blurb": "How the small lights and the camera tell where the eye is looking, and infrared safety"
+    },
+    "team": {
+      "title": "Project and team",
+      "blurb": "Who sponsors it, who develops it, and where the name comes from"
+    },
+    "status": {
+      "title": "Status and notices",
+      "blurb": "How far it has come, what to know before using it, and the website update log"
+    },
+    "support": {
+      "title": "Sponsorship and cooperation",
+      "blurb": "Your support is needed so that more patients can have it"
+    },
+    "contact": {
+      "title": "Contact",
+      "blurb": "To try it, learn more or work with us, you are welcome to write"
+    }
+  }
+}

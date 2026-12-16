@@ -1,0 +1,12 @@
+<h2>Nguyên lý hoạt động và an toàn</h2>
+<ol class="steps">
+  <li>Trên hộp có ba đèn LED hồng ngoại xếp thành hình tam giác ngược, được bo mạch điều khiển bật sáng luân phiên.</li>
+  <li>Camera chụp từ vài chục đến hơn một trăm hình mỗi giây. Lấy hai hình liền nhau trừ cho nhau, chỉ giữ lại những chỗ “hình này sáng, hình trước tối”, đó chính là các điểm phản chiếu của ba đèn trên giác mạc.</li>
+  <li>Ba điểm phản chiếu ghép thành một hình tam giác nhỏ. Đồng thời dùng phép dò đường tròn Hough để tìm đồng tử.</li>
+  <li>Tâm đồng tử gần điểm phản chiếu nào nhất thì người bệnh đang nhìn đèn đó. Phải nhìn cùng một đèn liên tục khoảng một giây mới được tính.</li>
+  <li>Nhìn xong theo thứ tự đã cài đặt (ví dụ phải → trái) thì chuông reo. Nếu trong vài giây không nhìn xong bước tiếp theo thì tự động hủy, để tránh chuông reo nhầm.</li>
+</ol>
+<p>Chương trình là phần mềm Windows gốc viết hoàn toàn bằng ngôn ngữ C, không cần cài thêm phần mềm nào khác. Giao diện có mười ngôn ngữ: tiếng Trung phồn thể, tiếng Anh, tiếng Việt, tiếng Indonesia, tiếng Mã Lai, tiếng Philippines, tiếng Thái, tiếng Khmer, tiếng Miến Điện, tiếng Lào, bao gồm các nước chính ở Đông Nam Á, đáp ứng nhu cầu của người chăm sóc là lao động nước ngoài.</p>
+<h3>An toàn hồng ngoại</h3>
+<p>Thiết bị dùng đèn LED cận hồng ngoại (cùng loại ánh sáng với điều khiển từ xa của tivi, chỉ thấy các chấm đỏ mờ). Hiện nay nhóm mới chỉ làm <strong>ước tính sơ bộ theo thông số của linh kiện và tự đo đạc</strong>. Kết quả cho thấy ở khoảng cách sử dụng theo thiết kế (40 đến 60 cm), lượng phơi nhiễm thấp hơn giới hạn của tiêu chuẩn quốc tế IEC 62471. <strong>Đây chưa phải là chứng nhận an toàn chính thức</strong>. Việc gửi cả máy tới đơn vị kiểm định bên thứ ba để cấp báo cáo an toàn quang sinh học đang được lên kế hoạch, chưa hoàn thành.</p>
+<p>Trước khi có báo cáo chính thức, xin nhất định tuân thủ: đặt thiết bị ở khoảng cách 40 đến 60 cm, không để gần hơn; không đưa mắt sát vào đèn nhỏ để nhìn thẳng; mỗi lần dùng không kéo dài quá mức cần thiết; nếu mắt mỏi, khô, khó chịu hoặc có bất kỳ lo ngại nào, hãy ngừng dùng ngay và báo cho nhóm. Người có bệnh về mắt, vừa phẫu thuật mắt hoặc nhạy cảm với ánh sáng, xin hỏi bác sĩ trước khi dùng.</p>

@@ -1,0 +1,66 @@
+{
+  "name": "Bahasa Indonesia",
+  "doc_title": "CRCL-Bell Bel Panggil Kendali Mata Inframerah",
+  "description": "CRCL-Bell: agar pasien penyakit neuron motorik (ALS) yang tidak bisa berbicara dan tidak bisa menggerakkan tangan dapat memanggil orang pada malam hari, cukup dengan \"melihat\". Bel panggil kendali mata dengan inframerah-dekat, tidak menyentuh pasien, mudah dipasang dan mudah dilatih. Disponsori oleh Asosiasi MND Taiwan, dikembangkan oleh National Taipei University.",
+  "h1": "CRCL-Bell Bel Panggil Kendali Mata Inframerah Tanpa Sentuhan",
+  "site": "CRCL-Bell Bel Panggil Kendali Mata",
+  "menu": "Daftar halaman",
+  "groups": {
+    "manual": "Pemakaian",
+    "what": "Mengenal CRCL-Bell",
+    "support": "Dukungan dan kontak"
+  },
+  "quick": "Mulai cepat",
+  "guide": "Panduan pengguna ringkas",
+  "prev": "← Halaman sebelumnya",
+  "next": "Halaman berikutnya →",
+  "count": "Halaman {i} dari {n}",
+  "dl": "Unduh berkas pemasang {version}",
+  "prerelease": "(versi kandidat)",
+  "footer": "SMSPL Lab, Department of Communication Engineering, National Taipei University × Taiwan Motor Neuron Disease Association · Disponsori oleh Asosiasi MND Taiwan · Berkas pemasang dan catatan rilis ada di <a href=\"https://github.com/cychiang-ntpu/calling_bell-releases/releases\">GitHub</a>",
+  "rev": "Situs terakhir diperbarui: {date} · Versi perangkat lunak terbaru {version}",
+  "rev_log": "Catatan pembaruan situs",
+  "manual_note": "Buku panduan saat ini hanya tersedia dalam bahasa Mandarin Tradisional. Gambar dan nama tombol di dalamnya juga berbahasa Mandarin.",
+  "translation_note": "Terjemahan halaman ini dikerjakan oleh tim pengembang dan belum diperiksa oleh penutur asli. Jika menemukan kesalahan, silakan menulis surel kepada kami. Jika ada perbedaan isi, yang berlaku adalah versi bahasa Mandarin Tradisional.",
+  "pages": {
+    "home": {
+      "title": "Beranda"
+    },
+    "manual": {
+      "title": "Cara pakai (buku panduan)",
+      "blurb": "Mulai cepat dan panduan pengguna, cukup dibuka di ponsel"
+    },
+    "who": {
+      "title": "Cara mendapatkannya",
+      "blurb": "Pasien silakan mengajukan uji coba melalui Asosiasi MND Taiwan"
+    },
+    "download": {
+      "title": "Perangkat lunak Windows",
+      "blurb": "Unduh berkas pemasang, langkah pemasangan, dan catatan versi"
+    },
+    "what": {
+      "title": "Apa ini",
+      "blurb": "Mengapa dibuat dan bagaimana alat ini membantu"
+    },
+    "how": {
+      "title": "Cara kerja dan keamanan",
+      "blurb": "Cara lampu kecil dan kamera mengenali arah pandangan, serta keamanan inframerah"
+    },
+    "team": {
+      "title": "Proyek dan tim",
+      "blurb": "Siapa yang mensponsori, siapa yang mengembangkan, dan asal namanya"
+    },
+    "status": {
+      "title": "Keadaan saat ini dan pernyataan",
+      "blurb": "Sudah sampai di mana, hal yang perlu diketahui sebelum memakai, dan catatan pembaruan situs"
+    },
+    "support": {
+      "title": "Sponsor dan kerja sama",
+      "blurb": "Agar lebih banyak pasien bisa memakainya, kami memerlukan dukungan Anda"
+    },
+    "contact": {
+      "title": "Kontak",
+      "blurb": "Ingin mencoba, ingin tahu lebih banyak, atau ingin bekerja sama, silakan menulis surel"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "name": "Tetun",
+  "doc_title": "CRCL-Bell sinu bolu ho matan (infravermellu)",
+  "description": "CRCL-Bell: atu ema ho moras neurón motor (ALS) ne'ebé labele ko'alia no labele book liman bele bolu ema iha kalan, ho “haree” de'it. Sinu bolu ne'ebé kontrola ho matan: uza infravermellu besik, la kona moras-na'in, monta no treinu fasil. Asosiasaun MND Taiwan fó apoiu osan, National Taipei University dezenvolve.",
+  "h1": "CRCL-Bell sinu bolu ho matan, ho infravermellu, la kona isin",
+  "site": "CRCL-Bell sinu bolu ho matan",
+  "menu": "Lista pájina",
+  "groups": {
+    "manual": "Uza",
+    "what": "Koñese CRCL-Bell",
+    "support": "Apoiu no kontaktu"
+  },
+  "quick": "Hahú lalais",
+  "guide": "Manuál simples",
+  "prev": "← Pájina molok",
+  "next": "Pájina tuir mai →",
+  "count": "Pájina {i} husi {n}",
+  "dl": "Download instaladór {version}",
+  "prerelease": "(versaun kandidatu)",
+  "footer": "SMSPL Lab, Department of Communication Engineering, National Taipei University × Taiwan Motor Neuron Disease Association · Asosiasaun MND Taiwan fó apoiu osan · Instaladór no nota lansamentu iha <a href=\"https://github.com/cychiang-ntpu/calling_bell-releases/releases\">GitHub</a>",
+  "rev": "Website atualiza ikus: {date} · Software nia versaun foun liu {version}",
+  "rev_log": "Rejistu atualizasaun website",
+  "manual_note": "Agora manuál iha de'it lian Xinés tradisionál; imajen no butaun sira-nia naran iha laran mós iha lian Xinés.",
+  "translation_note": "Ekipa dezenvolvimentu mak tradús pájina ida-ne'e; ema ne'ebé ko'alia Tetun hanesan lian-inan seidauk haree fali. Se Ita hetan sala, favór hakerek email atu fó-hatene mai ami. Se konteúdu la hanesan, versaun Xinés tradisionál mak loos.",
+  "pages": {
+    "home": {
+      "title": "Pájina dahuluk"
+    },
+    "manual": {
+      "title": "Uza oinsá (manuál)",
+      "blurb": "Hahú lalais no manuál; loke ho telemovel bele lee kedas"
+    },
+    "who": {
+      "title": "Hetan oinsá",
+      "blurb": "Moras-na'in sira, favór husu koko liuhusi Asosiasaun MND Taiwan"
+    },
+    "download": {
+      "title": "Software ba Windows",
+      "blurb": "Download instaladór, pasu instalasaun no rejistu versaun"
+    },
+    "what": {
+      "title": "Ida-ne'e saida",
+      "blurb": "Tanbasá ami halo, no nia ajuda oinsá"
+    },
+    "how": {
+      "title": "Funsiona oinsá, no seguransa",
+      "blurb": "Ahi ki'ik no kámara hatene oinsá matan haree ba ne'ebé, no seguransa infravermellu"
+    },
+    "team": {
+      "title": "Projetu no ekipa",
+      "blurb": "Sé mak fó apoiu, sé mak dezenvolve, naran mai husi ne'ebé"
+    },
+    "status": {
+      "title": "Situasaun agora no deklarasaun",
+      "blurb": "Agora to'o ona iha ne'ebé, buat ne'ebé tenke hatene molok uza, rejistu atualizasaun website"
+    },
+    "support": {
+      "title": "Apoiu no kolaborasaun",
+      "blurb": "Atu moras-na'in barak liu bele uza, ami presiza Ita-nia apoiu"
+    },
+    "contact": {
+      "title": "Kontaktu",
+      "blurb": "Hakarak koko, hakarak hatene liu, hakarak kolabora: favór hakerek mai ami"
+    }
+  }
+}

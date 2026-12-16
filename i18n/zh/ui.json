@@ -1,0 +1,66 @@
+{
+  "name": "繁體中文",
+  "doc_title": "CRCL-Bell 紅外線眼控叫人鈴",
+  "description": "CRCL-Bell：讓無法說話、無法動手的漸凍人病友，夜裡用「看」就能叫人。近紅外線、不碰病友、架設與練習都簡單的眼控叫人鈴。漸凍人協會贊助、國立臺北大學研發。",
+  "h1": "CRCL-Bell 紅外線非接觸式眼控叫人鈴",
+  "site": "CRCL-Bell 眼控叫人鈴",
+  "menu": "頁面清單",
+  "groups": {
+    "manual": "使用",
+    "what": "認識 CRCL-Bell",
+    "support": "支持與聯絡"
+  },
+  "quick": "快速開始",
+  "guide": "簡易使用手冊",
+  "prev": "← 上一頁",
+  "next": "下一頁 →",
+  "count": "第 {i} 頁，共 {n} 頁",
+  "dl": "下載 {version} 安裝檔",
+  "prerelease": "（候選版）",
+  "footer": "國立臺北大學通訊工程學系 SMSPL 實驗室 × 社團法人中華民國運動神經元疾病病友協會 · 漸凍人協會贊助 · 安裝檔與發布說明在 <a href=\"https://github.com/cychiang-ntpu/calling_bell-releases/releases\">GitHub</a>",
+  "rev": "網站最後更新：{date} · 軟體最新版本 {version}",
+  "rev_log": "網站更新紀錄",
+  "manual_note": "說明書目前只有繁體中文版；裡面的圖片和按鈕名稱也是中文。",
+  "translation_note": "這一頁的翻譯由開發團隊完成，還沒有經過母語者審閱；發現錯誤請來信告訴我們。內容有出入時，以繁體中文版為準。",
+  "pages": {
+    "home": {
+      "title": "首頁"
+    },
+    "manual": {
+      "title": "怎麼用（說明書）",
+      "blurb": "快速開始與使用手冊，手機點開就能看"
+    },
+    "who": {
+      "title": "怎麼取得",
+      "blurb": "病友請透過漸凍人協會申請試用"
+    },
+    "download": {
+      "title": "Windows 版軟體",
+      "blurb": "下載安裝檔、安裝步驟與版本紀錄"
+    },
+    "what": {
+      "title": "這是什麼",
+      "blurb": "為什麼做它、它怎麼幫上忙"
+    },
+    "how": {
+      "title": "運作原理與安全",
+      "blurb": "小燈、攝影機怎麼認出視線，以及紅外線安全"
+    },
+    "team": {
+      "title": "計畫與團隊",
+      "blurb": "誰贊助、誰研發、名字怎麼來的"
+    },
+    "status": {
+      "title": "現況與聲明",
+      "blurb": "目前做到哪裡、使用前要知道的事、網站更新紀錄"
+    },
+    "support": {
+      "title": "贊助與合作",
+      "blurb": "讓更多病友用得到，需要你的支持"
+    },
+    "contact": {
+      "title": "聯絡",
+      "blurb": "想試用、想了解、想合作，都歡迎來信"
+    }
+  }
+}

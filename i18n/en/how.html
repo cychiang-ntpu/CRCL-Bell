@@ -1,0 +1,12 @@
+<h2>How it works and safety</h2>
+<ol class="steps">
+  <li>Three infrared LEDs on the box are arranged in an upside-down triangle, and the control board lights them one after another.</li>
+  <li>The camera takes from a few dozen to more than a hundred pictures every second. Each picture is subtracted from the one before it, leaving only the places that are "bright in this picture, dark in the last one". These are the glints, the reflections of the three lights on the cornea.</li>
+  <li>The three glints form a small triangle. At the same time, Hough circle detection finds the pupil.</li>
+  <li>Whichever glint the centre of the pupil is closest to is the light the patient is looking at. It counts only when the patient keeps looking at the same light for about one second.</li>
+  <li>When the patient has looked through the set order (for example right → left), the bell rings. If the next step is not completed within a few seconds, the call is cancelled by itself, to avoid false rings.</li>
+</ol>
+<p>The program is a native Windows program written in pure C, and no other software needs to be installed. The interface comes in ten languages: Traditional Chinese, English, Vietnamese, Indonesian, Malay, Filipino, Thai, Khmer, Burmese and Lao. These cover the main countries of Southeast Asia and meet the needs of migrant caregivers.</p>
+<h3>Infrared safety</h3>
+<p>The device uses near-infrared LEDs (the same kind of light as a TV remote control; only faint red dots can be seen). So far the team has done only <strong>a preliminary estimate based on the component specifications, and its own measurements</strong>. The results show that at the designed distance of use (40 to 60 cm), the exposure is below the limits of the international standard IEC 62471. <strong>This is not yet a formal safety certification</strong>. Sending the complete device to a third-party testing body for a photobiological safety report is being planned and has not yet been done.</p>
+<p>Until the formal report is issued, you must follow these rules: place the device 40 to 60 cm away, and no closer. Do not put the eyes close to the small lights and stare into them. Do not use it for longer than needed each time. If the eyes feel tired, dry or uncomfortable, or if you have any concern at all, stop using it at once and tell the team. People who have an eye disease, have recently had eye surgery or are sensitive to light should ask a doctor before using it.</p>

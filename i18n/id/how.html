@@ -1,0 +1,12 @@
+<h2>Cara kerja dan keamanan</h2>
+<ol class="steps">
+  <li>Tiga LED inframerah pada kotak disusun membentuk segitiga terbalik dan dinyalakan bergantian oleh papan kontrol.</li>
+  <li>Kamera mengambil puluhan sampai seratus lebih gambar per detik. Dua gambar yang berurutan dikurangkan satu sama lain, sehingga yang tersisa hanya bagian yang "terang di gambar ini, gelap di gambar sebelumnya", yaitu titik pantulan ketiga lampu pada kornea.</li>
+  <li>Tiga titik pantulan itu membentuk sebuah segitiga kecil. Pada saat yang sama, pupil dicari dengan deteksi lingkaran Hough.</li>
+  <li>Titik pantulan mana yang paling dekat dengan pusat pupil, lampu itulah yang sedang dilihat pasien. Baru dihitung jika lampu yang sama dilihat terus-menerus selama sekitar satu detik.</li>
+  <li>Setelah lampu selesai dilihat sesuai urutan yang diatur (misalnya kanan→kiri), bel berbunyi. Jika langkah berikutnya tidak selesai dilihat dalam beberapa detik, urutan dibatalkan otomatis agar bel tidak berbunyi tanpa sengaja.</li>
+</ol>
+<p>Programnya adalah program asli Windows yang ditulis dengan C murni, dan tidak perlu memasang perangkat lunak lain. Tampilannya tersedia dalam sepuluh bahasa: Mandarin Tradisional, Inggris, Vietnam, Indonesia, Melayu, Filipina, Thai, Khmer, Myanmar, dan Lao. Ini mencakup negara-negara utama di Asia Tenggara, untuk memenuhi kebutuhan para perawat migran.</p>
+<h3>Keamanan inframerah</h3>
+<p>Alat ini memakai LED inframerah-dekat (cahaya yang sejenis dengan remote televisi, yang terlihat hanya titik merah redup). Sampai saat ini tim baru melakukan <strong>perkiraan awal berdasarkan spesifikasi komponen dan pengukuran sendiri</strong>. Hasilnya menunjukkan bahwa pada jarak pakai yang dirancang (40 sampai 60 cm), paparan berada di bawah batas standar internasional IEC 62471. <strong>Ini belum merupakan sertifikasi keamanan resmi</strong>. Pengiriman alat secara utuh ke lembaga pengujian pihak ketiga untuk mendapatkan laporan keamanan fotobiologis sedang direncanakan dan belum selesai.</p>
+<p>Sebelum laporan resmi keluar, harap patuhi hal-hal berikut: letakkan alat pada jarak 40 sampai 60 cm, jangan lebih dekat; jangan mendekatkan mata ke lampu kecil dan menatapnya langsung; jangan memakai alat lebih lama daripada yang diperlukan setiap kali pakai; jika mata terasa lelah, kering, tidak nyaman, atau ada keraguan apa pun, segera hentikan pemakaian dan beri tahu tim. Orang yang mempunyai penyakit mata, baru menjalani operasi mata, atau peka terhadap cahaya harap bertanya kepada dokter sebelum memakai.</p>

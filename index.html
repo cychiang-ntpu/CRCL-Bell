@@ -49,17 +49,16 @@
   #menu a.home .n { background: var(--muted); }
   #menu a.sub { padding: 8px 8px 8px 48px; font-size: .97rem; color: var(--accent); }
   #menu a.sub::before { content: "↳"; color: var(--muted); margin-right: -4px; }
-  body:not(.zh) #menu, body:not(.zh) #bar button { display: none; }
 
   main { max-width: var(--w); margin: 0 auto;
          padding: 14px max(16px, env(safe-area-inset-right)) 80px max(16px, env(safe-area-inset-left)); }
   @media (min-width: 1000px) {   /* 寬螢幕：清單固定在左邊 */
-    body.zh #bar button { display: none; }
-    body.zh #menu { display: block; inset: var(--barh) auto 0 0; width: var(--side); background: none; z-index: 5;
+    body #bar button { display: none; }
+    body #menu { display: block; inset: var(--barh) auto 0 0; width: var(--side); background: none; z-index: 5;
                     border-right: 1px solid var(--line); }
-    body.zh #menu .sheet { width: 100%; }
-    body.zh #bar .in { padding-left: 20px; }
-    body.zh main { margin-left: calc(var(--side) + max(24px, (100vw - var(--side) - var(--w)) / 2)); margin-right: 24px; }
+    body #menu .sheet { width: 100%; }
+    body #bar .in { padding-left: 20px; }
+    body main { margin-left: calc(var(--side) + max(24px, (100vw - var(--side) - var(--w)) / 2)); margin-right: 24px; }
   }
 
   section.page { display: none; }
@@ -158,11 +157,12 @@
   .pager a.next small { color: rgba(255,255,255,.85); }
   .pager a.off { visibility: hidden; }
 
+  .tnote { margin-top: 28px; color: var(--muted); font-size: .88rem; }
   footer .rev { margin: 12px 0 0; font-size: .85rem; }
   body.zh .rev-x, body:not(.zh) .rev-zh { display: none; }
   footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
   @media print { #bar, #menu, .pager, .cta { display: none !important; } body { padding: 0; }
-                 section.page { display: block; } body.zh main { margin: 0 auto; } }
+                 section.page { display: block; } body main { margin: 0 auto; } }
 </style>
 </head>
 <body>
@@ -279,7 +279,7 @@
 <h3 id="changelog">版本紀錄</h3>
 <p>只列使用者看得到的變化。v1.0.0 是第一個正式版；之前帶 rc 的是候選版。</p>
 <table class="log">
-  <tr><th>v1.1.1</th><td>2026-12-17 — 目前提供下載的版本。<strong>Windows 版也能用手機連線</strong>：「關於」視窗多一個開關「讓同一個 Wi-Fi 的手機連進來」，預設關；打開後顯示網址、QR 碼與配對碼，手機掃碼、輸入配對碼就能連。連進來的手機看得到病友的畫面，連線沒有加密，請只在信任的網路打開。「試聽」改成和真的響鈴走同一條路，電腦和手機的按鍵一起變，在哪一邊按都停得掉；手機響的是和電腦同一個鈴聲；兩段鈴聲之間改成隔 1 秒；手機頁的「叫人設定」加上鈴聲、音量、試聽；「鏡像」在電腦和手機上一起切換。<strong>請留意</strong>：手機連線與手機上的聲音還沒有在各種實際的手機（尤其 iPhone）上完整測過。已安裝舊版的電腦會收到更新提示。</td></tr>
+  <tr><th>v1.1.1</th><td>2026-12-17 — 目前提供下載的版本。<strong>Windows 版也能用手機連線</strong>：「關於」視窗多一個開關「讓同一個 Wi-Fi 的手機連進來」，預設關；打開後顯示網址、QR 碼與配對碼，手機掃碼、輸入配對碼就能連。連進來的手機看得到病友的畫面，連線沒有加密，請只在信任的網路打開。「試聽」改成和真的響鈴走同一條路，電腦和手機的按鍵一起變，在哪一邊按都停得掉；手機響的是和電腦同一個鈴聲；兩段鈴聲之間改成隔 1 秒；手機頁的「叫人設定」加上鈴聲、音量、試聽；「病友視角」在電腦和手機上一起切換。<strong>請留意</strong>：手機連線與手機上的聲音還沒有在各種實際的手機（尤其 iPhone）上完整測過。已安裝舊版的電腦會收到更新提示。</td></tr>
   <tr><th>v1.1.0</th><td>2026-12-16 — 支援 5MP 自動對焦攝影機：程式自己找眼睛，不必調對焦環，一隻眼睛也能叫人，病友閉著眼睛也能架設；攝影機可以倒著裝。鈴聲改成十二種音檔（含六段名曲片段），「試聽」按一下開始、再按一下停。修正：影像進不來或控制盒沒回應時鈴關不掉。建議距離改成 40 到 60 公分。<strong>請留意</strong>：「鈴響時存下前後的影像」預設開著，電腦會存下病友的影像（每次鈴響前 10 秒與之後 5 秒，留最近 50 次；平常每 5 秒一張，留約 8 小時），只存在這台電腦上、不會上傳，可在「叫人設定」→「夜間防誤響」→「其他設定」關掉。已安裝 v1.0.0 的電腦會收到更新提示。</td></tr>
   <tr><th>v1.0.0</th><td>2026-11-07 — 第一個正式版。安裝檔有數位簽章，Windows 11 的 Smart App Control 不再封鎖。自訂叫人順序最多 16 步；響鈴時會關掉擋住的視窗，「關閉響鈴」一定按得到；瀏覽器是緬甸文或寮文時介面自動切換。Raspberry Pi 4 版加入 3.5 吋觸控屏。已安裝 rc 版的電腦會收到更新提示。</td></tr>
 </table>
@@ -356,7 +356,7 @@
 <h3 id="sitelog">網站更新紀錄</h3>
 <p>本網站由國立臺北大學通訊工程學系 SMSPL 實驗室維護。網站內容有實質修改時，在這裡記一筆，最新的在最上面；錯字與排版的小修不列。每一頁最下方的「網站最後更新」就是這張表第一列的日期。軟體各版的變化請看<a href="#changelog">版本紀錄</a>；說明書自己的版次寫在說明書的開頭。</p>
 <table class="log">
-  <tr><th>2026-12-17</th><td>配合軟體 v1.1.1 發布：更新版本紀錄與現況，十一種語言的頁面加上新版內容。下載頁新增「用手機連線」的步驟。說明書補上用手機換鈴聲、調音量、試聽，以及畫面左右方向在手機與主機上一起切換。新增這份網站更新紀錄，並在每一頁最下方標示網站最後更新的日期。</td></tr>
+  <tr><th>2026-12-17</th><td>配合軟體 v1.1.1 發布：更新版本紀錄與現況，十一種語言的頁面加上新版內容。下載頁新增「用手機連線」的步驟。說明書補上用手機換鈴聲、調音量、試聽，以及畫面左右方向在手機與主機上一起切換。新增這份網站更新紀錄，並在每一頁最下方標示網站最後更新的日期。其他十一種語言從一頁精簡版改成和中文相同的完整十頁，也有版本紀錄與這份網站更新紀錄。</td></tr>
   <tr><th>2026-12-16</th><td>配合軟體 v1.1.0 發布：更新版本紀錄、現況與「這是什麼」，其他語言的頁面加上新版內容。首頁大圖換成獨立版的實機照片，補上夜裡關燈使用的說明。贊助頁、聯絡頁與「怎麼取得」補上協會官網、信箱、說明書與下載的連結。說明書的連結修正，維修聯絡人改為計畫主持人。</td></tr>
   <tr><th>2026-12-15</th><td>網站上線：中文完整版、十一種語言的精簡版、獨立版的《快速開始》與《簡易使用手冊》。同日改成一次看一頁的版面，首頁加上「怎麼用，三張圖看懂」，建議使用距離改為 40 到 60 公分。</td></tr>
 </table>
@@ -390,108 +390,147 @@
 </section>
 </div>
 
-<div id="page-i18n" hidden></div>
-
-<footer><div class="fcols" id="fnav"></div>國立臺北大學通訊工程學系 SMSPL 實驗室 × 社團法人中華民國運動神經元疾病病友協會 · 漸凍人協會贊助 · 安裝檔與發布說明在 <a href="https://github.com/cychiang-ntpu/calling_bell-releases/releases">GitHub</a>
+<footer><div class="fcols" id="fnav"></div><span id="ftext">國立臺北大學通訊工程學系 SMSPL 實驗室 × 社團法人中華民國運動神經元疾病病友協會 · 漸凍人協會贊助 · 安裝檔與發布說明在 <a href="https://github.com/cychiang-ntpu/calling_bell-releases/releases">GitHub</a></span>
 <p class="rev" id="rev"><span class="rev-zh">網站最後更新：<time datetime="2026-12-17">2026 年 12 月 17 日</time> · 軟體最新版本 <a href="#changelog">v1.1.1</a> · <a href="#sitelog">網站更新紀錄</a></span><span class="rev-x">Last updated: <time datetime="2026-12-17">2026-12-17</time> · Software v1.1.1</span></p></footer>
 </main>
 <script>
 /*
  * 一次看一頁：和說明書網頁版同一套導覽（上方列、☰ 清單、上一頁／下一頁）。
- * 網址的 # 後面是頁面或頁面裡某一段的 id；其他語言是精簡的單頁，沒有清單。
+ * 網址的 # 後面是頁面或頁面裡某一段的 id。
+ *
+ * 語言：繁體中文是原文，就寫在這個檔案裡。其他語言是同樣的十頁，翻譯放在 lang/<語言>.js
+ * （由 tools/lang.py 從 i18n/<語言>/ 產生），選到才載入；載入後把每一頁的內文、頁名、
+ * 清單與頁尾換成那個語言。頁面的 id 各語言相同，所以 #download 這類連結換語言也通。
  */
 window.siteNav = (() => {
   const bar = document.getElementById('bar'), where = bar.querySelector('.where'), count = bar.querySelector('.count');
   const prog = document.querySelector('#prog i'), menu = document.getElementById('menu'), sheet = menu.querySelector('.sheet');
-  const h1 = document.getElementById('title');
+  const h1 = document.getElementById('title'), ftext = document.getElementById('ftext'), fnav = document.getElementById('fnav');
   const pages = [...document.querySelectorAll('#page-zh section.page')], total = pages.length - 1;
   const GROUPS = { manual: '使用', what: '認識 CRCL-Bell', support: '支持與聯絡' };
-  let zh = true;
+  const ZH = { site: 'CRCL-Bell 眼控叫人鈴', menu: '頁面清單', groups: GROUPS, quick: '快速開始', guide: '簡易使用手冊',
+               prev: '← 上一頁', next: '下一頁 →', count: '第 {i} 頁，共 {n} 頁', dl: '下載 {version} 安裝檔', prerelease: '（候選版）' };
+  // 中文原文留一份，切回中文時放回去
+  const orig = pages.map(p => ({ html: p.innerHTML, title: p.dataset.title, blurb: p.dataset.blurb || '' }));
+  const H1_ZH = h1.innerHTML, F_ZH = ftext.innerHTML, DOC_ZH = document.title;
+  const meta = document.querySelector('meta[name="description"]'), META_ZH = meta.content;
+  const revX = document.querySelector('#rev .rev-x');
+  const REV_DATE = document.querySelector('#rev time').getAttribute('datetime');
+  const REV_VER = document.querySelector('#rev .rev-zh a').textContent;
+  let T = ZH, code = 'zh-TW', latest = null;
+  const esc = (t) => String(t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 
-  let html = '<div class="mt">CRCL-Bell 眼控叫人鈴</div>';
-  pages.forEach((p, i) => {
-    if (GROUPS[p.id]) html += '<div class="grp">' + GROUPS[p.id] + '</div>';
-    html += '<a data-id="' + p.id + '" href="#' + p.id + '"' + (i ? '' : ' class="home"') + '><span class="n">' + (i || '≡') +
-            '</span><span>' + p.dataset.title + '</span></a>';
-    if (p.id === 'manual') html += '<a class="sub" href="manual/quick-start.html">快速開始</a>' +
-                                   '<a class="sub" href="manual/user-guide.html">簡易使用手冊</a>';
-    const link = (j, cls, label) => '<a class="' + cls + (j < 0 || j > total ? ' off' : '') + '" href="#' +
-      (pages[j] ? pages[j].id : 'home') + '"><small>' + label + '</small>' + (pages[j] ? pages[j].dataset.title : '') + '</a>';
-    const pg = document.createElement('div'); pg.className = 'pager';
-    pg.innerHTML = link(i - 1, 'prev', '← 上一頁') + link(i + 1, 'next', '下一頁 →');
-    p.appendChild(pg);
-  });
-  sheet.innerHTML = html;
-  // 首頁的卡片入口與頁尾的分欄連結，都從同一份頁面清單產生
-  document.getElementById('go').innerHTML = pages.slice(1).map(p =>
-    '<a class="tile" href="#' + p.id + '"><b>' + p.dataset.title + '</b><span>' + p.dataset.blurb + '</span></a>').join('');
-  let cols = '', open = false;
-  pages.slice(1).forEach(p => {
-    if (GROUPS[p.id]) { cols += (open ? '</div>' : '') + '<div><b>' + GROUPS[p.id] + '</b>'; open = true; }
-    cols += '<a href="#' + p.id + '">' + p.dataset.title + '</a>';
-  });
-  const fnav = document.getElementById('fnav'); fnav.innerHTML = cols + '</div>';
-  bar.querySelector('button').addEventListener('click', () => menu.classList.toggle('open'));
-  menu.addEventListener('click', (e) => { if (e.target === menu || e.target.closest('a')) menu.classList.remove('open'); });
+  function build() {
+    let html = '<div class="mt">' + esc(T.site) + '</div>';
+    pages.forEach((p, i) => {
+      if (T.groups[p.id]) html += '<div class="grp">' + esc(T.groups[p.id]) + '</div>';
+      html += '<a data-id="' + p.id + '" href="#' + p.id + '"' + (i ? '' : ' class="home"') + '><span class="n">' + (i || '≡') +
+              '</span><span>' + esc(p.dataset.title) + '</span></a>';
+      if (p.id === 'manual') html += '<a class="sub" href="manual/quick-start.html">' + esc(T.quick) + '</a>' +
+                                     '<a class="sub" href="manual/user-guide.html">' + esc(T.guide) + '</a>';
+      const link = (j, cls, label) => '<a class="' + cls + (j < 0 || j > total ? ' off' : '') + '" href="#' +
+        (pages[j] ? pages[j].id : 'home') + '"><small>' + esc(label) + '</small>' + (pages[j] ? esc(pages[j].dataset.title) : '') + '</a>';
+      const pg = document.createElement('div'); pg.className = 'pager';
+      pg.innerHTML = link(i - 1, 'prev', T.prev) + link(i + 1, 'next', T.next);
+      p.appendChild(pg);
+    });
+    sheet.innerHTML = html;
+    // 首頁的卡片入口與頁尾的分欄連結，都從同一份頁面清單產生
+    document.getElementById('go').innerHTML = pages.slice(1).map(p =>
+      '<a class="tile" href="#' + p.id + '"><b>' + esc(p.dataset.title) + '</b><span>' + esc(p.dataset.blurb || '') + '</span></a>').join('');
+    let cols = '', open = false;
+    pages.slice(1).forEach(p => {
+      if (T.groups[p.id]) { cols += (open ? '</div>' : '') + '<div><b>' + esc(T.groups[p.id]) + '</b>'; open = true; }
+      cols += '<a href="#' + p.id + '">' + esc(p.dataset.title) + '</a>';
+    });
+    fnav.innerHTML = cols + '</div>';
+    bar.querySelector('button').setAttribute('aria-label', T.menu);
+  }
 
   function show() {
-    if (!zh) return;
     const id = decodeURIComponent(location.hash.slice(1)) || 'home';
     const el = document.getElementById(id);
     const sec = (el && el.closest('section.page')) || pages[0], i = pages.indexOf(sec);
     pages.forEach(p => p.classList.toggle('on', p === sec));
     sheet.querySelectorAll('a[data-id]').forEach(a => a.classList.toggle('on', a.dataset.id === sec.id));
     where.textContent = i ? i + '　' + sec.dataset.title : 'CRCL-Bell';
-    count.textContent = i ? '第 ' + i + ' 頁，共 ' + total + ' 頁' : '';
+    count.textContent = i ? T.count.replace('{i}', i).replace('{n}', total) : '';
     prog.style.width = (100 * i / total) + '%';
     h1.hidden = i !== 0;
     const go = () => { if (el && el !== sec) el.scrollIntoView(); else scrollTo(0, 0); };
     go(); setTimeout(go, 60);
   }
+
+  // 最新版本與下載連結（資料來自 GitHub 的 Releases，見最下面）
+  function fillLatest() {
+    const v = document.getElementById('ver'), dl = document.getElementById('dl');
+    if (!latest || !v || !dl) return;
+    const zh = code === 'zh-TW';
+    const asset = latest.assets.find(a => a.name.endsWith('.exe'));
+    const day = zh ? new Date(latest.published_at).toLocaleDateString('zh-TW') : latest.published_at.slice(0, 10);
+    v.textContent = [latest.tag_name + (latest.prerelease ? T.prerelease : ''), day, (asset.size / 1048576).toFixed(1) + ' MB'].join(zh ? '，' : ' · ');
+    dl.href = asset.browser_download_url;
+    dl.textContent = T.dl.replace('{version}', latest.tag_name);
+  }
+
+  function setLang(c, L) {
+    code = L ? c : 'zh-TW'; T = L ? L.ui : ZH;
+    const zh = !L;
+    document.documentElement.lang = zh ? 'zh-Hant' : code;
+    document.body.classList.toggle('zh', zh);
+    pages.forEach((p, i) => {
+      const tr = L && L.pages[p.id], names = (L && L.ui.pages[p.id]) || orig[i];
+      p.innerHTML = tr || orig[i].html;
+      p.dataset.title = names.title; p.dataset.blurb = names.blurb || '';
+      if (zh) return;
+      // 每一頁最後說明翻譯的狀況；說明書那一頁另外說明說明書只有中文
+      const note = document.createElement('p'); note.className = 'tnote'; note.textContent = T.translation_note;
+      p.appendChild(note);
+      const links = p.id === 'manual' && p.querySelector('.links');
+      if (links) { const n = document.createElement('div'); n.className = 'note'; n.textContent = T.manual_note; links.after(n); }
+    });
+    if (zh) h1.innerHTML = H1_ZH; else h1.textContent = T.h1;
+    document.title = zh ? DOC_ZH : T.doc_title;
+    meta.content = zh ? META_ZH : T.description;
+    ftext.innerHTML = zh ? F_ZH : T.footer;
+    if (!zh) revX.innerHTML = esc(T.rev.replace('{date}', REV_DATE).replace('{version}', REV_VER)) +
+                              ' · <a href="#sitelog">' + esc(T.rev_log) + '</a>';
+    menu.classList.remove('open');
+    build(); show(); fillLatest();
+  }
+
+  bar.querySelector('button').addEventListener('click', () => menu.classList.toggle('open'));
+  menu.addEventListener('click', (e) => { if (e.target === menu || e.target.closest('a')) menu.classList.remove('open'); });
   addEventListener('hashchange', show);
-  return { setZh(on, title) {
-    zh = on; document.body.classList.toggle('zh', on); fnav.hidden = !on; menu.classList.remove('open');
-    if (on) show(); else { h1.hidden = false; where.textContent = title || 'CRCL-Bell'; count.textContent = ''; prog.style.width = '0'; }
-  } };
+  return { setLang, setLatest(rel) { latest = rel; fillLatest(); } };
 })();
 </script>
-<script src="pages.js"></script>
 <script>
 /*
- * 語言切換：zh-TW 是 index.html 裡的完整版，其餘語言從 pages.js 渲染精簡版。
- * 預設跟瀏覽器語言；選過的記在 localStorage。
+ * 語言切換：預設跟瀏覽器語言；選過的記在 localStorage。翻譯檔載不到時留在中文。
  */
 (() => {
-  const H1 = document.getElementById('title');
-  const ZH_TITLE = H1.innerHTML;
-  const sel = document.getElementById('lang');
-  const codes = ['zh-TW'].concat(Object.keys(PAGES));
-  for (const c of codes) {
-    const o = document.createElement('option'); o.value = c;
-    o.textContent = c === 'zh-TW' ? '繁體中文' : PAGES[c].name; sel.appendChild(o);
+  const NAMES = { 'zh-TW': '繁體中文', en: 'English', vi: 'Tiếng Việt', id: 'Bahasa Indonesia', ms: 'Bahasa Melayu', fil: 'Filipino',
+                  th: 'ไทย', km: 'ខ្មែរ', my: 'မြန်မာ', lo: 'ລາວ', tet: 'Tetun', pt: 'Português' };
+  const sel = document.getElementById('lang'), codes = Object.keys(NAMES);
+  for (const c of codes) { const o = document.createElement('option'); o.value = c; o.textContent = NAMES[c]; sel.appendChild(o); }
+  window.CRCL_LANGS = window.CRCL_LANGS || {};
+  const load = (c) => new Promise((done) => {
+    if (c === 'zh-TW' || CRCL_LANGS[c]) return done(CRCL_LANGS[c] || null);
+    const s = document.createElement('script'); s.src = 'lang/' + c + '.js';
+    s.onload = () => done(CRCL_LANGS[c] || null); s.onerror = () => done(null);
+    document.head.appendChild(s);
+  });
+  let want = null;
+  async function apply(c, remember) {
+    want = c;
+    const L = await load(c);
+    if (want !== c) return;                       // 載入途中又換了別的語言
+    if (c !== 'zh-TW' && !L) c = 'zh-TW';
+    sel.value = c; siteNav.setLang(c, L);
+    if (remember) try { localStorage.setItem('crcl.lang', c); } catch (e) {}
   }
-  function esc(t) { return t.replace(/[&<>]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[ch])); }
-  function render(code) {
-    const zh = code === 'zh-TW';
-    document.documentElement.lang = zh ? 'zh-Hant' : code;
-    document.getElementById('page-zh').hidden = !zh;
-    siteNav.setZh(zh, zh ? '' : PAGES[code].title);
-    const box = document.getElementById('page-i18n');
-    box.hidden = zh;
-    if (zh) { H1.innerHTML = ZH_TITLE; return; }
-    const P = PAGES[code];
-    H1.textContent = P.title;
-    let html = `<div class="download"><p><strong>${esc(P.download)}</strong> <span class="ver" id="ver2"></span></p>
-<p><a class="btn" id="dl2" href="https://github.com/cychiang-ntpu/calling_bell-releases/releases">${esc(P.download_btn)}</a>
- &nbsp; <a href="https://github.com/cychiang-ntpu/calling_bell-releases/releases">${esc(P.releases)}</a></p></div>`;
-    for (const [h, body] of P.sections) html += `<h2>${esc(h)}</h2>${body}`;
-    html += `<p style="color:var(--muted)"><a href="#" data-zh="1">繁體中文完整版（含版本紀錄）</a></p>`;
-    box.innerHTML = html;
-    box.querySelector('[data-zh]').onclick = (e) => { e.preventDefault(); sel.value = 'zh-TW'; apply('zh-TW'); };
-    if (window.__latest) fillLatest(window.__latest);
-  }
-  function apply(code) { render(code); try { localStorage.setItem('crcl.lang', code); } catch (e) {} }
-  sel.onchange = () => apply(sel.value);
+  sel.onchange = () => apply(sel.value, true);
   // 預設語言：記住的 → 瀏覽器的 → 中文
   let code = null;
   try { code = localStorage.getItem('crcl.lang'); } catch (e) {}
@@ -500,13 +539,9 @@ window.siteNav = (() => {
     const map = { zh: 'zh-TW', en: 'en', vi: 'vi', id: 'id', ms: 'ms', fil: 'fil', tl: 'fil', th: 'th', km: 'km', my: 'my', lo: 'lo', tet: 'tet', pt: 'pt' };
     code = map[nav.split('-')[0]] || 'zh-TW';
   }
-  sel.value = code; render(code);
-  window.fillLatest = (rel) => {
-    const asset = rel.assets.find(a => a.name.endsWith('.exe'));
-    const v = document.getElementById('ver2'), d = document.getElementById('dl2');
-    if (v) v.textContent = rel.tag_name + ' · ' + new Date(rel.published_at).toLocaleDateString() + ' · ' + (asset.size / 1048576).toFixed(1) + ' MB';
-    if (d) d.href = asset.browser_download_url;
-  };
+  const q = new URLSearchParams(location.search).get('lang');   // 網址加 ?lang=en 可以直接指定
+  if (q && codes.includes(q)) code = q;
+  apply(code, false);
 })();
 </script>
 <script>
@@ -516,17 +551,8 @@ window.siteNav = (() => {
     const r = await fetch('https://api.github.com/repos/cychiang-ntpu/calling_bell-releases/releases?per_page=10');
     const list = await r.json();
     const rel = list.find(x => !x.draft && x.assets.some(a => a.name.endsWith('.exe')));
-    if (!rel) return;
-    const asset = rel.assets.find(a => a.name.endsWith('.exe'));
-    document.getElementById('ver').textContent = rel.tag_name + (rel.prerelease ? '（候選版）' : '') +
-      '，' + new Date(rel.published_at).toLocaleDateString('zh-TW') + '，' + (asset.size / 1048576).toFixed(1) + ' MB';
-    const dl = document.getElementById('dl');
-    dl.href = asset.browser_download_url;
-    dl.textContent = '下載 ' + rel.tag_name + ' 安裝檔';
-    window.__latest = rel; if (window.fillLatest) window.fillLatest(rel);
-  } catch (e) {
-    document.getElementById('ver').textContent = '';
-  }
+    if (rel) siteNav.setLatest(rel);
+  } catch (e) {}
 })();
 </script>
 </body>

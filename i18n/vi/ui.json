@@ -1,0 +1,66 @@
+{
+  "name": "Tiếng Việt",
+  "doc_title": "CRCL-Bell Chuông gọi người điều khiển bằng mắt dùng hồng ngoại",
+  "description": "CRCL-Bell: giúp người bệnh xơ cứng teo cơ một bên (ALS) không nói được, không cử động tay được có thể gọi người vào ban đêm chỉ bằng cách “nhìn”. Chuông gọi người điều khiển bằng mắt dùng tia cận hồng ngoại, không chạm vào người bệnh, lắp đặt và tập dùng đều đơn giản. Hiệp hội MND Đài Loan tài trợ, National Taipei University nghiên cứu phát triển.",
+  "h1": "CRCL-Bell Chuông gọi người điều khiển bằng mắt, dùng hồng ngoại, không tiếp xúc",
+  "site": "CRCL-Bell Chuông gọi người điều khiển bằng mắt",
+  "menu": "Danh sách trang",
+  "groups": {
+    "manual": "Sử dụng",
+    "what": "Tìm hiểu CRCL-Bell",
+    "support": "Hỗ trợ và liên hệ"
+  },
+  "quick": "Bắt đầu nhanh",
+  "guide": "Sổ tay sử dụng đơn giản",
+  "prev": "← Trang trước",
+  "next": "Trang sau →",
+  "count": "Trang {i} / {n}",
+  "dl": "Tải tệp cài đặt {version}",
+  "prerelease": "(bản ứng viên)",
+  "footer": "SMSPL Lab, Department of Communication Engineering, National Taipei University × Taiwan Motor Neuron Disease Association · Hiệp hội MND Đài Loan tài trợ · Tệp cài đặt và ghi chú phát hành ở <a href=\"https://github.com/cychiang-ntpu/calling_bell-releases/releases\">GitHub</a>",
+  "rev": "Trang web cập nhật lần cuối: {date} · Phiên bản phần mềm mới nhất {version}",
+  "rev_log": "Nhật ký cập nhật trang web",
+  "manual_note": "Sách hướng dẫn hiện chỉ có bản tiếng Trung phồn thể; hình ảnh và tên các nút trong đó cũng bằng tiếng Trung.",
+  "translation_note": "Bản dịch của trang này do nhóm phát triển thực hiện, chưa được người bản ngữ xem lại. Nếu thấy lỗi, xin gửi thư cho chúng tôi biết. Khi nội dung có chỗ khác nhau, lấy bản tiếng Trung phồn thể làm chuẩn.",
+  "pages": {
+    "home": {
+      "title": "Trang chủ"
+    },
+    "manual": {
+      "title": "Cách dùng (sách hướng dẫn)",
+      "blurb": "Bắt đầu nhanh và sổ tay sử dụng, bấm mở bằng điện thoại là xem được"
+    },
+    "who": {
+      "title": "Làm sao để có",
+      "blurb": "Người bệnh xin đăng ký dùng thử qua Hiệp hội MND Đài Loan"
+    },
+    "download": {
+      "title": "Phần mềm bản Windows",
+      "blurb": "Tải tệp cài đặt, các bước cài đặt và lịch sử phiên bản"
+    },
+    "what": {
+      "title": "Đây là gì",
+      "blurb": "Vì sao làm ra nó, nó giúp được gì"
+    },
+    "how": {
+      "title": "Nguyên lý hoạt động và an toàn",
+      "blurb": "Đèn nhỏ và camera nhận ra hướng nhìn như thế nào, và an toàn hồng ngoại"
+    },
+    "team": {
+      "title": "Dự án và nhóm thực hiện",
+      "blurb": "Ai tài trợ, ai nghiên cứu phát triển, cái tên từ đâu mà có"
+    },
+    "status": {
+      "title": "Hiện trạng và tuyên bố",
+      "blurb": "Hiện đã làm tới đâu, những điều cần biết trước khi dùng, nhật ký cập nhật trang web"
+    },
+    "support": {
+      "title": "Tài trợ và hợp tác",
+      "blurb": "Để nhiều người bệnh hơn dùng được, chúng tôi cần sự hỗ trợ của bạn"
+    },
+    "contact": {
+      "title": "Liên hệ",
+      "blurb": "Muốn dùng thử, muốn tìm hiểu, muốn hợp tác, đều xin cứ gửi thư"
+    }
+  }
+}

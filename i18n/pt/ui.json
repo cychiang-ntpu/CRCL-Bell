@@ -1,0 +1,66 @@
+{
+  "name": "Português",
+  "doc_title": "CRCL-Bell, campainha de chamada por infravermelhos controlada pelo olhar",
+  "description": "CRCL-Bell: para que as pessoas com doença do neurónio motor (ELA) que não conseguem falar nem mexer as mãos possam, de noite, chamar alguém só com o olhar. Uma campainha de chamada controlada pelo olhar que usa luz de infravermelho próximo, funciona sem contacto com o doente e é simples de montar e de treinar. Patrocinada pela Associação MND de Taiwan e desenvolvida pela National Taipei University.",
+  "h1": "CRCL-Bell, campainha de chamada por infravermelhos, sem contacto, controlada pelo olhar",
+  "site": "CRCL-Bell, campainha de chamada controlada pelo olhar",
+  "menu": "Lista de páginas",
+  "groups": {
+    "manual": "Utilização",
+    "what": "Conhecer o CRCL-Bell",
+    "support": "Apoio e contacto"
+  },
+  "quick": "Início rápido",
+  "guide": "Guia simples de utilização",
+  "prev": "← Página anterior",
+  "next": "Página seguinte →",
+  "count": "Página {i} de {n}",
+  "dl": "Descarregar o instalador {version}",
+  "prerelease": "(versão candidata)",
+  "footer": "SMSPL Lab, Department of Communication Engineering, National Taipei University × Taiwan Motor Neuron Disease Association · Patrocinado pela Associação MND de Taiwan · Instalador e notas de lançamento no <a href=\"https://github.com/cychiang-ntpu/calling_bell-releases/releases\">GitHub</a>",
+  "rev": "Última atualização do site: {date} · Versão mais recente do software: {version}",
+  "rev_log": "Registo de atualizações do site",
+  "manual_note": "Por agora o manual só existe em chinês tradicional. As imagens e os nomes dos botões que lá aparecem também estão em chinês.",
+  "translation_note": "A tradução desta página foi feita pela equipa de desenvolvimento e ainda não foi revista por um falante nativo. Se encontrar um erro, escreva-nos a avisar. Em caso de diferença no conteúdo, vale a versão em chinês tradicional.",
+  "pages": {
+    "home": {
+      "title": "Página inicial"
+    },
+    "manual": {
+      "title": "Como se usa (manual)",
+      "blurb": "Início rápido e guia de utilização, para abrir e ler no telemóvel"
+    },
+    "who": {
+      "title": "Como obter",
+      "blurb": "Os doentes pedem para experimentar através da Associação MND de Taiwan"
+    },
+    "download": {
+      "title": "Software para Windows",
+      "blurb": "Descarregar o instalador, passos de instalação e registo de versões"
+    },
+    "what": {
+      "title": "O que é isto",
+      "blurb": "Porque o fizemos e como ajuda"
+    },
+    "how": {
+      "title": "Como funciona e segurança",
+      "blurb": "Como as pequenas luzes e a câmara reconhecem o olhar, e a segurança dos infravermelhos"
+    },
+    "team": {
+      "title": "Projeto e equipa",
+      "blurb": "Quem patrocina, quem desenvolve e de onde vem o nome"
+    },
+    "status": {
+      "title": "Situação atual e avisos",
+      "blurb": "Até onde chegámos, o que deve saber antes de usar e o registo de atualizações do site"
+    },
+    "support": {
+      "title": "Patrocínio e colaboração",
+      "blurb": "Para chegar a mais doentes, precisamos do seu apoio"
+    },
+    "contact": {
+      "title": "Contacto",
+      "blurb": "Quer experimentar, saber mais ou colaborar? Escreva-nos"
+    }
+  }
+}
